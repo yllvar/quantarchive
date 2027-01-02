@@ -1,0 +1,750 @@
+Zooming In on Equity Factor Crowding
+Source: https://arxiv.org/abs/2001.04185
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Zooming In on Equity Factor Crowding
+Valerio Volpati,1, 2 Michael Benzaquen,1, 2, 3 Zoltán Eisler,1, 4 Iacopo
+Mastromatteo,1, 2 Bence Tóth,1 and Jean-Philippe Bouchaud1, 2, 4, 5
+1Capital Fund Management, 23-25, Rue de l’Université 75007 Paris, France
+2Chair of Econophysics and Complex Systems, École polytechnique, 91128 Palaiseau Cedex, France
+3Ladhyx UMR CNRS 7646 and Department of Economics,
+École polytechnique, 91128 Palaiseau Cedex, France
+4CFM-Imperial Institute of Quantitative Finance, Department of Mathematics,
+Imperial College, 180 Queen’s Gate, London SW7 2RH
+5Académie des Sciences, Quai de Conti, 75006 Paris, France
+(Dated: January 14, 2020)
+Crowding is most likely an important factor in the deterioration of strategy performance, the
+increase of trading costs and the development of systemic risk. We study the imprints of crowding
+on both anonymous market data and a large database of metaorders from institutional investors
+in the U.S. equity market. We propose direct metrics of crowding that capture the presence of
+investors contemporaneously trading the same stock in the same direction by looking at ﬂuctuations
+of the imbalances of trades executed on the market. We identify signiﬁcant signs of crowding in
+well known equity signals, such as Fama-French factors and especially Momentum. We show that
+the rebalancing of a Momentum portfolio can explain between 1–2% of order ﬂow, and that this
+percentage has been signiﬁcantly increasing in recent years.
+Keywords: crowding, equity factors, momentum, market microstructure
+I.
+INTRODUCTION
+“Crowded trades” or “crowded strategies” are often
+heard explanations for the sub-par performance of an
+investment or, in more extreme cases, for the occurence
+of deleveraging spirals. Although seemingly intuitive,
+the concept of crowding has remained elusive and is,
+in fact, somewhat paradoxical as every buy trade is
+executed against a sell trade of the same magnitude.
+Some clariﬁcation is therefore needed, and the subject
+has recently garnered substantial interest in academic
+[2, 6, 10, 11, 20] and applied research [13].
+Investors in a purportedly crowded strategy may face
+three related predicaments.
+One is that of increased
+competition for the same excess returns, leading to an
+erosion of the performance of the strategy. Second is
+increased transaction costs: maintaining similar port-
+folios leads to similar trade ﬂows. This ampliﬁes the
+eﬀective market impact suﬀered by all investors follow-
+ing the same strategy – an eﬀect called co-impact in [7].
+This in turn leads to a deterioration of performance even
+under normal conditions, see e.g. [12]. Finally, if the
+portfolios of diﬀerent competitors largely overlap, sys-
+temic risk may arise as the liquidation of one of these
+portfolios can trigger further liquidations and even se-
+vere cascading losses for all investors who shared similar
+positions [2, 6, 11]. This phenomenon is well exempli-
+ﬁed by the Quant Crunch of 2007 [20], which chieﬂy
+aﬀected a certain style of relative value investing, while
+it left the market index itself, and therefore long-only
+investors, largely unscathed.
+Crowding has recently been invoked in the context
+of Equity Factor strategies, which have witnessed sub-
+stantial inﬂows in the past decade, and are currently
+(as of end 2019) in a relatively severe drawdown. These
+strategies are based on persistent anomalies which are
+well known to investors, such as Momentum, Value, or
+Small Cap strategies [15]. This makes them potentially
+crowded and thus interesting to investigate.
+The aim of the present study is to investigate the pos-
+sible crowdedness of Equity Factor strategies by mea-
+suring the correlation of market order ﬂow with the
+strength of the trading signal that factor investors hy-
+pothetically follow. We use both (i) the total order ﬂow
+measured using anonymized microstructure data per-
+taining to stocks of the Russell 3000 index and (ii) the
+institutional order ﬂow identiﬁed thanks to a propri-
+etary database. Although these correlations are small,
+∼1%, they are strongly signiﬁcant and are seen to have
+increased over the recent years. The estimated impact
+costs suggest that simple Fama-French factor investing
+is close to saturation.
+II.
+DATA AND METRICS
+This paper relies on three diﬀerent datasets: one us-
+ing equity prices to construct Equity Factor trading sig-
+nals, and two allowing us to quantify trading activity.
+arXiv:2001.04185v1  [q-fin.TR]  13 Jan 2020
+
+
+2
+A.
+Equity Factor Data
+We use standard Fama-French (FF) factors [1, 15],
+extended to Momentum [14, 19], deﬁned on the com-
+ponents of the Russell 3000 index in a period spanning
+from January 1995 to December 2018. Since rebalanc-
+ing these FF portfolios is costly, we expect investors to
+slow down the bare signal to trade less aggressively. A
+conceptually sound [17] model that assumes quadratic
+trading costs leads to an exponential slowing down of
+the signal. More formally, let us denote by si,t the “sig-
+nal” followed by an investor, giving the ideal holding of
+stock i on the close of day t. For example, si,t would
+be the ranking of stocks according to their past returns
+in the case of the Momentum factor. The actual hold-
+ings πi,t of the investor is then given by an Exponential
+Moving Average (EMA):
+πi,t = A
+X
+t′≤t
+si,t′ exp
+
+−t −t′
+D
+
+.
+(1)
+The factor A sets the overall risk of the portfolio,
+whereas the slowing down time scale D is chosen as to
+provide a good compromise between performance and
+trading costs.
+The theoretically expected order ﬂow
+from the strategy on day t is thus given by
+∆πi,t = πi,t −πi,t−1.
+(2)
+This framework is summarized in Figure 1.
+B.
+Market Microstructure Data
+We also use anonymous market data collected by
+Capital Fund Management (CFM) covering about
+1, 600 US stocks between January 2011 to May 2018.
+We process a large majority of trades executed through-
+out diﬀerent market venues. For each stock i and each
+day t, we deﬁne the trade imbalance as
+Itrade
+i,t
+=
+P
+n∈t ϵi,n
+P
+n∈t |ϵi,n|,
+(3)
+where ϵi,n is the sign of the n’th trade on stock i, and the
+sum extends to all trades taking place during the con-
+tinuous trading session of day t. The sign is considered
+positive if the trade was executed above the prevailing
+mid price, and negative otherwise. Midprice trades are
+excluded.
+Trades are generated by aggressive orders;
+Itrade
+i,t
+hence captures the pressure that they imply.
+Similarly, we deﬁne the volume imbalance as
+Ivolume
+i,t
+=
+P
+n∈t ϵi,nvi,n
+P
+n∈t vi,n
+,
+(4)
+Signal si,t
+Position πi,t
+Jan
+2017
+Apr
+Jul
+Oct
+Jan
+2018
+Apr
+Jul
+Oct
+Jan
+2019
+Trade ∆πi,t
+Figure 1. The slowing down procedure implemented
+in this paper. (Top panel) The original signal si,t, cor-
+responding to ideal position before trading costs are con-
+sidered. (Middle panel) The slowed down signal πi,t with
+slowing down timescale D = 3 months, corresponding to
+the desired position when transaction costs are taken into
+account.
+(Bottom panel) The expected order ﬂow ∆πi,t,
+submitted by the investor who is targeting the position πi,t.
+where vi,n is the volume executed on stock i at trade
+n. We do not expect, and in fact do not ﬁnd, major
+diﬀerences between the behavior of Itrade and Ivolume,
+because volumes are constrained by liquidity available
+at the best quotes, and do not ﬂuctuate wildly.
+To capture the liquidity in the order book, we average
+the volume available on the bid side V bid
+i,s
+and the one
+available on the ask side V ask
+i,s over N snapshots s taken
+every 5 seconds during the continuous trading session
+of day t, to calculate, for a given day and stock
+V bid
+i,t
+= 1
+N
+X
+s∈t
+V bid
+i,s ,
+(5)
+and
+V ask
+i,t
+= 1
+N
+X
+s∈t
+V ask
+i,s .
+(6)
+These allow us to deﬁne the daily average order book
+imbalance as
+Ibook
+i,t
+= V bid
+i,t −V ask
+i,t
+V bid
+i,t + V ask
+i,t
+.
+(7)
+All imbalances above are, by deﬁnition, bounded be-
+tween -1 and 1.
+
+
+3
+C.
+Metaorder Data
+Finally, we also use the Ancerno dataset, a propri-
+etary database containing trades of institutional in-
+vestors, covering about 10, 000 execution tickets per
+day, which corresponds to approximately 10% of the
+daily volume traded on the market from January 1999
+to December 2014. This data set has been used in sev-
+eral academic studies in the past, see e.g. [7–9, 18, 21],
+and we refer to those papers for more information on the
+data set, as well as descriptive statistics. Using labels
+present in the data, we are able to group together dif-
+ferent trades that belong to the same metaorder, i.e.
+an ensemble of trades with the same client number,
+start date, end date, stock symbol, and sign. This al-
+lows us to gain more information about the decision-
+making process underpinning the order ﬂow. Further-
+more, Ancerno trades are representative of institutional
+investors, for whom we expect a larger propensity to fol-
+low classical equity factors.
+Similarly to the above measures of imbalance, we
+can deﬁne a metaorder trade imbalance Imeta
+i,t
+and a
+metaorder volume imbalance Imetavolume
+i,t
+by restricting
+the sums over all market trades to metaorders executed
+on stock i on day t. For example:
+Imeta
+i,t
+=
+P
+m∈t ϵmeta
+i,m
+P
+m∈t |ϵmeta
+i,m |
+(8)
+where ϵmeta
+i,m
+is the sign of metaorder m on stock i,
+and where m runs on the total number of identiﬁed
+metaorders on stock i and day t.
+III.
+RETURN-IMBALANCE CORRELATIONS
+Before diving into the original part of our study,
+namely the correlation between imbalances and trad-
+ing signal,
+we re-establish some well known facts
+about imbalance-return and imbalance-imbalance cor-
+relations.
+Figure 2, top panel, shows the lagged correlation be-
+tween diﬀerent imbalance measures and returns, aver-
+aged over all the stocks in our dataset. For zero lag,
+we recover the usual positive correlations between trade
+imbalance and returns, here found to be ≈0.2. For pos-
+itive lags, i.e. when returns are posterior to imbalances,
+correlation is close to zero, indicating that past imbal-
+ances have on average no linear predictability on future
+returns. On the other hand, past returns are found to be
+positively correlated with future trade imbalance, both
+for the market-wide Itrade and for the metaorder imbal-
+ance Imeta. This is compatible with the strong tempo-
+ral autocorrelation of trade imbalance, documented in
+[3, 4], and again shown in Figure 2, bottom panel.
+−8
+−6
+−4
+−2
+0
+2
+4
+6
+8
+Lag [days]
+0.0
+0.1
+0.2
+Correlation
+Correlations with price returns
+Itrade
+Ivolume
+Ibook
+Imeta
+Imetavolume
+100
+101
+Lag [days]
+10−2
+10−1
+100
+Correlation
+Autocorrelations
+Figure 2.
+Correlation of imbalances with price re-
+turns and autocorrelations. (Top panel) Lagged corre-
+lations of all imbalances at day t, with price returns at day
+t + Lag. For Lag > 0 imbalances built with public informa-
+tion have no correlation with future returns as expected. For
+Lag = 0 we recover the well known “mechanical” correlation
+between contemporaneous trade imbalance and returns. For
+Lag < 0 we observe how today’s imbalances are correlated
+to past returns. (Bottom panel) We show the time auto-
+correlation of all imbalances introduced in the text. While
+price returns are only weakly autocorrelated, the submission
+of orders, and in particular metaorders, are strongly auto-
+correlated, with a power-law decay Lag−γ of the autocorre-
+lation function (see [3, 4]). We ﬁnd γ ≈0.8 for market-wide
+trades and γ ≈0.5 for metaorders.
+We also mention that we ﬁnd a clear positive correla-
+tion between metaorder imbalances Imeta and market-
+wide imbalances Itrade (not shown).
+This has to be
+the case since metaorders themselves contribute to the
+anonymous market ﬂow. We also ﬁnd a negative corre-
+lation of a few percent between metaorder imbalances
+and book imbalances. This can be understood by ar-
+guing that metaorders are more likely to be executed
+when there is enough available liquidity, and vice-versa:
+the execution of large metaorders induces more liquidity
+to be revealed in the order book (a phenomenon called
+liquidity reﬁll in [4]).
+
+
+4
+IV.
+DYNAMICAL CORRELATIONS
+A.
+Momentum
+Let us now turn to the study of correlations between
+diﬀerent kinds of imbalances and factor trading, start-
+ing with the standard Momentum Factor [14, 19] for
+which we see the most signiﬁcant results. As explained
+above, we ﬁrst slow down the signal using an EMA,
+and then take the derivative to calculate the trades that
+would follow from rebalancing.
+In the top panel of Figure 3 we show the correla-
+tion of anonymous market imbalances with the expected
+Momentum order ﬂow for diﬀerent values of the slow-
+ing down parameter D, averaged over all stocks in the
+dataset. The grey stripe denotes the signiﬁcance band
+of the correlations, obtained by reshuﬄing the time se-
+ries (in blocks of 6 months in order to preserve the auto-
+correlation structure) and calculating the standard de-
+viation of the obtained correlations over 200 reshuﬄed
+samples. We ﬁnd a signiﬁcant correlation between trade
+and book imbalances and the expected order ﬂow. This
+correlation is negative for trade imbalance and positive
+for order book imbalance, with absolute maxima ≳1%
+for D around 3–4 months. This timescale is of the same
+order of magnitude as the autocorrelation time of the
+momentum signal, and thus quite reasonable.
+Although the results in the top panel of Figure 3 are
+highly signiﬁcant, the sign of the correlations is some-
+what confusing. Naively, one would be tempted to argue
+that Momentum investors execute their trades with ag-
+gressive market orders. This should lead to a positive
+correlation between the trading signal and trade imbal-
+ance, whereas we observe this correlation to be nega-
+tive. At this stage, one can come up with two opposite
+interpretations:
+• What we see are in fact aggressive orders by mean-
+reversion traders. However, this is quite unlikely
+since mean-reversion is not a proﬁtable strategy
+on the time scale of months, but rather on the
+time scale of a few days only.
+• Momentum trades are predominantly executed
+using limit orders, thus contributing to a posi-
+tive correlation with the order book imbalance,
+as observed in the top panel of Figure 3.
+This
+is compatible with the behavior of popular bro-
+ker execution algorithms that chieﬂy use passive
+orders. It also resonates with [16], which states
+that 80 % of the volume executed by a major fund
+manager in the factor trading industry is through
+limit orders.
+The analysis of metaorders helps bolster our interpre-
+tation.
+In the middle panel of Figure 3 we see that
+both metaorder and metaorder volume imbalance show
+0
+100
+200
+300
+400
+500
+Slowing down [days]
+−0.01
+0.00
+0.01
+Correlation
+Anonymous market data imbalances - Momentum
+Itrade
+Ivolume
+Ibook
+0
+100
+200
+300
+400
+500
+Slowing down [days]
+0.000
+0.005
+0.010
+0.015
+Correlation
+Metaorder imbalances - Momentum
+Imeta
+Imetavolume
+0
+100
+200
+300
+400
+500
+Slowing down [days]
+0.000
+0.001
+0.002
+Correlation
+Price returns - Momentum
+returns
+Figure 3.
+Conditional correlations of all imbalances
+with slowed down momentum. (Top panel) Average cor-
+relation of market-wide trade imbalances and of book imbal-
+ance, with the Momentum trading signal slowed down with
+diﬀerent timescales D, on the x axis. (Middle panel) Average
+correlation between metaorder imbalances and the Momen-
+tum trading signal, slowed down with diﬀerent timescales
+D (Bottom panel) Average correlations between the daily
+close to close price returns and the Momentum trading sig-
+nal, slowed down with diﬀerent timescales D.
+The latter
+correlation displays a qualitatively similar behaviour, but it
+is 10 times smaller (∼0.2%) than the correlation between
+imbalances and trading signal.
+a clear positive correlation with the Momentum trading
+signal, with a similar time scale D around 4–6 months.
+Note that the sign of metaorders (to buy or to sell) re-
+ported by the data provider is not sensitive to whether
+they are executed actively or passively.
+Since most
+metaorders in the database correspond to order ﬂow
+of institutionals who most likely engage in Momentum
+strategies, we can safely conclude that the inverted cor-
+relation observed in the top panel of Figure 3 corre-
+
+
+5
+sponds to Momentum trading using passive orders.
+We have performed a series of tests for the robust-
+ness of the observed correlations. These are quite stable
+across stocks, regardless of liquidity and tick size. The
+same analysis with diﬀerent slowing down mechanisms,
+or using the long (or short) only component of Momen-
+tum yields qualitatively similar results in all cases.
+We also show the correlations between the daily close-
+to-close price returns and the Momentum trading sig-
+nal, which we can compute on the Russell 3000 from
+1996 to 2019, i.e. with much more data than for im-
+balance correlations.
+This correlation is considerably
+smaller: its maximum is around 0.2%, to be compared
+with 1.2% for the imbalance correlation.1
+Although
+quite small, this correlation is important as it can be
+used to estimate the impact cost incurred by Momen-
+tum traders. It should be compared with the correlation
+between the slowed down position πt and the returns,
+which by deﬁnition gives the average proﬁt of the strat-
+egy, and is found to be ≈0.1%. Assuming a quadratic
+cost model gives a trading cost equal to one half of the
+instantaneous impact. These numbers therefore suggest
+that Momentum has become only marginally proﬁtable:
+this is a crowded trade, for which co-impact has driven
+proﬁts to zero. Let us stress that this is not the case for
+other implementations of Momentum that are, accord-
+ing to the same measure, distinctively less crowded and
+therefore still proﬁtable (at least at the time of writing).
+We can in fact prove directly that Momentum crowd-
+ing has increased in the recent years, by computing the
+maximal imbalance/signal correlation computed every
+year, found for D ∈(2, 4) months for market-wide data
+and D ∈(3, 6) months for metaorder data.
+The re-
+sults are shown in Figure 4 and are quite consistent
+over the whole period. Whereas the maximum correla-
+tion is noisy but quite stable for metaorders from 1999
+to 2014, market-wide data that we collect up to 2018
+reveals a clear upward drift since 2012, possibly related
+to the increase of the popularity of factor strategies.
+B.
+Other Factors: HML & SMB
+So far we discussed results for Momentum only. We
+also explored Fama-French factors, such as “HML” (also
+called “Value”), comparing the price of a stock to its
+book value, and “SMB”, i.e. buying small cap stocks and
+1 A simple, back-of-the-envelope estimation based on a linear
+impact model allows one to explain the observed factor 5 be-
+tween return/signal and imbalance/signal correlations, taking
+into account the fact that the unconditional standard devia-
+tion of Ivolume is ∼0.1. However, one would rather expect a
+square-root impact and not a linear impact [7], so it is at this
+stage not clear how to reconcile these observations.
+selling large cap stocks [1]. Our methodology closely
+follows that of the previous section.
+In Figure 5 we
+show our results for HML and SMB. Our results for
+market-wide imbalances for these two factors are sim-
+ilar to those obtained for momentum – although less
+signiﬁcant for SMB. This is expected, given that the
+longer holding period of these strategies induces a much
+smaller rebalancing activity [5]. For metaorder imbal-
+ance, on the other hand, correlations are barely signiﬁ-
+cant.
+On the other hand, the time evolution of the market-
+wide imbalances with the HML or SMB signals is too
+noisy to conﬁrm that crowdedness in these factors has
+also increased in the recent years.
+V.
+CONCLUSIONS
+In this empirical study we have shown that crowding
+of equity factors can be quantitatively elicited through
+correlations between real supply/demand imbalances
+(proxies of market participants trading in the same di-
+rection) and the rebalancing order ﬂow that would re-
+sult from tracking slowed-down equity factors. Our re-
+sults, particularly signiﬁcant for Momentum, show that
+such a strategy is indeed crowded, resulting in rather
+poor proﬁtability. Further, our method allows one to
+conﬁrm that crowding on equity factors (at least on
+Momentum) has, as claimed and feared by many, sig-
+niﬁcantly increased over the past few years.
+VI.
+ACKNOWLEDGMENTS
+The authors thank Charles-Albert Lehalle for his ini-
+tial suggestion to study order ﬂow in relation to An-
+cerno metaorders.
+We would also like to thank Ste-
+fano Ciliberti, Philip Seager and Juha Suorsa for inter-
+esting discussions on the subject. We would also like
+to acknowledge the valuable help and suggestions of
+Matthieu Cristelli. This research was conducted within
+the Econophysics & Complex Systems Research Chair,
+under the aegis of the Fondation du Risque, the Fonda-
+tion de l’Ecole polytechnique, the Ecole polytechnique
+and Capital Fund Management.
+DATA AVAILABILITY STATEMENT
+The data were purchased by Imperial College from
+ANcerno Ltd (formerly the Abel Noser Corporation)
+which is a widely recognised consulting ﬁrm that works
+with institutional investors to monitor their equity trad-
+ing costs. Its clients include many pension funds and
+asset managers. The authors do not have permission
+
+
+6
+2011
+2012
+2013
+2014
+2015
+2016
+2017
+2018
+Year
+−0.02
+0.00
+0.02
+Correlation
+Anonymous market data imbalances - Momentum
+Itrade
+Ivolume
+Ibook
+2000
+2002
+2004
+2006
+2008
+2010
+2012
+2014
+Year
+0.00
+0.01
+0.02
+0.03
+Correlation
+Metaorder imbalances - Momentum
+Imeta
+Imetavolume
+Figure 4. Time evolution of the correlation between imbalances and Momentum signal. (Left panel) Maximum
+(in absolute value) of the trade imbalance and book imbalance correlation with the Momentum trade signal versus time,
+since 2011. One observes a clear upward trend, suggesting that Momentum trading has become more and more crowded.
+(Right panel) Maximum (in absolute value) of the metaorder imbalance correlation with the Momentum trade signal versus
+time, from 2000 to 2014. The sign and absolute values of these correlations, albeit noisy, are quite stable in time.
+200
+400
+600
+800
+1000
+Slowing down [days]
+−0.005
+0.000
+0.005
+Correlation
+Itrade - HML
+Itrade - SMB
+Ivolume - HML
+Ivolume - SMB
+Ibook - HML
+Ibook - SMB
+200
+400
+600
+800
+1000
+Slowing down [days]
+−0.002
+0.000
+0.002
+Correlation
+Imeta - HML
+Imeta - SMB
+Imetavolume - HML
+Imetavolume - SMB
+Figure 5.
+Conditional correlations of imbalances
+with slowed-down HML and SMB. We again show, as
+a function of D, the correlation between diﬀerent types of
+imbalances and the trading signal originating from the HML
+and SMB factors. Because these factors have a signiﬁcantly
+longer intrinsic time scale, the signal is weaker and shifted to
+larger values of D. Note that the correlation of the trading
+signals to metaorder imbalances is barely signiﬁcant, and
+points in the opposite direction.
+to redistribute them, even in aggregate form. Requests
+for this commercial dataset can be addressed directly
+to the data vendor. See www.ancerno.com for details.
+[1] A. Ang. Asset Management: A Systematic Approach
+to Factor Investing (Financial Management Association
+Survey and Synthesis). Oxford University Press, 2014.
+[2] P. Barroso, R. M. Edelen, and P. Karehnke. Institu-
+tional crowding and momentum tail risk. Available at
+SSRN 3045019, 2019.
+
+
+7
+[3] J.-P. Bouchaud, J. D. Farmer, and F. Lillo. How mar-
+kets slowly digest changes in supply and demand. In
+Handbook of Financial Markets: Dynamics and Evolu-
+tion, pages 57–160. Elsevier, 2009.
+[4] J.-P. Bouchaud, J. Bonart, J. Donier, and M. Gould.
+Trades, quotes and prices: Financial markets under the
+microscope. Cambridge University Press, 2018.
+[5] M. Briere, C.-A. Lehalle, T. Nefedova, and A. Raboun.
+Stock market liquidity and the trading costs of asset
+pricing anomalies. Available at SSRN 3380239, 2019.
+[6] M. K. Brunnermeier and L. H. Pedersen. Market liq-
+uidity and funding liquidity. The Review of Financial
+Studies, 22(6):2201–2238, 2008.
+[7] F. Bucci, I. Mastromatteo, Z. Eisler, F. Lillo, J.-P.
+Bouchaud, and C.-A. Lehalle. Co-impact: Crowding ef-
+fects in institutional trading activity. arXiv:1804.09565,
+2018.
+[8] F. Bucci, M. Benzaquen, F. Lillo, and J.-P. Bouchaud.
+Crossover from linear to square-root market impact.
+Physical Review Letters, 122(10):108302, 2019.
+[9] J. Busse, T. Chordia, L. Jiang, and Y. Tang. Mutual
+fund trading costs and diseconomies of scale. Research
+Collection Lee Kong Chian School of Business, 2017.
+[10] F. Caccioli, M. Shrestha, C. Moore, and J. D. Farmer.
+Stability analysis of ﬁnancial contagion due to overlap-
+ping portfolios. Journal of Banking & Finance, 46:233–
+245, 2014.
+[11] F. Caccioli, J. D. Farmer, N. Foti, and D. Rockmore.
+Overlapping portfolios, contagion, and ﬁnancial stabil-
+ity. Journal of Economic Dynamics and Control, 51:
+50–63, 2015.
+[12] Capital Fund Management.
+Executing with impact:
+Why the price you want is not the price you get! 2016.
+[13] Capital Fund Management.
+Packed in like sardines:
+How crowding in trade ﬂows can adversely aﬀect exe-
+cution costs. 2019.
+[14] M. M. Carhart. On persistence in mutual fund perfor-
+mance. The Journal of Finance, 52(1):57–82, 1997.
+[15] E. F. Fama and K. R. French.
+The cross-section of
+expected stock returns. the Journal of Finance, 47(2):
+427–465, 1992.
+[16] A. Frazzini, R. Israel, and T. J. Moskowitz. Trading
+costs. Available at SSRN 3229719, 2018.
+[17] N. Gârleanu and L. H. Pedersen. Dynamic trading with
+predictable returns and transaction costs. The Journal
+of Finance, 68(6):2309–2340, 2013.
+[18] G. Hu, K. M. Jo, Y. A. Wang, and J. Xie. Institutional
+trading and Abel Noser data. Journal of Corporate Fi-
+nance, 52:143–167, 2018.
+[19] N. Jegadeesh and S. Titman. Returns to buying win-
+ners and selling losers: Implications for stock market
+eﬃciency. The Journal of Finance, 48(1):65–91, 1993.
+[20] A. E. Khandani and A. W. Lo.
+What happened to
+the quants in august 2007? Evidence from factors and
+transactions data. Journal of Financial Markets, 14(1):
+1–46, 2011.
+[21] E. Zarinelli, M. Treccani, J. D. Farmer, and F. Lillo.
+Beyond the square root:
+Evidence for logarithmic
+dependence of market impact on size and participa-
+tion rate. Market Microstructure and Liquidity, 1(2):
+1550004, 2015.

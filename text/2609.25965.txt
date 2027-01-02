@@ -1,0 +1,2185 @@
+Modeling interest rate swap volatility with GARCH processes
+Source: https://arxiv.org/abs/2609.25965
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Modeling interest rate swap volatility with GARCH processes
+Michał Balcereka and Michał Wronkaa
+a Faculty of Pure and Applied Mathematics, Wrocław University of Science and Technology,
+Wyspiańskiego 27, 50-370 Wrocław, Poland;
+ARTICLE HISTORY
+Compiled September 23, 2026
+Abstract
+We examine the conditional volatility dynamics of the USD 1Y×10Y forward swap
+rate using GARCH(1,1), GJR-GARCH(1,1), and a two-regime Markov-switching
+GARCH (MSGARCH) model. The analysis uses daily data from 2007 to 2023 and
+incorporates market-implied measures (ATM swaption volatility and the SRVIX in-
+dex) together with a broad set of diagnostic tests. Standard GARCH and GJR-
+GARCH models show stable short-run parameters, but the intercept ω varies
+markedly across rolling windows, causing instability in the implied long-run vari-
+ance. This pattern, confirmed by the Nyblom test, motivates adopting a regime-
+switching specification. MSGARCH mitigates this issue by keeping regime-specific
+parameters stable and capturing time variation through filtered regime probabili-
+ties. It delivers the highest log-likelihood and lowest AIC, whereas BIC favours the
+more parsimonious GJR-GARCH. One-step-ahead backtesting indicates comparable
+short-horizon accuracy across models, but MSGARCH offers a clearer structural in-
+terpretation by isolating high- and low-volatility regimes aligned with major market
+events.
+KEYWORDS
+GARCH model; interest rate swap; GJR-GARCH model; MSGARCH model,
+swaption volatility; total variance;
+Contents
+1
+Introduction
+2
+2
+Stylized facts about volatility
+5
+2.1
+Definitions of volatility . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5
+2.2
+Variability of volatility . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+2.3
+Volatility clustering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.4
+Mean reversion
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+2.5
+Negative correlation with the underlying . . . . . . . . . . . . . . . . . .
+7
+3
+Data used in analysis
+8
+4
+GARCH family models formulation
+10
+4.1
+GARCH . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+10
+4.2
+GJR-GARCH . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+11
+CONTACT Michał Wronka. Email: michal.wronka@pwr.edu.pl
+arXiv:2609.25965v1  [q-fin.MF]  22 Sep 2026
+
+
+4.3
+MSGARCH . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+12
+4.4
+Alternative innovation distributions: GED and Johnson SU . . . . . . . .
+13
+5
+Model testing and validation
+14
+5.1
+Evidence of ARCH effects and baseline calibration . . . . . . . . . . . . .
+14
+5.2
+Hypotheses testing on model inputs and outputs . . . . . . . . . . . . . .
+17
+5.3
+Advanced diagnostic tests
+. . . . . . . . . . . . . . . . . . . . . . . . . .
+19
+5.3.1
+Parameter stability: Nyblom test . . . . . . . . . . . . . . . . . .
+19
+5.3.2
+Goodness-of-fit of innovation distributions: Adjusted Pearson test
+21
+5.3.3
+Asymmetry diagnostics: Engle–Ng sign bias tests
+. . . . . . . . .
+22
+6
+Application of Regime-switching GARCH with heavy-tailed innova-
+tions
+23
+6.1
+Estimation results: Student-t innovations . . . . . . . . . . . . . . . . . .
+23
+6.2
+Estimation results: Johnson SU innovations . . . . . . . . . . . . . . . .
+24
+6.2.1
+Interpretation and relation to parameter instability . . . . . . . .
+26
+6.2.2
+Summary
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+26
+7
+Considerations on back-testing
+27
+8
+Impact of Collateralisation Regimes on GARCH Dynamics
+42
+9
+Considerations on Total Market Variance
+44
+10 SRVIX in the literature and contribution of this study
+47
+11 Conclusions
+48
+1. Introduction
+The Generalized Autoregressive Conditional Heteroscedastic (GARCH) models feature
+widespread usage in the financial industry, especially in equity and FX with the pur-
+pose of filtering and forecasting volatility.
+The model has been developed by Tim
+Bollerslev in 1986 [14], as an extension of the Autoregressive Conditional Heteroskedas-
+ticity (ARCH) model introduced by Engle in 1982 [15]. These models were designed
+to address problems in financial time series data where the volatility varies over time,
+exhibiting periods of high and low variance. Since its introduction, many extensions
+of the original GARCH have been developed to address specific features of time series
+data:
+• EGARCH, i.e., Exponential GARCH: introduced by Nelson in 1991 [16]. The
+model describes logarithmic variance and captures asymmetries.
+• TGARCH, i.e., Threshold GARCH, or GJR-GARCH: Developed by Zakoian in
+1994 [17] and Glosten, Jagannathan and Runkle in 1993 [18]. It captures different
+behaviors in volatility depending on the sign of past errors
+• GARCH-M, i.e., GARCH in Mean: Proposed by Engle, Lilien and Robins in 1987
+[19]. It uses conditional variance as a regressor in the mean equation, capturing
+the risk-return trade-off.
+• Multivariate GARCH: This is an extension of univariate GARCH, allowing for
+modeling of time-varying covariances.
+2
+
+
+• Markov-switching GARCH (MSGARCH) : MSGARCH model combines standard
+GARCH dynamics with a latent Markov chain governing transitions between
+volatility regimes. Originally introduced by Hamilton [31] for regime switching
+and subsequently adapted to conditional volatility by Haas et al. [32].
+Areas of application with respect to subjects such as:
+(1) Modeling of financial markets
+• Volatility Forecasting: GARCH models are extensively used to forecast fu-
+ture volatility of asset prices, which is of paramount importance for risk
+management, option pricing, and portfolio optimization. See, for instance
+result obtained by Burnecki, Gajda and Sikora [12], where authors discuss
+lack of memory in Hang Seng index logarithmic returns as well conditional
+heteroscedasticity property in the index data.
+• Value at Risk (VaR) Estimation: Financial institutions use GARCH models
+to generate scenarios for risk factors underlying estimation of VaR, a mea-
+sure of the potential loss in value of a portfolio over a defined period for
+a given confidence interval. See [13] for Filtered Historical Simulation ap-
+proach towards modeling of financial risk risk and subsequent Value at Risk
+calculations.
+• Derivatives Pricing: GARCH models are used to model the underlying asset
+volatility in option pricing models.
+(2) Macroeconomics
+• Inflation and Interest Rates: GARCH models help in analyzing and fore-
+casting the volatility of macroeconomic variables like inflation rates, interest
+rates and Gross Domestic Product (GDP) which are crucial for economic
+policy-making.
+(3) Insurance and Actuarial Science
+• Claims modeling: In the insurance industry, GARCH models are applied to
+model the volatility of insurance claims over time, aiding in premium setting
+and risk assessment.
+(4) Energy markets
+• Commodity prices: GARCH models are used to forecast the volatility of
+commodity prices, such as oil and natural gas, which is important for en-
+ergy companies and traders in managing price risks. Interesting results were
+obtained by Janczura and Puć, where the authors proposed dynamic, risk
+management strategies for wholesale energy market participants leveraging
+ARX-GARCH type of models, see [11].
+Volatility projections play a vital role in risk management and derivatives pricing,
+hence robust volatility modelling is a key requirement for a financial institution exposed
+to risks and obliged by the regulators to properly account for the capital management.
+In this article we analyze the volatility dynamics of the USD 1Y×10Y forward swap
+rate using a sequence of increasingly flexible conditional heteroskedasticity models. The
+structure of the paper is as follows.
+• Section 2 introduces the concept of volatility and summarizes the key stylized
+facts relevant for fixed-income markets, including volatility clustering, fat tails
+and the impact of monetary policy regimes.
+• Section 3 describes the data set, which consists of daily fair swap rates and Eu-
+ropean swaption implied volatilities used in the analysis.
+• Section 4 presents the formal specification of the GARCH(1,1), GJR-GARCH(1,1)
+3
+
+
+and MSGARCH(1,1) models and discusses their relevance for interest rate mar-
+kets, including the role of leverage-type asymmetry in capturing the negative
+relationship between changes in swap rates and implied swaption volatility.
+• Section 5 evaluates the adequacy of these models using a comprehensive diagnostic
+framework, including the Nyblom parameter stability test, Engle–Ng sign and size
+bias tests for asymmetry, and adjusted Pearson goodness-of-fit tests for alternative
+innovation distributions.
+• Section 6 motivates and develops MSGARCH specification. The model allows the
+conditional variance to evolve according to multiple latent regimes governed by a
+Markov transition matrix. Each regime has its own GARCH dynamics, enabling
+the model to capture shifts in volatility persistence, shock sensitivity and tail
+behaviour arising from structural breaks in interest rate markets (including the
+LIBOR→OIS→SOFR transition).
+• Section 7 performs an out-of-sample backtest in which models are re-estimated
+on rolling windows. One-day-ahead volatility forecasts are used to construct 95%
+prediction intervals, and empirical coverage statistics are reported.
+• Section 8 discusses the impact of collateralisation regimes on the GARCH and
+MSGARCH volatility filters and behavior of their parameters. We provide here a
+comprehensive analysis of how the GARCH-type parameters evolve across these
+structural breaks and how regime changes influence volatility persistence and
+shock sensitivity.
+• Section 9 compares model-implied volatility filters with market-based measures of
+total variance, in particular the SRVIX index. Both standard GARCH-type mod-
+els and MSGARCH produce volatility paths closely aligned with SRVIX, even
+during stressed periods such as the COVID-19 shock.
+The similarity in per-
+formance reflects the fact that SRVIX aggregates information across the entire
+volatility surface, while conditional variance filters capture its dominant dynam-
+ics. MSGARCH does not materially outperform single-regime models in short-
+horizon tracking, but it provides a clearer structural decomposition of low- and
+high-volatility phases.
+• Section 10 positions SRVIX within the existing literature as an interest-rate ana-
+logue of the equity VIX, highlighting its limited use as a benchmark for parametric
+volatility models. The study contributes by systematically linking GARCH-type
+conditional variance filters of ATM forward swap rates to SRVIX over a long
+sample spanning multiple collateralisation regimes. By validating models against
+both ATM implied swaption volatility and SRVIX, the analysis benchmarks con-
+ditional volatility against a measure of total market variance rather than a single
+point on the volatility surface. This dual validation framework strengthens the
+empirical relevance of GARCH and MSGARCH models in fixed-income markets.
+• Section 11 summarises the findings and compares the standalone and relative
+performance of all models considered.
+The overarching objective of this study is to assess whether standard GARCH and
+GJR-GARCH specifications are adequate for modelling interest rate swap volatility, and
+to what extent multi-regime extensions such as MSGARCH are required to capture the
+structural breaks, long-run shifts and heavy-tailed behaviour characteristic of modern
+fixed-income markets.
+4
+
+
+2. Stylized facts about volatility
+In this section we will deal with most common facts and features about volatility,
+which means everything that could be observed in the markets as to price variability is
+concerned.
+2.1. Definitions of volatility
+From the first principles volatility is a measure of price variability over some period of
+time. Practitioners often refer to different kinds of volatility. Some of them might be
+abstract quantities, some are statistical and others are measures of market’s assessment
+of volatility.
+We can differentiate among the following types of volatility [10]:
+• Actual/Local volatility
+It may also be considered as a parameter that captures the amount of randomness
+in an asset’s return at any particular instant of time. This is rather difficult to
+measure but it is used in the Black-Scholes equation.
+• Historical/Realized volatility
+This is a standard error of the set of previous returns. For n trading periods, and
+returns rt−n. . . ,rt−1 whose average is ¯r, (see [1])
+st =
+v
+u
+u
+t
+1
+n −1
+n
+X
+i=1
+(rt−i −¯r)2.
+(1)
+Realized volatility might be sometimes used as an estimate of future volatility.
+• Implied volatility
+This is the volatility which, when inserted into the Black-Scholes option pricing
+formulae, returns the market value of an option and is often referred to as what
+the market thinks of the future/actual volatility. It might be also impacted by
+supply and demand [10].
+• Stochastic volatility
+A volatility might be a stochastic variable with its own stochastic differential
+equation (SDE). Since volatility is known not to be constant it might be interesting
+to specify how it changes in time. Stochastic volatility models such as Heston or
+Stochastic Alpha Beta, Rho (SABR) are examples of continuous time modeling
+whereas GARCH provides consideration of conditional variance in discrete time.
+• Conditional volatility
+Conditional volatility is the standard deviation of a future return that is con-
+ditional on known information such as the history of previous returns [1]. The
+projection for the next period is computed using a discrete time-series model that
+has been calibrated using appropriate data. In this article, we deal with GARCH
+family of models which feature convenient and accurate equations for volatility
+expectations. The autoregressive, conditional heteroscedastic models specify con-
+ditional variance σt of the return in period t using prior information set It−1,
+where It−1 contains prior returns i.e. rt−1, rt−2, . . .
+5
+
+
+2.2. Variability of volatility
+Volatility in financial markets varies over time. This observation contradicts assump-
+tions of the Black-Scholes model on constant volatility. Figure 1 presents the distribu-
+tion of changes of the 1Y into 10Y fair swap rate.
+Figure 1.: Distribution of Swap Rate log return for 2019, 2020 and 2021.
+In the first year of the COVID-19 pandemic we can see heavier tails indicating higher
+volatility than against both 2019 and 2021. A similar situation occurred before in 2008
+when financial markets were already very nervous because of the rising subprime crisis
+and the eventual collapse of Lehman Brothers, see Figure 2. In this case, we can see
+heavier tails already in 2007 and in 2008 as well.
+Figure 2.: Distribution of Swap Rate log return for 2007, 2008 and 2009.
+6
+
+
+2.3. Volatility clustering
+Figure 3 presents squared log-returns of the swap fair returns. One can clearly see
+periods with lower and higher values respectively. Figure 3 shows that volatile peri-
+ods tend to be followed by other volatile periods. Hence, periods of lower and higher
+volatility seem to be extended over time and are often accompanied by a sudden shift.
+Intuition says that markets need time to digest big news, hence volatility persists. Sta-
+tistically, time-varying conditional variance implies that big volatility today may lead
+to big volatility tomorrow.
+Figure 3.: Squared log returns in the time range from 2007 to 2023.
+2.4. Mean reversion
+The volatility process itself is usually stationary and mean-reverting. We do not expect
+volatility to explode and after some time it should come back to its long-run levels. The
+speed of mean reversion is rather slow and may vary among asset classes.
+2.5. Negative correlation with the underlying
+Volatility is negatively correlated with the returns of the underlying instrument. This
+is a common feature across asset classes. However, in some cases, e.g., equity indices,
+it seems more pronounced. Figure 4 plots log changes of the underlying swap rates (1Y
+into 10Y) against ATM swaption volatilities.
+7
+
+
+Figure 4.: 1Y x 10Y implied swaption volatility vs ATMF swap fair rate.
+A negative correlation between ATMF swap rates and implied ATM European swap-
+tion volatilities is apparent and amounts to −0.72 in the examined period. Major drivers
+of rate movements, such as Lehman’s collapse, the financial crisis, quantitative easing,
+Brexit, COVID-19, and post-pandemic inflation, are readily apparent.
+3. Data used in analysis
+For this analysis, all relevant data has been purchased from external data provider, i.e.,
+S&P Global, a London-based vendor company that provides market data and analytics
+to the broad spectrum of market participants and investors, see [20]. The data package
+starts on January 1st 2007 and ends on September 29th 2023. The content of the data
+applies to the following items:
+• Historical data referring to the USD at-the-money forward swap fair rates across
+three collateralization regimes i.e. LIBOR, OIS and SOFR.
+• Historical data referring to the lognormal implied European Swaption volatilities,
+both with respect to ATM as well as predefined smile spread strikes.
+• Historical data referring to the normal implied European Swaption volatilities,
+both with respect to ATM as well as predefined smile spread strikes.
+• Historical data referring to the calibrated SABR parameters to the provided
+volatility smile.
+• Historical data referring to the calibrated zero rates of the USD SOFR curve.
+The purchased data is not raw market data, it has been calibrated and processed based
+on internal expertise and proprietary models. Such data is not publicly available and
+requires payment for access. This highlights both the proprietary nature and exclusivity
+of the data, as well as the cost associated with obtaining it.
+The analysis leverages on at-the-money forward swap fair rates and treats these as
+market observable values and lognormal implied European Swaption volatilities. We
+had a dilemma as to which expiry and tenor combination regarding swap data for the
+8
+
+
+historical data to use. The natural choice seems to be the one that is most liquid.
+Figure 5 contains 238 entries each representing fair rate of a forward starting swap with
+row index denoting moment of swap start (measured in months or years from 29th of
+September 2023) and column denoting length of the swap in years.
+Figure 5.: At-the-money forward swap fair rates as of September 29th 2023. Header row contains swap tenors
+and the first column swaption expiry.
+Analyzing data available in the Internet regarding the trading volume of European
+Swaptions [2] in 2021 and information gathered from the Chicago Board of Options
+Exchange [3], we have decided to select a swap that starts in 1Y and ends in 10Y, i.e.,
+1x10.
+9
+
+
+4. GARCH family models formulation
+This section introduces the volatility models examined throughout the paper, beginning
+with the standard GARCH framework and its asymmetric extension, the GJR-GARCH
+specification. We outline the key structural features of each model, explain how con-
+ditional variance responds to new information, and discuss the role of the innovation
+distribution in capturing heavy tails and asymmetry in interest rate movements. The
+section also motivates the transition to regime-dependent volatility modelling by high-
+lighting the limitations of single-regime GARCH dynamics when structural breaks or
+shifts in market conditions are present. Together, these models form the methodological
+foundation for the empirical analysis conducted in subsequent Sections.
+4.1. GARCH
+GARCH(p, q) is defined as:
+Xt = µ + ϵt,
+(2)
+ϵt = σtzt,
+zt ∼F(0, 1),
+(3)
+σ2
+t = ω +
+p
+X
+i=1
+βiσ2
+t−i +
+q
+X
+j=1
+αjϵ2
+t−j.
+(4)
+The conditional variance is dependent on q most recent squared residuals and p most
+recent conditional variances. Many studies showed p = q = 1 is appropriate, cf. [1].
+Current variance depends on:
+• past variances: σ2
+t−i, i = 1, 2, ...,
+• square of past errors: ϵ2
+t−j, j = 1, 2, 3, ....
+In particular, GARCH(1,1) reads:
+σ2
+t = ω + αϵ2
+t−1 + βσ2
+t−1,
+(5)
+which is a natural extension of the ARCH(1) specification:
+Xt = µ + ϵt,
+(6)
+ϵt = σtzt,
+zt ∼F(0, 1),
+(7)
+σ2
+t = ω + αϵ2
+t−1.
+(8)
+Here, zt denotes the innovation, i.e. the standardized shock driving the conditional
+variance process. The distribution F can be chosen as standard normal, Student-t, GED
+or Johnson SU, depending on the desired tail behavior and skewness properties. The
+innovation sequence {zt} is assumed to be i.i.d. with zero mean and unit variance and
+represents the new information arriving to the market at time t. Parameter µ denotes
+mean of ATMF swap rate process.
+Parameter β measures the persistence of conditional volatility, irrespective of what
+is going on currently in the markets. Given large β we can expect that volatility takes
+a long time to die out after a turbulent time. The variance must be positive, therefore
+we need to impose restrictions on parameters, i.e., ω, β, α > 0. We also want to ensure
+10
+
+
+that the variance process is stationary which implies β + α < 1. We can think that ϵt’s
+are the news that arrive to the marketplace and impact the prices of securities. Hence,
+a GARCH filter can be seen as an updating mechanism that is dependent on the size
+of these news. GARCH model also implies an unconditional (long-run) variance as
+¯σ2 =
+ω
+1 −β −α.
+(9)
+After small transformations, we can finally write the variance process as:
+σ2
+t = (1 −β −α)¯σ2 + βσ2
+t−1 + αϵ2
+t−1.
+(10)
+Therefore, there are three major forces that drive the variance process
+• Past variance σ2
+t−1 with weight β,
+• News’ size ϵ2
+t−1,
+• Reversion to the long run variance ¯σ2.
+4.2. GJR-GARCH
+GARCH model implies that positive and negative residuals have the same impact on the
+next variance. This might be improper, especially for equity markets. Asymmetric vari-
+ance models introduce a variable that separates positive and negative residuals. Hence,
+GARCH(1,1) can be modified so that it incorporates asymmetry. GJR-GARCH(1,1)
+model uses the following modification
+σ2
+t = ω + βσ2
+t−1 + αϵ2
+t−1 + γ1ϵt−1<0ϵ2
+t−1.
+(11)
+Impact of residuals ϵ2
+t−1 on σ2
+t comes in two ways:
+• When ϵt−1 > 0 then squared residuals are multiplied by α,
+• When ϵt−1 < 0 then squared residuals are multiplied by α + γ.
+Similarly, as in the case of regular GARCH, we have to impose restrictions on parameters
+to ensure that variance is positive which implies that ω, α, β > 0 and the variance process
+is stationary which results in α + β + γ
+2 < 1. Leverage effect that is implied by γ can
+be summarized as follows:
+• γ = 0: symmetric effect,
+• γ > 0: negative residuals are more destabilizing that positive ones,
+• γ < 0: positive residuals are more destabilizing that negative ones.
+For the purpose of parameters estimation we are interested in a maximum likelihood
+approach. Given a series {Xt}T
+t=1 that represent returns of the underlying instrument
+we need a conditional density defined as:
+M(Xt|Θ) = f(Xt|Gt−1, Θ).
+(12)
+Θ is a vector of model parameters and Gt−1 denotes all the information available at time
+t−1, i.e. : Gt−1 = {Xt−1, Xt−2, . . . }. For the ease of numerical calibration purposes, we
+will be finally maximizing the sum of log-likelihood expressed as conditional densities
+11
+
+
+that are assumed to be normal
+M =
+T
+X
+t=1
+log f(Xt|Θ),
+(13)
+where
+f(xt|Θ) =
+1
+√
+2πσ2 e−(xt−µ)2
+2σ2
+.
+(14)
+In other words, for every single observation, we are looking for GARCH model parame-
+ters that maximize the likelihood that the observation falls into the normal distribution
+given by the mean and conditional variance.
+4.3. MSGARCH
+Standard single-regime GARCH models assume that the conditional variance follows a
+stable dynamic throughout the sample. However, the diagnostic evidence presented in
+Section 5, and in particular the Nyblom parameter stability tests, indicates the presence
+of structural change in long-run variance levels and tail behaviour.
+This motivates
+the use of MSGARCH model [29], [30], which allow the volatility process to alternate
+between distinct regimes according to an unobserved Markov chain.
+Let {St}t≥1 denote a latent first-order Markov chain taking values in {1, . . . , K} with
+transition probabilities
+P(St = j | St−1 = i) = pij,
+i, j ∈{1, . . . , K},
+(15)
+where P = [pij] is a K × K transition matrix with pij ≥0 and PK
+j=1 pij = 1 for each i.
+Conditional on regime St = k, the return dynamics follow
+Xt = µk + ϵt,
+(16)
+ϵt = σt,kzt,k,
+zt,k ∼Fk(0, 1),
+(17)
+where Fk denotes the innovation distribution associated with regime k. In our empirical
+application we consider both Student-t and Johnson SU innovations to accommodate
+heavy tails and skewness observed in standardized residuals.
+The conditional variance evolves according to a regime-dependent GARCH(1,1) pro-
+cess:
+σ2
+t,k = ωk + αkϵ2
+t−1 + βkσ2
+t−1,k,
+(18)
+so that each volatility regime is characterised by its own persistence, short-run sensi-
+tivity and unconditional variance level. The latent state variable St determines which
+parameter vector θk = (µk, ωk, αk, βk, shapek) is active at time t. The parameter shapek
+captures the shape of the innovation distribution in regime k and is not part of the
+GARCH variance dynamics itself. Instead, it governs the distributional properties of
+the standardised innovations zt, in particular tail thickness and, where applicable, skew-
+ness. Its exact interpretation depends on the assumed distributional family: for the
+Student-t distribution it corresponds to the degrees of freedom, for the Generalised Er-
+ror Distribution it controls departures from Gaussian kurtosis, and for the Johnson SU
+12
+
+
+specification it represents a vector of shape parameters determining both asymmetry
+and tail behaviour. Allowing the shape parameter to vary across regimes enables the
+model to capture differences in the distribution of shocks between tranquil and stressed
+market conditions.
+The likelihood contribution at each step is obtained by averaging over all possible
+states, weighted by their filtered probabilities:
+ℓt =
+K
+X
+k=1
+fk(Xt | θk, Ft−1) ¶(St = k | Ft−1),
+(19)
+and the full-sample log-likelihood is given by log L = PT
+t=1 log ℓt. Parameter estimation
+proceeds by maximising the log-likelihood jointly with respect to the regime-specific
+parameters and the transition probabilities pij, subject to standard positivity and sta-
+tionarity constraints.
+The MSGARCH specification generalises the standard GARCH model in two im-
+portant dimensions: (i) it allows volatility persistence and long-run variance levels to
+differ across regimes, and (ii) it allows the innovation distribution to change across
+regimes. This flexibility is essential in the presence of market regime switches such as
+those induced by the financial crisis of 2008, quantitative easing policies, or the recent
+transition from LIBOR to SOFR. Later sections demonstrate that MSGARCH models
+substantially improve parameter stability, better capture tail behaviour, and align more
+closely with market-implied volatility dynamics.
+4.4. Alternative innovation distributions: GED and Johnson SU
+Standard GARCH models are typically estimated under the assumption of Gaussian
+innovations.
+However, financial return series frequently exhibit excess kurtosis and
+asymmetry, which cannot be captured adequately by the normal distribution. For this
+reason, we also consider two flexible alternatives: the Generalised Error Distribution
+(GED) [28] and the Johnson SU [26] distribution.
+Generalised Error Distribution (GED) The Generalised Error Distribution
+(GED), introduced by Nelson in the context of EGARCH models [28], is a flexible
+symmetric family whose tail thickness is governed by its shape parameter. Depending
+on the value of this parameter, the GED can generate tails that are heavier or lighter
+than the Gaussian benchmark, but it does not constitute a universal heavy-tailed dis-
+tribution in the strict probabilistic sense. In particular, the notion of “heavy tails” is
+not defined here in terms of regular variation or power-law decay, and therefore the
+GED should be viewed primarily as a convenient parametric extension for modelling
+deviations from normality rather than a canonical heavy-tailed distribution.
+The probability density function of the GED on the real line, z ∈R, is given by
+fGED(z; ν) =
+ν
+21+1/ν Γ(1/ν) exp
+
+−1
+2|z|ν
+
+,
+ν > 0.
+The shape parameter ν controls tail thickness: ν = 2 recovers the Gaussian distribution,
+while ν < 2 allows for heavier tails. As our diagnostic results in Section 5.3.2 indicate,
+the GED improves the fit relative to the Gaussian specification, though it remains
+symmetric and therefore unable to account for skewness in the data.
+Johnson SU distribution. The Johnson SU distribution is a four-parameter family
+13
+
+
+obtained by applying a non-linear transformation to a standard normal random variable.
+Let Y ∼N(0, 1) and define
+Z = ξ + λ sinh
+Y −γ
+δ
+
+,
+where ξ ∈R is a location parameter, λ > 0 is a scale parameter, and γ ∈R, δ > 0
+are shape parameters controlling skewness and kurtosis. In this construction Y is a
+standard normal variable taking values on the whole real line, Y ∈R, while Z is the
+transformed Johnson SU random variable, also supported on the entire real line, Z ∈R.
+The corresponding probability density function of Z on R is
+fSU(z; γ, δ, ξ, λ) =
+1
+λ
+√
+2π
+δ
+r
+1 +
+
+z−ξ
+λ
+2 exp
+(
+−1
+2
+
+γ + δ arcsinh
+z −ξ
+λ
+2)
+,
+z ∈R,
+Due to its ability to accommodate both skewness and fat tails, the Johnson SU distribu-
+tion achieves the best overall goodness-of-fit in our analysis presented in Section 5, even
+though goodness-of-fit tests still reject exact distributional correctness at conventional
+levels.
+In subsequent sections, we evaluate the performance of all innovation distributions us-
+ing likelihood-based criteria (AIC, BIC), Pearson goodness-of-fit diagnostics, and Engle–
+Ng asymmetry tests. These results demonstrate that alternative distributions provide a
+substantially more accurate representation of interest-rate swap return dynamics than
+the Gaussian assumption.
+5. Model testing and validation
+In this section we assess whether the proposed GARCH-type specifications are statis-
+tically adequate to describe the dynamics of daily log changes in the ATMF 1Y×10Y
+swap rate. We first establish the presence of ARCH effects and present baseline GARCH
+and GJR-GARCH calibrations. We then perform a battery of hypothesis tests on resid-
+uals and standardised residuals, followed by advanced diagnostics covering parameter
+stability, asymmetry and goodness-of-fit of innovation distributions.
+5.1. Evidence of ARCH effects and baseline calibration
+First, we test for the presence of conditional heteroscedasticity in the log changes of
+ATMF swap rates. A time series exhibiting autocorrelation in squared observations is
+said to display an autoregressive conditional heteroscedastic (ARCH) effect. Engle’s
+ARCH test is a Lagrange multiplier test for the null hypothesis of no ARCH effects; see
+[4].
+Figure 6 presents the autocorrelation function (ACF) and partial autocorrelation
+function (PACF) of squared residuals.
+14
+
+
+Figure 6.: Autocorrelation Function and Partial Autocorrelation Function of squared residuals for ATMF swap
+rates.
+We observe strong autocorrelation in the squared residuals. At the 5% significance
+level, Engle’s test (with default one lag) rejects the null hypothesis of no ARCH effect
+in favour of the alternative. Hence, we are fully justified in applying GARCH models
+to filter the conditional variance.
+Calibration of the GARCH(1,1) specification confirms the statistical significance of
+the parameters ω, α and β. The resulting estimates are reported in Table 1. Figure 7
+presents the conditional annualised volatility filtered by the GARCH model together
+with the history of ATMF implied swaption volatility.
+Table 1.: GARCH model calibration results, where header line description stands for parameter name, param-
+eter value, standard error, t-Student statistic and p-value respectively.
+Parameter
+Value
+Standard Error
+TStatistic
+PValue
+ω
+0.000003
+0.0000
+3.4864
+0.00049
+β
+0.9254
+0.0053
+173.69
+< 0.0001
+α
+0.0723
+0.0055
+13.279
+< 0.0001
+15
+
+
+Figure 7.: Regular GARCH model calibration results. Blue line denotes market implied ATM swaption volatil-
+ities, green one annualized GARCH volatility.
+The GARCH-filtered volatility tracks ATM implied swaption volatility closely over
+the whole sample. At lower volatility levels the GARCH filter tends to underestimate,
+whereas during high-volatility episodes it slightly overshoots market-implied volatility.
+Table 2 reports the calibration results for the GJR-GARCH(1,1) specification, which
+allows for asymmetric responses of volatility to negative and positive shocks. Again, all
+parameters are highly significant.
+Table 2.: GJR-GARCH model calibration results, where header line description stands for parameter name,
+parameter value, standard error, t-Student statistic and p-value respectively.
+Parameter
+Value
+Standard Error
+TStatistic
+PValue
+ω
+0.0000
+0.0000
+3.0396
+0.0024
+β
+0.9347
+0.0052
+178.95
+< 0.0001
+α
+0.0436
+0.0059
+7.3864
+< 0.0001
+γ
+0.0411
+0.0071
+5.83
+< 0.0001
+16
+
+
+Figure 8.: GJR-GARCH model volatility filter. Blue line denotes market implied swaption volatilities and
+green GJR-GARCH annualized volatility.
+As it can be seen in Figure 8 and similarly to the standard GARCH case, the GJR-
+GARCH volatility filter follows ATM implied volatility closely. Differences between the
+two models are quantitatively small, though the asymmetric specification provides a
+slightly better match in periods of elevated volatility.
+5.2. Hypotheses testing on model inputs and outputs
+We next investigate the autocorrelation properties of residuals, squared residuals and
+standardised residuals, where residuals are understood as a difference between realized
+returns and their mean. Ljung–Box tests are used to assess the null hypothesis of no
+autocorrelation up to a given lag.
+Table 3 reports Ljung–Box statistics for raw residuals.
+Table 3.: Ljung-Box testing for residuals (returns - mean) autocorrelation, where header line descriptions stand
+for test decision, p-value, test statistic, critical value, number of lags, confidence level and degrees of freedom
+respectively.
+Test number
+h
+p-value
+stat
+cValue
+Lags
+Alpha
+DoF
+1
+1
+< 0.0001
+19.3152
+8.1887
+2
+0.0167
+2
+2
+1
+< 0.0001
+26.2807
+10.2355
+3
+0.0167
+3
+3
+1
+< 0.0001
+30.3795
+13.8388
+5
+0.0167
+5
+The null of no autocorrelation in residuals is clearly rejected, which is consistent with
+the presence of conditional heteroscedasticity. For squared residuals, Table 4 confirms
+even stronger serial dependence. Both tests confirm the strong ARCH effect already
+identified earlier. Normality tests for residuals (Table 5) strongly reject the Gaussian
+assumption, indicating heavy tails.
+17
+
+
+Table 4.: Ljung-Box testing for autocorrelation of squared residuals, where header line descriptions stand for
+test decision, p-value, test statistic, critical value, number of lags, confidence level and degrees of freedom
+respectively.
+Test number
+h
+p-value
+stat
+cValue
+Lags
+Alpha
+DoF
+1
+1
+0
+1460.3
+8.1887
+2
+0.0167
+2
+2
+1
+0
+2066.6
+10.2355
+3
+0.0167
+3
+3
+1
+0
+4625.8
+13.8388
+5
+0.0167
+5
+Table 5.: Tests for residuals’ normality, h denotes opted hypothesis, 0 stands for null and 1 for alternative,
+Statistic stands for test statistic and p-value denotes test p-value.
+Test name
+h
+Statistic
+p-value
+Shapiro-Wilk
+1
+0.908665
+< 0.001
+D’Agostino-Pearson
+1
+943.084187
+< 0.001
+Kolmogorov-Smirnov
+1
+0.464300
+< 0.001
+After filtering with GARCH, GJR-GARCH and MSGARCH Engle’s ARCH test ap-
+plied to standardised residuals (Table 6) no longer detects conditional heteroscedasticity,
+suggesting that the models have successfully captured the volatility clustering in the
+data. Ljung–Box tests on standardised residuals as presented in Tables 7,
+8 and
+9
+indicate that there is no remaining serial autocorrelation for either specification, which
+speaks in favour of correct model specification.
+Table 6.: Engle’s ARCH test for standardized residuals for ATMF swap rates
+Model
+h
+p-value
+GARCH
+0
+0.47530
+GJR-GARCH
+0
+0.53309
+MSGARCH
+0
+0.3410
+Table 7.: Ljung-Box test for standardized residuals – GARCH model, where header line descriptions stand
+for test decision, p-value, test statistic, critical value, number of lags, confidence level and degrees of freedom
+respectively
+Test number
+h
+p-value
+stat
+cValue
+Lags
+Alpha
+DoF
+1
+0
+0.9427
+0.1179
+8.1887
+2
+0.0167
+2
+2
+0
+0.9842
+0.1574
+10.2355
+3
+0.0167
+3
+3
+0
+0.6061
+3.6150
+13.8388
+5
+0.0167
+5
+Table 8.: Ljung-Box test for standardized residuals – GJR-GARCH model, where header line descriptions stand
+for test decision, p-value, test statistic, critical value, number of lags, confidence level and degrees of freedom
+respectively
+Test number
+h
+p-value
+stat
+cValue
+Lags
+Alpha
+DoF
+1
+0
+0.9367
+0.1309
+8.1887
+2
+0.0167
+2
+2
+0
+0.9798
+0.1861
+10.2355
+3
+0.0167
+3
+3
+0
+0.6189
+3.5296
+13.8388
+5
+0.0167
+5
+18
+
+
+Table 9.: Ljung-Box test for standardized residuals – MSGARCH model, where header line descriptions stand
+for test decision, p-value, test statistic, critical value, number of lags, confidence level and degrees of freedom
+respectively
+Test number
+h
+p-value
+stat
+cValue
+Lags
+Alpha
+DoF
+1
+0
+0.9647
+0.0719
+8.1887
+2
+0.0167
+2
+2
+0
+0.9888
+0.1240
+10.2355
+3
+0.0167
+3
+3
+0
+0.5962
+3.6810
+13.8388
+5
+0.0167
+5
+5.3. Advanced diagnostic tests
+Beyond basic residual diagnostics, we employ three sets of advanced tests: (i) parameter
+stability (Nyblom test [21]), (ii) asymmetry diagnostics (Engle–Ng sign and size bias
+tests [22]), and (iii) goodness-of-fit checks for alternative innovation distributions.
+5.3.1. Parameter stability: Nyblom test
+We examine the temporal stability of parameters in several conditional volatility models
+applied to the log returns of the swaption-implied volatility series.
+Given the well-
+documented structural breaks in interest rate markets — including the 2008 financial
+crisis, the prolonged low-volatility environment induced by quantitative easing (2011–
+2021), and the volatility spike in 2022 — it is essential to assess whether standard
+GARCH-type models provide stable and reliable parameter estimates.
+Four model specifications are evaluated:
+(1) GARCH(1,1) with normal innovations,
+(2) GJR-GARCH(1,1) with normal innovations,
+(3) GARCH(1,1) with Student-t innovations,
+(4) GJR-GARCH(1,1) with Student-t innovations.
+Parameter stability is assessed using the Nyblom (1989) test, which evaluates both
+individual and joint constancy of model parameters over time. Table 10 presents results
+for regular GARCH model with normal innovations.
+Table 10.: Nyblom test for GARCH(1,1) with normal innovations. Columns show: test statistic and critical
+values at 10%, 5%, and 1% significance levels. The row labelled Joint reports the Nyblom statistic for the joint
+null hypothesis that all model parameters are constant over time.
+Parameter
+Statistic
+10% crit
+5% crit
+1% crit
+µ
+0.1306
+0.353
+0.470
+0.748
+ω
+6.6249
+0.353
+0.470
+0.748
+α1
+0.0726
+0.353
+0.470
+0.748
+β1
+0.1469
+0.353
+0.470
+0.748
+Joint
+19.5856
+1.07
+1.24
+1.60
+For the GARCH(1,1) model with normal innovations, the intercept parameter ω
+exhibits severe instability, far exceeding the Nyblom critical values.
+The remaining
+parameters, including α1 and β1, remain individually stable. This indicates that short-
+19
+
+
+run volatility dynamics are relatively consistent over time, even though the long-run
+variance level undergoes significant structural shifts. The joint statistic nevertheless
+surpasses all critical thresholds, which leads to a rejection of overall parameter stability.
+Table 11 presents respective results of Nyblom test for GJR-GARCH(1,1).
+Table 11.: Nyblom test for GJR-GARCH(1,1) with normal innovations.
+Columns show: test statistic and
+critical values at 10%, 5%, and 1% significance levels. The row labelled Joint reports the Nyblom statistic for
+the joint null hypothesis that all model parameters are constant over time.
+Parameter
+Statistic
+10% crit
+5% crit
+1% crit
+µ
+0.1501
+0.353
+0.470
+0.748
+ω
+10.3567
+0.353
+0.470
+0.748
+α1
+0.0502
+0.353
+0.470
+0.748
+β1
+0.1397
+0.353
+0.470
+0.748
+γ1
+0.0533
+0.353
+0.470
+0.748
+Joint
+33.0888
+1.28
+1.47
+1.88
+Introducing asymmetry through the GJR specification yields stable estimates for
+the parameters α1, β1, µ and the leverage parameter γ1. However, the intercept ω
+remains highly unstable and the joint test again rejects stability, indicating that long-
+run volatility levels change over time. Table 12 presents respective results of Nyblom
+test for GARCH(1,1).
+Table 12.: Nyblom test for GARCH(1,1) with Student-t innovations. Columns show: test statistic and critical
+values at 10%, 5%, and 1% significance levels. The row labelled Joint reports the Nyblom statistic for the joint
+null hypothesis that all model parameters are constant over time.
+Parameter
+Statistic
+10% crit
+5% crit
+1% crit
+µ
+0.3213
+0.353
+0.470
+0.748
+ω
+12.6071
+0.353
+0.470
+0.748
+α1
+0.0606
+0.353
+0.470
+0.748
+β1
+0.1692
+0.353
+0.470
+0.748
+shape
+0.2919
+0.353
+0.470
+0.748
+Joint
+39.5233
+1.28
+1.47
+1.88
+Under Student-t innovations, α1, β1 and µ remain individually stable, but both the
+long-run variance parameter ω and the tail parameter shape display strong instability.
+The joint statistic again rejects the null of constant parameters.
+Table 13 presents
+results for GJR-GARCH model with t-Student innovations.
+20
+
+
+Table 13.: Nyblom test for GJR-GARCH(1,1) with Student-t innovations. Columns show: test statistic and
+critical values at 10%, 5%, and 1% significance levels. The row labelled Joint reports the Nyblom statistic for
+the joint null hypothesis that all model parameters are constant over time.
+Parameter
+Statistic
+10% crit
+5% crit
+1% crit
+µ
+0.3552
+0.353
+0.470
+0.748
+ω
+15.9059
+0.353
+0.470
+0.748
+α1
+0.0728
+0.353
+0.470
+0.748
+β1
+0.1560
+0.353
+0.470
+0.748
+γ1
+0.1086
+0.353
+0.470
+0.748
+shape
+0.2895
+0.353
+0.470
+0.748
+Joint
+57.3712
+1.49
+1.68
+2.12
+The GJR-GARCH model with Student-t innovations exhibits stable parameters (α1,
+β1, γ1, µ), but strong instability in ω and the shape parameter. The joint statistic
+decisively rejects overall stability.
+Across all four specifications, short-run volatility parameters governing clustering and
+leverage effects remain individually stable, whereas the intercept ω and, in heavy-
+tailed models, the tail parameter are clearly time-varying.
+The Nyblom joint tests
+strongly reject constant-parameter specifications, pointing towards volatility regime
+shifts that single-regime GARCH models cannot accommodate.
+This motivates the
+regime-switching analysis developed in Section 6.
+5.3.2. Goodness-of-fit of innovation distributions: Adjusted Pearson test
+We next assess whether the assumed conditional distribution of innovations is consistent
+with the empirical behaviour of standardised residuals. Four candidate families widely
+used in the volatility literature are considered: Gaussian, Student-t, GED [27], [28] and
+Johnson SU [26]. Model adequacy is evaluated using the adjusted Pearson chi-squared
+goodness-of-fit statistic based on quantile-balanced bins. Results are summarised in
+Table 14.
+Table 14.: Adjusted Pearson goodness-of-fit test for alternative innovation distributions.
+Distribution
+χ2 statistic
+p-value
+Interpretation
+Normal
+102.17
+2.2 × 10−13
+Rejected
+Student-t
+4364.00
+0.00
+Strongly rejected
+GED
+133.87
+0.00
+Rejected
+Johnson SU
+36.56
+0.00147
+Best fit; marginally rejected
+The Gaussian distribution is clearly inadequate, as indicated by a highly significant
+Pearson statistic. Student-t improves the maximised log-likelihood during estimation,
+but its goodness-of-fit performance is even worse than under the Gaussian benchmark,
+21
+
+
+reflecting excessively heavy tails relative to the empirical distribution. The GED distri-
+bution also fails to improve the Pearson statistic and performs slightly worse than the
+Gaussian case. By contrast, the Johnson SU family provides by far the best overall fit,
+capturing both skewness and heavy tails, although the null hypothesis is still rejected
+at conventional levels. In practice we adopt Normal or the Student-t distribution as
+the baseline, while treating Johnson SU as a robustness benchmark in the diagnostic
+analysis.
+5.3.3. Asymmetry diagnostics: Engle–Ng sign bias tests
+To evaluate whether the conditional variance specification adequately captures the
+asymmetric response of volatility to past shocks, we employ the Engle–Ng (1993) sign
+bias, negative size bias and positive size bias tests. These regressions examine whether
+squared standardised residuals react differently to positive and negative innovations
+not explicitly modelled by the variance equation. Table 15 reports the test statistics for
+both the symmetric GARCH(1,1) and asymmetric GJR-GARCH(1,1) specifications.
+Table 15.: Engle–Ng sign, negative size, and positive size bias tests.
+GARCH(1,1)
+GJR–GARCH(1,1)
+Test
+t-stat
+p-value
+Joint p
+t-stat
+p-value
+Joint p
+Sign bias
+0.956
+0.339
+–
+n/a
+n/a
+–
+Negative size bias
+-0.866
+0.386
+–
+n/a
+n/a
+–
+Positive size bias
+-0.708
+0.479
+–
+-0.063
+0.950
+–
+Joint test
+–
+–
+0.794
+–
+–
+0.950
+Notes: The Engle–Ng sign and negative size bias tests are not applicable for the GJR–GARCH model
+because asymmetry is already explicitly built into the conditional variance equation via the leverage term γ.
+This induces perfect collinearity between the Engle–Ng regressors and the model-implied indicator for
+negative shocks, preventing coefficient identification. Hence the statistics are reported as “n/a”. The row
+labelled Joint test reports the p-values of the joint Engle–Ng test for all three bias terms.
+For the symmetric GARCH(1,1) model, individual sign and size effects are not sig-
+nificant, but p-values around 0.34–0.39 indicate mild residual asymmetry that is not
+explicitly captured by the variance equation. The joint Engle–Ng statistic yields a p-
+value of 0.79, suggesting that asymmetry is not statistically pronounced but remains
+informative about the limits of the symmetric specification.
+For the GJR-GARCH(1,1) model, all individual sign and size bias coefficients are
+insignificant and the joint test yields a p-value of 0.95.
+Once the leverage term is
+introduced directly in the conditional variance equation, no residual asymmetric effects
+remain in the standardised residuals. This confirms that the GJR-GARCH specification
+provides a more appropriate representation of volatility dynamics in the swap-rate data.
+Summirizing, Standard GARCH and GJR-GARCH models with Student-t innova-
+tions successfully remove autocorrelation and conditional heteroscedasticity from stan-
+dardised residuals, and the GJR specification effectively captures the modest asym-
+metry present in the data.
+However, Nyblom tests reveal pronounced instability in
+the intercept and, for heavy-tailed models, in the tail parameter, indicating that long-
+22
+
+
+run volatility levels and tail behaviour change over time. Goodness-of-fit tests further
+show that Gaussian innovations are inadequate and that more flexible distributions are
+required.
+Overall, these diagnostics suggest that while single-regime GARCH-type models pro-
+vide a reasonable short-run description of volatility clustering and asymmetry, they are
+unable to accommodate the structural regime shifts present in the 2007–2023 sample.
+This motivates the regime-switching framework developed in Section 6, where MS-
+GARCH models with heavy-tailed innovations are introduced to capture time-varying
+volatility states in a coherent way.
+6. Application of Regime-switching GARCH with heavy-tailed innovations
+The diagnostic analysis performed in Section 5.3 revealed two important features of
+the data. First, the Nyblom stability test strongly rejects the null of constant GARCH
+parameters over the 2007–2023 period, indicating the presence of structural breaks
+and changes in volatility dynamics. Second, goodness-of-fit tests show that fat-tailed
+distributions provide a markedly better fit to standardized residuals than the Gaussian
+specification. Together, these two findings motivate the use of a MSGARCH model
+with heavy-tailed innovations.
+6.1. Estimation results: Student-t innovations
+Table 16 reports the MLE results for the MSGARCH(1,1) model with Student-t inno-
+vations.
+Table 16.: Parameter estimates for the two-regime MSGARCH(1,1) model with Student-t innovations.
+Parameter
+Regime 1
+Regime 2
+µ
+−0.00017
+ω
+9.72 × 10−5
+4.11 × 10−7
+α
+0.352
+0.033
+β
+0.599
+0.958
+ν (degrees of freedom)
+14.59
+p11
+0.450
+p22
+0.921
+p12
+0.550
+p21
+0.079
+Log-likelihood
+−10771.29
+The model converges successfully (i.e. the maximum-likelihood optimiser reaches
+a stable parameter vector satisfying the first-order conditions) with a negative log-
+likelihood of −10,771.29, and produces well-separated regimes. Regime 1 exhibits lower
+GARCH persistence (α1 = 0.3518, β1 = 0.5987), while Regime 2 shows near-unit per-
+sistence (β2 = 0.9576), consistent with high-volatility episodes. The transition proba-
+bilities,
+P =
+0.4496
+0.5504
+0.0794
+0.9206
+
+,
+23
+
+
+indicate a highly persistent high-volatility regime. The degrees of freedom parameter
+(ν = 14.59) confirms the presence of moderate fat tails.
+Figure 9 compares the mixed MSGARCH volatility with the ATM swaption implied
+volatility.
+Figure 9.: MSGARCH-Student t versus ATM implied vol. Blue line denotes historical ATM Swaption volatil-
+ities, whereas green MSGARCH filtration
+The filtered path captures both the rapid volatility spikes (e.g., 2008, 2011–2012,
+2020) and the long periods of low volatility, with a close visual alignment to market-
+implied measures.
+6.2. Estimation results: Johnson SU innovations
+As a robustness check we also estimate the MSGARCH(1,1) specification using John-
+son SU innovations, calibrated to standardized residuals from a preliminary GJR-
+GARCH model fitted to appropriately rescaled returns. The resulting log-likelihood
+equals -9,398.62 and the optimizer converges successfully. The estimated parameters
+(see Table 17) again produce two well-defined regimes with persistence patterns similar
+to the Student-t specification.
+24
+
+
+Table 17.: Parameter estimates for the two-regime MSGARCH(1,1) model with Johnson SU innovations.
+Parameter
+Regime 1
+Regime 2
+µ
+-0.03
+ω
+0.17
+0.001
+α
+0.14
+0.03
+β
+0.85
+0.97
+Johnson SU innovation parameters
+Shape γ
+0.002
+Shape δ
+1.28
+Location ξ
+0.0
+Scale λ
+1.0
+Transition probabilities
+p11
+0.75
+p22
+0.86
+p12
+0.25
+p21
+0.14
+Log-likelihood
+−9398.62
+Figure 10.: MSGARCH-JSU filter versus ATM implied vol. Blue line denotes historical ATM Swaption volatil-
+ities, whereas green MSGARCH filtration
+Figure 10 displays the corresponding volatility filter. While the Johnson SU distribu-
+tion provides additional flexibility in skewness and tail behaviour, the improvement in fit
+relative to the Student-t specification is marginal in the regime-switching setting. This
+suggests that most of the non-Gaussianity is already captured by the combination of
+25
+
+
+regime transitions and heavy tails, a finding aligned with the literature on MSGARCH
+models. We therefore retain the Student-t innovation as the baseline model and view
+the Johnson SU results as an important robustness check.
+6.2.1. Interpretation and relation to parameter instability
+The regime structure identified by the MSGARCH model is consistent with the insta-
+bility detected by the Nyblom test in single-regime GARCH models. What appears as
+“parameter instability” in a constant-parameter model manifests naturally as persistent
+switching between low- and high-volatility regimes once a Markov-switching structure
+is allowed. In particular:
+• the high-persistence regime (Regime 2) corresponds to major market stress events,
+including the 2008 financial crisis, the 2013 Federal Reserve tapering episode, and
+the volatility surge during the COVID-19 outbreak,
+• the low-persistence regime (Regime 1) prevails during periods of market stability,
+characterised by low interest rate levels and persistently subdued volatility,
+• the transition matrix indicates extended durations within each regime, consis-
+tent with the slow structural adjustments associated with the transitions between
+LIBOR, OIS and SOFR collateralisation frameworks.
+A key motivation for introducing the MSGARCH specification arises from the insta-
+bility of parameters detected in the single-regime GARCH and GJR-GARCH models.
+As shown in Section 5, the Nyblom test strongly rejects the null of constant parameters,
+indicating that the unconditional variance, short-run ARCH effect, and persistence com-
+ponents drift over time in a manner inconsistent with a stationary single-regime struc-
+ture. This behaviour aligns with the presence of structural breaks and long-lasting shifts
+in the interest rate environment, particularly around the financial crisis, the post-crisis
+quantitative easing period, and the transition from LIBOR to OIS and SOFR.
+In a regime-switching framework, parameters are not expected to remain constant
+throughout the sample; instead, the volatility process is allowed to switch between
+distinct, state-dependent dynamics governed by the Markov chain. For this reason, the
+classical Nyblom test designed to assess time variation of a single parameter vector—is
+not directly applicable to MSGARCH models. Rather than testing for constancy, regime
+switching itself provides a structural representation of the parameter changes detected
+in the single-regime models.
+Accordingly, diagnostic assessment for MSGARCH focuses on evaluating the coher-
+ence and persistence of each regime, the adequacy of regime-specific innovation dis-
+tributions, and the ability of filtered volatility to track market-implied measures such
+as swaption volatility and SRVIX. These diagnostics serve as the natural analogue of
+parameter stability testing in a multi-regime environment and allow for meaningful
+comparison with the single-regime benchmarks.
+6.2.2. Summary
+The MSGARCH analysis addresses adressess the following points:
+(1) comparing standard GARCH and GJR-GARCH models with richer alternatives
+(MSGARCH), thereby extending the modelling framework to account for volatility
+regime changes;
+(2) evaluating heavy-tailed and skewed innovation distributions (Student-t, John-
+son SU);
+26
+
+
+(3) showing that Johnson SU innovations offer minimal improvements beyond the
+Student-t specification once regime switching is included;
+(4) providing an integrated interpretation of parameter instability, regime shifts, and
+market transitions (LIBOR–OIS–SOFR).
+Overall, MSGARCH with Student-t innovations delivers acceptable balance of statis-
+tical fit, numerical stability, interpretability, and alignment with market-implied volatil-
+ity. The regime-switching volatility filters obtained from the MSGARCH models are
+broadly consistent with the rolling-window GARCH and GJR-GARCH backtests re-
+ported in Section 7. In particular, both approaches identify the same high-volatility
+episodes (the 2008 crisis, the 2011–2012 Eurozone stress, the COVID shock) and the
+same extended low-volatility period in the mid-2010s, with MSGARCH mainly sharp-
+ening the transitions between regimes. The level and timing of the MSGARCH-based
+volatility estimates are also in line with the out-of-sample forecast errors from the back-
+tests, indicating that allowing for regime switching refines rather than overturns the
+conclusions on model performance.
+7. Considerations on back-testing
+In order to further check upon model calibration quality and specification we performed
+a back-test, where:
+(1) We define the set of data to train the model,
+(2) Next we define the set of data to test the model,
+(3) We iteratively (step-by-step) calibrate the model moving along the time span by
+one day at a time,
+(4) With calibrated parameters we calculate a one day variance forecast,
+(5) Next we set 95% projection interval defined as mean ± 1.96 ·
+√
+σ2, where σ2 is
+a GARCH projected variance. Where mean stands for the arithmetic average of
+samples from the training period.
+The closer the percentage of realized returns falling into the projection interval is to
+95% the better the model specification.
+Table 18 presents results for the above described back-test procedure.
+Table 18.: Back-test results for GARCH, GJR-GARCH and MSGARCH where header line description stands
+for number of test observations, number of training observations, share of test observations falling into projec-
+tion interval under GJR model, share of test observations falling into projection interval under GARCH model,
+ratio of test observations to total number of observations.
+No.
+Number of
+test observations
+Number of
+training observations
+GJR
+GARCH
+MSGARCH
+% of total
+observations
+1
+1500
+2865
+94.00%
+93.80%
+93.8%
+34.36%
+2
+1300
+3065
+93.62%
+93.23%
+93.154%
+29.78%
+3
+1000
+3365
+93.30%
+93.20%
+93.0%
+22.91%
+4
+500
+3865
+94.40%
+94.60%
+95.0%
+11.45%
+5
+300
+4065
+95.67%
+95.33%
+96.0%
+6.87%
+The empirical coverage rates for both GARCH(1,1) and GJR-GARCH(1,1) and MS-
+GARCH are close to the nominal 95% level. Differences between the models are minor,
+consistent with the observation that one-step-ahead predictions depend primarily on the
+27
+
+
+most recent volatility information and are therefore relatively insensitive to long-term
+structural instabilities. The rolling-window evidence thus complements the diagnos-
+tic tests: although single-regime GARCH models can deliver reasonable short-term
+forecasts, their parameter instability indicates that they do not provide a structurally
+consistent description of long-run volatility dynamics.
+As a next step we check how model parameters behave for the back-test calibration
+we described above. With this, we want to capture changing market sentiment (i.e.,
+higher or lower volatility) and its reflection in the model parameters’ values.
+Figures 11 and 12 present results for GJR-GARCH model parameter testing along
+the back-test moving window for a different number of model testing days.
+Figure 11.: GJR-GARCH parameter stability testing for 300 (top) and 500 (bottom) testing days.
+28
+
+
+Figure 12.: GJR-GARCH parameter stability testing for 1000 (top) and 1500 (bottom) testing days.
+Left hand axis refers to α (ARCH) and γ (Leverage) and the right-hand side refers
+to β (GARCH). In general, parameters are stable across the width of the testing period
+moving ±1% across the line. We can see larger move in α and γ, i.e. these parameters
+that measure the contribution of market innovations to the variance levels. For testing
+periods of 300 and 500 days, these parameters move in line slightly downwards, however
+for 1000 days testing periods, we can see for that period end falling in the second
+half of 2020 they diverge with α going up.
+A similar thing happened in the time
+range for the period end between March and December 2022. The first is connected to
+the post-pandemic inflationary environment and the second one to the Ukraine-Russia
+war outbreak.
+More nervousness in the markets dampens volatility persistence and
+strengthens leverage and ARCH effect, which is reflected in the volatility stylized facts
+(see section 2)
+Figure 13 and 14 depict similar analysis but performed for standard GARCH model.
+29
+
+
+Figure 13.: GARCH parameter stability testing for 300 (top) and 500 (bottom) testing days.
+Top panel shows β and α stability analysis for 300 testing days. Both are stable in
+the examined period with α parameter trending slightly downwards. Similar pattern
+can be seen in the bottom panel with 500 testing days. Both parameters are stable
+with α parameter trending downwards, which speaks of less nervousness in the markets
+during examined period.
+Figure 14.: GARCH parameter stability testing for 1000 (top) and 1500 (bottom) testing days.
+We can see that both parameters are stable. With 1500 testing days we can see a sharp
+30
+
+
+increase around the beginning of 2020. This is the COVID-19 pandemic, showing model
+response to elevated market nervousness. Taking a closer look into the parameters’
+behavior we can confirm what we said above. COVID-19 introduced higher volatility
+to the markets which resulted in increased values of α parameter. A similar conclusion
+can be drawn for the shorter testing period as presented in Figure 16.
+Figure 15 presents an analysis for α parameter performed for GJR-GARCH model.
+Figure 15.: GJR-GARCH α parameter stability testing for long testing periods
+With longer testing periods we can see jump in α parameter values at the beginning of
+2020. This is caused by the COVID-19, that brought more nervousness to the financial
+markets and thus increased volatility.
+31
+
+
+Figure 16.: GJR-GARCH α parameter stability testing for short testing periods.
+Shorter period analysis for α parameter stability starts in late 2021 and finishes in late
+2023, we can see that situation stabilizes after COVID-19 and α parameter is trending
+downwards, which speaks of falling volatility.
+β parameter on the other hand shows a small drop in value at the beginning of the
+COVID-19 pandemic, which supports lower volatility persistence in turbulent times (see
+Figure 17). But it comes back to the higher values after some time (see Figure 18).
+32
+
+
+Figure 17.: GJR-GARCH β parameter stability testing for long testing periods.
+Figure 18.: GJR-GARCH β parameter stability testing for short testing periods.
+As far as γ parameter is concerned we can see a similar situation as in the case
+of α parameter. Leverage is gaining momentum when the overall level of short-term
+volatility is rising, which is mostly apparent at the beginning of COVID-19 (see Figure
+33
+
+
+19). However, this effect fades away as the markets become more stable (see Figure 20).
+Figure 19.: GJR-GARCH γ parameter stability testing for long testing periods.
+34
+
+
+Figure 20.: GJR-GARCH γ parameter stability testing for short testing periods.
+As far as the regular GARCH model is concerned we can see similar behavior of
+parameters. Figure 21 shows a sharp increase in α parameters across all the testing
+periods at the beginning of the COVID-19 pandemic. This behavior is expected as α
+parameter reflects the most recent market occurrences and captures current nervousness
+in the markets.
+35
+
+
+Figure 21.: GARCH α parameter stability testing for long testing periods.
+Next we can see that this effect fades away as markets are getting more stable, see
+Figure 22
+36
+
+
+Figure 22.: GARCH α parameter stability testing for short testing periods.
+Thus, α parameter behaves in a similar fashion in case of GARCH and GJR-GARCH
+models. Taking a closer at β parameter we can also draw similar conclusions as in the
+case of GJR-GARCH. Figure 23 shows that the strength of volatility persistence weakens
+in more turbulent times. And rebounds when the market sentiment is more stable as
+seen in Figure 24.
+37
+
+
+Figure 23.: GARCH β parameter stability testing for short testing periods.
+38
+
+
+Figure 24.: GARCH β parameter stability testing for short testing periods.
+The rolling-window analysis provides the motivation for introducing the MSGARCH
+specification. In standard GARCH models, the time variation in the long-run variance
+is absorbed through changes in ω, which leads to apparent parameter instability. In
+MSGARCH, the regime-specific parameters (ωk, αk, βk) remain constant, while struc-
+tural changes are represented by the latent state process St and its filtered probabilities
+P(St = k | Ft).
+Consequently, MSGARCH is not expected to materially outperform single-regime
+GARCH models in one-step-ahead coverage—an effect also confirmed in our backtest-
+ing results.
+Its advantage is structural rather than short-term: the model provides
+stable regime parameters and shifts all time variation into the transition and occupa-
+tion probabilities, offering a coherent explanation for the parameter instability observed
+in single-regime models.
+To further compare the three models in scope we have calculated the maximised
+log-likelihood together with the Akaike (AIC) and Bayesian (BIC) information crite-
+ria. Table 19 presents respective resuts. The MSGARCH(2-regime) model attains the
+highest log-likelihood among all specifications, indicating the best overall in-sample fit.
+However, once the number of parameters is penalised, the results diverge: MSGARCH
+achieves the lowest AIC, but the BIC favours the GJR-GARCH model due to its sub-
+stantially smaller parameter set. These outcomes are consistent with the view that
+MSGARCH improves the structural representation of volatility dynamics—particularly
+in capturing regime-specific persistence and shock transmission—while the marginal im-
+provement in short-horizon fit remains modest relative to simpler single-regime models.
+39
+
+
+Table 19.: Log-likelihood and information criteria for competing volatility models.
+The table reports the
+maximised log-likelihood values and corresponding information criteria for three specifications:
+standard
+GARCH(1,1), asymmetric GJR-GARCH(1,1), and a two-regime MSGARCH(1,1) model.
+Model
+log L
+k
+AIC
+BIC
+GARCH(1,1)
+-10708
+4
+−21407
+−21382
+GJR-GARCH(1,1)
+-10718
+5
+−21426
+−21394
+MSGARCH(2-regime)
+-10722
+9
+-21427
+−21369
+Notes.
+• log L — maximised log-likelihood of the model, i.e., log L(ˆθ) = PT
+t=1 log f(rt | ˆθ).
+Higher values indicate a better in-sample fit.
+• k — the number of estimated parameters in each model. For the MSGARCH(2-
+regime) model this includes two sets of GARCH parameters plus the transition
+probabilities of the Markov chain and the common mean µ.
+• AIC — Akaike Information Criterion,
+AIC = −2 log L + 2k,
+which penalises model complexity moderately. Lower values indicate better model
+quality.
+• BIC — Bayesian Information Criterion,
+BIC = −2 log L + k ln T,
+which penalises complexity more strongly than AIC.
+Figure 25 displays the filtered probability of the high-volatility regime P(St = 2 | Ft)
+obtained from the two-regime MSGARCH(1,1) model. The results show a clear and
+intuitive pattern. The probability of the high-volatility regime is close to one during
+the early part of the sample, corresponding to the 2007–2009 financial crisis and its
+aftermath. It then collapses to values near zero for a prolonged tranquil period charac-
+terised by low rates, large-scale monetary accommodation and compressed volatility. A
+second pronounced cluster of high-volatility probabilities emerges around March 2020,
+in line with the market dislocations associated with the COVID-19 shock.
+Beyond these two major episodes, regime 2 only appears in short-lived spikes, typi-
+cally associated with inflation-driven repricing and the LIBOR–OIS–SOFR transition.
+These do not trigger a persistent regime change, confirming that the structural dynam-
+ics of the interest-rate volatility process are well captured by a two-regime specification
+with stable parameters and slowly moving regime probabilities.
+40
+
+
+Figure 25.: Filtered probability of high volatility regime in MSGARCH model
+In the rolling-window backtest in Section 7 we re-estimated the GARCH(1,1) and
+GJR-GARCH(1,1) models on moving samples and tracked the evolution of their pa-
+rameters. The results show that the short-run dynamics parameters (α, β, and γ in the
+GJR-GARCH specification) remain remarkably stable over time, exhibiting only minor
+fluctuations. In contrast, the intercept parameter ω, which determines the uncondi-
+tional variance ω/(1 −α −β), varies substantially across windows. As a consequence,
+the implied long-run variance shows pronounced instability. This pattern is fully con-
+sistent with the Nyblom stability test, which rejects joint parameter stability for both
+single-regime models: even though α, β and γ behave consistently, the strong variation
+in ω renders the overall specification non-stationary over the full 2007–2023 period.
+The MSGARCH model provides a structural resolution of this issue. Once estimated
+on the full sample, its regime-specific parameters (ωk, αk, βk) remain stable, and the
+time variation previously picked up by ω in the single-regime GARCH is now absorbed
+by the filtered regime probabilities P(St = k | Ft). This decomposition confirms that
+the apparent parameter instability of standard GARCH models is in fact the result of
+latent regime changes in the volatility process rather than true structural drift in the
+GARCH coefficients themselves.
+For the MSGARCH specification, the notion of “parameter stability” is different.
+Hence, re-estimating a full MSGARCH model on each rolling window would therefore be
+both numerically demanding and conceptually misleading: the purpose of MSGARCH
+is precisely to separate stable regime parameters from time-varying regime occupancy.
+Instead, we estimate MSGARCH once on the full sample and apply a Hamilton-style
+filter to obtain the filtered regime probabilities P(St = k | Ft) for each day in the
+sample. The Hamilton-style filter is the standard recursive Bayesian algorithm used to
+infer the latent Markov state in regime-switching models. At each time step, it updates
+41
+
+
+the probability of being in each regime by combining the one-step-ahead transition
+prediction with the likelihood implied by the current observation. This procedure yields
+filtered probabilities P(St = i | Ft) that capture the real-time regime classification
+generated by the estimated MSGARCH dynamics.
+The resulting time series of the high-volatility regime probability P(St = 2 | Ft)
+aligns closely with major market events: it spikes during the 2008–2009 financial crisis
+and the March 2020 COVID shock, and remains persistently low during the mid-2010s
+low-volatility period. Around the transition from the LIBOR to the OIS and SOFR
+regimes, we observe gradual shifts in the dominant state rather than abrupt parameter
+changes, which is exactly the behaviour MSGARCH is designed to represent.
+From the backtesting perspective, this implies that MSGARCH does not aim to out-
+perform single-regime GARCH models in one-step-ahead coverage—indeed, all models
+achieve very similar empirical coverage rates. Its main advantage lies in the structural
+decomposition of volatility into persistent low- and high-volatility regimes with sta-
+ble parameters, while the observed non-stationarities are absorbed by the time-varying
+regime probabilities rather than by drifting GARCH coefficients. This provides a co-
+herent explanation for the parameter instability detected in the single-regime models
+and links it directly to observable macro-financial episodes.
+8. Impact of Collateralisation Regimes on GARCH Dynamics
+The full sample analysed in this study (2007–2023) spans three distinct collateralisa-
+tion regimes in USD interest rate markets: the pre-crisis LIBOR-based framework, the
+post-crisis OIS discounting regime, and the most recent transition to the SOFR bench-
+mark. Each of these regimes is characterised by different liquidity conditions, funding
+conventions, and term-structure dynamics, all of which may affect the behaviour of
+conditional volatility models. In this section we examine how GARCH-type parameters
+evolve across these structural breaks and how regime changes influence volatility per-
+sistence and shock sensitivity. As shown in Sections 6 and 7, these shifts are also a key
+driver of the instability of the intercept parameter ω in single-regime GARCH models,
+and they provide economic motivation for introducing a Markov–switching GARCH
+(MSGARCH) specification capable of structurally capturing such market transitions.
+LIBOR regime (2007–2010)
+The pre-crisis period is characterised by elevated uncertainty and pronounced volatil-
+ity clustering, particularly around the 2007–2008 financial crisis. GARCH estimations
+for this subsample exhibit the highest persistence, with β close to unity, and relatively
+smaller contributions from recent shocks (α). This pattern indicates that, in an environ-
+ment dominated by funding stress and structural dislocations in the interbank market,
+volatility adjustments occur gradually and are dominated by long-memory effects. The
+leverage term in the GJR-GARCH model also exhibits higher significance during this
+period, reflecting the strong asymmetry in interest-rate movements observed during the
+crisis.
+42
+
+
+OIS discounting regime (2010–2019)
+Following the industry-wide transition to OIS discounting, driven by mandatory central
+clearing and changes in collateralisation practices, the behaviour of swap rates becomes
+more stable and more tightly linked to overnight rates rather than unsecured term
+funding.
+In this regime, GARCH parameters indicate a noticeable shift: volatility
+persistence (β) declines, while the ARCH coefficient (α) increases, signalling a stronger
+sensitivity to short-term innovations. This reflects a market in which new information
+is incorporated more rapidly into swap rate dynamics. The leverage effect, while still
+present, becomes weaker relative to the LIBOR era, consistent with reduced credit-risk
+asymmetry in the underlying rates.
+SOFR regime (2019–2023)
+The most recent transition to SOFR introduces another structural break, reflecting the
+replacement of a term unsecured benchmark with a nearly risk-free rate. In this pe-
+riod, both GARCH and GJR-GARCH models display lower unconditional volatility and
+moderate persistence. Parameter stability improves, and the leverage coefficient in the
+GJR-GARCH specification loses statistical significance in several windows, supporting
+the conclusion that asymmetry plays a smaller role when the driving benchmark is a
+secured overnight rate. However, during episodes of market stress (e.g. the COVID-19
+shock in early 2020), we observe temporary surges in α and drops in β, reflecting the
+rapid rise in short-term volatility typical of crisis dynamics.
+Integration with the MSGARCH perspective.
+Across the three regimes, a clear pattern emerges: (i) volatility persistence is highest
+in the LIBOR era, declines in the OIS period, and stabilises at moderate levels in the
+SOFR regime; (ii) short-term shock sensitivity increases progressively, with α becom-
+ing more responsive in the post-crisis environment; (iii) leverage effects weaken over
+time, reinforcing the view that asymmetry in interest-rate dynamics has diminished
+as credit-sensitive benchmarks were replaced with near risk-free alternatives.
+From
+the perspective of single-regime GARCH models, these shifts manifest as strong time
+variation in the intercept parameter ω and in the implied long-run variance, a point
+confirmed by both the rolling-window exercise and the Nyblom stability test.
+The MSGARCH specification provides a structural interpretation of these collateral-
+driven regime shifts. Instead of allowing ω to drift across windows, the model main-
+tains stable regime-specific parameters (ωk, αk, βk) and captures transitions between
+the LIBOR, OIS and SOFR eras through changes in the filtered regime probabilities
+P(St = k | Ft). The high-volatility regime dominates during the financial crisis and
+the COVID-19 shock, while the low-volatility regime remains persistent throughout the
+mid-2010s OIS period. Around the SOFR transition the model detects short-lived in-
+creases in the probability of the high-volatility state, reflecting the repricing uncertainty
+associated with the benchmark change. This evidence supports the conclusion that
+collateralisation conventions are a quantitatively important driver of volatility regime
+switches and that MSGARCH offers a coherent and economically grounded representa-
+tion of these structural dynamics.
+43
+
+
+9. Considerations on Total Market Variance
+Thus far, our analysis has focused solely on the relationship between the GARCH
+filter and at-the-money swaption volatility. However, this approach does not capture
+the whole information that the market conveys about the volatility of the underlying
+instrument. From the point of view of volatility (or option trading), we should also
+consider a skew. A good candidate for this purpose could be the Interest Rate Swap
+Volatility Index that used to be quoted on the Chicago Board of Options Exchange, see
+[3]. The SRVIX calculation resembles VIX computations and is based on a simplified
+option-implied pricing formula for a hypothetical variance swap contract on forward
+swap rates:
+SRV IXt(M, T) = 1002
+
+
+2
+PV BPt × M
+X
+i:Ki<Rt
+SW R
+t (Ki, M, T) ∆Ki+
+X
+i:Ki≥Rt
+SW P
+t (Ki, M, T)∆Ki
+
+
+0.5
+,
+(20)
+where: t - time of calculation, T - swap tenor, Rt - at-the-money forward swap rate,
+PV BPt - price value of a basis point (swap annuity), SW R
+t
+- price of corresponding
+receiver swaption, SW P
+t
+- price of corresponding payer swaption, Ki - highest Out-of-
+The-Money strike available, ∆Ki - strike increment
+Index formula covers only 11 swaptions with respective ITM and OTM strikes, see
+details in [3]. What we postulate here is that the annualized square root of GARCH
+filter can mimic the history of SRVIX. In order to check upon this claim we perform
+two analyses:
+(1) We have price 1000 European Swaptions, i.e., 500 payers and 500 receivers with
+volatilities implied by the SABR model (Stochastic Alpha Beta Rho), see [5], that
+has been calibrated to the available swaption volatility cube. SRVIX index real-
+izations have been obtained according to the formula presented above. Model free
+replication of fair variance swap rate assumes usage of a continuum of swaptions,
+see [6]. Hence for this purpose we discretionarily use 1000.
+(2) We use strikes predefined in the CBOE specifications and read volatilities directly
+off the surface and similarly apply relevant index formula.
+Figure 26 presents relevant results for the first case analyzed, which shows that SRVIX
+calculated with 1000 swaptions does not trend well with GARCH volatility.
+44
+
+
+Figure 26.: SRVIX versus GARCH filter - 1000 swaptions. Annual GARCH volatilities and SRVIX replication
+diverge.
+GARCH filter does not follow SRVIX index calculated according to the white-paper
+formula and the implied correlation for the whole period equals to −14%. Next, we have
+calculated index realizations exactly as specified by CBOE in [3], i.e, with 11 swaptions
+and volatilities read off the surface. Figure 27 presents relevant results for this case.
+Figure 27.: SRVIX versus GARCH filter - 11 swaptions.
+Similarly as in exmaple above annual GARCH
+volatilities and SRVIX replication diverge.
+45
+
+
+Similarly as in the first case, we can see that GARCH filter and SRVIX do not
+trend together. Implied correlation for the whole tested period equals to 1.5%. Finally,
+we turned to the article by Carr and Madan (see [7]) and J.P. Morgan Derivatives
+Research (see [8]) where the authors provide comprehensive treatment of a Variance
+Swap contract. The point of the analysis is to set up a portfolio of European-styled
+options that has constant exposure to the volatility, understood as a constant difference
+between implied and realized variance of an underlying. It turns out that such a portfolio
+must be weighted by the inverse strike squared. In the next steps, the authors derive
+static log-contract replication via a continuum of European call and put options and
+finally come up with a forward cost of such a portfolio expressed as
+K2
+VAR = 2erT
+T
+"Z F0
+0
+P0(K)
+K2
+dK +
+Z ∞
+F0
+C0(K)
+K2
+dK
+#
+.
+(21)
+Hence, with little adjustment for annuity, we have applied this formula to replicate
+SRVIX index.
+Figure 28.: Annualized GARCH filter versus Fair Volatility Strike. This time replicated SRVIX and annual
+GARCH volatilities trend together.
+Figure 28 shows that SRVIX index calculated according to the Fair Volatility Strike
+formula trends closely with GARCH filter.
+Thus, GARCH filter is able to capture
+total market volatility and not only ATM. Finally we note that, the MSGARCH fil-
+ter may also be compared directly with the SRVIX index over the SOFR era. Fig-
+ure 29 shows respective results. A closer comparison of the MSGARCH filter with the
+SRVIX index over the period 2019-2022 reveals an important nuance. For most of this
+window—particularly the post-2020 SOFR transition period—the mixed MSGARCH
+variance tracks SRVIX very closely and behaves similarly to the standard GARCH and
+GJR-GARCH filters. This is expected: after the initial transition to SOFR the interest-
+rate market exhibits relatively stable volatility dynamics, and the filtered probability of
+the high-volatility regime remains close to zero for extended periods.
+46
+
+
+However, during the sharp volatility spike associated with the COVID-19 shock
+(March-April 2020), the MSGARCH filter briefly diverges from the single-regime
+GARCH estimates. The model detects a short-lived jump in the probability of the
+high-volatility regime and increases the mixed variance accordingly. This behaviour
+is consistent with the forward-looking nature of option-implied volatility and with the
+abrupt rise in uncertainty captured by the SRVIX index.
+Outside that episode, regime-switching is rarely activated.
+As a result, the MS-
+GARCH filter reverts quickly to its low-volatility regime and becomes nearly indis-
+tinguishable from a standard GARCH process for most of 2020-2022. The similarity
+between the models over this period therefore reflects not a limitation of MSGARCH,
+but rather the underlying stability of the SOFR-based environment once market func-
+tioning normalised after the COVID shock.
+Overall, the period 2019-2022 illustrates the central insight of our analysis: MS-
+GARCH provides additional structural information during genuine regime shifts (e.g.,
+the COVID spike), but aligns with single-regime GARCH models during tranquil phases.
+This reinforces the interpretation that MSGARCH excels in identifying structural breaks
+rather than in improving short-horizon variance tracking.
+Figure 29.: Annualized MSGARCH filter versus Fair Volatility Strike. This time replicated SRVIX and annual
+MSGARCH volatilities trend together.
+10. SRVIX in the literature and contribution of this study
+The Swap Rate Volatility Index (SRVIX) was introduced by the Chicago Board Options
+Exchange (CBOE) as an interest-rate analogue of the equity VIX index, with the aim
+of providing a model–free measure of expected swap rate volatility over a fixed horizon,
+see [3] 1. The SRVIX methodology relies on variance swap style replication using a
+1We refer to the original CBOE white paper for implementation details of the index construction.
+47
+
+
+cross-section of payer and receiver swaptions across a range of out-of-the-money strikes.
+In spirit, it is closely related to the option-based approach to fair variance swap rates
+discussed by Hilpisch [6] and the log-contract replication framework of Carr and Madan
+[7] as well as the J.P. Morgan derivatives research note on variance swaps [8].
+Despite its conceptual similarity to VIX, the use of SRVIX in the academic literature
+remains relatively limited, especially in the context of validating parametric volatility
+models for interest rate swaps. Existing studies typically treat SRVIX as a stand-alone
+market-based volatility indicator, or as an input to trading and hedging strategies,
+rather than as a benchmark for conditional variance filters. To the best of our knowledge,
+there is no systematic analysis linking GARCH-type volatility dynamics of at-the-money
+(ATM) forward swap rates to the information content of SRVIX over a long sample
+spanning different collateralisation regimes (LIBOR, OIS, SOFR).
+The present study contributes to this strand of the literature in two ways. First, we
+show that a simple GARCH-type conditional variance specification fitted to daily log
+changes of the ATM forward swap rate can produce volatility filters which track the his-
+tory of SRVIX reasonably well when the index is computed using a fair volatility strike
+formula based on a continuum of payer and receiver swaptions, following the option-
+based variance swap replication of [7, 8]. Second, by comparing GARCH filters not
+only to ATM implied swaption volatility but also to SRVIX, we effectively benchmark
+the model against a measure of total market variance rather than a single point on the
+volatility surface. This dual validation (ATM implied volatility and SRVIX) highlights
+that standard and asymmetric GARCH specifications can be used as practical, par-
+simonious tools to approximate both local (ATM) and global (surface-wide) volatility
+information embedded in interest rate option markets.
+Moreover, we show that in-
+corporating regime dependence through a two-state MSGARCH specification provides
+an additional interpretative layer by linking SRVIX dynamics to shifts between low-
+and high-volatility regimes. The MSGARCH filter remains closely aligned with SRVIX
+during tranquil SOFR-era conditions, while reacting more sharply during structural
+volatility spikes such as the COVID shock, confirming its value as a regime-sensitive
+extension of standard GARCH models.
+11. Conclusions
+This study analysed the conditional volatility of the USD 1Y × 10Y forward swap rate
+using a hierarchy of GARCH-type models, beginning with standard GARCH and GJR-
+GARCH specifications (Sections 4, 5, 6) and extending to heavy-tailed innovations and
+a MSGARCH model (Section 6). Several key findings emerge from the full 2007–2023
+sample.
+(1) Standard GARCH and GJR-GARCH capture short-run volatility dy-
+namics. Both models eliminate autocorrelation and remaining ARCH effects in the
+residuals, and the GJR specification appropriately captures the modest leverage effect
+identified in Section 5.2. Rolling-window backtesting (Section 7) confirms that one-
+day-ahead forecast coverage remains close to the nominal 95% level, demonstrating
+that these models perform well for short-horizon volatility prediction.
+(2) Parameter instability is driven primarily by the long-run variance. Ny-
+blom tests (Section 5.3.1) show that the short-run parameters (α, β, γ) remain stable,
+while the intercept parameter ω exhibits strong time variation. This pattern is consistent
+with structural changes in the fixed-income market and with the regime interpretation
+48
+
+
+in Section 8.
+(3) Heavy-tailed innovations improve statistical fit but do not restore stabil-
+ity. Student-t, GED and Johnson SU innovations (Section 5.3.2) substantially improve
+likelihood and goodness-of-fit relative to the Gaussian case, with Johnson SU perform-
+ing best. Nevertheless, unconditional variance remains non-stationary, indicating that
+distributional flexibility alone cannot accommodate the structural breaks present in the
+sample.
+(4) MSGARCH provides a coherent structural explanation of volatility
+shifts.
+The two-regime MSGARCH model (Section 7) achieves the highest log-
+likelihood and lowest AIC, with regime-specific parameters (ωk, αk, βk) remaining stable.
+Time variation in unconditional volatility is captured by filtered regime probabilities
+rather than drifting GARCH parameters. These probabilities align closely with major
+market events and benchmark transitions discussed in Section 8, including the 2008
+crisis, the COVID-19 shock, and the LIBOR–OIS–SOFR reform.
+(5) MSGARCH matches implied volatility in tranquil periods and reacts to
+structural breaks. As shown in Section 9, MSGARCH and standard GARCH filters
+track the SRVIX index and ATM swaption volatility similarly during stable SOFR-era
+conditions, while MSGARCH reacts more strongly during genuine regime shifts. This
+highlights that its strength lies in identifying structural changes rather than improving
+short-horizon forecasting performance.
+Standard GARCH and GJR-GARCH models remain useful benchmarks for short-
+run forecasting and residual diagnostics. However, their instability in long-run variance
+limits their interpretability over extended samples. The MSGARCH framework provides
+the most internally consistent and economically meaningful representation of long-run
+volatility behaviour, especially in markets shaped by evolving collateralisation practices
+and benchmark reforms.
+Acknowledgements
+The authors thank the anonymous Reviewers for their constructive comments and valu-
+able suggestions, which significantly improved the clarity, methodological rigor, and
+overall quality of this paper.
+Conflict of interest
+In accordance with Taylor & Francis policy and our ethical obligation as a researchers
+we state that there is no conflict of interest in this research.
+Declaration of funding
+This work was supported by the Polish Ministry of Science and Higher Education under
+Grant DWD/6/0551/2022 within 6th edition of the Implementation Doctorate Program.
+The Grant funded data purchase used in this article.
+49
+
+
+References
+[1] S.J. Taylor, Asset Price Dynamics, Volatility and Prediction, Princeton University Press,
+New Jersey, 2005
+[2] European Swaptions trading volumes, available at https://www.clarusft.com/swaption-
+volumes-by-strike-q1-2021/
+[3] CBOE SRVIX White Paper, available at https://cdn.cboe.com/resources/indices/srvix-
+white-paper.pdf
+[4] Matlab ARCH test definition available at https://www.mathworks.com/help/econ/engles-
+arch-test.html
+[5] P.S. Hagan, D. Kumar, A.S. Lesniewski and D.E. Woodward, Managing Smile Risk,
+Wilmott Magazine, July 2002 pp. 84–108
+[6] Y. Hilpich, Listed Volatility and Variance Derivatives, A Python-based Guide, John Wiley
+& Sons Ltd, UK, 2017
+[7] P. Carr, D. Madan, Towards a Theory of Volatility Trading, in Volatility,New Estimation
+Techniques for Pricing Derivatives edited by R. Jarrow, newest version January 30, 2002
+[8] P. Allen, S. Einchcomb, N. Granger, Variance Swaps, European Equity Derivatives Re-
+search, J.P.Morgan Securities Ltd, 2008
+[9] J. Kończal, M. Wronka, Tail and memory behavior of the cryptocurrency prices and stock
+market indices, Mathematica Applicanda 2024, 55(1), 85-117.
+[10] P. Wilmott, Paul Wilmott introduces quantitative finance, John Wiley & Sons Ltd, UK,
+2007
+[11] J. Janczura, A. Puć ARX-GARCH Probabilistic Price Forecasts for Diversification of
+Trade in Electricity Markets—Variance Stabilizing Transformation and Financial Risk-
+Minimizing Portfolio Allocation, Energies 2023, 16(2), 807.
+[12] K. Burnecki, J. Gajda, G. Sikora Stability and lack of memory of the returns of the Hang
+Seng index, Physica A 390(2011), 3136-3146.
+[13] G. Barone-Adesi, K .Giannopoulos, L. Vosper Filtering Historical Simulation. Backtest
+Analysis, March 2000, URL:http://filteredhistoricalsimulation.com/papers.php
+[14] T. Bollerslev, Generalized Autoregressive Conditional Heteroskedasticity, Journal of
+Econometrics 1986, 31(3), 307-327.
+[15] R. F. Engle, Autoregressive Conditional Heteroscedasticity with Estimates of the Variance
+of United Kingdom Inflation, Econometrica 1982, 50(4), 987-1007.
+[16] D. B. Nelson, Conditional Heteroskedasticity in Asset Returns: A New Approach. Journal
+of Econometrics 1991, 59(2), 347-370.
+[17] J.-M Zakoian, Threshold Heteroskedastic Models, Journal of Economic Dynamics and
+Control 1994, 18(5), 931-955.
+[18] L. R. Glosten, R. Jagannathan, D. E. Runkle, On the Relation Between the Expected
+Value and the Volatility of the Nominal Excess Return on Stocks, Journal of Finance
+1993, 48(5), 1779-1801.
+[19] R. F. Engle, D. M. Lilien, R. P. Robins, Estimating Time Varying Risk Premia in the
+Term Structure: The ARCH-M Model, Econometrica 1997, 55(2), 391-407.
+[20] S&P Global webpage located at www.spglobal.com
+[21] J. Nyblom, Testing for the constancy of parameters over time, Journal of the American
+Statistical Association, 1989, 84(405), 223–230.
+[22] R. F. Engle, V. K. Ng, Measuring and testing the impact of news on volatility, The Journal
+of Finance, 1993, 48(5), 1749–1778.
+[23] F. X. Diebold, T. A. Gunther, A. S. Tay, Evaluating density forecasts with applications
+to financial risk management, International Economic Review, 1998, 39(4), 863–883.
+[24] J. Bai, Testing parametric conditional distributions of dynamic models, The Review of
+Economics and Statistics, 2003, 85(3), 531–549.
+[25] B. E. Hansen, Testing for parameter instability in linear models, Journal of Policy Mod-
+eling, 1992, 14(4), 517–533.
+[26] N. L. Johnson, Systems of frequency curves generated by methods of translation,
+50
+
+
+Biometrika, 1949, 36(1–2), 149–176.
+[27] M. Subbotin, On the law of frequency of error, Matematicheskii Sbornik, 1923, 31, 296–
+301.
+[28] D. B. Nelson, Conditional heteroskedasticity in asset returns: A new approach, Econo-
+metrica, 1991, 59(2), 347–370.
+[29] S. Gray, Modeling the conditional distribution of interest rates as a regime-switching pro-
+cess, Journal of Financial Economics 1996, 42(1), 27–62.
+[30] D. Ardia, L. Hoogerheide, Bayesian estimation of the GARCH(1,1) model with Student-t
+likelihood, Computational Statistics & Data Analysis 2010, 54(11), 2610–2625.
+[31] J. D. Hamilton, A New Approach to the Economic Analysis of Nonstationary Time Series
+and the Business Cycle, Econometrica 1989, 57(2), 357–384.
+[32] M. Haas, S. Mittnik, M. S. Paolella, A New Approach to Markov–Switching GARCH
+Models, Journal of Financial Econometrics 2004, 2(4), 493–530.
+51

@@ -1,0 +1,878 @@
+Concept Drift Learning with Alternating Learners
+Source: https://arxiv.org/abs/1710.06940
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Concept Drift Learning with Alternating Learners
+Yunwen Xu∗, Rui Xu†, Weizhong Yan† and Paul Ardis†
+∗Machine Learning Lab
+GE Global Research, San Ramon, CA, 94583
+Email: yunwen.xu@ge.com
+†Machine Learning Lab
+GE Global Research, Niskayuna, NY, 12309
+Emails: xur@ge.com, yan@ge.com, ardis.p@ge.com
+Abstract—Data-driven predictive analytics are in use today
+across a number of industrial applications, but further integra-
+tion is hindered by the requirement of similarity among model
+training and test data distributions. This paper addresses the
+need of learning from possibly nonstationary data streams, or
+under concept drift, a commonly seen phenomenon in practical
+applications. A simple dual-learner ensemble strategy, alternating
+learners framework, is proposed. A long-memory model learns
+stable concepts from a long relevant time window, while a short-
+memory model learns transient concepts from a small recent
+window. The difference in prediction performance of these two
+models is monitored and induces an alternating policy to select,
+update and reset the two models. The method features an online
+updating mechanism to maintain the ensemble accuracy, and
+a concept-dependent trigger to focus on relevant data. Through
+empirical studies the method demonstrates effective tracking and
+prediction when the steaming data carry abrupt and/or gradual
+changes.
+Index Terms—Online learning, streaming data analysis, alter-
+nating learners, ensemble learning, model management
+I. INTRODUCTION
+A. Background
+With the advancement in technologies of online data mining,
+scalable and low cost data management, and distributed and
+cloud computing, data-based modeling for streaming data has
+gained tremendous popularity in industrial asset management.
+The use cases range from statistical process control to monitor
+machine operation condition for manufacturing systems [1],
+[2], early failure detection and diagnosis as prognostics and
+health management [2], detecting and tracking objects and
+abnormalities in video streams [3], and monitoring and fore-
+casting application demand to dynamically improve resource
+allocation utility [4], just to name a few. In many of these
+scenarios, the relationship between the modeling target and
+the available observations are often characterized using various
+machine learning models.
+Conventional machine learning models assume that the
+training data well represent the relationship in all data drawn
+from the process of interest. In other words, data stationarity
+is required over the course of model learning and application.
+However, this is commonly violated in real practice, especially
+for applications involving streaming analysis. In many indus-
+trial use cases, data recorded from manufacture and operation
+processes demonstrate an inherited nonstationary nature. For
+example, a sensor’s measurement can drift due to the sensor’s
+fault or aging, changes in operation conditions or control
+command, and machine degradation as a result of wearing.
+Even without seeing any drift in available data, there is no
+guarantee that data to become available in the future follow
+similar distribution as the past in a stream setting. For all
+these observed, unseen, or uncertain changes in data, or in the
+process, we call them concept drift as in the literature.
+On account of these practical limitations, the modeling
+technologies can either be used under constraints, or have to
+be adapted to handle nonstationarity. The ﬁrst point of view
+follows the thought process of dynamic systems modeling
+[5]. It assesses the robustness of a system model by carrying
+out sensitivity analysis and uncertainty decomposition, which
+results in a set of feasible working conditions (states) where
+models are valid and stable. Once the actual system states do
+not meet those constraints, the model does not provide any
+analytic conclusions. Seeing this disadvantage, most recent
+researches take the latter perspective, and continuously cope
+with the drifting concept. The problem of concept drift learn-
+ing can be stated as: sequentially given (labeled) measured
+data that may be nonstationary over time, how to construct a
+predictive model that 1) predicts in a timely manner, and 2)
+tracks and responds to meaningful changes in data, and adapt
+to valid system behavior.
+The term concept drift roughly denotes the source to gen-
+erate observations xt and target yt, or the joint distribution
+of the time-indexed random vectors St = {(Xt, Yt)} for
+t = 1, 2, . . . , changes over time t [6]. The causes can be
+categorized as: change in data distribution P(Xt), so that a
+ﬁtted model that achieves optimal averaged prediction perfor-
+mance for one period of time (the training phase) is no longer
+optimal for the new test data; this is also called virtual drift,
+since the response y for a same x remains the same. The other
+type of drift refers to the change in the conditional distribution
+P(Y|X), describing the relationship between X and Y. This
+is also called real drift, since response may change despite the
+same observation. Changes purely caused by seasonal effect
+and operational condition (e.g., temperature, humidity) are
+examples of virtual drift; while machine degradation belongs
+to real drift.
+Depending on how model adapts to newer concepts, existing
+works can be generally classiﬁed as trigger-based and evolving
+methods. The trigger-based approaches explicitly perform
+arXiv:1710.06940v1  [cs.LG]  18 Oct 2017
+
+
+concept change detection on input streams, the derived fea-
+ture space, or model performance metric; various window
+based, or sequential hypothesis tests have been developed,
+aiming at an optimal detection rate and sample efﬁciency
+[7]–[9]. Once a drift is detected, the models are retrained
+or incrementally updated with valid training data from recent
+experience or through resampling [10]–[13]. In contrast, the
+evolving approaches continuously update the model without an
+explicit goal to detect change. Many online learning models
+are evolving over time. The most studied methods with overall
+better performance utilize an ensemble of base models, dif-
+ferent implementations are distinguished by the type of base
+models, training set composition methods, ensemble update
+rules, and the way model output is fused, [14]–[17]. It is
+commonly viewed that the trigger-based approaches work well
+for abrupt changes, while evolving approaches can pick up
+gradual changes with less delay, more discussions can be
+found in recent survey papers on this topic [6], [18], [19].
+In addition to the challenges sharing across concept drift
+learning literature, the recent rapidly rising pull from the
+Industrial Internet of Things (IIOT) applications also set
+further constraints on computational resources: some analysis
+are performed in embedded systems with limited computing
+power and memory (edge analytics), and this sometimes makes
+typical ensemble learning technologies unsuitable.
+Notations: Throughout this paper, we use regular lower
+case letters (e.g., x, δ) to denote single scalar observation or
+parameter, bold lower letters (e.g., x, y) to denote vectors or
+realization of random vectors, and upper case bold letters to
+denote matrices or random vectors (e.g., X, Y). The subscripts
+means time stamp (e.g., xt, Xt).
+B. Contribution
+In this paper, we propose a light-weight, easy-to-implement
+alternating learner framework that continuously adapt to new
+concept, and provide high quality predictions. In particular,
+we employ two models: a long-memory learner (L) that is
+trained on a long time window (LW) with samples relevant
+to the current concept, and a short-memory (S) learner that is
+trained on a short window (SW) that only contains most recent
+samples. The intuition is: when the concept is stationary, L
+performs no worse than S, since the training data of S is a
+subset of L, and data distribution is homogeneous; however,
+on occurrence of concept drift, S adapts faster since the
+percentage of newer samples in SW is typically much higher
+than LW. This gives us the rule of alternating: As a new batch
+of measurements and corresponding labels arrive, S and L are
+individually tested on the new samples. If performance of L
+is acceptable, then frontier of LW moves forward, and L is
+updated using information in the fresh samples. If L does not
+meet the performance target but S does, this is an indication
+of concept change. In this case, we truncate the tail of LW
+to be the same as SW, so all information prior to SW is
+retired. On the other hand, the ﬁxed-sized SW window always
+slides forward with most updated information. As a result, we
+alternatively choose prediction from L and S. And S acts like
+a clutch to determine the boundary of each concept (LW), and
+serves as a (vague) change detector as well as providing a
+baseline after change.
+The idea is based on the work by Bach and Maloof [11].
+Comparing with [11], we chose the extreme learning machine
+(ELM) as a base learner for regression cases, and
+1) designed a new learner comparison criterion that better
+suits the regression case,
+2) modiﬁed the learner alternating policy to prevent fre-
+quent reset under noisy environment, and
+3) included data quality check to mitigate overﬁtting effect
+due to small sample size followed by learner reset.
+In [11], extensive comparative studies have been done on the
+paired learner (PL) approach against most popular trigger-
+based and ensemble algorithms in classiﬁcation setting, and
+PL has outperformed or shown comparable performance with
+much less computational costs. So in this paper, we focus
+on comparison with the PL algorithm and two other base-
+line models. Through a set of empirical studies, we show
+that the alternating learner approach successfully responses
+to both abrupt and gradual changes with different pattens,
+and provides the overall best prediction performance across
+comparison, and also achieves common industrial standard.
+The remainder of the paper is organized as follows: in
+Section II, we describe the alternating learner algorithm in de-
+tail, and propose an implementation using the online extreme
+learning machine as the base model; we then perform a case
+study on real power plant performance modeling and present
+the results in Section III; we close the paper with conclusion
+in Section IV.
+II. METHOD
+A. Alternating Learners Framework
+We consider a typical streaming analysis scenario: a set of
+labeled data (henceforth referred to as the initial dataset) are
+available in the beginning of learning process, after that, new
+measurements with labels become available one by one or in
+small batches (not necessary to have equal batch sizes). In
+industry practice, the initial dataset is usually from design
+of experiments (DoE), testbed runs or historical operation
+records. Sometimes they already contain a rich variety of
+concepts, but more often this is not sufﬁcient due to limited
+duration and operation modes covered by the initial data.
+The alternating learners (AL) framework consists of two
+learning models, L for long-memory learner and S for short-
+memory learner, an alternating policy is employed to choose
+the ﬁnal prediction output either from L or S. Like many
+online sequential learning algorithms, the AL framework has
+two phases: initial learning phase and continuous learning
+phase.
+In the initial learning phase, predictive models are built from
+the initial dataset. Without further assumption, this is a con-
+ventional (static) model training task. We initialize L trained
+by all initial dataset, and for S, at most W samples from
+the latter portion (SW) are used, where W is a user deﬁned
+
+
+Fig. 1. The long-memory learner (L) captures the feature-response relation-
+ship over a window [T0, T] with relevant data, the short-memory learner (S)
+models “current” window of size W. LW and SW alternatively deﬁne the
+beginning of the learning window for stationary and changing environment
+respectively.
+size for the short memory window. Note that, only samples
+in SW will be kept in memory. We choose online learning
+algorithms to incrementally update L afterwards (except those
+reset instances), so there is no need to save an increasing
+volume of training data. The base model for L discussed in
+this paper is the online sequential extreme-learning machine
+(OSELM), which we will introduce in subsection II-B.
+In the continuous learning phase, learning is driven by
+update, compare, and select the two models using the new
+available data, and concepts. The process is illustrated in
+Figure 1. Model S is always reﬁt to the short window SW,
+serving as a baseline local prediction. Model L continuously
+integrates new information by including new samples into its
+long-memory, LW = [T0, T] , where T0 is the time since when
+new concept has not been observed. In case of concept change,
+outdated data must be discarded from training set by resetting
+T0, and this is done by comparing predictive performance of
+L and S, on the new data.
+Upon arrival of a new batch of b samples {(xt, yt)}T +b
+t=T +1,
+where xt ∈Rd and yt ∈Rk, the two learners both make
+prediction on the labels (response values). Let ˆyL
+t and ˆyS
+t be
+the prediction and Err(ˆyL
+t ) and Err(ˆyS
+t ) be the corresponding
+performance of L and S. The performance measure can be
+any error metric of interest, assuming the smaller the better,
+common choices can be the Mean Squared Error (MSE) or
+the Mean Absolute Percent Error (MAPE). The comparison
+outcome can be one of the following four cases:
+1) Err(ˆyL
+t ) is acceptable, Err(ˆyS
+t ) > Err(ˆyL
+t ): there is no
+sign of concept drift, old data ([T0, T]) is sufﬁcient to
+train L to achieve the desired accuracy, performance of
+S is likely to be restricted by small training set;
+2) Err(ˆyL
+t ) is acceptable, Err(ˆyS
+t ) ≤Err(ˆyL
+t ): although the
+local model shows a better performance on the new
+batch, since L still meets the prediction objective, this
+does not count towards a sign of concept drift. Moreover,
+in this case, we let L augment the training knowledge
+and pick up variability in system behavior;
+3) Err(ˆyL
+t ) is unacceptable, Err(ˆyS
+t ) > Err(ˆyL
+t ): predictions
+of both S and L are off. This may related to concept
+change, but a better substitution for L is not available;
+Fig. 2.
+The work ﬂow of manage the alternating learners online. The
+prediction unit incrementally updates to learn from most recent data, the
+detection unit checks stationarity of data streams.
+4) Err(ˆyL
+t ) is unacceptable, Err(ˆyS
+t )
+≤Err(ˆyL
+t ): local
+model outperforms long memory model in a meaningful
+way, this may indicate the distribution of pairs (xt, yt)
+in the short window [T −W, T] and the long window
+[T0, T] differs signiﬁcantly, and model S is closer to the
+upcoming concept.
+From all four cases, only the last one both indicates a change
+and suggests a meaningful alternative for L. In other cases
+either performance of L is satisfactory (Case 1 and 2), or
+a better alternative is not available (Case 3). So we use the
+occurrence of Case 4 to design a “forgetting rule” for L.
+In particular, we use a queue, Q, with a maximum length
+W to record the status of performance comparison: register
+1 to Q whenever Case 4 happens, otherwise register 0. The
+concept change is asserted when the rate of seeing 1 is high
+in the Q, one criterion is the percentage of 1 exceeds a user
+deﬁned threshold δ(0 < δ < 1), which related to forgetting
+sensitivity. When a new concept is asserted, we shrink window
+LW to match SW by setting T0 := T −W, and also reset L
+by S, so that the performance of L after reset is not arbitrarily
+bad (warm restart). The ﬂowchart of the algorithm is provide
+in Figure 2.
+Overall, L represents a long and relative stable concept,
+and it aims at improving prediction accuracy by expanding
+training set. And S serves as a change detector, and also
+the alternative model to be exerted from an ensemble of two
+models. When concept is stable, L typically outperform S, and
+in the ensemble notion, we choose to output the prediction of
+L solely. When concept drift happen gently, L slowly catches
+
+
+up by online update. If change is rapid or the magnitude
+of the change is large, online update fails to follow since a
+large portion of training data are still associated to the old
+concept, then learners switch and reset mechanism determines
+the beginning of new concept.
+Remarks:
+• The user-speciﬁed reset threshold δ(0 < δ < 1), the
+maximum length of the queue W, and the acceptable
+performance threshold τ > 0 are domain dependent and
+can be pre-learned. In general, δ is not too small, small
+value results in frequent reset, which leads to overall
+small training set size, and harms the overall prediction
+performance. We provide sensitivity study on δ and W
+in Section III.
+• To prevent the alternating mechanism from overly reac-
+tion to noise, we also introduce a leastWait parameter n0,
+so that reset is only allowed after the length of Q exceeds
+n0. In practice, n0 is determined by reset threshold δ
+and sensitivity evaluation. For example, when δ ≤0.5,
+selecting n0 ≤2 essentially calls for a learner reset after
+seeing Case 4 one out of two checks after a previous
+reset. Frequent reset is undesired, especially when the
+learner accuracy ﬂuctuation is caused by noise, since the
+information used to train the learners is almost as short as
+SW. In our sensitivity experiments, we ﬁnd for mid-range
+δ (between 0.3 and 0.6), performance does not change
+much with respect to n0 as long as it is larger than 4.
+• We assume equal batch size b for the ease of description,
+this framework also works for varying batch size, as long
+as it is compatible with the online updating algorithm.
+The OSELM algorithm we use for this study is able to
+handle varying batch size.
+• The actual models to implement L and S are not restric-
+tive: any model that can be updated in an online fashion
+(efﬁciently updated and does not store an increasing
+amount of data) will sufﬁce.
+B. Base model selection: OS-ELM
+We adopt the Extreme Learning Machine (ELM) as the
+base learners for L and S. The ELM is a special type of
+feed-forward neural networks introduced by Huang, et al.
+[20]. Unlike in traditional feed-forward neural networks where
+training the network involves ﬁnding all connection weights
+and bias, in ELM, connections between input and hidden
+neurons are randomly generated and ﬁxed. This implies for
+any given inputs, the hidden neuron outputs are uniquely
+determined; this mapping and the values are referred to as
+ELM feature mapping and ELM features. Thus, training an
+ELM reduces to ﬁnding connection weights from the ELM
+features to output neurons only. Because of such special design
+of the network, ELM training becomes very fast. Numerous
+empirical studies and recently some analytical studies have
+shown that ELM has better generalization performance than
+other machine learning algorithms including SVMs and is
+efﬁcient and effective for both classiﬁcation and regression
+[20], [21].
+Algorithm 1 Alternating Learners
+1: Input: B0, W, n0, δ, τ, b, {(xt, yt)}, t = 1, 2, . . . , N
+2: B0: number of batches available for initial training
+3: W: maximum queue length to compare learners perfor-
+mance
+4: n0: minimum reset interval in batch count
+5: δ: reset threshold
+6: τ: threshold for acceptable performance
+7: b: number of samples per-batch
+8: procedure ALTERNATING LEARNERS(L, S)
+9:
+T ←B0, T0 ←0
+10:
+Train L1, L2, S on initial dataset {(xt, yt)}T b
+t=1 ▷L1:
+complicated model requires many training samples, L2:
+simple model requires less training samples
+11:
+Q = []
+▷Performance tracking queue
+12:
+while t < N : do
+▷New data come in
+13:
+ˆyL1
+t
+←L1.predict(xt), ˆyL2
+t
+←L2.predict(xt)
+14:
+ˆyS
+t ←S.predict(xt)
+15:
+if not overﬁt then ▷Choose long-memory learner
+16:
+ˆyL
+t ←ˆyL1
+t
+17:
+else
+18:
+ˆyL
+t ←ˆyL2
+t
+19:
+end if
+20:
+if Err(ˆyL
+t ) < τ or Err(ˆyL
+t ) < Err(ˆyS
+t ) then
+21:
+Q.append(0)
+22:
+else
+23:
+Q.append(1)
+24:
+end if
+25:
+if len(Q) > W then
+26:
+Q.pop()
+27:
+end if
+28:
+if len(Q) > n0 and sum(Q)/len(Q) > δ
+then
+▷Alternating condition
+29:
+T0 ←T −W
+30:
+L ←S
+31:
+Q ←[]
+32:
+end if
+33:
+Update L1, L2, S using {(xt, yt)}
+34:
+end while
+35: end procedure
+Consider a set of M training samples, {(xi, yi)}M
+i=1, xi ∈
+Rd, yi ∈Rk. Assume the number of hidden neurons is K.
+The output function of ELM for generalized SLFNs is
+f(x) =
+K
+X
+i=1
+βihi(x) = H(x)β,
+(1)
+where hi(x) = G(wi, ωi, x) is the output of ith hidden neuron
+with respect to the input x, and wi ∈Rd, ωi ∈R are the
+neuron’s weights and bias respectively; G(w, ω, ·) : Rd 7→R
+is a nonlinear piecewise continuous function satisfying ELM
+universal approximation capability theorems [21], for exam-
+ple, the sigmoid function; βi is the output weight matrix
+between ith hidden neuron and the k ≥1 output nodes. The
+
+
+H(·) = [h1(·), . . . , hK(·)] : Rd 7→RK is the random feature
+map transforming a d-dimensional input to a K-dimensional
+random ELM feature.
+For batch ELM where all training samples are available at
+the same time, the output weight vector β ∈RK×k can be
+estimated as the least-squares solution of Hβ = Y , that is,
+ˆβ = H†Y
+(2)
+where H† is the Moore-Penrose generalized inverse of the
+hidden layer output matrix (see [20] for details), which can
+be calculated through orthogonal projection method: H† =
+(HTH)−1HT when H has full column rank.
+The online sequential ELM (OSELM), proposed by Liang,
+et al. [22], is a variant of classical ELM, it addresses the need
+of incrementally learning the output weights from chunks of
+data available in sequence. As described in details in [22],
+OS-ELM involves two learning phases, initial training and
+sequential learning.
+Initial training: choose a small chunk of initial training
+samples, {(xi, yi)}M0
+i=1, where M0 ≥K, from the given M
+training samples; and calculate the initial output weight matrix,
+ˆβ
+0, using the batch ELM formula (2). And initialize R0 =
+(HT
+0 H0)−1.
+Sequential learning: for the (M0 + m + 1)th training
+sample, where m = 1, . . . , M −M0 −1, iterate between the
+following two steps.
+1) Calculate the partial hidden layer output matrix for the
+new sample:
+Hm+1 = [h1(xM0+m+1), . . . , hL(xM0+m+1)],
+and set the target tm+1 = yT
+M0+m+1.
+2) Calculate the output weight matrix:
+ˆβ
+m+1 = ˆβ
+m + Rm+1Hm+1(tm+1 −HT
+m+1ˆβ
+m) (3)
+where
+Rm+1 =
+(4)
+Rm −RmHm+1(I + HT
+m+1RmHm+1)−1HT
+m+1Rm.
+Note that the number of hidden node K and the random
+feature mapping is ﬁxed after the initial training, only the ELM
+feature matrix H is re-calculated for new data chunks, and the
+output weight matrix ˆβ is updated accordingly.
+C. Implementation
+The OSELM algorithm enjoys the beneﬁts of fast training
+and incrementally updating, which fulﬁlls our needs to main-
+tain the long-memory learner L. For given (ﬁxed) input-hidden
+layer weights {wi, ωi}, i = 1, . . . , K, the iteratively calculated
+output connection weight matrix βm by (3) and (4) is the same
+as the batch-mode solution when all M0 +m training samples
+are fed at once. The structure of the SLFN, or the number of
+hidden neurons K, is determined by performing a k-fold cross
+validation in initial learning phase. This structure parameter,
+K, once determined, remains the same for the online updating
+process.
+The short-memory learner, S, on the other hand, is repeat-
+edly trained by batch mode ELM using all samples in SW, and
+can be served as the starting point of OSELM after switching.
+Note that, except the samples in SW, old data are not saved,
+so L is not completely retrained.
+When solving for the output weights β from SLFN, if
+the number of sample points is less than number of hidden
+neurons, Equation (2) become under-determined, and the ﬁtted
+network is easily overﬁt. So in implementation, we maintain
+two versions of L: L1 learns complicated concepts trained
+and updated by OSELM; L2 learns simple hypothesis, and
+we choose a linear regression model based on the same input
+features. We add an overﬁt test for L1, checking if the training
+samples in LW is more than 2K, we then switch the output
+of L to point to either L1 or L2. The detailed implementation
+steps are provided in Algorithm 1.
+Here we make a note that, the comparison aims to conclude
+relative performance of the concept-drift handling frameworks,
+either triggering policies or ensemble rules, rather than the
+selection of base learner. Our base learner selection only
+considers the suitability of online update and efﬁcient train-
+ing/application.
+III. EXPERIMENTAL RESULTS
+We perform empirical performance assessment for the alter-
+nating learner algorithm in the regression setting. To demon-
+strate on an industrial use case that is typically suffered by
+the issue of concept drift, we use simulated data representing a
+power gas turbine operation with synthesized deterioration and
+maintenance work. The synthesized drift information we used
+in data generation are treated as ground truth. Comparison
+against three baselines are provided.
+Algorithms to compare with: The conventional static
+machine learning model is implemented with the basic reg-
+ularized ELM trained on the initial batch B0 and tested
+on the remaining time series, this model misses the target
+right after concept change as expected. The OSELM is an
+example of typical online learning methods, under nonsta-
+tionary environment, online learning gradually picks up new
+relationship but tends to have long lag, since the sensitivity and
+stability trade-off is controlled globally. The third algorithm
+we implemented is the Paired Learner algorithm proposed
+in [11], the original algorithm is designed for classiﬁcation,
+we re-implemented two versions for regression with slightly
+different queue registration criteria. Only results with better
+performance is reported in this paper.
+Performance measure: In multi-variate time series re-
+gression for power plant applications, we choose the Mean
+Absolute Percent Error (MAPE) of the model prediction as
+the evaluation metric, i.e., for the tth batch, MAPE(ˆyt, yt) =
+1
+b
+Pb
+i=1(| ˆyi−yi
+yi
+|×100%), where b is the batch size. Note that,
+we assume the true response values (yt) of every new batch
+is available after L and S predict.
+
+
+A. Case study: gas turbine performance modeling for power
+plant
+In this case study, we consider to model the performance of
+a gas turbine in a power plant. The data are time series sensor
+readings from a power plant. A collection of 9 signals related
+to turbine operating status are simultaneously recorded: com-
+pressor inlet temperature, compressor inlet humidity, ambient
+pressure, inlet pressure drop, exhaust pressure drop, inlet guide
+vane angle, fuel temperature, compressor ﬂow, and controller
+calculated ﬁring temperature.
+The generated power depends on the machine condition, and
+is comprehensively captured by a hidden variable compressor
+efﬁciency η. The recorded sensor data and predeﬁned com-
+pressor efﬁciency proﬁle are fed into the GE internal power
+simulation tool, Gas Turbine Performance (GTP) to get the
+instantaneous gross electric power and net heat rate. The GTP
+simulator has been independently developed by GE Power, it
+has high ﬁdelity, and requires large computational resources
+to conﬁgure and run.
+In real plant, the efﬁciency η drops as regular wear, dust
+cumulation, coating material oxidation and some non-ideal
+usage condition. On an opposite side, maintenance activities
+such as cleaning and renovation improves machine status,
+and η signiﬁcantly increases after these events. In order to
+investigate the algorithm performance under different types of
+concept drift. We generate different change patterns of η and
+simulate turbine response respectively. Our learning target is
+to predict generated power using measured signal only.
+To obtain statistical description of the algorithm perfor-
+mance, we generate 500 datasets, each set is a sequence of
+2000 samples with inputs and outputs introduced above. We
+generate two change patterns of η:
+• Abrupt change: this pattern contains two sudden jumps
+on the compressor efﬁciency η. η is set to be 1.0 in the
+beginning, and linearly drops to 0.9 in l1 sample range,
+then suddenly jumps to η = 1.1. Then in l2 sample range,
+η slowly drops to 0.9, and again jumps back to 1.1. After
+that, η stays around 1.1 for l3 sample range, then begins to
+decrease, and ﬁnally ends at 0.95 in the end of simulation.
+The duration of each section, l1, l2 and L3 are randomly
+generated positive integers satisfying l1 +l2 +l3 < 2000.
+• Gradual change: this pattern contains one relatively long
+linear change of η. In this case, η begins at value η = 1.1
+and stays near constant for a duration of l1 samples. Then
+η linearly decreases to 0.9 in l2 sample range, after that
+it stays near 0.9. Similarly, the random integers satisﬁes
+l1 + l2 < 2000.
+For both cases, independent and identically distributed Gaus-
+sian noise is added to every simulated efﬁciency proﬁle and
+lasts for the entire 2000 time steps. The dataset contains 265
+cases with abrupt change and 235 with gradual change.
+B. Performance summary
+We select the initial dataset with B0 = 100 samples, and
+perform a repeated 5-fold cross validation on each time series
+to select the best hidden node number for its SLFN.
+Fig. 3. Sensitivity of the prediction accuracy with respect to the alternating
+threshold, δ ∈[0.2, 0.7] and short-memory window, W ∈{20, 30, 40}.
+Fig. 4. An example with gradual concept drift: (Top) real (red) and predicted
+(green) electric power generated by the turbine, length of time series is
+2000. (Bottom) The batch-wise Mean Absolute Percent Error (MAPE) from
+the alternating learner output. The black vertical bars indicate the switching
+moment. Parameters: B0 = 100, b = 1, W = 20, δ = 0.4, n0 = 5, average
+MAPE over time is 0.364% .
+The three user deﬁned parameters are W, maximum queue
+length to compare learner performance; δ, the learner switch-
+ing threshold, and n0, the least queue length allows a reset.
+As commented in Section II-A, n0 and δ are closely related,
+once the threshold δ is given, we can choose n0 properly,
+so we ﬁrst determine the δ and W jointly by a preliminary
+sensitivity experiments: on a subset of 20 randomly selected
+dataset from all the 500 (10 abrupt cases and 10 gradual cases).
+The prediction MAPE distribution on the 20 sampled datasets
+are displayed in Figure 3, the Box-and-Whisker plots indicate
+the average, median, and the 25th and 75th quantiles and
+extreme value ranges (end of vertical lines). It is seen that
+all combination show good MAPE score from 0.4% to 0.8%,
+with an overall increasing trend with respect to δ and W.
+We choose W = 20, and δ = 0.4. The reason not selecting
+δ = 0.2 or 0.3 is that, in order to avoid “single instance reset”
+described in Section II-A, selecting smaller δ leads to n0 > 7,
+which is about 30% of the queue length, and we decide to
+trade this toward response speed.
+
+
+Fig. 5. An example with abrupt concept drift: (Top) real (red) and predicted (green) electric power generated by the turbine, length of time series is 2000.
+(Bottom) The batch-wise Mean Absolute Percent Error (MAPE) from the alternating learner output. Parameters: B0 = 100, b = 1, W = 20, δ = 0.4, n0 = 5,
+average MAPE over time is 0.682%. The blue and black vertical lines indicate beginning of online learning phase and the learner alternate instances.
+Examples of the algorithm prediction results are shown in
+Figure 4 (gradual) and Figure 5 (abrupt). Assume data comes
+one sample at a time, so batch size b = 1, 100 batches
+are available during the initial learning. We take industrial
+standard and set the performance acceptance limit τ = 1%.
+The ﬁgures show results when selecting the maximum queue
+capacity as W = 20 batches, and reset trigger to be δ = 0.4.
+On the top ﬁgures, real power output value is plotted in red,
+and the green stars are the alternating learner’s prediction. The
+bottom plot depicts MAPE of prediction on each prediction
+batch (sample). Blue vertical line indicates the beginning of
+continuous learning phase, and the black lines indicate the time
+instance to reset long-memory learner. It is seen that, reset
+usually occurs when the MAPE score shows an increasing
+trend. It happens less frequently for gradual changes, and can
+be caused by either slow concept drift, or local ﬂuctuations
+(Figure 4). The algorithm also responses quickly after abrupt
+changes, and the prediction performance returns to small
+MAPE range (1%) after the reset (Figure 5).
+We run the AL algorithm on all of the 500 simulated dataset
+and compare the predicted power with the power output from
+the GTP simulator and calculate the MAPE measure for each
+series. Then the same data are modeled by the three other
+methods (batch-ELM, OSELM, and PL 1). The key statistics
+for the resulting distribution of the prediction MAPE metric
+over the 500 set is summarized in Table I. Figure 6 and Figure
+7 visually depict the performance comparison of different
+algorithms under abrupt changes and gradual changes. It is
+observed that, the framework with dual learners to detect
+change achieves signiﬁcantly better prediction accuracy: the
+average MAPE for PL and AL are both below 1% and meet
+industrial standard with standard error of about 0.11%, while
+the average MAPE for the batch-ELM is about 6.799±3.254%
+and for the OSELM is about 3.189 ± 1.956%.
+1Only the version with the Q registration criterion that leads to a better
+performance is reported in comparison.
+TABLE I
+SUMMARY STATISTICS OF MAPE DISTRIBUTIONS OF FOUR ALGORITHMS
+batch-ELM
+OSELM
+PL
+AL
+mean
+6.799
+3.189
+0.596
+0.562
+sd
+3.254
+1.956
+0.111
+0.112
+Fig. 6. The Box-and-Whisker plots of the prediction MAPE when the four
+algorithms perform on a set of 265 simulated data streams with abrupt
+concept drift. The black dots inside the boxes indicate the mean values of
+the distribution and the center bars of the boxes indicate the median values.
+The poor performance of the batch-ELM can be understood
+as the concept change exceeds the model generalization ca-
+pability, in other words, the model predicts with the initial
+concept for the entire data stream. The OSELM adjusts the
+output weights using (3), but the contribution of each new
+concept data is small comparing with the historical learned
+information, so it needs more iterations to settle the model.
+The methods with two learners apply a reset rule so that more
+aggressively adapt to the up-to-date concept.
+The modiﬁcation of AL upon PL makes it works better on
+regression setting, we provide a set of rescaled Box plots in
+Figure 8 to better illustrate the improvement.
+
+
+Fig. 7. The Box-and-Whisker plots of the prediction MAPE when the four
+algorithms perform on a set of 235 simulated data streams with gradual
+concept drift.
+Fig. 8.
+The Box-and-Whisker plots of the prediction MAPE when the PL
+and AL methods are applied on the set of 500 simulated data streams.
+IV. CONCLUSION
+We proposed an efﬁcient online machine learning frame-
+work to model nonstationary data streams with concept drift.
+By training and maintaining two learners with long and short
+memory, and compare their prediction performance on new
+coming batches, the two-model ensemble effectively identiﬁes
+data or relationship changes. By alternating ensemble predic-
+tion output between the two learners, the model continuously
+adapts to new concept. We performed a numerical algorithm
+evaluation using simulated power plant operation data. After
+extensive tests on various change pattens, the proposed al-
+gorithm outperforms other baseline and benchmark methods
+and consistently meets the 1% industrial standard for power
+performance prediction.
+REFERENCES
+[1] D. C. Montgomery, Introduction to statistical quality control.
+John
+Wiley & Sons, 2007.
+[2] J. F. MacGregor and T. Kourti, “Statistical process control of multivariate
+processes,” Control Engineering Practice, vol. 3, no. 3, pp. 403–414,
+1995.
+[3] B. S. Parker and L. Khan, “Detecting and tracking concept class drift
+and emergence in non-stationary fast data streams.” in AAAI, 2015, pp.
+2908–2913.
+[4] H. Ghanbari, C. Barna, M. Litoiu, M. Woodside, T. Zheng, J. Wong,
+and G. Iszlai, “Tracking adaptive performance models using dynamic
+clustering of user classes,” in ACM SIGSOFT Software Engineering
+Notes, vol. 36, no. 5.
+ACM, 2011, pp. 179–188.
+[5] L. Ljung, System identiﬁcation.
+Wiley Online Library, 1999.
+[6] I. Zliobaite, “Learning under concept drift: an overview,” Overview,
+Technical report, Vilnius University, 2009 techniques, related areas,
+applications Subjects: Artiﬁcial Intelligence, Tech. Rep., 2009. [Online].
+Available: http://arxiv.org/abs/1010.4784v1
+[7] C. Alippi and M. Roveri, “Just-in-time adaptive classiﬁerspart i: De-
+tecting nonstationary changes,” IEEE Transactions on Neural Networks,
+vol. 19, no. 7, pp. 1145–1153, 2008.
+[8] H. Wang and Z. Abraham, “Concept drift detection for streaming data,”
+in 2015 International Joint Conference on Neural Networks (IJCNN).
+IEEE, 2015, pp. 1–9.
+[9] R. Klinkenberg and T. Joachims, “Detecting concept drift with support
+vector machines.” in ICML, 2000, pp. 487–494.
+[10] M. Harel, S. Mannor, R. El-Yaniv, and K. Crammer, “Concept drift
+detection through resampling.” in ICML, 2014, pp. 1009–1017.
+[11] S. H. Bach and M. A. Maloof, “Paired learners for concept drift,” in
+2008 Eighth IEEE International Conference on Data Mining, Dec 2008,
+pp. 23–32.
+[12] Y. Yang, X. Wu, and X. Zhu, “Mining in anticipation for concept
+change: Proactive-reactive prediction in data streams,” Data mining and
+knowledge discovery, vol. 13, no. 3, pp. 261–289, 2006.
+[13] W. Fan, “Systematic data selection to mine concept-drifting data
+streams,” in Proceedings of the Tenth ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining, ser. KDD ’04.
+New York, NY, USA: ACM, 2004, pp. 128–137. [Online]. Available:
+http://doi.acm.org/10.1145/1014052.1014069
+[14] S. G. Soares and R. Ara´ujo, “A dynamic and on-line ensemble regression
+for changing environments,” Expert Systems with Applications, vol. 42,
+no. 6, pp. 2935–2948, 2015.
+[15] I.
+Katakis,
+G.
+Tsoumakas,
+and
+I.
+Vlahavas,
+“An
+ensemble
+of
+classiﬁers for coping with recurring contexts in data streams,” in
+Proceedings of the 2008 Conference on ECAI 2008: 18th European
+Conference on Artiﬁcial Intelligence.
+Amsterdam, The Netherlands,
+The Netherlands: IOS Press, 2008, pp. 763–764. [Online]. Available:
+http://dl.acm.org/citation.cfm?id=1567281.1567458
+[16] J. Z. Kolter and M. A. Maloof, “Dynamic weighted majority:
+An
+ensemble
+method
+for
+drifting
+concepts,”
+J.
+Mach.
+Learn.
+Res.,
+vol.
+8,
+pp.
+2755–2790,
+Dec.
+2007.
+[Online].
+Available:
+http://dl.acm.org/citation.cfm?id=1314498.1390333
+[17] W. N. Street and Y. Kim, “A streaming ensemble algorithm (sea) for
+large-scale classiﬁcation,” in Proceedings of the Seventh ACM SIGKDD
+International Conference on Knowledge Discovery and Data Mining,
+ser. KDD ’01.
+New York, NY, USA: ACM, 2001, pp. 377–382.
+[Online]. Available: http://doi.acm.org/10.1145/502512.502568
+[18] G. Ditzler, M. Roveri, C. Alippi, and R. Polikar, “Learning in non-
+stationary environments: a survey,” IEEE Computational Intelligence
+Magazine, vol. 10, no. 4, pp. 12–25, 2015.
+[19] J. a. Gama, I. ˇZliobait˙e, A. Bifet, M. Pechenizkiy, and A. Bouchachia,
+“A
+survey
+on
+concept
+drift
+adaptation,”
+ACM
+Comput.
+Surv.,
+vol. 46, no. 4, pp. 44:1–44:37, Mar. 2014. [Online]. Available:
+http://doi.acm.org/10.1145/2523813
+[20] G.-B. Huang, Q.-Y. Zhu, and C.-K. Siew, “Extreme learning machine:
+theory and applications,” Neurocomputing, vol. 70, no. 1, pp. 489–501,
+2006.
+[21] G.-B. Huang, “An insight into extreme learning machines: random
+neurons, random features and kernels,” Cognitive Computation, vol. 6,
+no. 3, pp. 376–390, 2014.
+[22] N.-Y. Liang, G.-B. Huang, P. Saratchandran, and N. Sundararajan, “A
+fast and accurate online sequential learning algorithm for feedforward
+networks,” IEEE Transactions on Neural networks, vol. 17, no. 6, pp.
+1411–1423, 2006.

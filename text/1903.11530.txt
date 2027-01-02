@@ -1,0 +1,3232 @@
+Market Dynamics: On Directional Information Derived From (Time, Execution Price, Shares Traded) Transaction Sequences
+Source: https://arxiv.org/abs/1903.11530
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+arXiv:1903.11530v2  [q-fin.TR]  1 May 2019
+Market Dynamics: On Directional Information Derived From
+(Time, Execution Price, Shares Traded) Transaction Sequences.
+Vladislav Gennadievich Malyshkin∗
+Ioﬀe Institute, Politekhnicheskaya 26, St Petersburg, 194021, Russia
+(Dated: February, 15, 2018)
+$Id: DirectionalInformationFromTimePriceSharesTraded.tex,v 1.523 2019/05/01 20:55:53 mal E
+A new approach to obtaining market–directional information, based on a non–
+stationary solution to the dynamic equation “future price tends to the value that
+maximizes the number of shares traded per unit time” [1] is presented. In our previ-
+ous work[2], we established that it is the share execution ﬂow (I = dV/dt) and not
+the share trading volume (V ) that is the driving force of the market, and that asset
+prices are much more sensitive to the execution ﬂow I (the dynamic impact) than to
+the traded volume V (the regular impact). In this paper, an important advancement
+is achieved: we deﬁne the “scalp–price” P as the sum of only those price moves that
+are relevant to market dynamics; the criterion of relevance is a high I. Thus, only
+“follow the market” (and not “little bounce”) events are included in P. Changes in
+the scalp–price deﬁned this way indicate a market trend change — not a bear market
+rally or a bull market sell–oﬀ; the approach can be further extended to non–local
+price change.
+The software calculating the scalp–price given market observations
+triples (time, execution price, shares traded) is available from the authors.
+∗malyshki@ton.ioﬀe.ru
+
+
+2
+I.
+INTRODUCTION
+Introduced in [3], the ultimate market dynamics problem — ﬁnding evidence of existence
+(or proof of non–existence) of an automated trading machine consistently making positive
+P&L as a result of trading on a free market as an autonomous agent — can be formulated
+in its weak and strong forms:
+• Weak form: Whether such an automated trading machine can exist at all using only
+legally available data. (It can deﬁnitely exist in an illegal form – e.g. when a brokerage
+uses client order ﬂow information to frontrun their own clients. This type of strategies
+typically rely on using proprietary information about clients’ Supply–Demand future
+disbalance and on the subsequent monetization of this information.)
+• Strong form: Whether such an automated trading machine can exist and be based
+solely on transaction sequences – say, the historical time series of (time, execution
+price, shares traded) market observations triples. This information has supply and
+demand matched for every observation: at time t trader A sold v shares of some
+security at price P to trader B and received v · P dollars. Such a strategy can utilize
+only information about volume and execution ﬂows.
+We have shown in [1, 2] that it is share execution ﬂow I = dV/dt, not share trading
+volume V , that is the driving force of the market (see the Figs. 2 and 3 of Ref. [2]: the asset
+price shows singularity at a high I, but there is no price singularity at the maximal volume
+price, the median of price–volume distribution).
+In [1, 4], the concept of liquidity deﬁcit trading was introduced: open a position at
+low I, then close already opened position at high I; this is the only strategy that avoids
+catastrophic P&L losses. This strategy is ideologically similar to a classic volatility trading
+strategy: buy a straddle at low volatility, sell it at high volatility, never go short volatility to
+avoid catastrophic P&L loss, but is diﬀerent from it by incorporating asset price directional
+contribution: the decision is needed on whether to open a long or a short position at low
+I. In [3], the ﬁrst attempt at ﬁnding a non–stationary solution to the dynamic equation by
+linking asset price and liquidity deﬁcit via “impact–from–the–future” operator (adding to
+execution ﬂow a contribution from not–yet–executed trades) was presented. In this paper,
+a diﬀerent approach is developed.
+
+
+3
+Instead of adding not–yet–executed trades (impact–from–the–future), we now consider
+removing from consideration already executed trades (impact–from–the–past) corresponding
+to high I →low I transitions. A liquidity deﬁcit trading strategy assumes that only low I
+→high I transitions will be captured by the trader. The high I →low I transitions are not
+to be used, as they are a major source of catastrophic risk. A typical market behavior after
+a liquidity excess (high I) event is to “bounce a little,” then go in the original direction of
+the market. This creates an uncertainty of strategy. What does one bet on: “little bounce”
+or “follow the market”? In contrast, after a liquidity deﬁcit (low I) event, the market can
+only go in the direction of the market trend, eliminating this uncertainty. This shows the
+importance of the assymetry of dynamic impact (price sensitivity to I [2]): low I →high
+I and high I →low I transitions are to be considered separately, as they lead to very
+diﬀerent price behaviors. This asymmetry is the topic of this study. The scalp–function
+(30) is introduced to comprise only those price moves relevant to market dynamics (high I),
+which allows constructing scalp–price P (Fig. 2) containing only “follow the market” (and
+not “little bounce”) events. A change in the scalp–price indicates a market trend change,
+not a bear market rally or a bull market sell–oﬀ.
+II.
+BASIC MATHEMATICS
+The key concept of the dynamic equation “future price tends to the value that maximizes
+the number of shares traded per unit time” [1, 3] is to ﬁnd an averaging weight from the
+behavior of a market dynamics operator f (e.g. dV/dt, V/t, or dI/dt), then to estimate
+some directional indicator (e.g.
+price change, signed volume, etc.)
+using the obtained
+weight.
+Mathematically, the weight is considered in the form of an average depending
+on wavefunction ψ(x) = Pn−1
+k=0 αkQk(x): ψ2(x(t))ω(t)dt, an important generalization of
+commonly–used parameter–independent ﬁxed time scale averaging such as the exponential
+moving average : ω(t)dt. The bases Qm(x(t))ω(t)dt we use in this paper are listed in Section
+II of Ref. [3]). The problem is then reduced to a generalized eigenvalue problem of operator
+∥f∥:
+f
+ψ[i]
+f
+E
+= λ[i]
+f
+ψ[i]
+f
+E
+(1)
+n−1
+X
+k=0
+⟨Qj | f | Qk⟩α[i]
+k = λ[i]
+f
+n−1
+X
+k=0
+⟨Qj | Qk⟩α[i]
+k
+(2)
+
+
+4
+ψ[i]
+f (x) =
+n−1
+X
+k=0
+α[i]
+k Qk(x)
+(3)
+The most general form of the averaging weight is a density matrix:
+∥ρ∥=
+n−1
+X
+i=0
+ψ[i]
+ρ
+
+λ[i]
+ρ
+
+ψ[i]
+ρ
+
+(4)
+fρ = Spur ∥f|ρ∥=
+n−1
+X
+i=0
+
+ψ[i]
+ρ
+ f
+ ψ[i]
+ρ
+
+λ[i]
+ρ =
+n−1
+X
+i=0
+D
+ψ[i]
+f
+ ρ
+ ψ[i]
+f
+E
+λ[i]
+f
+(5)
+The most promising result of Refs. [1, 3] is averaging with the weight in the state
+ψ[IH]
+I
+E
+of the maximum execution rate I = dV/dt on the past sample. This corresponds to the
+following density matrix and asset price:
+∥ρ[IH]∥=
+ψ[IH]
+I
+E D
+ψ[IH]
+I
+
+(6)
+p[IH] =
+D
+ψ[IH]
+I
+ pI
+ ψ[IH]
+I
+E .
+λ[IH]
+I
+(7)
+Given a state |ψ⟩, a number of values in this state can be calculated. Just a few examples.
+Let’s deﬁne
+Vs(t) =
+tnow
+Z
+t
+ps(t′)dV ′
+(8a)
+Ts(t) =
+tnow
+Z
+t
+ps(t′)dt′
+(8b)
+Here, V0(t) = V (tnow)−V (t) is traded volume, V1(t) is traded capital, V1(t)/V0(t) is volume–
+weighted average price, T0(t) = tnow −t, and T1(t)/T0(t) is time–weighted average price;
+these are the values for the time interval: between t and tnow. Then p{v,t} is {volume,time}–
+averaged price in the |ψ⟩state, p{V,T} is {volume,time} averaged aggregated price in the |ψ⟩
+state, calculated using the aggregated moments (8). If |ψ⟩is localized at some given t, then,
+approximately, p{v,t} is the price at t and p{V,T} are {volume,time}–weighted price moving
+average calculated for the time interval between t and tnow:
+pv = ⟨ψ | pI | ψ⟩
+⟨ψ | I | ψ⟩
+(9a)
+pt = ⟨ψ | p | ψ⟩
+⟨ψ | ψ⟩
+(9b)
+pV = ⟨ψ | V1 | ψ⟩
+⟨ψ | V0 | ψ⟩
+(9c)
+
+
+5
+pT = ⟨ψ | T1 | ψ⟩
+⟨ψ | T0ψ⟩
+(9d)
+Moments ⟨QmVs⟩and ⟨QmTs⟩can be calculated from moments ⟨Qm psI⟩and ⟨Qm ps⟩and,
+more generally, moments
+
+Qm
+dF
+dt
+
+can be calculated from moments ⟨QmF⟩using integration
+by parts (see the Appendices D and E below).
+In some cases, it is more convenient to
+directly integrate the wavefunction rather the individual basis functions as in (D1):
+wψ(t) =
+t
+Z
+−∞
+ψ2(x(t′))ω(t′)dt′ = ω(t)J(ψ2(x(t)))
+(10)
+tnow
+Z
+−∞
+F(t)ψ2(x(t))ω(t)dt = −
+tnow
+Z
+−∞
+dF
+dt wψ(t)dt
+(11)
+F(tnow) = 0 :
+Boundary condition
+(12)
+For the bases we use, J(·) in (10) is analytically–known polynomial–to–polynomial mapping
+function1.
+The Eq.
+(11) allows simultaneously to obtain the values of operator pairs:
+(∥V0∥, ∥I∥), (∥V1∥, ∥pI∥), etc. in the state of a given ψ(x).
+What input data is required to obtain all the results of this paper? The n × n matrices
+⟨Qj | f | Qk⟩(j, k = [0 . . . n−1]): are calculated from generalized moments (m = [0 . . . 2n−2]):
+⟨Qm⟩
+(13a)
+⟨Qm I⟩
+(13b)
+⟨Qm pI⟩
+(13c)
+
+Qm
+dp
+dt
+
+(13d)
+by applying basis functions multiplication operator (Eq. (G1) of Ref. [3]). All the (13) are
+calculated from (Time, Price, Shares traded) transaction sequence.
+III.
+P&L AND OPTIMAL POSITION CHANGE
+Given a directional density matrix ∥ρ∥, how we do apply it? A na¨ıve answer is to average
+a directional attribute with it, for example:
+1 See the classes com/polytechnik/trading/{WIntegratorLegendreShifted,WIntegratorLaguerre,WI
+ntegratorMonomials}.getPsi2WIntegratedDt() for numerical implementations)
+
+
+6
+• Use price change operator ∥f∥= ∥dp
+dt ∥(or ∥f∥= ∥d2p
+dt2 ∥with some boundary condition
+from the Appendix E), calculate Spur ∥f|ρ∥; in a pure state ∥ρ∥= |ψ⟩⟨ψ|, hereof
+Spur ∥f|ρ∥= ⟨ψ | f | ψ⟩. Other directional attributes (signed volume, spread multi-
+plied by signed volume, time diﬀerence spent in the order book, etc.) can be also
+considered[4].
+• The state determining the dynamics often corresponds to a large dI/dt.
+Because
+dI ≈I(t+dt)−I(t) > 0, I = dV/dt is larger at the end of the interval. The asset price
+diﬀerence pv −pt, with volume dV and time dt averaged in a state with such an asym-
+metry, is proportional to the directional component, where pv = ⟨ψ | pI | ψ⟩/ ⟨ψ | I | ψ⟩,
+and pt = ⟨ψ | p | ψ⟩/ ⟨ψ | ψ⟩. Note that such a diﬀerence between volume– and time–
+averaged attribute pv −pt carries directional information only in a state of large dI/dt,
+which makes an asymmetry of price averaging with dV and dt correspond to δp. This
+is not the case in other states, e.g. trying to use the diﬀerence between volume– and
+time–averaged price in the
+ψ[IH]
+I
+E
+state was fruitless in [3], see Appendix A for a
+demonstration. It is now clear why: only the states with large dI/dt provide weight
+asymmetry required to obtain directional information using dV vs. dt averaging.
+In [1] a P&L operator has been introduced in the Section II.E “P&L operator and trading
+strategy”.
+Given a position change dS, the amount of shares bought (dS > 0) or sold
+(dS < 0) during time interval dt, the P&L is2:
+P&L = −
+Z
+pdS
+(14)
+0 =
+Z
+dS
+(15)
+The constraint (15) means: total asset position should be zero in the beginning and in the
+end of a trading period. Formally,
+dS = d
+dt
+
+w(t)dp
+dt
+
+dt
+(16)
+where w(t) is an arbitrary positive function, provides positive P&L in (14) (integrate by
+parts and assume dp
+dt = 0 at the boundary to satisfy (15)). Position increment dS of optimal
+P&L trading has a symmetry of the second derivative of price. Note that in (16) other
+2 While the P&L is −
+R
+pdS, Eq. (14), the
+R
+IdS, can be tried as a directional indicator.
+
+
+7
+than dp/dt attributes can be used, designate it as F, for example: weighted price change
+F = δV dp
+dt (price change multiplied by the volume traded at this price), signed volume,
+signed volume multiplied by spread, etc.
+There is a dS answer of integral type:
+dS = ω(t)
+t
+Z
+dt′
+Z t′
+dt′′ω(t′′)p(t′′)
+(17)
+but it’s non–local nature and the diﬃculty to choose integration limits to satisfy the con-
+straint (15) make such an approach more diﬃcult to implement. In the simplest form this
+approach is equivalent to buying below the median and selling above the median strategy
+considered in the Appendix E of Ref. [3].
+A very promising idea is a “local trading strategy” for dS : in
+ψ[IH]
+I
+E
+state buy at prices
+below the p[IH] from (7), sell above the p[IH]. Corresponding ∥dS/dt∥operator is then:
+dS = −
+ p −p[IH]
+dV
+(18)
+
+dS
+dt
+ = −
+ p −p[IH]
+I
+
+(19)
+P&L = −
+
+ψ[IH]
+I
+ pdS
+dt
+ ψ[IH]
+I
+
+=
+D
+ψ[IH]
+I
+
+ p −p[IH]2 I
+ ψ[IH]
+I
+E
+(20)
+For this dS, in the
+ψ[IH]
+I
+E
+state, the (15) condition is satisﬁed, and the P&L has a meaning
+of price standard deviation (20).
+IV.
+DIRECTIONAL INFORMATION: BEYOND THE WAVEFUNCTION
+As we have discussed in [1, 2] the most interesting market behavior is observed at large
+I, optimization problem I = ⟨ψ | I | ψ⟩
+⟨ψ | ψ⟩
+−→
+ψ
+max can be reduced to a generalized eigenvalue
+problem (2) for ∥I∥operator:
+I
+ψ[i]
+I
+E
+= λ[i]
+I
+ψ[i]
+I
+E
+(21)
+While the enter/exit conditions can be easily obtained from (21) as in (B1), the directional
+information is a much trickier problem[3]. In [4], the importance of P&L dynamics was
+emphasized. In Section III above, several trading strategies (dS), retrospectively providing
+positive P&L are presented.
+The goal, however, is to build a strategy providing future
+
+
+8
+positive P&L. Consider pt (9b) in the
+ψ[IH]
+I
+E
+state:
+p[IH]
+t
+=
+D
+ψ[IH]
+I
+ p
+ ψ[IH]
+I
+E
+D
+ψ[IH]
+I
+ ψ[IH]
+I
+E
+(22)
+P last −p[IH]
+t
+=
+Z
+dtdp
+dt wψ[IH]
+I
+(t)
+(23)
+The (23) is just dp/dt integration with the weigh (10) for
+ψ[IH]
+I
+E
+: the sum of the derivative
+values with the proper weights give the last price minus the average.
+The (23) can be
+expressed via the
+
+Qm
+dp
+dt
+
+moments using an integration by parts of the Appendix D. The
+problem is reduced to calculation of the moments (m = [0 . . . 2n −1]) from observations3
+sample l = [1 . . . M]:
+
+Qm
+dp
+dt
+
+=
+M
+X
+l=1
+[p(tl) −p(tl−1)] Qm(x(tl))ω(tl)
+(24)
+Then (24) can be substituted for (23) and the best directional answer of Ref. [1]: the last
+price minus the price in the
+ψ[IH]
+I
+E
+state is obtained (the (9a) and (9b) are almost identical
+in the
+ψ[IH]
+I
+E
+state). These answers are the most general form that can be obtained using
+the “pure wavefunction approach”: all the answers are two quadratic forms ratio, possibly
+incoherently superposed to a density matrix (5). However, as we have discussed above, “not
+all observations are equal”: only the events with a high I are important for market dynamics.
+Consider the expression (23) for a general attribute F:
+DIR_scalped =
+Z
+dtF(t)wψ[IH]
+I
+(t)
+(25a)
+⟨QmF⟩=
+M
+X
+l=1
+(tl −tl−1)FlQm(x(tl))ω(tl)
+(25b)
+For
+Fl = dp
+dt = p(tl) −p(tl−1)
+tl −tl−1
+(26)
+the (25 is exactly the (23) and (24). Consider
+F(t) = dp
+dt S(t)
+(27)
+3 Here the “right” sum is selected to simplify the recurrence by preserving the invariance of the time–grid.
+One can possibly use the “middle” sum with the (tl −tl−1)/2 in the weight ω(t) and the basis Qm(x(t))
+functions argument.
+
+
+9
+(tl −tl−1)Fl = (p(tl) −p(tl−1)) Sl = (tl −tl−1) dp
+dt Sl
+(28)
+S(t) : [0 . . . 1] bounded function
+(29)
+Sl =
+D
+ψ[IH]
+I
+ ψ0
+E2
+: For t ∈[−∞. . . tl] interval
+(30)
+Now price change is multiplied by a [0 . . . 1] bounded scalp–function S(t) to select “the
+relevance to market dynamics” of any single observation moment tl.
+This way, we can
+remove from consideration all “irrelevant” observations, as discussed in the introduction; the
+relevance is determined by estimating whether the current execution ﬂow I0 is extremely
+large. The answer obtained in [1, 5] is: for every tl observation solve the (21) problem for
+the interval [−∞. . . tl] and consider the projection (30) for time–shifted (tnow = tl) problem
+(21). The calculations are straightforward. At time “now,” look back at all [1 . . . M] market
+observations, calculate the sum (25b); for every term at tl also “look back” to construct a
+separate set of matrices ⟨Qj | Qk⟩and ⟨Qj | I | Qk⟩for the interval l′ = [1 . . . l] and calculate
+the scalp–function S from (30). This is a problem of O(M2) complexity when approached
+directly, but it can be optimized using recurrence relation for the moments calculated for
+diﬀerent observation intervals l′ = [0 . . . l], l = [0 . . . M]. The major diﬀerence with the
+(23) is that the averaging (25a) can no longer be written in the density–matrix form (5)
+with the original
+
+Qm
+dp
+dt
+
+moments. The integration weight in (23) is obtained from the
+integration of (10). Using Theorem 3 from the Appendix A of Ref. [6], any polynomial P(x)
+of 2n−2 degree can be isomorphly mapped to a linear operator of the dimension n, thus the
+density matrix, corresponding to the wψ[IH]
+I
+averaging (23), can be readily obtained. This
+is no longer the case for (25a) averaging. The scalp–function S, while is easy to calculate
+numerically, does not allow to reduce (25a) averaging to a density matrix averaging (5)
+of the original moments (24); we now need the scalp–moments (28) to average them with
+the wψ[IH]
+I
+. This is similar to Bloch wavefunction in quantum mechanics, where the “true”
+wavefunction is considered as a product of slow and fast oscillating terms. Now we have a
+product of slow wψ(t) and fast S(t) changing weights in (25a). The greatest advantage of
+such a transition from regular to scalp–moments, is that the averaging weight can be very
+sharp. Compare the I0 in Fig. 1 with, calculated from the (13) input at ﬁxed tnow, the
+“interpolated” I(y(−∞≤t ≤tnow)) in Fig. 6 of the Appendix A: even for the dimension
+n = 12 obtained wavefunction states are not suﬃciently localized to select the sharp spikes
+in price changes at high I. In the same time the dimension n = 12 is perfectly OK for the
+
+
+10
+<ψ[IH]|ψ0>2
+P
+I0
+λI
+[IL]
+λI
+[IH]
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+FIG. 1. The AAPL stock price on September, 20, 2012. The calculations in Shifted Legendre basis
+with n = 12 and τ=128sec. The I0, λ[IL]
+I
+, λ[IH]
+I
+, and
+D
+ψ[IH]
+I
+ ψ0
+E2
+projection (30) are presented.
+The execution ﬂow I is scaled and shifted to 693, the projection is shifted to 695 to ﬁt the chart.
+In between [9.92 . . . 9.94] the execution ﬂow I0 is small and the
+D
+ψ[IH]
+I
+ ψ0
+E2
+is close to zero, thus
+make this interval non–contributing to scalp–moments.
+What will happen to them, when the
+I0 = ⟨ψ0 | I | ψ0⟩is used as a scalp–function instead of the
+D
+ψ[IH]
+I
+ ψ0
+E2
+?
+In the [9.92 . . . 9.94]
+interval the I0, while being small, is not particularly zero and the contributions from this interval
+will propagate to (25b); moreover the I →I + const transform makes these contributions even
+larger. In the same time the (30) is almost zero in irrelevant to market dynamics intervals and is
+invariant with respect to I →I + const transform. Eﬀectively the
+D
+ψ[IH]
+I
+ ψ0
+E2
+is the deﬁnition of
+scalp: the condition of I0 being high[5].
+execution ﬂow I. The scalp–function (29) is a practical way to unify price and execution–ﬂow
+dynamics within a single framework.
+In the Fig. 1 the
+D
+ψ[IH]
+I
+ ψ0
+E2
+projection (30) along with I0 and λ[IH]
+I
+are presented. One
+can clearly see that the (30) is a very good indicator of market activity, the eﬀect we have
+
+
+11
+noticed back in [1, 5]. Now, however, we know how to apply this knowledge: the criterion of
+current execution ﬂow being extremely high (such as
+D
+ψ[IH]
+I
+ ψ0
+E2
+) can be used as a scalp–
+function S when calculating the dp/dt moments in (25b): multiply each p(tl) −p(tl−1) by
+the scalp–function. This way only the relevant (high I) market moves will be accounted in
+the scalp–moments ⟨QmF⟩=
+
+QmS dp
+dt
+
+. Typical scalping is price spikes (relatively some
+“average”–like level) identiﬁcation technique along with a set of rules to enter a trade and
+to take a proﬁt/stoploss. As we have shown[2] the spikes in the execution ﬂow, not in the
+price, are responsible for market dynamics.
+The (25b) main idea is to accumulate, with the Qm(x(t))ω(t)dt weight, a directional
+attribute, such as p(tl) −p(tl−1), (Ref.
+[1] result) multiplied by a scalp–function, such
+as (30) (this paper result); in practice this is just a directional attribute transform (49).
+Algorithmically, we need to listen for all trading events, and, for each coming event in
+sequence, obtain a directional attribute Fl from the regular moments, then calculate (25b)
+scalp–moments (recurrent optimization make it very eﬃcient computationally) to obtain the
+directional information (25a). This can be implemented in several ways:
+• Tick trading. As a transaction sequence consider every tick (execution or even limit
+order book event). For every tick l calculate4
+Fl = p(tl) −p(tl−1)
+tl −tl−1
+D
+ψ[IH]
+I
+ ψ0
+E2
+(31)
+to obtain the “ﬁltered by relevance” moments in (25b).
+• Assuming we have all the ticks data5 , instead of the price diﬀerence some average
+multiplied by the scalp–function can be used:
+Fl =
+
+ψ0
+
+dp
+dt
+ ψ0
+ D
+ψ[IH]
+I
+ ψ0
+E2
+(32)
+The (32) uses the |ψ0⟩for the interval t ∈[−∞. . . tl] with tnow = tl. The ψ0 from
+(A1) has an internal time scale 1/ψ2
+0(x0) (which is determined by the basis dimension
+4 Most of Dl = p(tl) −p(tl−1) = 0 as most trading occur at the same price. Also note that pM −pm−1 =
+PM
+l=m Dl. For a diﬀerent weight in the sum obtain (23).
+5 In practice, for US equity market, a sub–millisecond data can be obtained at reasonable cost. For other
+markets, such as ﬁxed income, every tick data cannot be practically obtained. Even for currency trading
+the fragmentation of the markets along with prohibitively high prices on sub–millisecond data, make any
+tick–trading approach practically unfeasible. However, as we have discussed in Ref. [3], the time scale
+of market opportunities (along with liquidity available!) expand well beyond sub–millisecond time scale,
+maximal scale is determined by the availability of high enough ﬂuctuations in the execution ﬂow I, at
+least an order of magnitude in λ[IH]
+I
+/λ[IL]
+I
+.
+
+
+12
+n and scale τ), thus in (32) the dp/dt is averaged over the time 1/ψ2
+0(x0). The result
+is very similar to price tick (31) approach, see the Fig. 7 below. A quite similar result
+can also be obtained with
+Fl = ψ2
+0(x0)
+⟨ψ0 | pI | ψ0⟩
+⟨ψ0 | I | ψ0⟩−⟨ψ0 | p | ψ0⟩
+⟨ψ0 | ψ0⟩
+ D
+ψ[IH]
+I
+ ψ0
+E2
+(33)
+this corresponds to described above approach of the diﬀerence between volume and
+time averaged price.
+• The (31) and (32) are calculated in the |ψ0⟩state. One can consider other states, the
+ψ[IH]
+I
+E
+is of special interest
+Fl =
+
+ψ[IH]
+I
+
+dp
+dt
+ ψ[IH]
+I
+ D
+ψ[IH]
+I
+ ψ0
+E2
+(34a)
+Fl = 2
+hD
+ψ[IH]
+I
+ pI
+ D(ψ[IH]
+I
+)
+E
+−
+D
+ψ[IH]
+I
+ pI
+ ψ[IH]
+I
+E D
+ψ[IH]
+I
+ D(ψ[IH]
+I
+)
+Ei
+(34b)
+Fl =
+
+ψ[IH]
+I
+
+d
+dtpI
+
+D
+ψ[IH]
+I
+E
+= 2
+h
+P lastλ[IH]
+I
+D
+ψ[IH]
+I
+ D(ψ[IH]
+I
+)
+E
+−
+D
+ψ[IH]
+I
+ pI
+ D(ψ[IH]
+I
+)
+Ei
+(34c)
+An important feature of (34) is that some of these Fl expressions (34b) and (34c) are
+calculated from ∥pI∥operator variation and have: 1. the dimension of capital 2. the
+D
+ψ[IH]
+I
+ ψ0
+E2
+factor entering due to the identity
+
+ψ[IH]
+I
+(x0)
+2
+= 2
+D
+ψ[IH]
+I
+ D(ψ[IH]
+I
+)
+E
+=
+D
+ψ[IH]
+I
+ ψ0
+E2
+ψ2
+0(x0)
+(35)
+• An ability to use an expression, calculated from the regular moments ⟨·⟩, such as (34) is
+a very important generalization of price change directional attribute (26). The minimal
+time–scale of such an attribute is 1/ψ2
+0(x0), and the experiment shows that (31) and
+(32) produce very similar results.
+This makes promising to consider a directional
+attributes of more general form in the |ψ0⟩state: calculate the Fl, and use it as it
+were a regular price change. All the previously considered Fl were some kind a price
+change analogue. In Ref. [3] two new directional attributes have been introduced:
+skewness and probability correlation. Consider the skewness (Eq. (66) of Ref. [3])
+calculated out of four input moments:
+πs = ⟨ψ0 | psI | ψ0⟩
+(36)
+
+
+13
+s = 0, 1, 2, 3
+eΓ = 2p −pmin −pmax
+pmin −pmax
+(37)
+The idea is to build two–point Gauss quadrature (the pmin, pmax are min/max nodes
+of the quadrature, Eq. (64) of Ref. [3], and p = π1/π0) then to consider it’s weight
+asymmetry as the asymmetry of the distribution. The weigh asymmetry (37) is actu-
+ally proportional to the diﬀerence between the median estimator (pmin + pmax)/2 and
+the average p. One can use the skewness
+Fl = [pmax −pmin] eΓ
+D
+ψ[IH]
+I
+ ψ0
+E2
+(38)
+as a directional attribute instead of price change. The (38) is calculated from the
+regular moments ⟨Qk⟩, ⟨IQk⟩, ⟨pIQk⟩, ⟨p2IQk⟩, and ⟨p3IQk⟩, then the Fl is used as
+it were observed at t = tl.
+This way we substitute price change by the skewness
+calculated at 1/ψ2
+0(x0) scale. The scalp–function
+D
+ψ[IH]
+I
+ ψ0
+E2
+makes only relevant to
+market dynamics observations to contribute.
+• Variate the ∥pI∥in the
+ψ[IH]
+I
+E
+state6 with |ψ0⟩:
+Fl = 2
+hD
+ψ[IH]
+I
+ pI
+ ψ0
+E
+−
+D
+ψ[IH]
+I
+ pI
+ ψ[IH]
+I
+E D
+ψ[IH]
+I
+ ψ0
+Ei D
+ψ[IH]
+I
+ ψ0
+E
+(39)
+If |ψ0⟩is the
+ψ[IH]
+I
+E
+then (39) is zero and no directional information is available.
+The factor
+D
+ψ[IH]
+I
+ ψ0
+E
+, which does not enter the (H3), is included in (39) as a scalp–
+function; this factor also provides proper sign invariance for ψ →−ψ transform:
+D
+ψ[IH]
+I
+ ψ0
+E
+is not squared as it is in (30).
+One can also use a higher degree of
+D
+ψ[IH]
+I
+ ψ0
+E
+factor in (39) to make the peaks sharper.
+• Similar to (33), but with
+ψ[IH]
+I
+E
+and |ψ0⟩
+Fl = ψ2
+0(x0)
+
+⟨ψ0 | pI | ψ0⟩
+⟨ψ0 | I | ψ0⟩−
+D
+ψ[IH]
+I
+ pI
+ ψ[IH]
+I
+E
+D
+ψ[IH]
+I
+ I
+ ψ[IH]
+I
+E
+
+
+D
+ψ[IH]
+I
+ ψ0
+E2
+(40)
+can be considered. This is price diﬀerence in |ψ0⟩and
+ψ[IH]
+I
+E
+states. Were it not for
+the scalp–function
+D
+ψ[IH]
+I
+ ψ0
+E2
+this would be almost Ref. [1] answer: the diﬀerence
+6 The expression has the meaning of capital change due to (35) identity. For single asset consideration it is
+convenient to divide (39) by λ[IH]
+I
+.
+
+
+14
+between the last price and p[IH] (7). The scalp–function makes this diﬀerence to be
+accumulated only for the events of extremeny high I0. The (39) and (40) are zero for
+ψ[IH]
+I
+E
+being equal to |ψ0⟩, thus satisfy Ref. [3] Eq. (48) condition of “no directional
+information about the future available”.
+• All the Fl considered above are some kind of price change. Tick trading (31) is last
+price minus previous price, the other (e.g. (32), (33), etc.) are calculated from the
+regular moments. It is a promising path to combine tick and moments approaches.
+Fl = [pl −p∗
+l ]
+D
+ψ[IH]
+I
+ ψ0
+E2
+(41)
+p∗
+l : calculated from ⟨IQk⟩and ⟨pIQk⟩moments
+(42)
+Estimating the p∗
+l as (7), or (9) in the state |ψ0⟩or
+ψ[IH]
+I
+E
+will not provide a good
+answer, the (34) is a demonstration. A promising approach is to consider skweness like
+answer (37). Take (38) but consider it in a diﬀerent basis of dimension two, replace
+the basis 1, p(t) by |ψ0⟩,
+ψ[IH]
+I
+E
+, as these are the states that are localized and relevant
+to market dynamics:
+
+
+⟨ψ0 | pI | ψ0⟩
+D
+ψ0
+ pI
+ ψ[IH]
+I
+E
+D
+ψ[IH]
+I
+ pI
+ ψ0
+E D
+ψ[IH]
+I
+ pI
+ ψ[IH]
+I
+E
+
+
+
+α[0,1]
+0
+α[0,1]
+1
+
+=
+= λ[0,1]
+p∗
+
+
+⟨ψ0 | I | ψ0⟩
+D
+ψ0
+ I
+ ψ[IH]
+I
+E
+D
+ψ[IH]
+I
+ I
+ ψ0
+E D
+ψ[IH]
+I
+ I
+ ψ[IH]
+I
+E
+
+
+
+α[0,1]
+0
+α[0,1]
+1
+
+
+(43)
+The λ[0]
+p∗and λ[1]
+p∗eigenvalues give the min/max price estimates, that can be obtained
+in a state of |ψ0⟩and
+ψ[IH]
+I
+E
+superposition. An answer similar to the skewness (38)
+can be used as an estimator of pl being low/high:
+Fl = −zDp
+D
+ψ[IH]
+I
+ ψ0
+E2
+(44)
+Dp = 2pl −λ[0]
+p∗+ λ[1]
+p∗
+λ[0]
+p∗−λ[1]
+p∗
+(45)
+z =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+|p(tl)−p(tl−1)|
+tl−tl−1
+V (tl)−V (tl−1)
+tl−tl−1
+λ[1]
+p∗−λ[0]
+p∗
+. . .
+
+
+15
+The Fl is proportional to the diﬀerence between pl and
+1
+2
+h
+λ[0]
+p∗+ λ[1]
+p∗
+i
+is similar to
+Eq. (95) of Ref. [3]. This is an approach generalizing tick and moments approaches.
+However, now the (45) is no longer [−1 : 1] bounded (it would be if one replaces pl
+by ⟨ψ0 | pI | ψ0⟩
+.
+⟨ψ0 | I | ψ0⟩). A moments–only answer (without the last price used
+explicitly) can be also obtained:
+Fl = zDp
+D
+ψ[IH]
+I
+ ψ0
+E2
+(46)
+Dp =
+
+φ[1](x0)
+2 −
+
+φ[0](x0)
+2
+[φ[1](x0)]2 + [φ[0](x0)]2
+(47)
+φ[0,1](x) = α[0,1]
+0
+ψ0(x) + α[0,1]
+1
+ψ[IH]
+I
+(x)
+(48)
+z =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+|p(tl)−p(tl−1)|
+tl−tl−1
+V (tl)−V (tl−1)
+tl−tl−1
+λ[1]
+p∗−λ[0]
+p∗
+. . .
+The sign of (46) is determined by which one of (43) eigenfunctions φ[0,1](x) is greater
+at x0, (A6) distance from Ref. [3]. The directional factor [φ[1](x0)]
+2−[φ[0](x0)]
+2
+[φ[1](x0)]
+2+[φ[0](x0)]
+2 can be
+considered as probability correlation (Appendix C of Ref.
+[3]) between price and
+“distance to now”. In (44) and (46) the scale factor
+h
+λ[1]
+p∗−λ[0]
+p∗
+i
+by Dp is replaced by
+more general form z, what makes the scalp–price to preserve the singularities for a
+variety of Dp used.
+As we have discussed in [1, 4], price and price changes are secondary to execution ﬂow and
+cannot be used to determine market direction for the reason of insuﬃcient information. The
+main idea behind the scalp–moments is to replace in the sum (24)
+p(tl) −p(tl−1) →(tl −tl−1)Fl
+(49)
+P(tM) =
+M
+X
+l=1
+(tl −tl−1)Fl
+(50)
+DIR_scalped = Plast −
+D
+ψ[IH]
+I
+ P
+ ψ[IH]
+I
+E
+=
+Z
+dtF(t)wψ[IH]
+I
+(t)
+(51)
+where Fl contains not only price changes, but also execution ﬂow information. A good Fl
+selection allows us to accumulate much more directional information in the scalp–moments
+
+
+16
+<ψ[IH]|ψ0>2
+P
+P
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+FIG. 2. Price and scalp–price P for Fl from (32) are presented. The
+D
+ψ[IH]
+I
+ ψ0
+E2
+is used as a
+scalp–function S(t) (29). Scalp–price is shifted to ﬁt the chart. See Appendix B 3 for data ﬁelds
+T, p_last, shares, p_IH, I.wH_squared, and getSumFdt() corresponding to: time, price, shares
+traded, p[IH] (7), scalp–function (30), and scalp–price P (50).
+⟨QmF⟩compared to the information in the regular moments
+
+Qm
+dp
+dt
+
+. If one sum all the Fl
+terms, the P, a generalized price can be obtained (50). The P is deﬁned within a constant
+(it is convenient to take the last “price” Plast equals to zero). The transition from price p
+to the scalp–price P makes all directional singularities expressed much more clearly. The
+directional information (25a) now take the (51) form, that is identical to (23), but instead
+of price p the scalp–price P is used. If a trader wants to watch the prices — he should
+be watching the scalp–price P, a much more informative characteristic in terms or market
+trend, than the regular price p.
+
+
+17
+A.
+A Demonstration of Scalp–Price P Behavior
+Before we go any further, let us demonstrate scalp–price (50) P(t) for a given Fl.
+The results with Fl from (31), (32), and (34a) are very similar to each other, so we
+present only the scalp–price calculated from (32) terms; .dp_to_use=F_dpdt0_SCALP in
+ScalpedMaxIProjection.java. The regular price is a sum of all price changes (26), the
+scalp–price is a sum of relevant to market dynamics (high I) price changes (50). In Fig.
+2 regular and scalp–price are presented. One can clearly see, that while the regular price
+has an erratic behavior due to whatever market moves, the scalp–price P has a more reg-
+ular type of behavior. If scalp–price changes it’s trend — the trend actually changes. The
+scalp–price P (50) is deﬁned within a constant, and it is typically not a good idea to com-
+pare regular and scalp–price. However, if one takes an event in the past, where the price
+is equal to the last price, the change in the scalp–price gives marker direction, i.e. instead
+of comparing price and scalp–price, one needs to identify a situation of zero price change,
+then scalp–price change gives market directional information. From a market practitioner’s
+perspective, plain observation of the scalp–price is a good source of directional information.
+As we have discussed above, a typical price behavior after liquidity excess (high I) event is
+to bounce a little, then go in the original direction of the market. This gives a risk of on
+what to bet: “little bounce” or “follow the market”. The P, obtained from (32) Fl, has no
+“little bounce” contributions; watching the P is actually watching pure market trend. If the
+price moves, and the scalp–price stays — this typically indicates a bear market rally or a
+bull market sell–oﬀ. The P is an integral attribute. The F = dP/dt is a local attribute.
+One can try the
+D
+ψ[IH]
+I
+ F
+ ψ[IH]
+I
+E
+=
+
+ψ[IH]
+I
+
+dP
+dt
+ ψ[IH]
+I
+
+(52)
+attribute (not show in Fig. 2, see .F_IH ﬁeld of ScalpedMaxIProjection.java output), but
+the result is worse compared to the P result, no clear bear/bull market switch is observed.
+The situation is similar to the one in Fig. 2 of Ref. [3]: dp/dt chart in the
+ψ[IH]
+I
+E
+state.
+B.
+A Demonstration of the Directional Information
+The directional information should be accumulated over an interval of a substantial du-
+ration for the reason of low information available in a single price change. However, the
+
+
+18
+P
+pt
+[IH]
+ p
+_
+t
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+<ψ[IH]|ψ0>2
+P
+DIR/DIRa
+scalped DIR/DIRa
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+FIG. 3. Top:
+⟨p⟩
+⟨1⟩(moving average), and p[IH]
+t
+(9b). Bottom:The DIR = P last −
+D
+ψ[IH]
+I
+ p
+ ψ[IH]
+I
+E
+(23) and DIR_scalped = Plast−
+D
+ψ[IH]
+I
+ P
+ ψ[IH]
+I
+E
+(51); both DIRs are normalized to all Fl taken
+positive (normalized to total variation).
+
+
+19
+strategies as the last price minus the average will never work for the reasons of ﬁxed time
+scale of price averaging. In [1], the time–scale of the state of maximal past I, the
+ψ[IH]
+I
+E
+, was
+introduced and the (23) answer was obtained. In this paper, the next critically–important
+step is made: instead of regular price p, the scalp–price P (it includes only high I events:
+only relevant to market dynamics price moves) is introduced and the (51) answer is obtained.
+In the Fig. 3 (bottom) two directional answers are presented. In the top chart moving aver-
+age ⟨p⟩
+⟨1⟩and p[IH]
+t
+are presented. In the bottom chart the (23) (.dp_to_use=F_SAMPLE_DP_N
+OSCALP), and (51) (.dp_to_use=F_dpdt0_SCALP), they are normalized to the same integral
+taken with all Fl positive in (23) and (51). One can clearly see that:
+• When divided by the absolute variation, the non—scalped answer (23) is pretty small,
+and the scalped one (51) is much larger. This means that the price can be moved due
+to a variety of reasons, and only scalped price changes (27) are relevant to the market
+dynamics. Moreover, high I market moves are much more consistent.
+• Look at t ∈[9.9 . . . 9.95]h interval.
+The price bounce around p[IH]
+t
+, what make it
+diﬃcult to trade the direction as P last −p[IH]
+t
+. In the same time the scalp–price (51)
+stays in the same sign, the scalp function S(t) (30) is about zero in this interval, see
+Fig. 2
+• Look around t = 10h. The scalped answers captured all the relevant price changes and
+switched from bear to bull market. The execution ﬂow I deﬁnes market sentiment.
+C.
+On the Selection of Fl
+The selection of Fl to be summed to the scalp price P (50) is the most important question
+for directional attribute selection. Consider two choices. In Fig. 4 top Fl = ⟨ψ0 | dp/dt | ψ0⟩
+from (32) is presented. One can see that dp/dt (green) has rather erratic behavior, that
+is caused by a variety of market moves, the sum of these moves gives the regular price p.
+But when each price move is multiplied by the scalp–function S =
+D
+ψ[IH]
+I
+ ψ0
+E2
+from (30),
+this selects only high I market moves, what makes the directional behavior much more clear
+(pink), the sum now gives the scalp price P from the Fig. 2. But even in this simplistic case
+the scalp–price selects only “relevant” market moves.
+
+
+20
+<ψ[IH]|ψ0>2
+p
+<ψ0|dp/dt|ψ0>
+<ψ[IH]|ψ0>2<ψ0|dp/dt|ψ0>
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+<ψ[IH]|ψ0>2
+p
+p-p[IH]
+Fl
+noscalp
+Fl
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+FIG. 4. Top: the scalp–function S (30), ⟨ψ0 | dp/dt | ψ0⟩, and Fl from (32), Bottom: same S (30),
+Fl from (46) for z = λ[1]
+p∗−λ[0]
+p∗with (pink) and without (green) scalp function multiplied; the
+p −p[IH] (yellow) is also presented. The values are shifted to 694, 695, and 696 levels and scaled to
+ﬁt the chart.
+
+
+21
+A much more interesting behavior can be observed with Fl from (46). Selecting |ψ0⟩,
+ψ[IH]
+I
+E
+basis, solving (43), then obtaining (46) — this accumulates much more directional
+information in Fl. When
+ψ[IH]
+I
+E
+and |ψ0⟩are not close to each other, the (46) for z =
+λ[1]
+p∗−λ[0]
+p∗is approximately equals to last price and p[IH] diﬀerence multiplied by the scalp–
+function (that is close to zero). When
+ψ[IH]
+I
+E
+and |ψ0⟩are close to each other the (46) does
+not vanish7, i.e. the (46) does not vanish (like p −p[IH], yellow) when I0 is extremely high.
+However, the Fl enters into the integral (51), and the selection of the z is a non–trivial task.
+The most important feature of the charts in Fig. 4 is that once we got a spike in the
+ψ[IH]
+I
+E
+state — the trend is going to continue. These spikes are much greater in values (because
+of non–local price diﬀerence) compared to local price diﬀerence p(tl) −p(tl−1) of Eq. (31).
+This allows to collect much more directional information, than can can be typically obtained
+from price changes.
+We can generalize this non–local price change approach. Consider p[IH]
+t
+in Fig. 3 (p[IH] is
+very close to it). A typical behavior for p[IH] is to jump from some past value to last price
+when the execution ﬂow I0 becomes large, (30) is the criteria of I0 largeness. How often
+these jumps occur is the criteria to determine market direction, see Fig. 4. These non–local
+structural changes in
+ψ[IH]
+I
+E
+can be included to scalp–price, for every tick l calculate:
+p[IH](tl)
+(53a)
+λ[IH]
+I
+(tl)
+(53b)
+S(tl) =
+D
+ψ[IH]
+I
+ ψ0
+E2
+(53c)
+All (53) values are calculated from the sequence: (tm, p(tm), V (tm)); m = 1 . . . l
+These are just Eq. (21) solution performed for every observation tick l using m = 1 . . . l
+previous ticks as input data. This is the result we had obtained back in Ref. [1]. The new
+idea is to consider the p[IH](tl) as if it were the last price p(tl). This way one tick price
+change becomes non–local:
+p(tl) −p(tl−1) →p[IH](tl) −p[IH](tl−1)
+(54)
+Depending on the execution ﬂow, the
+ψ[IH]
+I
+E
+may (or may not) change drastically at every
+tick. One tick non–local diﬀerence p[IH](tl) −p[IH](tl−1) can be much greater than one tick
+7 In this case Fl from (40) is almost zero, but Fl from (33) does not vanish, while providing a much smaller
+response than (46)
+
+
+22
+local price diﬀerence p(tl) −p(tl−1), see Fig. 3. As we discussed in the introduction only low
+I →high I to be considered:
+θI+(tl) =
+
+
+
+
+
+1
+if λ[IH]
+I
+(tl) ≥λ[IH]
+I
+(tl−1)
+0
+otherwise
+(55)
+(tl −tl−1)Fl = z
+
+p[IH](tl) −p[IH](tl−1)
+
+θI+(tl)
+(56)
+With a number of possible options for z:
+z = 1
+(57a)
+z = S(tl) [V (tl) −V (tl−1)]
+(57b)
+z = dtS(tl)
+h
+λ[IH]
+I
+(tl) −λ[IH]
+I
+(tl−1)
+i
+(57c)
+. . .
+This is the Fl to be used in (51). The (56) considers every low I →high I jump in p[IH](tl)
+(not in p(tl)) as the source of the directional information.
+In Fig. 5 a demonstration of non–local price change (54) is presented. Only p[IH](tl) −
+p[IH](tl−1) with positive λ[IH]
+I
+(tl) −λ[IH]
+I
+(tl−1) are presented (the Eq. (56) with z = 1 and
+dt = 1). On can clearly see that the non–local directional information is:
+• Much greater than the local price change p(tl) −p(tl−1).
+• The bull/bear market trend switch can be much better identiﬁed.
+The p[IH](tl) −
+p[IH](tl−1) with (55) constaint preserves the sign during extended intervals.
+• The “bounce back” interval t ∈[9.9 . . . 9.95]h is clearly identiﬁed: it has no I spikes,
+the
+ψ[IH]
+I
+E
+does not change, and the p[IH](tl)−p[IH](tl−1) is close to zero even without
+S multiplied!
+This makes us to conclude, that non–local price change (54) taken with the constraint (55)
+provides a very promising possible directional indicator. Fig. 5 presents a non–local price
+answer (54) obtained from one tick p[IH] price change p[IH](tl)−p[IH](tl−1) as it were one tick
+regular price change p(tl) −p(tl−1). This answer is similar (but much better) than Fig. 4
+(bottom) answer, that is obtained from the regular moments by solving (43) d = 2 eigenvalue
+problem. The (56) is the directional indicator. However, because it enters the integral (50),
+
+
+23
+<ψ[IH]|ψ0>2
+p
+p[IH]
+(p[IH](tl)-p[IH](tl-1))θI+
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+FIG. 5. The price, scalp–function
+D
+ψ[IH]
+I
+ ψ0
+E2
+, p[IH] (7) (pink), and Fl from (56) without z term
+(blue). Fl is presented as one tick p[IH] change p[IH](tl) −p[IH](tl−1) multiplied by θI+(tl) factor
+(55).
+the selection of proper integration weight z is required. This to be a subject of a separate
+study. In the simplest form a non–local answer can be obtained from (53) solution of (21)
+problem, then consider:
+• Only λ[IH]
+I
+(tl) ≥λ[IH]
+I
+(tl−1) events: θI+(tl) > 0, Eq. (55), ﬁeld (B2t).
+• For such events consider p[IH](tl) −p[IH](tl−1) as it were one tick price change p(tl) −
+p(tl−1), Eq. (54), ﬁeld (B2u). In Fig. 5 an example of such a non–local price changes
+is presented.
+V.
+ON THE DIRECTIONAL INFORMATION CALCULATION
+Given very interesting results of the previous section, let us formulate all the components,
+required to obtain directional information from (time, execution price, shares traded) market
+
+
+24
+observations triples, and how these components can be improved.
+• The state important for market dynamics. The answer we have is (6). Other states
+(such as considered in the Appendix C) can be also tried. In any case such a state
+is obtained from regular moments (13a) and (13b), solving some kind of I −→
+ψ
+max
+problem. The solution gives us open/close position signals and the scale for directional
+calculations.
+• The problem to obtain the direction is way more complex, it requires scalp–moments
+(51). For the scalp–function S the best[5] answer is (30). For Fl several answers (31),
+(32), (33), and (34a) produce good results, that are very similar to each other, the
+non–local answer (56) is of special interest. The “varied” answers (34b), and (34c) are
+worse with and without scalp–function multiplied. The simplest practical abswer is
+the scalp–moments directional answer (51), as a scale one can use absolute variation:
+take all Fl positive in (51). However, a number of non–local answers of (56) type can
+be obtained utilizing (53) and (54).
+VI.
+SPECULATIONS
+The scalp–moments are price change moments ﬁltered by high I events: I is the driving
+force of the market. The question arises whether a directional information can be obtained
+from the regular moments (13)?
+We are inclined to say no.
+A number of constrained
+(see Appendices F and G below) and unconstrained optimization problems have been tried
+(among many others) without any success at obtaining market directional information:
+max
+ψ
+
+ψ
+ (p −p[IH])2I
+ ψ
+
+⟨ψ | ψ⟩
+DynHPnL.java
+(58a)
+max
+ψ
+
+ψ
+ (p −P last)2I
+ ψ
+
+⟨ψ | ψ⟩
+DynPnL.java, PnLSensitivity.java
+(58b)
+max
+ψ
+min
+px
+⟨ψ | (p −px)2I | ψ⟩
+⟨ψ | ψ⟩
+DynYp.java, DIminP2maxI.java
+(58c)
+max
+ψ
+max
+px
+⟨ψ | I | ψ⟩
+⟨ψ | (p −px)2 | ψ⟩
+DynYp.java, DIminP2tmaxI.java
+(58d)
+max
+ψ
+min
+p1,p2
+⟨ψ | (p −p1)2(p −p2)2I | ψ⟩
+⟨ψ | ψ⟩
+Ref. [3] Section IX F, PnLdIV4.java
+(58e)
+max
+ψ
+
+ψ
+ (p −pt)2 I
+ ψ
+
+⟨ψ | ψ⟩
+MaxPtPv2I.java, MinMaxPnLratioNorm.java (58f)
+
+
+25
+max
+ψ
+
+ψ
+ (p −pv)2 I
+ ψ
+
+
+ψ
+ (p −pt)2  ψ
+
+MaxPnLratio.java ; flag_swap_PtPv=false (58g)
+max
+ψ
+
+ψ
+ (p −pt)2 I
+ ψ
+
+
+ψ
+ (p −pv)2  ψ
+
+MaxPnLratio.java ; flag_swap_PtPv=true
+(58h)
+max
+ψ
+⟨ψ | I | I | ψ⟩
+⟨ψ | (p −P last)2I | ψ⟩
+MaxPPl2I.java, MaxPPl2Iinbasis.java
+(58i)
+The regular moments answers are: 1. not “suﬃciently sharp”, see Appendix A, and 2. price
+changes sum is small relatively total variation, see Fig. 3. In the same time, when we go to
+the scalp–moments (28) these problems get solved.
+When, in September 1997, I joined Columbus Advisors LLC (Greenwich CT), the fund
+had been doing Emerging Market sovereign ﬁxed income convergence–divergence relative
+value spread trades. The following year, I studied a classic technical analysis book with
+the goal to program some of the rules algorithmically. However, I was not able to program
+even a single rule from the book. The reason was simple: any rule required a time scale
+to apply. Time scale selection is the main criterion separating good traders from bad, and
+the criterion which deﬁnes a trader’s talent. The state (6) is an algorithmic criterion, that
+automatically determines the time scale. This criterion is actually very simple ideologically:
+look back to ﬁnd an event of trading with maximal I. The time between this event and
+“now” is the time scale. The typical market practitioner’s activity is to watch the diﬀerence
+between the last price and moving average calculated on the time scale obtained his feel.
+With a proper time scale, any strategy (like return to the moving average) would work, and
+Ref. [1] answer of last price minus p[IH] (7) was my ﬁrst successful attempt.
+Besides the time scale, the most important result of this paper is that “not all price moves
+are equal”. We need to select only the high I price moves8. High execution rate requirement
+is the condition creating an asymmetry to separate the “bounce a little, then to go in the
+original direction of the market” and “go in the original direction of the market straight away”
+scenarios, such as to identify a bear market rally on steroids. The answer we obtained is the
+scalp–price (50). It does not have any “internal averaging”, but in the same time it has all
+low I price changes removed! This way, the scalp–price has no “bounce a little” behavior.
+Only hardcore. Only directional. See the Fig. 2. The software is available[7] under the
+GPLv3 license.
+8 I think that the market impact concept is a dead end.
+
+
+26
+ACKNOWLEDGMENTS
+Vladislav Malyshkin would like to thank Aleksandr Bobyl from the Ioﬀe Institute for
+many discussions of whether the activity of a typical market participant can be reduced to
+some “simpliﬁed automata” with intelligence as an aggregate function of past transactions,
+and, even more importantly, the ability (or inability) to apply the obtained knowledge
+to market activity; Emilio J. Lamar for discussions of slow/fast market transitions — es-
+pecially the spread–widening eﬀect during fast markets; and Aleksandr Maslov from the
+Ioﬀe Institute for discussions on contradistinction of operators ∥dV/dt∥and ∥V/t∥.
+Appendix A: A demonstration of the diﬀerence between time and volume weighted
+price.
+To demonstrate the diﬀerence consider localized at x = y the wavefunction ψy(x) (A1),
+producing Radon–Nikodym interpolating answer, Eq. (7) of Ref. [8], Diﬀerent attributes
+(price, execution ﬂow, etc.) are interpolated using the ψ2
+y(x)ω(x)dx weight:
+ψy(x) =
+n−1
+P
+j,k=0
+Qj(x)G−1
+jk Qk(y)
+s
+n−1
+P
+j,k=0
+Qj(y)G−1
+jk Qk(y)
+(A1)
+1 = ⟨ψy | ψy⟩
+(A2)
+I(y) = ⟨ψy | I | ψy⟩
+.
+⟨ψy | ψy⟩
+(A3)
+pt(y) = ⟨ψy | p | ψy⟩
+.
+⟨ψy | ψy⟩
+(A4)
+pv(y) = ⟨ψy | pI | ψy⟩
+.
+⟨ψy | I | ψy⟩
+(A5)
+One can see that:
+• For a large n (we use n = 12) the pt and pv are very similar.
+• The projection
+D
+ψy(x)
+ ψ[IH]
+I
+E2
+is close to 1 for large I, i.e. the ψ[IH]
+I
+(x) is typically
+a localized function, this is not the case for other states. See four other eigenstates
+projections (yellow).
+• The pv −pt changes the sign at large I.
+Only the states with a large dI/dt pro-
+vide weight asymmetry required to obtain directional information using dV vs. dt
+
+
+27
+P
+pt
+pv
+I*3e-5
+<ψ[IH]|ψy>2
+<ψ[10]|ψy>2
+<ψ[9]|ψy>2
+<ψ[8]|ψy>2
+<ψ[0]|ψy>2
+ 693
+ 694
+ 695
+ 696
+ 697
+ 698
+ 699
+ 0
+ 0.1
+ 0.2
+ 0.3
+ 0.4
+ 0.5
+ 0.6
+ 0.7
+ 0.8
+ 0.9
+ 1
+FIG. 6.
+The AAPL stock price on September, 20, 2012.
+Interpolation answers are calculated
+in Shifted Legendre basis with n = 12 and τ=128sec, for 0 ≤t ≤tnow = 9.98045 hrs, y =
+exp ((t −tnow)/τ), y = [0 . . . 1]. Execution ﬂow (A3), time (A4), and volume (A5) weighted prices
+are presented. One can clearly see the pv(y) −pt(y) changes the sight at y, corresponding to a
+high I. The maximal eigenstate IH, (#11=n −1),
+D
+ψy(x)
+ ψ[IH]
+I
+E2
+, pink, is typically a localized
+state. The projections
+D
+ψy(x)
+ ψ[i]
+I
+E2
+on four other eigenstates (#0, #8, #9, and #10), yellow, are
+presented as an example of delocalized states. The execution ﬂow I and the projection are shifted
+to 693 to ﬁt the chart.
+averaging.
+Appendix B: Computer Implementation
+The codebase architecture is described in the Appendix G 3 of Ref. [3]. Relevant to this
+paper functionality consists of:
+• Conversion of the transaction sequence of an observable f to a vector of moments
+⟨fQm⟩, m = [0 . . . 2n −2], several bases Qk(x) are implemented (x = t, x =
+exp (−(tnow −t)/τ), and x = p(t), see the Section II of Ref.
+[3]), the integration
+measure is always exponential decay: dµ = exp (−(tnow −t)/τ) dt. See the classes co
+
+
+28
+m/polytechnik/trading/{QVMDataL,QVMDataP,QVMData}.java
+• Using basis functions multiplication operator (Eq.
+(G1) of Ref.
+[3]), obtain the
+⟨Qj | f | Qk⟩, j, k = [0 . . . n −1] matrix from the moments ⟨fQm⟩, m = [0 . . . 2n −2].
+• There are a number of observables f possibly to consider (price, price change, execution
+ﬂow, etc.). Depending on the approach used, a diﬀerent set of observables is required.
+All the ⟨Qj | f | Qk⟩matrices we possibly use in this paper are stored in the class com
+/polytechnik/trading/SMomentsData.java.
+• If/When, in addition to a ⟨Qj | f | Qk⟩matrix, the matrix corresponding to the deriva-
+tive df/dt (or to the integral
+R t f(t′)dt′), is required, then, for a basis with inﬁnitesimal
+time–shift operator D(Q(x)), the result can be obtained using integration by parts,
+see Appendices D and E.
+As a result of these preliminary steps the n×n matrices are obtained: ⟨Qj | Qk⟩,
+
+Qj
+ dp
+dt
+ Qk
+
+,
+⟨Qj | p | Qk⟩, ⟨Qj | p2 | Qk⟩, ⟨Qj | p3 | Qk⟩, ⟨Qj | I | Qk⟩, ⟨Qj | pI | Qk⟩, ⟨Qj | p2I | Qk⟩, and ⟨Qj | p3I | Qk⟩.
+These are plain exponential moving–average of: an observable f multiplied by two basis
+functions product Qj(x)Qk(x); for example if f = p, then ⟨Q0 | p | Q0⟩is exponential moving
+average of price.
+1.
+The EVXData.java implementation
+The class com/polytechnik/utils/EVXData.java takes two matrices ⟨Qj | f | Qk⟩,
+⟨Qj | Qk⟩and basis functions operations class (extending the com/polytechnik/utils/Ort
+hogonalPolynomialsABasis.java), solves generalized eigenvalue problem, such as (21) for
+∥f∥= ∥I∥, and stores the result. The ﬁelds are:
+.sL = λ[IL]
+I
+(B1a)
+.sH = λ[IH]
+I
+(B1b)
+.s0 = ⟨ψ0 | I | ψ0⟩
+(B1c)
+.wL =
+D
+ψ[IL]
+I
+ ψ0
+E
+(B1d)
+.wH =
+D
+ψ[IH]
+I
+ ψ0
+E
+(B1e)
+
+
+29
+The squares .wL2 and .wH2 are bounded to [0 : 1], and are very good indicators of whether
+the I “now”, the I0 = ⟨ψ0 | I | ψ0⟩, is large or small. Alternative estimator as the number
+of the eigenvalues above the I0 can also be used[5]. The key concept of liquidity deﬁcit
+trading[1, 4] is to open a position at low I0, large
+D
+ψ[IL]
+I
+ ψ0
+E2
+, then to close already opened
+position at high I0, large
+D
+ψ[IH]
+I
+ ψ0
+E2
+, the .wL2 and .wH2 are the indicators of these actions.
+The question is: whether to open a long or a short position at high .wL2?
+2.
+The ScalpedMaxIProjection.java implementation
+The class com/polytechnik/trading/ScalpedMaxIProjection.java converts a trans-
+action sequences to a set of ⟨fQm⟩vectors, then to a set of ⟨Qj | f | Qk⟩matrices, stored
+in the object of com/polytechnik/trading/SMomentsData.java type. Then it calls the
+com/polytechnik/utils/EVXData.java class that solves (21) eigenvalue problem. Having
+the
+ψ[IH]
+I
+E
+and |ψ0⟩states the scalp–function (30) and the Fl are obtained. Which one Fl
+to be used depends on the parameter .dp_to_use. The values F_SAMPLE_DP_NOSCALP,F
+_SAMPLE_DP_SCALP,F_dpdt0_SCALP,F_varpIH_0_divI_SCALP,F_SKEWNESS_at_Pl_SCALP
+,F_PROBABILITYCORRELATION_SCALP correspond to (26), (31), (32), (39), (44), and (46)
+respectively; there are several other options for .dp_to_use. The class ScalpedMaxIProjec
+tion is assumed to be called on every tick, and the internal state is preserved in the object
+of com/polytechnik/trading/StateWIScalpMomentsSaver.java class. The internal state
+contains an object of com/polytechnik/trading/WIntegrator.java type, that calculates
+the moments of the observable Fl (recurrent shift of the basis oﬀset (tnow) for previously
+calculated moments allows the calculations to be performed extremely fast). The WIntegr
+ator is called on every tick with the .Fdt = (tl −tl−1) Fl (the choice of the Fl depends on
+the .dp_to_use value) to accumulate scalped data. The scalp–moments are obtained by
+taking the .Fdt instead of the p(tl)−p(tl−1) when calculating the (25b) sum. The directional
+information is then obtained as (25a). The ﬁelds are:
+.p_offset
+Price oﬀset. All prices are relatively this oﬀset (B2a)
+.pi_average
+Volume–weighted price exponential moving average ⟨pI⟩
+⟨I⟩
+(B2b)
+
+
+30
+.pt_average
+Time–weighted price exponential moving average ⟨p⟩
+⟨1⟩
+(B2c)
+.I
+An object of EVXData.java type, (21) solution (B2d)
+.p_0
+The ⟨ψ0 | pI | ψ0⟩
+
+⟨ψ0 | I | ψ0⟩
+(B2e)
+.pt_0
+The ⟨ψ0 | p | ψ0⟩
+
+⟨ψ0 | ψ0⟩
+(B2f)
+.dpdt_0
+The
+
+ψ0
+
+dp
+dt
+ ψ0
+
+(B2g)
+.p_IH
+The (9a) in the
+ψ[IH]
+I
+E
+state (6)
+(B2h)
+.pt_IH
+The (9b) in the
+ψ[IH]
+I
+E
+state (6)
+(B2i)
+.pV_IH
+The (9c) in the
+ψ[IH]
+I
+E
+state (6)
+(B2j)
+.pT_IH
+The (9d) in the
+ψ[IH]
+I
+E
+state (6)
+(B2k)
+.var1pI_IH
+The (34b)
+(B2l)
+.var1pI_IH_00
+The (39)
+(B2m)
+pmin_0_IH, pmax_0_IH
+The eigenvalues λ[0,1]
+p∗
+of (43)
+(B2n)
+Skewness_0_IH
+The “skewness” (45)
+(B2o)
+ProbabilityCorrelation_0_IH
+Directional factor
+
+φ[1](x0)
+2 −
+
+φ[0](x0)
+2
+[φ[1](x0)]2 + [φ[0](x0)]2 (47) (B2p)
+.I.wH
+When squared .I.wH2 gives the scalp function (30)
+(B2q)
+.getFlFromRegularMoments()
+Fl when it is from the moments, NaN otherwise (B2r)
+.sst.getSumFdt()
+The scalp–price (50) with an arbitrary oﬀset
+(B2s)
+.dIH
+The λ[IH]
+I
+(tl) −λ[IH]
+I
+(tl−1) diﬀerence
+(B2t)
+.dp_IH
+The p[IH](tl) −p[IH](tl−1) diﬀerence
+(B2u)
+.DIR
+The (25a)
+(B2v)
+.aDIR
+The (25a) with all Fl taken positive
+(B2w)
+The liquidity deﬁcit indicator (B2d) deﬁnes whether to open or to close a position. The
+directional indicator (B2v) from (25a) deﬁnes, when opening a position, whether to open a
+long or a short.
+
+
+31
+3.
+The CallAMuseOfCashFlowAndLiquidityDeficitWithScalp.java implementation
+The class com/polytechnik/algorithms/CallAMuseOfCashFlowAndLiquidityDeficit
+WithScalp.java is “an interface” between transactions sequence input (a tab–separated ﬁle),
+liquidity deﬁcit trading of the class com/polytechnik/trading/ScalpedMaxIProjection.java,
+and data output, saved as a tab–separated ﬁle. The parameters are read by the class com/
+polytechnik/algorithms/MuseConfig.java. This is an example of how to run the code:
+java com/polytechnik/algorithms/CallAMuseOfCashFlowAndLiquidityDeficitWithScalp \
+--musein_file=aapl.csv \
+--musein_cols=15:1:4:5 \
+--museout_file=museout.dat \
+--n=12 \
+--tau=128 \
+--measure=ScalpedMaxIProjectionLegendreShifted
+The parameters are:
+• --musein_file=aapl.csv : Specify input tab–separated ﬁle with (time, execution
+price, shares traded) triples time series. If the ﬁle is gzip–ed and has the .gz extension,
+then internal decompression is performed.
+• --musein_cols=15:1:4:5 : Out of total 15 columns in the speciﬁed --musein_f
+ile=aapl.csv ﬁle, take the column #1 as time (nanoseconds since midnight), #4
+(execution price), and #5 (shares traded), column index is base 0.
+• --museout_file=museout.dat : Output ﬁle name.
+• --n=12 : Basis dimension. Typical values are: n ∈[4 . . . 16]. The m ∈[0 . . . 2n −2]
+moments (in Qm(x) basis) are calculated to obtain n × n matrices.
+• --tau=128 : Exponent time (in seconds) for the measure used.
+• --measure=ScalpedMaxIProjectionLegendreShifted : The measure. Possible val-
+ues are: {ScalpedMaxIProjectionLegendreShifted,ScalpedMaxIProjectionLagu
+erre,ScalpedMaxIProjectionMonomials}, they correspond to the measures (11) and
+(4) of Ref. [3]. The ScalpedMaxIProjectionLaguerre and ScalpedMaxIProjectio
+
+
+32
+<ψ[IH]|ψ0>2
+P
+P
+P
+ 693
+ 693.5
+ 694
+ 694.5
+ 695
+ 695.5
+ 696
+ 696.5
+ 697
+ 697.5
+ 698
+ 698.5
+ 699
+ 9.7
+ 9.75
+ 9.8
+ 9.85
+ 9.9
+ 9.95
+ 10  10.05  10.1  10.15  10.2  10.25  10.3
+FIG.
+7.
+The
+comparison
+of
+scalp–price
+P
+obtained
+from
+Fl:
+from
+(32)
+(green:
+.dp_to_use=F_dpdt0_SCALP)
+from
+(31)
+(blue:
+.dp_to_use=F_SAMPLE_DP_SCALP).
+The
+D
+ψ[IH]
+I
+ ψ0
+E2
+is used as a scalp–function S(t) (29).
+The scalp–prices are shifted to ﬁt the
+chart; they are deﬁned (50) within a constant. If one use .dp_to_use=F_SAMPLE_DP_NOSCALP (26)
+the result will be exactly the price P, shifted by some initial level.
+nMonomials use the same measure, but diﬀerent basis Qk(x) = Lk(x), x = −t/τ and
+Qk(x) = xk, x = t/τ respectively. These two results should be identical, as the mea-
+sure is the same, and all the calculations are Qk(x)–basis invariant (but the numerical
+stability can be drastically diﬀerent).
+Output ﬁle is a tab–separated ﬁle with the columns (35 columns total), corresponding to
+the results of this paper. Field names are printed in the ﬁrst line of the output ﬁle. The
+data can be processed by any common plotting software (such as gnuplot or matlab). Below
+is the description of the most noticeable ﬁelds:
+• T : Time in nanoseconds since midnight (copied from input).
+• shares : Shares traded (copied from input).
+
+
+33
+• P_last : Last execution price (copied from input).
+• {pi_average,pt_average} : Regular exponential moving average of price with the
+given --tau=128, using volume/time as the weight.
+• I.{s0,sL,wL_squared,sH,wH_squared,Gamma0} :
+Correspond to (B1) ﬁelds of
+|I|ψ⟩= λ |ψ⟩eigenvalue problem (21), the solution with the given --n=12; the I.wL
+and I.wH are squared in the output, Gamma0 =
+
+2I0 −λ[IL]
+I
+−λ[IH]
+I
+ . 
+λ[IL]
+I
+−λ[IH]
+I
+
+is the f
+Γ0 skewness of I, Eq. (95) of Ref. [3]. The I.wH_squared is the scalp–function
+S(t) (30).
+• {p_IH,pt_IH,pV_IH,pT_IH} Correspond to (9) prices, calculated in the state
+ψ[IH]
+I
+E
+(6), the (B2) ﬁelds.
+• getFlFromRegularMoments() The Fl when it is calculated from regular moments, N
+aN otherwise, the ﬁeld (B2r).
+• getSumFdt() The scalp–price P (50), corresponding to given dp_to_use, the ﬁeld
+(B2s). See the Fig. 7 to compare the results for .dp_to_use=F_dpdt0_SCALP (32)
+and .dp_to_use=F_SAMPLE_DP_SCALP (31).
+• dIH,dp_IH The λ[IH]
+I
+and p[IH] change per tick, the ﬁelds (B2t) and (B2u). This is the
+starting point of non–local price change (54) study, Fig. 5.
+• {DIR,DIRa} and etc. Correspond to (B2) ﬁelds of an object of ScalpedMaxIProjection.java
+type.
+4.
+Installation and usage example
+• Install java 1.8 or later.
+• Download from [7] the archive AMuseOfCashFlowAndLiquidityDeficit.zip with the
+source code.
+• Decompress and recompile the program:
+unzip AMuseOfCashFlowAndLiquidityDeficit.zip
+javac -g com/polytechnik/*/*java
+
+
+34
+• Run the test with the bundled ﬁle dataexamples/aapl_old.csv.gz data of Ref.
+[2]. The ﬁle contains only execution events, the (time, execution price, shares traded)
+market observations triples are in the 1:2:3 columns, column index is base 0; 28492
+lines, 9 columns total.
+java com/polytechnik/algorithms/CallAMuseOfCashFlowAndLiquidityDeficitWithScalp \
+--musein_file=dataexamples/aapl_old.csv.gz \
+--musein_cols=9:1:2:3 \
+--museout_file=museout.dat \
+--n=12 \
+--tau=128 \
+--measure=ScalpedMaxIProjectionLegendreShifted
+The code is run under 16 seconds, the output ﬁelds of the museout.dat are described in
+the Appendix B 3. The I.wH_squared, getSumFdt(), and p_IH are the scalp–function
+(30), scalp–price (50) (has an arbitrary oﬀset), and p[IH] from (7). The default .dp_t
+o_use=F_PROBABILITYCORRELATION_SCALP corresponds to (46).
+• Download NASDAQ ITCH data ﬁle S092012-v41.txt.gz from [7], extract triples
+(time, execution price, shares traded) from NASDAQ ITCH data ﬁle:
+java com/polytechnik/itch/DumpData2Trader \
+S092012-v41.txt.gz AAPL >aapl.csv
+Execution data and limit order book edges are now saved to tab–separated ﬁle
+aapl.csv of 15 columns.
+The (time, execution price, shares traded) market ob-
+servations triples are in the 1:4:5 columns, column index is base 0; 634205 lines, 15
+columns total.
+• Run the java command of the Appendix B 3 to obtain the museout.dat ﬁle of
+634206 lines with:
+scalp–function (30), scalp–price (50) and p[IH] from (7) and
+com/polytechnik/trading/ScalpedMaxIProjection.java ﬁelds is created.
+The
+code is run under 5 minutes, much longer than that of previous run. The --musein_
+file=aapl.csv input ﬁle now contains much more events than the ﬁle --musein_fi
+le=dataexamples/aapl_old.csv.gz.
+
+
+35
+Appendix C: The state of maximal aggregated execution ﬂow V/t
+In our previous work[1, 3] the extremal state of I = dV/dt operator have been considered.
+This answer has two critically important features:
+• Uses execution ﬂow I, as it is the driving force of the market.
+• Has automatic time–scale selection (eigenvalue problem), huge advantage compared
+to any ﬁxed time scale approach[1].
+While this result is very promising, it has an issue of zero ﬁrst variation of I. Consider the
+same approach, but with the operator V/t. Here V and t are measured since tnow, they are
+volume/time between t and tnow. The V/t is aggregated execution ﬂow, the dV/dt is local
+execution ﬂow. Put f = V/t into (2) and obtain generalized eigenvalue problem to ﬁnd the
+state
+ψ[max]
+V/t
+E
+of maximal λ[max]
+V/t :
+V
+ψ[i]
+V/t
+E
+= λ[i]
+V/t
+t
+ψ[i]
+V/t
+E
+(C1)
+n−1
+X
+k=0
+⟨Qj | V | Qk⟩α[i]
+k = λ[i]
+V/t
+n−1
+X
+k=0
+⟨Qj | t | Qk⟩α[i]
+k
+(C2)
+ψ[i]
+V/t(x) =
+n−1
+X
+k=0
+α[i]
+k Qk(x)
+(C3)
+The calculation of ⟨Qj | V | Qk⟩and ⟨Qj | t | Qk⟩matrix elements is described in the Appendix
+D. In (C2) the V and t have the sign changed to have positively deﬁned right–hand–side
+matrix ⟨Qj | t | Qk⟩, V = V0 (8a), t = T0 (8b). The multiplication by V and t create, for t ≤
+tnow, two Radau–like measures: (V (tnow) −V (t)) ω(t)dt and (tnow −t) ω(t)dt. The problem
+(C2) ﬁnds the state ψ[max]
+V/t (x), corresponding to the maximal Radon–Nikodym derivative
+relatively two these measures, the maximal aggregated execution ﬂow V/t. Previously [1]
+we have been considering the state ψ[IH]
+I
+(x), corresponding to the maximal Radon–Nikodym
+derivative relatively the measures ω(t)dV and ω(t)dt, the maximal local execution ﬂow
+dV/dt. The eigenvectors
+ψ[i]
+V/t
+E
+of ∥V/t∥operator have the following remarkable features:
+Normalized to Radau–like measure (tnow −t) ω(t)dt:
+1 =
+D
+ψ[i]
+V/t
+ t
+ ψ[i]
+V/t
+E
+(C4)
+
+
+36
+In the
+ψ[i]
+V/t
+E
+states aggregated V/t and local dV/dt execution ﬂows are equal:
+λ[i]
+V/t =
+D
+ψ[i]
+V/t
+ V
+ ψ[i]
+V/t
+E
+D
+ψ[i]
+V/t
+ t
+ ψ[i]
+V/t
+E =
+D
+ψ[i]
+V/t
+ I
+ ψ[i]
+V/t
+E
+D
+ψ[i]
+V/t
+ ψ[i]
+V/t
+E
+(C5)
+For inﬁnitesimal time–shift δψ = D(ψ[i]
+V/t) the second variation (H4) of V/t is equal to the
+ﬁrst variation (H3) of dV/dt:
+⟨δψ | V | δψ⟩−λ[i]
+V/t ⟨δψ | t | δψ⟩=
+D
+δψ
+ I
+ ψ[i]
+V/t
+E
+−λ[i]
+V/t
+D
+δψ
+ ψ[i]
+V/t
+E
+(C6)
+Lemma. In the state of maximal aggregated execution ﬂow the dI/dt is positive.
+Proof. In the state of maximal V/t the second variation (H4) is negative. Because the ﬁrst I
+variation (H3) with δψ = D(ψ[i]
+V/t) corresponds to −dI/dt, this provides positive dI/dt.
+This lemma makes the state
+ψ[max]
+V/t
+E
+of maximal aggregated execution ﬂow (the eigen-
+vector of (C2), corresponding to the maximal λ[max]
+V/t ), a very promising one for the market
+dynamics to consider. The “aggregated” attributes (8) have been originally introduced in
+the Section (IX D) “Measure: The Period After Maximal Future I” of Ref. [3], but their
+application to skewness study was not a very successful back then.
+Appendix D: The calculation of the ⟨V Qm⟩moments from the ⟨IQm⟩moments
+The ⟨V Qm⟩and ⟨tQm⟩, m = [0 . . . 2n −2], moments, required to construct ∥V ∥and
+∥t∥operators in (C1), can be calculated directly from the sample. However, in practical
+application it is more convenient to calculate the ⟨IQm⟩moments ﬁrst, then to obtain the
+⟨V Qm⟩moments using an integration by parts. For Shifted Legendre and Laguerre bases
+the integration by parts gives:
+Z tnow
+−∞
+V Qm(x(t))ω(t)dt = V (tnow)Qm(x(tnow)) −
+Z tnow
+−∞
+J(Qm(x(t)))ω(t)Idt
+(D1)
+where J(·) is a polynomial to polynomial transforming function (10).
+The ⟨V Qm⟩then
+can be expressed as ⟨IQs⟩, s = [0 . . . m], linear combination. This is possible only for the
+bases in question, in general case an integration by parts
+R t
+−∞Qm(x(t′))ω(t′)dt′ cannot be
+reduced to a J(Qm(x(t)))ω(t) form, and the ⟨V Qm⟩moments cannot be expressed via a
+linear combination of the ⟨IQs⟩moments.
+
+
+37
+The boundary condition is straightforward, consider V (t) −V (tnow), that is zero at t =
+tnow. Use current volume V (tnow) as the starting value, then out–of–integral term in (D1)
+vanish, and past/future volume correspond to negative/positive volume values9. See the
+method setFMoments of com/polytechnik/trading/{QVMDataLDirectAccess,QVMData
+PDirectAccess,QVMDataDirectAccess}.java, that calculates the ⟨V Qm⟩moments as a
+linear combination of the ⟨IQs⟩, s = [0 . . . m] moments.
+Appendix E: The calculation of the ∥dI/dt∥operator matrix elements from the ∥I∥
+operator.
+When we study an operators of execution rate change ∥dI/dt∥, it’s matrix elements
+cannot be calculated directly from sample. In general case the
+
+ dI
+dt Qm
+
+moments can be
+calculated from ⟨IQm⟩moments using integration by parts (D1) of the Appendix D, see the
+method setDFMoments of com/polytechnik/trading/{QVMDataLDirectAccess,QVMData
+PDirectAccess,QVMDataDirectAccess}.java, that, for zero boundary condition, obtains
+
+ dI
+dt Qm
+
+as a linear combination of ⟨IQs⟩, s = [0 . . . m]. However, for ∥dI/dt∥, the boundary
+condition may take a variety of forms, and direct operator approach is often more convenient.
+Consider e.g. generalized eigenvalue problem (2) for ∥dI/dt∥operator:
+
+dI
+dt
+ψ[i]
+dI
+dt
+
+= λ[i]
+dI
+dt
+ψ[i]
+dI
+dt
+E
+(E1)
+where the
+
+Qj
+ dI
+dt
+ Qk
+
+matrix cannot be calculated directly from sample.
+For a Qk(x)
+basis with inﬁnitesimal time–shift operator D(Qk(x)), the matrix can be obtained from the
+⟨Qj |I| Qk⟩matrix using integration by parts10, Eq. (35) of Ref. [3]:
+
+Qj
+
+dI
+dt
+ Qk
+
+= IfQj(x0)Qk(x0) −⟨D(Qj) | I | Qk⟩−⟨Qj | I | D(Qk)⟩
+(E2)
+This problem is an inverse one to considered in Appendix D, and requires a non–trivial
+boundary condition If. There are several options for If, that can be reasonably considered:
+9 It is sometimes convenient to change the sign of time and volume V (t)−V (tnow) as in (8), then past time
+and volume correspond to positive values and the right hand side matrix in (C1) is positively deﬁned.
+10
+See java classes for Shifted Legendre and Laguerre Qk(x) bases implementation of inﬁnitesimal time–
+shift operator D(Qk(x)): the method getEDPsi of com/polytechnik/trading/{WIntegratorLegendr
+eShifted,WIntegratorLaguerre,WIntegratorMonomials}.java. Also see the com/polytechnik/tra
+ding/QQdidtMatrix.java class, implementing the calculation of (E2) matrix for the (E3), (E4), (E5),
+and (E6), boundary conditions. This class uses com/polytechnik/utils/VolMatrix.java to calculate
+⟨D(Qj) | I | Qk⟩+ ⟨Qj | I | D(Qk)⟩, then adds boundary condition term IfQj(x0)Qk(x0).
+
+
+38
+• The zero of ∥dI/dt∥in the
+ψ[IH]
+I
+E
+state,
+D
+ψ[IH]
+I
+ dI
+dt
+ ψ[IH]
+I
+E
+= 0:
+If = λ[IH]
+I
+(E3)
+• The zero of ∥dI/dt∥in the |ψ0⟩state,
+
+ψ0
+ dI
+dt
+ ψ0
+
+= 0:
+If = 2⟨ψ0 | I | D(ψ0)⟩
+ψ2
+0(x0)
+(E4)
+• The I0 value:
+If = ⟨ψ0 | I | ψ0⟩
+(E5)
+• Zero value:
+If = 0
+(E6)
+Regardless the If selection, the ∥I∥and ∥dI/dt∥operators have no common eigenvectors
+unless the |ψ0⟩is the ∥I∥eigenvector, this degeneracy case was considered in Ref.
+[3].
+The most critical degeneracy arise in the situation, when the state “now” and the state of
+“maximal past I” are the same:
+|ψ0⟩=
+ψ[IH]
+I
+E
+(E7)
+An example of such a degeneracy can be the situation of huge volume traded “now” (at
+x = x0).
+Appendix F: Directional Information: I −−→
+ψ
+max Subject To the Constraint
+⟨ψ | C | ψ⟩= 0.
+Consider market dynamics split in two operators: ∥I∥(execution ﬂow dynamics) and
+∥C∥(price dynamics). The constrained I →max problem is:
+I = ⟨ψ | I | ψ⟩
+⟨ψ | ψ⟩
+−→
+ψ
+max
+(F1a)
+subject to:
+0 = ⟨ψ | C | ψ⟩
+(F1b)
+
+
+39
+The constraint (F1b) is a requirement on price in the |ψ⟩state. There are a number of
+choices for the constraint operator ∥C∥selection:
+∥C∥= ∥
+ p −P last
+I∥
+Price (9a) in the |ψ⟩state is equal to P last
+(F2a)
+∥C∥= ∥V1 −P lastV0∥
+Moving average price (9c) is equal to P last
+(F2b)
+∥C∥=
+
+d
+dt
+ p −P last
+I
+
+Price–execution ﬂow changes match
+(F2c)
+∥C∥=
+
+dp
+dt
+
+Price extremum
+(F2d)
+∥C∥=
+
+d2p
+dt2
+
+dp/dt extremum
+(F2e)
+The maximization problem (F1a) with the quadratic constraint (F1b) can no longer be
+reduced to a regular eigenvalue problem such as (21).
+The solution exists only if ∥C∥
+operator has both: positive and negative eigenvalues. Ideologically the (F1b) constraint
+facilitate taking into account a typical market practitioner activity: look how the market
+used to behave in the past at prices near some level. Our previous paper [3] has been mostly
+devoted to skewness and probability correlation study in the unconstrained I →max state
+ψ[IH]
+I
+E
+.
+The (F1b) constraint allows us, within the framework of a single formalism of
+constrained optimization, take into account the driving force of the market I →max (F1a)
+and the reaction of the market participants on it (F1b). For mathematical properties and
+numerical solution of (F1) problem see Appendices F 1 and (F 2 below. Here we assume
+that the solution does exist, we denote it as
+ψ[M]
+I
+E
+, and name: the state of price–matching
+maximal execution ﬂow. The found state
+ψ[M]
+I
+E
+(it is just a pure state averaging weight
+
+ψ[M]
+I
+(x(t))
+2
+ω(t)dt, not even a density matrix (4)) is the state to obtain market directional
+information.
+1.
+The IstatesConditional.java implementation
+The optimization problem (F1a) with quadratic constraint (F1b) can be solved using
+Lagrange multipliers technique:
+max
+ψ
+⟨ψ | I | ψ⟩−λ(⟨ψ | ψ⟩−1) + µ ⟨ψ | C | ψ⟩
+(F3a)
+1 = ⟨ψ | ψ⟩
+(F3b)
+
+
+40
+0 = ⟨ψ | C | ψ⟩
+(F3c)
+|0⟩= |I|ψ⟩−λ |ψ⟩+ µ |C|ψ⟩
+(F3d)
+Were the constraint (F3c) to be of a linear type, instead of a quadratic one, the constrained
+optimization problem (F3a) can be reduced to a regular eigenvalue problem in a transformed
+basis[9].
+However, for the quadratic constraint (F3c), such a one–step transform is not
+possible, and self–concordant procedure of iterational type is the simplest option:
+• For an initial |ψ⟩ﬁnd the coeﬃcient α, such that:
+|b⟩= |C|ψ⟩
+(F4a)
+0 = ⟨ψ + αb | C | ψ + αb⟩
+(F4b)
+The (F4b) is a quadratic equation with respect to α, if no real solution exist — itera-
+tional process failed. If a success — obtain the solution, satisfying the (F3c) constraint:
+ eψ
+E
+= |ψ⟩+ α |b⟩
+(F5)
+From the two α solutions select the one with the maximal
+D
+eψ
+ I
+ eψ
+E.D
+eψ
+ eψ
+E
+. There
+are exist several good alternatives to (F4), see com/polytechnik/utils/IstatesCon
+ditional.java implementation for details.
+• Put
+ eψ
+E
+to (F3d), then left–multiply it by the vector
+D
+eψ
+C
+, obtain the Lagrange
+multiplier iteration µ:
+µ = −
+D
+eψ
+ C
+ I
+ eψ
+E
+D
+eψ
+ C
+ C
+ eψ
+E
+(F6)
+• Construct an operator ∥I∥and ﬁnd all it’s eigenvectors:
+∥I∥= ∥I∥+ µ∥C∥
+(F7)
+I
+ψ[i]E
+= λ[i] ψ[i]
+(F8)
+• Among all the
+ψ[i]
+found select the |ψ⟩, providing the maximal ⟨ψ | I | ψ⟩.
+• Repeat the process of above for this new |ψ⟩. If a solution exists, iterational procedure
+converges quickly (typically 5–7 iterations), unless ∥I∥and ∥C∥operators have several
+
+
+41
+eigenvectors in common11. The result of this iterational process is the state of price–
+matching maximal execution ﬂow
+ψ[M]
+I
+E
+, the (F1) solution.
+The class com/polytechnik/utils/IstatesConditional.java implements this pro-
+cedure.
+It takes three matrices ⟨Qj | Qk⟩, ⟨Qj | I | Qk⟩, ⟨Qj | C | Qk⟩, and basis functions
+operations class (extending the com/polytechnik/utils/OrthogonalPolynomialsABasi
+s.java), as constructor’s arguments. Then it solves generalized eigenvalue problem (21)
+using the EVXData.java class to obtain an initial |ψ⟩and to reproduce the [1] results. Then
+ten iterations of above are performed to obtain the solution of (F1):
+ψ[M]
+I
+E
+and µ. The
+ﬁelds are:
+.I
+An object of EVXData.java type, (21) solution
+(F9a)
+.flag_solution_exists
+Whether the (F1) solution exists for the input data
+(F9b)
+.psi_M
+ψ[M]
+I
+E
+the (F1) solution; equals to 0 on failure
+(F9c)
+.LagrangeMultiplier_M
+Lagrange multiplier µ, Eq. (F6)
+(F9d)
+.i_M
+D
+ψ[M]
+I
+ I
+ ψ[M]
+I
+E
+execution ﬂow in the
+ψ[M]
+I
+E
+state
+(F9e)
+.wr0_M
+D
+ψ[M]
+I
+ ψ0
+E2
+a kind of “distance to now”
+(F9f)
+2.
+The IstatesConditionalLocalized.java implementation
+When the global maximum of constrained I →max problem is not required, and localized
+answer with |ψ⟩in (A1) form is considered as good enough, optimization problem (F1a) with
+quadratic constraint (F1b) can be easily solved. Substitute (A1) to (F3c) and obtain:
+I = ⟨ψy | I | ψy⟩
+⟨ψy | ψy⟩
+−→
+y
+max
+(F10a)
+0 =
+n−1
+X
+j,k,s,t=0
+Qj(y)G−1
+jk ⟨Qk | C | Qs⟩G−1
+st Qt(y)
+(F10b)
+The (F10b) constraint is a polynomial of 2n −2 degree, it has exactly 2n −2 root, possibly
+complex. The classes extending the com/polytechnik/trading/OrthogonalPolynomialsA
+Basis.java (see Appendix G 3 of Ref. [3]) provide an implementation for solving P(y) = 0
+11 Assume ∥I∥and ∥C∥operators have the identical eigenvectors. Then the (F8) always produce the same
+eigenvectors, and the minimization problem (F1) is reduced to a linear programming problem relatively
+the projections squares.
+
+
+42
+equation with a P(y) in a given Qk(y) basis P(y) = P2m−2
+m=0 Qm(y), the (F10b) is a polynomial
+of this form. Among 2n −2 roots found select only the real roots, then among them select
+the state
+ψ[M]
+I
+E
+, that provides the maximal
+D
+ψ[M]
+I
+ I
+ ψ[M]
+I
+E
+. The situation is similar to
+the one of Appendix G, below, with the diﬀerence that
+ψ[M]
+I
+E
+is now selected among (A1)
+states with y from (F10b) real roots (2n −2 maximal number), not among n eigenvalues of
+some operator ∥C∥.
+The class com/polytechnik/utils/IstatesConditionalLocalized.java implements
+this procedure. It takes three matrices ⟨Qj | Qk⟩, ⟨Qj | I | Qk⟩, ⟨Qj | C | Qk⟩, and basis func-
+tions operations class (extending the com/polytechnik/utils/OrthogonalPolynomialsAB
+asis.java), as constructor’s arguments. Then it solves P(y) = 0 polynomial roots problem
+(F10b) using com/polytechnik/trading/OrthogonalPolynomialsABasis:getPolynomia
+lRootsFinderInBasis().findRoots(·) method to obtain a set of ym that are the roots
+of (F10b). Then corresponding |ψym⟩(A1) are constructed, and the one with the maximal
+⟨ψym | I | ψym⟩is selected: this is the “localized”
+ψ[M]
+I
+E
+solution. The ﬁelds are:
+.psi_M
+ψ[M]
+I
+E
+the (F1) localized solution of (A1) form; equals to 0 on failure (F11a)
+.y_M
+The “localization” point in (A1) of maximal I (F10a), (F10b) root
+(F11b)
+.i_M
+The execution ﬂow
+D
+ψ[M]
+I
+ I
+ ψ[M]
+I
+E
+(F11c)
+.n_roots
+The number of real roots of (F10b)
+(F11d)
+Appendix G: Directional Information: I −−→
+ψ
+max in the States of Constraint Operator
+∥C∥.
+The constrained optimization of the Appendix F 1 above, while been very nice mathemat-
+ically, does not provide a clear cut answer. There are two reasons: the diﬃculty to select an
+operator ∥C∥(F2) and the diﬃculty with (F8) Lagrange multiplier convergence, as ∥I∥and
+∥C∥operators often have common eigenvectors. Consider a diﬀerent, much more simplistic,
+constrained optimization approach:
+I = ⟨ψ | I | ψ⟩
+⟨ψ | ψ⟩
+−→
+ψ
+max
+(G1a)
+|ψ⟩: is subject to being an eigenvector of |C|ψ⟩= λC |ψ⟩
+(G1b)
+
+
+43
+Here we also split the market dynamics in two operators: ∥I∥(execution ﬂow dynamics) and
+∥C∥(price dynamics). But now we consider the ∥I∥only in the eigenstates of the operator
+∥C∥. The operator ∥C∥is selected in a way that it’s derivative gives the constraint operator
+∥C∥, thus the |ψ⟩state of extremal ∥C∥give zero of constraint operator ∥C∥. Mathematically
+the problem (G1) is simple: ﬁnd all n eigenvectors (G1b) of ∥C∥ﬁrst, then select the one,
+providing the maximal ∥I∥(G1a). The state of price–matching maximal execution ﬂow
+ψ[M]
+I
+E
+is now plain (G1b) eigenvector, providing the maximal (G1a). There are a number
+of choices for the operator ∥C∥, selecting the states |ψ⟩:
+|pI|ψ⟩= λC |I|ψ⟩
+Price min/max
+(G2a)
+|V1|ψ⟩= λC |V0|ψ⟩
+Moving average price (9c) is equal to the price (9a)
+(G2b)
+The optimization with the constraint (G2a) is actually the pure dynamic impact approx-
+imation of Ref.
+[3]: price and execution ﬂow operators are assumed to have the same
+eigenvectors. The (G2b) states, same as for the aggregated execution ﬂow (C5) below, se-
+lects the states with the moving average price equals the price, a typical market practitioner
+point of attention. The problem (G1) uses the same input data moments (13) as the problem
+(F1).
+Appendix H: The
+ψ[IH]
+I
+E
+variation approach to positive and negative dI/dt states
+separation.
+The separation of the states with positive and negative dI/dt can be developed based on
+ψ[IH]
+I
+E
+variation. For example, in the Eq. (F3) of Ref. [3], the variation of I have been
+considered12:
+Iψ+δψ = ⟨ψ + δψ | I | ψ + δψ⟩
+⟨ψ + δψ | ψ + δψ⟩
+= D0 + D1 + D2 + . . .
+(H1)
+D0 = ⟨ψ | I | ψ⟩
+⟨ψ | ψ⟩
+(H2)
+D1 = 2
+⟨ψ | I | δψ⟩
+⟨ψ | ψ⟩
+−D0⟨ψ | δψ⟩
+⟨ψ | ψ⟩
+
+(H3)
+D2 = ⟨δψ | I | δψ⟩
+⟨ψ | ψ⟩
+−D0⟨δψ | δψ⟩
+⟨ψ | ψ⟩−2⟨ψ | δψ⟩
+⟨ψ | ψ⟩D1
+(H4)
+12 See the class com/polytechnik/utils/RayleighQuotient.java of provided software, implementing the
+calculation of 0-th, 1-st, and 2-nd variations of two quadratic forms ratio.
+
+
+44
+With δψ = −D(ψ[IH]
+I
+(x)) variation (such a variation can be considered as a boundary
+condition alternative to (E3), (E4), (E5), or (E6)) obtain ∆ψP from the Eq. (31) of Ref.
+[3]. Any ﬁrst variation (H3) in a
+ψ[i]
+I
+E
+state is zero, any second variation (H4) in the state
+ψ[IH]
+I
+E
+is negative. The ﬁrst variation of the
+ψ[IH]
+I
+E
+state can be written as P(x) polynomial
+average:
+P(x) = 2ψ[IH]
+I
+(x)
+h
+D(ψ[IH]
+I
+(x)) −
+D
+ψ[IH]
+I
+ D(ψ[IH]
+I
+)
+E
+ψ[IH]
+I
+(x)
+i
+(H5)
+D1 = ⟨I P(x)⟩= 0
+(H6)
+In [6], we have have proved, that any polynomial P(x) of 2n −2 degree can be isomorphly
+mapped to a linear operator of the dimension n, the algorithm is presented in the Appendix
+A of Ref. [6]:
+ρ(x, y) =
+n−1
+X
+i=0
+λ[i]ψ[i](x)ψ[i](y)
+(H7)
+P(x) = ρ(x, x)
+(H8)
+Then the D1 can be presented as a superposition of positive and negative terms:
+0 = D1 =
+X
+i:λ[i]>0
+λ[i] 
+ψ[i]  I
+ ψ[i]
++
+X
+i:λ[i]<0
+λ[i] 
+ψ[i]  I
+ ψ[i]
+(H9)
+This way the P(x) average can be split in positive and negative contributions. Despite being
+a
+ψ[IH]
+I
+E
+projection, the eigenvalues of (H7) are typically all non–zero, and corresponding
+density matrix is a mixed state:
+∥ρ+∥=
+X
+i:λ[i]>0
+ψ[i]
+λ[i] 
+ψ[i]
+(H10a)
+∥ρ−∥=
+X
+i:λ[i]<0
+ψ[i]
+λ[i] 
+ψ[i]
+(H10b)
+For computer implementation see the class com/polytechnik/trading/DIselDM.java of
+provided software.
+[1] Vladislav Gennadievich Malyshkin and Ray Bakhramov, “Mathematical Foundations of Real-
+time Equity Trading. Liquidity Deﬁcit and Market Dynamics. Automated Trading Machines.”
+ArXiv e-prints (2015), http://arxiv.org/abs/1510.05510, arXiv:1510.05510 [q-ﬁn.CP].
+
+
+45
+[2] Vladislav Gennadievich Malyshkin, “Market Dynamics. On Supply and Demand Concepts,”
+ArXiv e-prints (2016), http://arxiv.org/abs/1602.04423, arXiv:1602.04423.
+[3] Vladislav Gennadievich Malyshkin, “Market Dynamics. On A Muse Of Cash Flow And Liquidity
+Deﬁcit,” ArXiv e-prints (2017), arXiv:1709.06759 [q-ﬁn.TR].
+[4] Vladislav Gennadievich Malyshkin and Ray Bakhramov, “Market Dynamics vs. Statistics: Limit
+Order Book Example,” ArXiv e-prints (2016), arXiv:1603.05313 [q-ﬁn.TR].
+[5] A.V. Bobyl, V.V. Davydov, A.G. Zabrodskii, N.R. Kostik, V.G. Malyshkin, O.V. Novikova,
+D.M. Urishov,
+and E.A. Yusupova, “The Spectral approach to timeserie bursts anal-
+ysis
+(Спектральный
+подход
+к
+анализу
+всплесков
+временной
+последовательности),”
+ISSN 0131-5226.Теоретический и научно-практический журнал. ИАЭП. , 77–85 (2018),
+doi:10.24411/0131-5226-2018-10010.
+[6] Vladislav Gennadievich Malyshkin, “On Lebesgue Integral Quadrature,” ArXiv e-prints (2018),
+arXiv:1807.06007 [math.NA].
+[7] Vladislav
+Gennadievich
+Malyshkin,
+(2014),
+the
+code
+for
+polynomials
+calculation,
+http://www.ioffe.ru/LNEPS/malyshkin/code.html.
+[8] Aleksandr Vasilievich Bobyl, Andrei Georgievich Zabrodskii, Mikhail Evgenievich Kom-
+pan,
+Vladislav Gennadievich Malyshkin,
+Olga Valentinovna Novikova,
+Ekaterina Evge-
+nievna Terukova,
+and Dmitry Valentinovich
+Agafonov, “Generalized Radon–Nikodym
+Spectral Approach. Application to Relaxation Dynamics Study.”
+ArXiv e-prints (2016),
+https://arxiv.org/abs/1611.07386, arXiv:1611.07386 [math.NA].
+[9] Gene H Golub, “Some modiﬁed matrix eigenvalue problems,” Siam Review 15, 318–334 (1973).

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Latency CMOS Hardware Acceleration for Fully Connected Layers in Deep Neural Networks - The Quant Archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="description" content="We present a novel low latency CMOS hardware accelerator for fully connected (FC) layers in deep neural networks (DNNs). The FC accelerator, FC-ACCL, is...">
+<link rel="canonical" href="https://yllvar.github.io/quantarchive/paper/2011.12839.html">
+<meta property="og:url" content="https://yllvar.github.io/quantarchive/paper/2011.12839.html">
+<meta property="og:title" content="Low Latency CMOS Hardware Acceleration for Fully Connected Layers in Deep Neural Networks - The Quant Archive">
+<meta property="og:description" content="We present a novel low latency CMOS hardware accelerator for fully connected (FC) layers in deep neural networks (DNNs). The FC accelerator, FC-ACCL, is...">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="page">
+<div class="colorbar" role="separator" aria-hidden="true"></div><h1><span class="brand">Low Latency CMOS Hardware Acceleration for Fully Connected Layers in Deep Neural Networks</span></h1>
+<p class="center small"><i>Nick Iliev, Amit Ranjan Trivedi</i></p>
+<table class="meta"><tr><th>arXiv ID</th><td>2011.12839</td></tr><tr><th>Subject</th><td><a href="../subject/infrastructure.html">Hardware &amp; Network Infrastructure</a></td></tr><tr><th>Search Topic</th><td>Hardware Accelerated Low Latency Trading</td></tr><tr><th>Posted</th><td>2026-11-18</td></tr><tr><th>Published</th><td>2020-11-25</td></tr><tr><th>Categories</th><td>cs.AR, cs.NE, eess.SP</td></tr></table>
+<h2>Abstract</h2>
+<p class="abstract justify">We present a novel low latency CMOS hardware accelerator for fully connected (FC) layers in deep neural networks (DNNs). The FC accelerator, FC-ACCL, is based on 128 8x8 or 16x16 processing elements (PEs) for matrix-vector multiplication, and 128 multiply-accumulate (MAC) units integrated with 128 High Bandwidth Memory (HBM) units for storing the pretrained weights. Micro-architectural details for CMOS ASIC implementations are presented and simulated performance is compared to recent hardware accelerators for DNNs for AlexNet and VGG 16. When comparing simulated processing latency for a 4096-1000 FC8 layer, our FC-ACCL is able to achieve 48.4 GOPS (with a 100 MHz clock) which improves on a recent FC8 layer accelerator quoted at 28.8 GOPS with a 150 MHz clock. We have achieved this considerable improvement by fully utilizing the HBM units for storing and reading out column-specific FClayer weights in 1 cycle with a novel colum-row-column schedule, and implementing a maximally parallel datapath for processing these weights with the corresponding MAC and PE units. When up-scaled to 128 16x16 PEs, for 16x16 tiles of weights, the design can reduce latency for the large FC6 layer by 60 % in AlexNet and by 3 % in VGG16 when compared to an alternative EIE solution which uses compression.</p>
+<p class="center"><a class="btn" id="read-btn" href="https://arxiv.org/pdf/2011.12839">[ Read in browser ]</a> <a class="btn" href="https://arxiv.org/abs/2011.12839">[ arXiv Abstract ]</a> <a class="btn" href="https://arxiv.org/pdf/2011.12839">[ Download PDF ]</a> <a class="btn" href="../text/2011.12839.txt">[ Plain Text ]</a> <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7528636525375430656">[ LinkedIn Announcement ]</a></p>
+<div id="reader" hidden>
+<div class="reader-controls"><button class="btn" id="rc-first" type="button">[ &laquo; First ]</button><button class="btn" id="rc-prev" type="button">[ &lsaquo; Prev ]</button><span class="rc-counter" id="rc-counter">Page -- of --</span><button class="btn" id="rc-next" type="button">[ Next &rsaquo; ]</button><button class="btn" id="rc-last" type="button">[ Last &raquo; ]</button><button class="btn" id="rc-zout" type="button">[ Zoom - ]</button><button class="btn" id="rc-zin" type="button">[ Zoom + ]</button><button class="btn" id="rc-close" type="button">[ Close ]</button></div>
+<p class="reader-status small" id="reader-status" hidden></p>
+<div class="reader-frame" id="reader-frame" role="region" aria-label="Paper pages"></div>
+</div>
+<script type="module" src="../assets/reader.js"></script>
+<p class="center small"><a href="2010.14684.html">&laquo; Substream-Centric Maximum Matchings on FPGA</a> | <a href="../index.html">Contents</a> | <a href="1710.06940.html">Concept Drift Learning with Alternating Learners &raquo;</a></p>
+<hr class="colorbar">
+<p class="footer small"><i>The Quant Archive is an international research archive. Papers remain the property of their authors; abstracts are reproduced courtesy of arXiv.org.</i><br>Best viewed at 800x600 with Netscape Navigator. 28.8k modem friendly.<br>&copy; 2026 The Quant Archive</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Low Latency CMOS Hardware Acceleration for Fully Connected Layers in Deep Neural Networks", "headline": "Low Latency CMOS Hardware Acceleration for Fully Connected Layers in Deep Neural Networks", "url": "https://arxiv.org/abs/2011.12839", "identifier": "2011.12839", "mainEntityOfPage": "https://yllvar.github.io/quantarchive/paper/2011.12839.html", "author": [{"@type": "Person", "name": "Nick Iliev"}, {"@type": "Person", "name": "Amit Ranjan Trivedi"}], "datePublished": "2020-11-25", "description": "We present a novel low latency CMOS hardware accelerator for fully connected (FC) layers in deep neural networks (DNNs). The FC accelerator, FC-ACCL, is based on 128 8x8 or 16x16 processing elements (PEs) for matrix-vector multiplication, and 128 multiply-accumulate (MAC) units integrated with 128 High Bandwidth Memory (HBM) units for storing the pretrained weights. Micro-architectural details for CMOS ASIC implementations are presented and simulated performance is compared to recent hardware ac"}</script>
+
+</div>
+</body>
+</html>

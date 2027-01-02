@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierarchical Deep Reinforcement Learning for VWAP Strategy Optimization - The Quant Archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="description" content="Designing an intelligent volume-weighted average price (VWAP) strategy is a critical concern for brokers, since traditional rule-based strategies are...">
+<link rel="canonical" href="https://yllvar.github.io/quantarchive/paper/2212.14670.html">
+<meta property="og:url" content="https://yllvar.github.io/quantarchive/paper/2212.14670.html">
+<meta property="og:title" content="Hierarchical Deep Reinforcement Learning for VWAP Strategy Optimization - The Quant Archive">
+<meta property="og:description" content="Designing an intelligent volume-weighted average price (VWAP) strategy is a critical concern for brokers, since traditional rule-based strategies are...">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="page">
+<div class="colorbar" role="separator" aria-hidden="true"></div><h1><span class="brand">Hierarchical Deep Reinforcement Learning for VWAP Strategy Optimization</span></h1>
+<p class="center small"><i>Xiaodong Li, Pangjing Wu, Chenxin Zou, Qing Li</i></p>
+<table class="meta"><tr><th>arXiv ID</th><td>2212.14670</td></tr><tr><th>Subject</th><td><a href="../subject/execution.html">Optimal Execution &amp; Trading Costs</a></td></tr><tr><th>Search Topic</th><td>TWAP VWAP Benchmark Deviation Costs</td></tr><tr><th>Posted</th><td>2026-12-13</td></tr><tr><th>Published</th><td>2022-12-11</td></tr><tr><th>Categories</th><td>q-fin.TR, cs.AI, cs.LG, q-fin.ST</td></tr></table>
+<h2>Abstract</h2>
+<p class="abstract justify">Designing an intelligent volume-weighted average price (VWAP) strategy is a critical concern for brokers, since traditional rule-based strategies are relatively static that cannot achieve a lower transaction cost in a dynamic market. Many studies have tried to minimize the cost via reinforcement learning, but there are bottlenecks in improvement, especially for long-duration strategies such as the VWAP strategy. To address this issue, we propose a deep learning and hierarchical reinforcement learning jointed architecture termed Macro-Meta-Micro Trader (M3T) to capture market patterns and execute orders from different temporal scales. The Macro Trader first allocates a parent order into tranches based on volume profiles as the traditional VWAP strategy does, but a long short-term memory neural network is used to improve the forecasting accuracy. Then the Meta Trader selects a short-term subgoal appropriate to instant liquidity within each tranche to form a mini-tranche. The Micro Trader consequently extracts the instant market state and fulfils the subgoal with the lowest transaction cost. Our experiments over stocks listed on the Shanghai stock exchange demonstrate that our approach outperforms baselines in terms of VWAP slippage, with an average cost saving of 1.16 base points compared to the optimal baseline.</p>
+<p class="center"><a class="btn" id="read-btn" href="https://arxiv.org/pdf/2212.14670">[ Read in browser ]</a> <a class="btn" href="https://arxiv.org/abs/2212.14670">[ arXiv Abstract ]</a> <a class="btn" href="https://arxiv.org/pdf/2212.14670">[ Download PDF ]</a> <a class="btn" href="../text/2212.14670.txt">[ Plain Text ]</a> <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7537684703429115904">[ LinkedIn Announcement ]</a></p>
+<div id="reader" hidden>
+<div class="reader-controls"><button class="btn" id="rc-first" type="button">[ &laquo; First ]</button><button class="btn" id="rc-prev" type="button">[ &lsaquo; Prev ]</button><span class="rc-counter" id="rc-counter">Page -- of --</span><button class="btn" id="rc-next" type="button">[ Next &rsaquo; ]</button><button class="btn" id="rc-last" type="button">[ Last &raquo; ]</button><button class="btn" id="rc-zout" type="button">[ Zoom - ]</button><button class="btn" id="rc-zin" type="button">[ Zoom + ]</button><button class="btn" id="rc-close" type="button">[ Close ]</button></div>
+<p class="reader-status small" id="reader-status" hidden></p>
+<div class="reader-frame" id="reader-frame" role="region" aria-label="Paper pages"></div>
+</div>
+<script type="module" src="../assets/reader.js"></script>
+<p class="center small"><a href="2209.05559.html">&laquo; Deep Reinforcement Learning for Cryptocurrency Trading: Practical Approach to Address Backtest Overfitting</a> | <a href="../index.html">Contents</a> | <a href="2202.12139.html">Testing Deep Learning Models: A First Comparative Study of Multiple Testing Techniques &raquo;</a></p>
+<hr class="colorbar">
+<p class="footer small"><i>The Quant Archive is an international research archive. Papers remain the property of their authors; abstracts are reproduced courtesy of arXiv.org.</i><br>Best viewed at 800x600 with Netscape Navigator. 28.8k modem friendly.<br>&copy; 2026 The Quant Archive</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "Hierarchical Deep Reinforcement Learning for VWAP Strategy Optimization", "headline": "Hierarchical Deep Reinforcement Learning for VWAP Strategy Optimization", "url": "https://arxiv.org/abs/2212.14670", "identifier": "2212.14670", "mainEntityOfPage": "https://yllvar.github.io/quantarchive/paper/2212.14670.html", "author": [{"@type": "Person", "name": "Xiaodong Li"}, {"@type": "Person", "name": "Pangjing Wu"}, {"@type": "Person", "name": "Chenxin Zou"}, {"@type": "Person", "name": "Qing Li"}], "datePublished": "2022-12-11", "description": "Designing an intelligent volume-weighted average price (VWAP) strategy is a critical concern for brokers, since traditional rule-based strategies are relatively static that cannot achieve a lower transaction cost in a dynamic market. Many studies have tried to minimize the cost via reinforcement learning, but there are bottlenecks in improvement, especially for long-duration strategies such as the VWAP strategy. To address this issue, we propose a deep learning and hierarchical reinforcement lea"}</script>
+
+</div>
+</body>
+</html>

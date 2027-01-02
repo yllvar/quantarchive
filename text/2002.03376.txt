@@ -1,0 +1,3078 @@
+Optimal liquidation trajectories for the Almgren-Chriss model with Levy processes
+Source: https://arxiv.org/abs/2002.03376
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Optimal liquidation trajectories for the Almgren-Chriss model
+with L´evy processes
+Arne Løkka∗
+Junwei Xu†
+September 16, 2020
+Abstract
+We consider an optimal liquidation problem with inﬁnite horizon in the Almgren-
+Chriss framework, where the unaﬀected asset price follows a L´evy process. The temporary
+price impact is described by a general function which satisﬁes some reasonable conditions.
+We consider an investor with constant absolute risk aversion, who wants to maximise
+the expected utility of the cash received from the sale of his assets, and show that this
+problem can be reduced to a deterministic optimisation problem which we are able to
+solve explicitly. In order to compare our results with exponential L´evy models, which
+provides a very good statistical ﬁt with observed asset price data for short time horizons,
+we derive the (linear) L´evy process approximation of such models. In particular we derive
+expressions for the L´evy process approximation of the exponential Variance-Gamma L´evy
+process, and study properties of the corresponding optimal liquidation strategy. We then
+provide a comparison of the liquidation trajectories for reasonable parameters between the
+L´evy process model and the classical Almgren-Chriss model. In particular, we obtain an
+explicit expression for the connection between the temporary impact function for the L´evy
+model and the temporary impact function for the Brownian motion model (the classical
+Almgren-Chriss model), for which the optimal liquidation trajectories for the two models
+coincide.
+Keywords: Almgren-Chriss model, algorithmic trading, optimal liquidation, optimal
+execution, constant absolute risk aversion, market impact, L´evy processes, optimal control,
+Hamilton-Jacobi-Bellman equation,
+1
+Introduction
+The introduction of electronic trading platforms was followed by an increased interest in
+how to split large orders into smaller orders in order to liquidate large asset positions. An
+∗Department of Mathematics Columbia House London School of Economics Houghton Street, London
+WC2A 2AE United Kingdom (a.lokka@lse.ac.uk)
+†Department of Mathematics Columbia House London School of Economics Houghton Street, London
+WC2A 2AE United Kingdom (j.xu19@lse.ac.uk)
+1
+arXiv:2002.03376v2  [q-fin.TR]  15 Sep 2020
+
+
+important question for large investors is how to sell a huge number of shares . Because of a
+lack of liquidity in the market it is often not practical to sell all the shares immediately since
+this can result in too high an execution cost. By splitting a large block of orders into smaller
+ones, the investor can often eﬀectively reduce the cost substantially. The problem of ﬁnding
+the optimal way to do this has therefore been the subject of considerable interest.
+When the investor determines the speed at which to sell the shares, the key components
+are execution cost and market risk. A slow execution speed will result in a low execution cost,
+but high market risk. On the other hand, a fast execution speed will result in a low market
+risk, but high execution cost.
+In most models dealing with optimal execution, Brownian
+motion is driving the market risk. However, in reality observed stock price data demonstrate
+that Brownian motion is not a particularly good model for stock prices, especially for shorter
+time periods. For instance, sudden large price movements and the heavy-tailed distribution
+of log-returns can not be captured by Brownian motion. Also, observed logarithmic stock
+returns over short-time horizons are not normally distributed. On the other hand, there has
+been a lot of theoretical and empirical studies that show that L´evy processes provide a good
+ﬁt to market data. For detailed discussions, we refer to Madan and Seneta (1990), Eberlein
+and Keller (1995) and Barndorﬀ-Nielsen (1997). Because of the reasons explained above, in
+particular that in practise the time it takes to liquidate often is very short and that L´evy
+processes provide good statistical models for stock prices over short time periods, we will in
+this paper consider models based on L´evy processes.
+We consider a continuous-time optimal liquidation problem of a single stock in the Almgren-
+Chriss framework with inﬁnite time horizon. The permanent impact function is supposed to
+be linear, and we describe the temporary market impact function in terms of general suﬃcient
+conditions ensuring that we are able to solve the problem explicitly. The unaﬀected share
+price is driven by a linear L´evy process. We assume that the large investor is not permitted
+to buy back shares during liquidation, but we can actually show by a dynamic programming
+argument that any such strategy would be sub-optimal. The investor is supposed to have
+constant absolute risk aversion (CARA), and the aim is to maximise expected utility of the
+ﬁnal cash position over a set of admissible liquidation strategies. Following an idea introduced
+in Schied et al. (2010), the optimisation problem is reduced to an optimisation problem over a
+set of deterministic strategies. Moreover, we show that for a general L´evy process, there is no
+immediate relationship between the optimal strategy for the mean-variance criteria and the
+optimal strategy for the expected exponential utility, which holds for the Brownian motion
+case. We also show that when the L´evy process is a strict submartingale, our problem is ill-
+posed, and it is always optimal to hold on to the shares rather than sell. Then by solving the
+Hamilton-Jacobi-Bellman equation, the optimal liquidation strategy is derived in an explicit
+form. After that, we provide some conditions which determines whether the optimal strategy
+has a ﬁnite termination time.
+The standard way to analyse stock price data is to ﬁnd the statistics of the log-returns.
+This naturally leads to exponential L´evy models, and most distributions for the driving L´evy
+process in relation to stock price data is of the exponential model type. Given a speciﬁc
+2
+
+
+exponential L´evy model, we therefore show how to linearise the model in order to get a model
+of the form relevant to our paper. We then provide some examples where we assume the
+log-returns of the share price satisfy the variance gamma distribution and where they satisfy
+the normal distribution. In the variance gamma case we ﬁnd that the widely used power
+law market impact function can result in optimal strategies which liquidate faster than what
+seems practical. We point out that cost from large trading speeds may be underestimated by
+power functions, and that a function with a bigger growth rate may better reﬂect the cost of
+execution.
+For an introduction to high-frequency trading and optimal execution, we refer the reader
+to Lehalle and Laruelle (2013), Cartea et al. (2015) and Gu´eant (2016), but below we provide
+a brief review of the more relevant works in connection to this paper. Bertsimas and Lo (1998)
+introduced a discrete time stock price model with illiquidity eﬀects and related problems. Then
+Almgren and Chriss (1999, 2000) classiﬁed the eﬀects in terms of permanent and temporary
+impacts of trading. In this kind of market impact framework, various liquidation models were
+developed. Almgren and Chriss (2000) introduced a discrete time model with linear permanent
+and temporary impact functions, a deterministic optimal trading strategy was derived by
+mean-variance optimisation. Almgren (2003) generalised the model by considering non-linear
+impact functions. A single-asset continuous model with inﬁnite time horizon was introduced
+in Schied and Sch¨oneborn (2009), a multi-asset ﬁnite horizon model was considered by Schied
+et al. (2010) and Sch¨oneborn (2016) provides a multi-asset inﬁnite horizon model. In these
+papers strategies were derived by maximising expected utilities instead of the mean-variance
+criteria. Schied et al. (2010) explained the relationship between mean-variance criteria and
+the expected exponential utility criteria in the Almgren-Chriss framework. They also proved
+that in a ﬁnite time horizon, when the stock price is driven by a L´evy process and an investor
+with exponential utility, the optimal strategy is deterministic.
+Gatheral (2010) suggested
+that instead of dealing with permanent and temporary impacts, the market impact should
+decay over time. Moreover, Obizhaeva and Wang (2013) introduced a limit order book model
+and calculated the optimal execution strategy for such a model. Afterwards, several authors
+considered variations of this limit order book model, such as Alfonsi and Schied (2010), Alfonsi
+et al. (2010, 2012) and Løkka (2014).
+In the literature of continuous models of optimal
+execution, price processes are often linear and impact additive. However, by considering a
+new optimisation criterion, a model in the Almgren-Chriss framework based on geometric
+Brownian motion with linear market impact was given in Gatheral and Schied (2011). Then,
+Schied (2013) extended this model to general square integrable semimartingales. Also, some
+multiplicative impact models are introduced in Forsyth et al. (2012) and Guo and Zervos
+(2015); in particular, Forsyth et al. (2012) demonstrated that the linear model gives an
+excellent approximation to models with prices modelled as a geometric Brownian motion
+and multiplicative impact in the Almgren-Chriss framework.
+The structure of this paper is the following. In Section 2 we introduce the model and the
+optimal execution problem. We reduce the problem to a deterministic optimisation problem
+in Section 3, and solve it in Section 4. In Section 5 we show how to linearise exponential L´evy
+3
+
+
+models, and illustrate with examples in Section 6. Section 7 contain proofs not covered in the
+main sections.
+2
+Problem formulation
+Let (Ω, F, P) be a complete probability space, equipped with a ﬁltration F = (Ft)t≥0 satisfying
+the usual conditions, which supports a one dimensional, non-trivial, F-adapted L´evy process
+L. We assume that the L´evy process L possesses the following properties.
+Assumption 2.1. L1 has ﬁnite second moment. Moreover, the set
+
+δ < 0 | E
+
+eδL1
+< ∞
+	
+is
+non-empty.
+For future reference, we observe that this assumption ensures that Lt has ﬁnite ﬁrst and
+second moments, for all t ≥0. Hence, L admits the decomposition
+Lt = µt + σWt +
+Z
+R
+x
+ N(t, dx) −tν(dx)
+
+,
+where µ ∈R and σ ≥0 are two constants, W is a standard Brownian motion, N is a Poisson
+random measure which is independent of W with compensator tν(dx), and ν is the L´evy
+measure associated with L (see e.g. Kyprianou, 2006). Set
+¯δ = inf
+
+δ < 0 | E
+
+eδL1
+< ∞
+	
+< 0.
+(2.1)
+Then Assumption 2.1 also ensures that the cumulant generating function of L1 is ﬁnite on
+the interval (¯δ, 0].
+We consider an investor who aims to sell a large amount of shares of a single stock without
+any time-constraints. For t ≥0, we denote by Yt the investor’s position in the stock at time
+t, and let y ≥0 denote the investor’s initial stock position. We consider the following sets of
+admissible liquidation strategies.
+Deﬁnition 2.2. Given an initial share position y ≥0, the set of admissible strategies, denoted
+by A(y), consists of all F-adapted, absolutely continuous, non-increasing processes Y satisfying
+Z ∞
+0
+∥Yt∥L∞(P) dt < ∞
+if µ ̸= 0,
+(2.2)
+and
+Z ∞
+0
+∥Yt∥2
+L∞(P) dt < ∞
+if µ = 0.
+(2.3)
+Let AD(y) be the set of all deterministic strategies in A(y).
+4
+
+
+The reason for operating with diﬀerent sets of admissibility depending on the drift pa-
+rameter µ is related to the asymptotic properties of the cumulant generating function of L1
+around 0. If µ is 0 then the cumulant generating function is of order two around zero, while it
+is of order one if µ is diﬀerent from zero (the importance of the cumulant generating function
+of L1 will be explained later). The integrability conditions in (2.2) and (2.3) make sure that
+the investor’s ﬁnial cash position is well-deﬁned (see Proposition 2.5), and are also necessary
+in order for the optimisation problem to be well deﬁned (see Remark 2.6).
+Let Y ∈A(y). Then there exists an F-adapted, positive-valued process ξ such that Y
+admits the representation
+Yt = y −
+Z t
+0
+ξs ds,
+i.e. −ξt is the time derivative of Y at time t. In the literature of optimal liquidation, the
+function t 7→Yt is referred to as the liquidation trajectory and the associated process ξ as the
+liquidation speed (see Almgren and Chriss, 2000; Almgren, 2003, etc).
+It is common in the optimal liquidation literature to refer to the price process observed in
+the market if the investor does not trade as the unaﬀected stock price process. Throughout
+this chapter we assume that the unaﬀected stock price process is modelled by
+s + Lt,
+t ≥0,
+where s > 0 is some constant which denotes the initial stock price. In reality, liquidation is
+often completed in a very short time. It is well known that L´evy processes provide a good ﬁt
+of the observed stock returns over short time horizons. Therefore the model should provide a
+good balance between the the cost of liquidating the position and the corresponding market
+risk. Following Almgren and Chriss (1999, 2000) and Almgren (2003), we split market impact
+into two components: a permanent impact and a temporary impact. We therefore assume
+that the stock price at time t ≥0 is given by
+St = s + Lt + α(Yt −Y0) −F(ξt),
+(2.4)
+where α ≥0 is a constant describing the permanent impact and F : [0, ∞) →[0, ∞) is a func-
+tion describing the temporary impact. We assume that F satisﬁes the following assumptions.
+Assumption 2.3. The temporary impact function F : [0, ∞) →[0, ∞) satisﬁes that
+(i) F ∈C([0, ∞)) ∩C1((0, ∞));
+(ii) F(0) = 0;
+(iii) the function x 7→xF(x) is strictly convex on [0, ∞);
+(iv) the function x 7→x2F ′(x) is strictly increasing, and it tends to inﬁnity as x →∞.
+5
+
+
+In the above assumption, condition (iii) serves to ensure convexity of the objective function
+in the optimisation problem we are going to solve (see (3.4)) and hence uniqueness of the
+solution (see Theorem 4.2); condition (iv) ensures that the value function in our optimisation
+problem is solved in an explicit form (see Proposition 4.1) and the optimal liquidation speed
+process can be expressed in a feedback form (see Theorem 4.2). Assumption 2.3 is satisﬁed
+by a large class of functions, for example, F(x) = βxγ with β, γ > 0 or
+F(x) =
+ β1x0.6
+x ∈[0, ¯x],
+β2eγ(x−¯x+ˆx) −β2eγˆx + β1¯x0.6
+x ∈(¯x, ∞),
+(2.5)
+where β1, β2, γ and ¯x are strictly positive constants and ˆx is given by
+ˆx =
+ln
+
+3β1
+5β2γ
+
+−2
+5 ln ¯x
+γ
+.
+Under this assumption, we derive the following technical properties of F for future references.
+Lemma 2.4. F is strictly increasing and limx→0 xF ′(x) = 0. Hence limx→0 x2F ′(x) = 0.
+For t ≥0, let CY
+t
+denote the cash position of the investor at time t associated with an
+admissible strategy Y . Denote by c ∈R the investor’s initial cash position. Then a direct
+calculation veriﬁes that his cash position at some ﬁnite time T is given by
+CY
+T = c −
+Z T
+0
+St dYt
+= c −
+ s −αy
+ YT −y
+
++ α
+2
+ y2 −Y 2
+T
+
+−LT YT +
+Z T
+0
+Yt−dLt −
+Z T
+0
+ξtF(ξt) dt.
+(2.6)
+The next result states that the investor’s cash position at the end of time is well-deﬁned.
+Proposition 2.5. For any Y ∈A(y), we have
+(i) LT YT →0 in L2(P), as T →∞;
+(ii)
+R ∞
+0 Yt−dLt is well-deﬁned in L1(P).
+Therefore,
+CY
+∞= c + sy −1
+2αy2 +
+Z ∞
+0
+Yt−dLt −
+Z ∞
+0
+ξtF(ξt) dt,
+a.s.,
+(2.7)
+for any Y ∈A(y).
+6
+
+
+From the expression of CY
+∞, we can make a few observations. The term c+sy can be viewed
+as the initial mark-to-market wealth of the investor. His total loss due to the permanent
+impact of trading is given by 1
+2αy2, which is deterministic and only depends on the initial
+liquidation size. In particular, it does not depend on the choice of liquidation strategy. The
+term
+R ∞
+0 ξtF(ξt) dt represents the total cost due to the temporary impact, and it does depend
+on the liquidation strategy. The term
+R ∞
+0 Yt−dLt represents the gain or loss due to market
+volatility. A relatively slow liquidation speed reduces the temporary impact, but provides a
+substantial market volatility risk. The optimal liquidation strategy is therefore a compromise
+between the loss due to the temporary impact and the market volatility risk. We assume
+that the investor has a constant absolutely risk aversion (CARA), thus his utility function U
+satisﬁes U(x) = −exp(−Ax), for some constant A > 0. The investor aims to maximise the
+expected utility of his cash position at the end of time, i.e. he wants to solve
+sup
+Y ∈A(y)
+E
+
+U
+ CY
+∞
+
+.
+(2.8)
+In view of (2.7), this problem takes the form of
+inf
+Y ∈A(y) e−A eC E
+
+exp
+
+−
+Z ∞
+0
+AYt−dLt + A
+Z ∞
+0
+ξtF(ξt) dt
+
+,
+(2.9)
+where
+eC = c + sy −1
+2αy2.
+To solve the above problem, it is suﬃcient to look at
+inf
+Y ∈A(y) E
+
+exp
+
+−
+Z ∞
+0
+AYt−dLt + A
+Z ∞
+0
+ξtF(ξt) dt
+
+.
+(2.10)
+Remark 2.6. Suppose that we do not impose integrability conditions (2.2) and (2.3) on an
+admissible strategy. The cash position at time inﬁnity may then not be well-deﬁned, but one
+may consider to solve the problem
+sup
+Y ∈A(y)
+E
+h
+−exp
+
+−A lim sup
+T→∞
+CY
+T
+i
+.
+However, without (2.2) and (2.3), our model admits an arbitrage in some week sense. To see
+this, take for instance the L´evy process L to be a standard Brownian motion and consider
+some stock price p > s.
+Write τp = inf{t ≥0 | Lt ≥p} which is ﬁnite a.s.
+(see Rogers
+and Williams (2000), Lemma 3.6). Suppose Y is an absolutely continuous, non-increasing
+strategy which consists of waiting until time τp and then decreases to 0 in a deterministic way
+during a ﬁnite time, i.e. (Yτp+t)t≥0 is a deterministic process starting from y. Such strategy
+7
+
+
+is admissible. Let ξ be the associated speed process. We calculate that
+sup
+Y ∈A(y)
+E
+h
+−exp
+
+−A lim sup
+T→∞
+CY
+T
+i
+≥E
+h
+−exp
+
+−A lim sup
+T→∞
+CY
+T
+i
+≥E
+h
+−exp
+
+−ACY
+T+τp
+i
+= −exp
+
+−A eC + A
+Z T
+0
+ξt+τpF
+ ξt+τp
+
+dt
+
+E
+
+exp
+
+−
+Z T+τp
+0
+AYt dWt
+
+= −exp
+
+−A eC + A
+Z T
+0
+ξp
+t+τpF
+ ξp
+t+τp
+
+dt
+
+E
+
+exp
+
+−AyWτp −
+Z T+τp
+τp
+AY p
+t dWt
+
+= −exp
+
+−Ayp −A eC + A
+Z T
+0
+ξp
+t+τpF
+ ξt+τp
+
+dt
+
+E
+
+exp
+Z T+τp
+τp
+1
+2A2 Yt
+2 dt
+
+= −exp
+
+−Ayp −A eC + A
+Z T
+0
+ξt+τpF
+ ξt+τp
+
+dt +
+Z T
+0
+1
+2A2 Yt+τp
+2 dt
+
+,
+where eC = c+sy−1
+2αy2, and notice that the two integrals in the above line are two constants.
+Taking p to +∞gives
+lim
+p→∞E
+h
+−exp
+
+−ACY
+T+τp
+i
+= 0,
+and hence that the associated value function is degenerate. Moreover, Jensen’s inequality
+results in
+lim
+p→∞−exp
+
+−AE
+
+CY
+T+τp
+
+≥lim
+p→∞E
+h
+−exp
+
+−ACY
+T+τp
+i
+= 0,
+which implies that
+lim
+p→∞E
+
+CY
+T+τp
+
+= ∞.
+However, Y clearly violates (2.2) and (2.3). This shows that (2.2) and (2.3) are not only
+convenient from a mathematical point of view, but also necessary in order for the problem to
+be well formulated.
+3
+Problem simpliﬁcation
+Throughout this section, we reduce problem (2.10) to a deterministic optimisation problem.
+Set ¯δA = −¯δ/A, where ¯δ is the negative number appearing in (2.1) and A is the risk aversion
+parameter appearing in the utility function U. We make the following futher assumptions.
+8
+
+
+Assumption 3.1. The initial stock position y is strictly less than ¯δA.
+Assumption 3.2. The drift µ of the L´evy process L satisﬁes µ ≤0.
+Assumption 3.1 puts restrictions on the size of the investor’s initial position in order
+to ensure that the objective function is ﬁnite and well deﬁned. If we do not impose this
+restriction, then the market risk associated with the investors position is so large that the
+investor would want to reduce the position immediately at any ﬁnite costs, which is not
+possible. Assumption 3.2 excludes a degenerate case of our reduced problem (see the discussion
+after equation (3.5)).
+Deﬁne a function κA : [0, ¯δA) →R by κA(x) = κ(−Ax), where κ is the cumulant generating
+function of L1, that is
+κ(x) = ln
+ E
+
+exL1
+,
+x ∈R.
+This function will play an important role in the sequel.
+Lemma 3.3. The function κA possesses the following properties
+(i) κA(0) = 0;
+(ii) κA is strictly convex;
+(iii) if µ = 0, then limx→0
+κA(x)
+x2
+= K, for some constant K > 0;
+(iv) if µ ̸= 0, then limx→0
+κA(x)
+x
+= −Aµ.
+Lemma 3.4. Let Y be a continuous process starting form y ∈[0, ¯δA). Then
+Z ∞
+0
+∥Yt∥i
+L∞(P) dt < ∞
+if and only if
+Z ∞
+0
+κA
+ ∥Yu∥L∞(P)
+
+du < ∞,
+where i = 1 if µ < 0, and i = 2 if µ = 0. Moreover, with µ > 0,
+Z ∞
+0
+∥Yt∥L∞(P) dt < ∞
+implies
+Z ∞
+0
+κA
+ ∥Yu∥L∞(P)
+
+du < ∞.
+In order to reduce problem (2.10), we also require the following technical result.
+9
+
+
+Lemma 3.5. For any Y ∈A(y), the process MY given by
+MY
+t = exp
+Z t
+0
+−AYu−dLu −
+Z t
+0
+κA(Yu) du
+
+,
+t ≥0,
+(3.1)
+is a uniformly integrable martingale.
+It follows from Lemma 3.4 and Lemma 3.5 that, for any Y ∈A(y), the process MY is a
+strictly positive martingale closed by MY
+∞. We can therefore deﬁne a new probability measure
+QY by
+dQY
+dP
+= MY
+∞.
+Based on the idea in Schied et al. (2010) Theorem 2.8, and with reference to (2.10) and
+Lemma 3.5, we calculate that
+inf
+Y ∈A(y) E
+
+exp
+
+−
+Z ∞
+0
+AYt−dLt + A
+Z ∞
+0
+ξtF(ξt) dt
+
+=
+inf
+Y ∈A(y) E
+
+exp
+
+−
+Z ∞
+0
+AYt−dLt −
+Z ∞
+0
+κA(Yt)dt +
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt
+
+=
+inf
+Y ∈A(y) EQY 
+exp
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt
+
+≤
+inf
+Y ∈AD(y) exp
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt
+
+.
+(3.2)
+Now suppose that Y ∗is a solution to problem
+inf
+Y ∈AD(y) exp
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt
+
+.
+since AD(y) ⊂A(y). Then it must also be a solution to problem (2.10), and hence equality
+holds in (3.2). This is because otherwise there must be some ˜Y ∈AD(y) which coincides with
+some sample path of some Y ∈A(y) such that
+exp
+Z ∞
+0
+
+κA( ˜Yt) + AξtF(˜ξt)
+
+dt
+
+<EQY 
+exp
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt
+
+< exp
+Z ∞
+0
+
+κA(Y ∗
+t ) + AξtF(ξ∗
+t )
+
+dt
+
+.
+This contradicts Y ∗being a solution to problem (3.2). We conclude that it is suﬃcient to
+solve the problem
+V (y) =
+inf
+Y ∈AD(y) J(Y ),
+y ∈[0, ¯δA)
+(3.3)
+10
+
+
+where V denotes the value function and J is given by
+J(Y ) =
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt.
+(3.4)
+If we take Y ∈AD(y) such that Yt =
+ t −√y
+2, for t ∈[0, √y], and Yt = 0, for t > √y,
+then it can be checked that
+J(Y ) =
+Z √y
+0
+
+κA
+ t −√y
+2
++ A
+ 2√y −2t
+
+F
+ 2√y −2t
+
+dt < ∞,
+(3.5)
+which implies that V < ∞. Lemma 3.3 implies κA ≥0, if µ ≤0. Hence we have 0 ≤V < ∞,
+for all µ ≤0.
+Assumption 3.2 excludes some degeneracy. To see this, suppose µ > 0. Then Lemma
+3.3 (iv) implies that there exists some constant z > 0 such that −∞< κA(z) < 0. Suppose
+that the investor’s initial stock position is z and consider the strategy Y ∈AD(z) satisfying
+Y ′
+t = −ξt = 0 for t ∈[0, s] with some s > 0. Then
+V (z) ≤
+Z s
+0
+κA(z) dt + V (z) = sκA(z) + V (z).
+This can happen only if V (z) = −∞. Let ¯Y ∈AD(y) with y ≥z and set tz = inf{t ≥0 |
+¯Yt = z} < ∞. Then
+V (y) ≤
+Z tz
+0
+
+κA( ¯Yt) + A¯ξtF(¯ξt)
+
+dt + V (z),
+which implies that V (y) = −∞. As z can be chosen to be arbitrarily close to zero, it follows
+that V (y) = −∞, for all y ∈(0, ¯δA).
+We therefore conclude that the value function is
+degenerate when µ > 0. Let y ∈(0, ¯δA), and suppose (in order to get a contradiction) that
+there exists an optimal strategy Y ∗∈AD(y). Deﬁne ˜κA to be the function which is identical
+to κA with µ = 0.
+Then with reference to the L´evy-Khintchine representation of L (see
+(7.5)), we have κA(x) = −Aµx + ˜κA(x). By Assumption 2.3 and Lemma 3.3, we have that
+˜κA(Y ∗
+t ) + AξtF(ξ∗
+t ) is positive. Thus,
+V (y) =
+Z ∞
+0
+
+−AµY ∗
+t + ˜κA(Y ∗
+t ) + Aξ∗
+t F(ξ∗
+t )
+
+dt = −∞,
+µ > 0,
+implies
+R ∞
+0 Y ∗
+t dt = ∞, which contradicts the deﬁnition of an admissible strategy. We conclude
+that if µ > 0, then there is no optimal admissible liquidation strategy.
+Remark 3.6. It is mentioned in Schied et al. (2010) that for the Almgren-Chriss model with
+Brownian motion describing the unaﬀected stock price, the problem of optimising the ﬁnal
+cost/reward for a CARA investor over a set of adapted strategies provides the same optimal
+solution as for the problem of optimising for the same model over deterministic strategies,
+11
+
+
+but with a mean-variance optimisation criterion.
+When the unaﬀected stock price is not
+a Brownian motion, but a general L´evy process, this relationship no longer holds. To see
+this, we know that for our optimisation problem, the set of admissible strategies A(y) can be
+replaced by AD(y). Then in view of (2.9), it suﬃces to consider
+inf
+Y ∈AD(y) E
+
+e−ACY
+∞
+,
+where
+CY
+∞= c + sy −1
+2αy2 +
+Z ∞
+0
+Yt−dLt −
+Z ∞
+0
+ξtF(ξt) dt.
+It can be calculated that
+E[CY
+∞] = c + sy −1
+2αy2 + µ
+Z ∞
+0
+Yt dt −
+Z ∞
+0
+ξtF(ξt) dt
+and
+Var(CY
+∞) = σ2
+Z ∞
+0
+Y 2
+t dt +
+Z ∞
+0
+Z
+R
+Y 2
+t x2 ν(dx)
+
+dt.
+Then,
+E
+
+exp
+ −ACY
+∞
+
+= exp
+
+−AE[CY
+∞] + 1
+2A2σ2
+Z ∞
+0
+Y 2
+t dt +
+Z ∞
+0
+Z
+R
+
+e−AYtx −1 + AYtx
+
+ν(dx) dt
+
+= exp
+
+−AE[CY
+∞] + 1
+2A2Var(CY
+∞) +
+Z ∞
+0
+Z
+R
+
+e−AYtx −1 + AYtx −1
+2A2Y 2
+t x2
+ν(dx) dt
+
+.
+From the above expression, it is clear that the problem is equivalent to
+sup
+Y ∈AD(y)
+E[CY
+∞] −1
+2AVar(CY
+∞),
+if ν(R) ≡0, i.e. the L´evy process L has no jumps. However, for any general L´evy process,
+this equivalence does not hold.
+Remark 3.7. Suppose that the investor is also allowed to buy shares. Then in order for the
+ﬁnal cash position to be well-deﬁned, we need, in addition to the conditions in Deﬁnition 2.2,
+to assume that any admissible strategy Y satisfy limt→∞t∥Yt∥L∞(P) = 0 (see Lemma 7.1 and
+proof of Proposition 2.5 for more details). We also suppose Y is non-negative, that Yt < ¯δA
+for all t ≥0, and that Yt = y +
+R t
+0 ξu du with ξt ∈R. Denote by A±(y) the set of all such
+admissible strategies, and by A±
+D(y) the collection of all deterministic admissible strategies.
+Then by similar arguments as previously, the liquidation problem can be reduced to
+V (y) =
+inf
+Y ∈A±
+D(y)
+Z ∞
+0
+
+κA(Yt) + A|ξt|F
+ |ξt|
+
+dt.
+12
+
+
+Let Y ∈A±
+D(y) be a strategy including intermediate buying. Then there exist times r and s
+with r < s such that Yr = Ys and Yt > Yr for all t ∈(r, s). Consider an admissible strategy
+X such that Xt = Yr for t ∈(r, s) and Xt = Yt for t ∈[0, r] ∪[s, ∞). Then with reference to
+Lemma 3.3,
+Z s
+r
+
+κA(Xu) + A|ξX
+u |F
+ |ξX
+u |
+
+du = κA(Xr)(s −r) <
+Z s
+r
+
+κA(Yu) + A|ξu|F
+ |ξu|
+
+du,
+where ξX is the speed process associated with X. Therefore, J(X) < J(Y ). This shows Y
+is not optimal. So even if it is allowed, it is not optimal to do any intermediate buying of
+shares.
+4
+Solution to the problem
+With reference to the previous section, recall that the original optimal liquidation problem
+(2.8) is equivalent to solving
+V (y) =
+inf
+Y ∈AD(y)
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt,
+with
+dYt = −ξt dt,
+Y0 = y ∈[0, ¯δA).
+According to the theory of optimal control, the corresponding Hamilton-Jacobi-Bellman equa-
+tion is given by
+κA(y) + inf
+x≥0
+
+AxF(x) −xv′(y)
+	
+= 0,
+(4.1)
+with associated boundary condition v(0) = 0. Let G : [0, ∞) →[0, ∞) denote the inverse func-
+tion of x 7→x2F ′(x). Assumption 2.3 and Lemma 2.4 together imply that G is a continuous,
+strictly increasing function satisfying G(0) = 0.
+Proposition 4.1. Equation (4.1) with boundary condition v(0) = 0 has a classical solution
+given by
+v(y) =
+Z y
+0
+
+κA(u)
+G
+  κA(u)
+A
+ + AF
+
+G
+κA(u)
+A
+
+du,
+0 ≤y < ¯δA.
+(4.2)
+The next result provides an expression for the optimal liquidation strategy, and states
+that the value function V identiﬁes with the function v in (4.2).
+Theorem 4.2. Let y ∈[0, ¯δA). Deﬁne
+τ =
+Z y
+0
+1
+G
+  κA(u)
+A
+ du.
+(4.3)
+13
+
+
+Let Y ∗satisfy
+Z y
+Y ∗
+t
+1
+G
+  κA(u)
+A
+ du = t,
+if t ≤τ,
+and
+Y ∗
+t = 0,
+if t > τ.
+(4.4)
+Then Y ∗∈AD(y), and its associated speed process ξ∗satisﬁes
+ξ∗
+t = G
+κA(Y ∗
+t )
+A
+
+,
+for all t ≥0.
+(4.5)
+Moreover, V in (3.3) is equal to v in (4.2), for all y ∈[0, ¯δA), and Y ∗is the unique optimal
+liquidation strategy for problem (2.8).
+Note that since is G continuous, (4.5) implies that the strategy Y ∗in (4.4) is continuously
+diﬀerentiable. Since the functions κA and G are both strictly increasing, it follows from (4.5)
+that with a larger stock position at time t, the associated optimal liquidation speed at time t is
+larger. Moreover, it can be shown by the strict convexity of the cumulant generating function
+of L1 that A 7→κA(x)/A is strictly increasing. Hence, the optimal liquidation speed at any
+time is strictly increasing in the risk aversion parameter A. These two relations coincide with
+the intuition that with a larger position of shares, the investor potentially encounters bigger
+risk from the market volatility, as any tiny ﬂuctuation of the stock price will be ampliﬁed by
+the large number of shares held. It is therefore optimal to liquidate faster. Also if the investor
+is more risk averse, then he cares more about the volatility risk, which makes him employ a
+liquidation strategy with a larger speed of sale. Observe that given an initial stock position
+y ∈[0, ¯δA), the quantity τ in (4.3) indicates the liquidation time for the optimal liquidation
+strategy Y ∗. Depending on the properties of the temporary impact function F, τ may or may
+not be ﬁnite. The next result provides some suﬃcient conditions for the optimal liquidation
+strategy Y ∗to have a ﬁnite liquidation time.
+Proposition 4.3. Under the condition that y > 0
+(i) suppose µ < 0 and there exist constants p < 1 and K > 0 such that limx→0 xpF ′(x) = K,
+then τ < ∞.
+(ii) suppose µ = 0 and there exist constants p < 1 and K > 0 such that limx→0 xpF ′(x) = K.
+If p ∈[0, 1), then τ = ∞. If p < 0, then τ < ∞.
+5
+Approximation for exponential L´evy model
+In models for stock prices involving L´evy processes, it is common to consider exponential L´evy
+processes (see e.g. Madan and Seneta, 1990; Eberlein and Keller, 1995; Barndorﬀ-Nielsen,
+1997, etc). However, it is common in the optimal liquidation literature to use linear model
+14
+
+
+as opposed to exponential models due to tractability and the short time horizons involved.
+For practical implementation of our model one could of course directly ﬁt the data to a linear
+L´evy model. However families of distributions that ﬁt observed stock market data well for
+the exponential L´evy model are known and obviously the distribution of the jumps change
+when you take the exponential. We therefore investigate how to linearise exponential L´evy
+models and how this aﬀects the L´evy measure. To this end, we are going to derive a L´evy
+process which can be regarded as a linear approximation for a corresponding exponential L´evy
+process. We show that this L´evy process satisﬁes all of the assumptions of being the driving
+process of the unaﬀected stock price in the liquidation model introduced in previous sections.
+Therefore, our optimal liquidation strategy derived in the previous section can be regarded
+as an approximation for the result of the corresponding exponential L´evy model. This linear
+approximation argument is reasonable since (the majority of) liquidation is usually completed
+in a very short time.
+Consider a non-trivial, one dimensional, F-adapted L´evy process ˜L which admits the
+canonical decomposition
+˜Lt = ˜µt + ˜σ ˜Wt +
+Z
+|z|≥1
+z ˜N(t, dz) +
+Z
+|z|<1
+z
+  ˜N(t, dz) −t˜ν(dz)
+
+,
+t ≥0,
+(5.1)
+where ˜µ ∈R and ˜σ ≥0 are two constants, ˜W is a standard Brownian motion, ˜N is a Poisson
+random measure which is independent of ˜W with compensator t˜ν(dz), and ˜ν is the L´evy
+measure associated with ˜L. We assume that ˜L possesses the following properties.
+Assumption 5.1. We assume that ˜ν is absolutely continuous with respect to Lebesgue mea-
+sure, and that
+Z
+|z|≥1
+e2z ˜ν(dz) < ∞.
+(5.2)
+Suppose the unaﬀected stock price is described by the process ˜Su satisfying
+˜Su
+t = ˜s exp
+ ˜Lt
+
+,
+t ≥0,
+where ˜s > 0 is some constant denoting the initial stock price. Note that (5.2) ensures ˜Su
+t is be
+square integrable, for all t ≥0 (see e.g. Kyprianou, 2006, Theorem 3.6). Suppose the aﬀected
+stock price at time t ≥0 is given by
+˜St = ˜s exp
+ ˜Lt
+
++ It,
+where It = α(Yt −Y0) −F(ξt) is the price impact at time t appearing in the previous liqui-
+dation model with function F satisfying Assumption 2.3 (Gatheral and Schied, 2011, study
+a liquidation model with the aﬀected stock price in this form with a geometric Brownian
+motion). By Itˆo’s formula, for all t ≥0, ˜St can be rewritten as
+˜St = ˜s +
+Z t
+0
+˜Su
+u−˜m du +
+Z t
+0
+˜Su
+u−˜σ d ˜Wu +
+Z t
+0
+Z
+R
+˜Su
+u−
+ ez −1
+   ˜N(t, dz) −t˜ν(dz)
+
++ It,
+15
+
+
+where ˜m = ˜µ + ˜σ2
+2 +
+R
+R(ez −1 −z1{|z|<1}) ˜ν(dz). In order to approximate the exponential
+L´evy model, consider the process ˆS such that
+ˆSt = ˜s + ˜s ˜mt + ˜s˜σ ˜Wt +
+Z
+R
+˜s
+ ez −1
+   ˜N(t, dz) −t˜ν(dz)
+
++ It,
+t ≥0,
+which can be considered as a linear approximation of ˜S. Recall that the aﬀected stock price
+in the preceding model is given by
+St = s + Lt + It,
+t ≥0,
+where Lt = µt + σWt +
+R
+R x
+ N(t, dx) −tν(dx)
+
+. Comparing this to the expression of ˆSt, it
+can be seen that if we take s = ˜s and choose L to be such that
+Lt = ˜s ˜mt + ˜s˜σ ˜Wt +
+Z
+R
+˜s
+ ez −1
+   ˜N(t, dz) −t˜ν(dz)
+
+,
+t ≥0,
+(5.3)
+then it follows that
+ˆSt = ˜s + Lt + It,
+for all t ≥0.
+We may therefore consider ˆS as the aﬀected stock price process in the liquidation model
+introduced in previous sections. The next proposition veriﬁes that L with the above expression
+is a L´evy process satisfying Assumption 2.1.
+Proposition 5.2. Let L be given by (5.3). Write ˆL = L/˜s. Then ˆL is an F-adapted L´evy
+process whose L´evy measure, denoted by ˆν, satisﬁes
+ˆν(dx) =
+1
+x + 1
+˜f
+
+ln(x + 1)
+
+dx,
+x > −1, x ̸= 0.
+Therefore, L is an F-adapted L´evy process satisfying Assumption 2.1.
+Remark 5.3. From equation (7.20) (in the proof of Proposition 5.2) we know that
+Z
+|x|≥1
+eux ˆν(dx) < ∞,
+for all u ≤0.
+This implies that ¯δ given by (2.1) is equal to +∞, and therefore, Assumption 3.1 is satisﬁed
+for any initial stock position y > 0. In other words, if we consider an exponential L´evy model
+and use the approximation scheme discussed above, we do not need to concern any restriction
+on the maximum volume of liquidation.
+With L given by (5.3) and ˆL deﬁned in Proposition 5.2, in view of (3.3)-(3.4) we consider
+the optimisation problem
+V (y) =
+inf
+Y ∈AD(y)
+Z ∞
+0
+
+ˆκ ˜
+A(Yt) + AξtF(ξt)
+
+dt,
+y ≥0,
+(5.4)
+where A > 0 denotes the investor’s risk aversion, ˜A = A˜s and ˆκ ˜
+A : [0, ∞) →[0, ∞) is deﬁned
+by ˆκ ˜
+A(x) = ˆκ(−˜Ax) with ˆκ being the cumulant generating function of ˆL1.
+16
+
+
+Theorem 5.4. The unique optimal liquidation speed for problem (5.4) is given by
+ξ∗
+t = G
+ˆκ ˜
+A(Y ∗
+t )
+A
+
+,
+t ≥0,
+(5.5)
+where G : [0, ∞) →[0, ∞) is the inverse function of x 7→x2F ′(x) and Y ∗is the associated
+unique optimal admissible stock position process satisfying
+Z y
+Y ∗
+t
+1
+G
+  ˆκ ˜
+A(u)
+A
+ du = t,
+if t ≤τ,
+and
+Y ∗
+t = 0,
+if t > τ,
+with τ deﬁned by
+τ =
+Z y
+0
+1
+G
+  κA(u)
+A
+ du.
+The value function in (5.4) satisﬁes
+V (y) =
+Z y
+0
+
+ˆκ ˜
+A(u)
+G
+  ˆκ ˜
+A(u)
+A
+ + AF
+
+G
+ˆκ ˜
+A(u)
+A
+
+du,
+y ≥0.
+6
+Examples
+In this section, we provide some examples following the approximation scheme discussed in the
+previous section. We consider the process ˜L in (5.1) as a variance gamma (VG) L´evy process,
+which is obtained by subordinating a Brownian motion using a gamma process. Precisely, we
+consider ˜L to be such that
+˜Lt = θτt + ρWτt,
+t ≥0,
+where θ ∈R and ρ > 0 are some constants, W is a standard Brownian motion and τ is a
+gamma process such that τt ∼Γ
+  t
+η, 1
+η
+ 1, for some constant η > 0. Then ˜L is a VG L´evy
+process whose L´evy density is given by
+˜f(z) =
+1
+η|z|eCz−D|z|,
+z ∈R,
+where
+C = θ
+ρ2
+and
+D =
+q
+θ2 + 2ρ2
+η
+ρ2
+,
+1Γ(a, b) denotes a gamma distribution with shape parameter a > 0 and rate parameter b > 0, for which the
+probability density function is given by f(x) =
+ba
+Γ(a)xa−1e−bx, for x > 0, where Γ(·) is the gamma function.
+For any X ∼Γ(a, b), E[X] = a
+b and Var[X] =
+a
+b2 .
+17
+
+
+and its cumulant generating function ˜κ admits the expression
+˜κ(x) = −1
+η ln
+
+1 −x2ρ2η
+2
+−θηx
+
+(6.1)
+(see e.g. Cont and Tankov, 2004). It can be shown that Assumption 5.1 is satisﬁed if D−C > 2.
+We calculate according to Proposition 5.2 that the L´evy measure ˆν of the process ˆL satisﬁes
+ˆν(dx) =
+
+
+
+
+
+
+
+−1
+η ln(x + 1)(x + 1)C+D−1 dx,
+x ∈(−1, 0),
+1
+η ln(x + 1)(x + 1)C−D−1 dx,
+x ∈(0, ∞).
+Therefore, the function ˆκ ˜
+A : [0, ∞) →[0, ∞) in (5.4), denoting it by ˆκV G
+˜
+A
+in the example of
+VG L´evy process, is given by
+ˆκV G
+˜
+A (u) = −˜A ˜mu +
+Z ∞
+−1
+
+e−˜
+Aux −1 + ˜Aux
+
+ˆν(dx),
+(6.2)
+where the drift parameter ˜m = ˜κ(1).
+The next result provides a lower bound for ˆκV G
+˜
+A , which later will be useful for deciding
+the limit behaviour of the price impact function.
+Proposition 6.1. For u ≥0, write
+ˆκV G
+˜
+A (u) = −˜A ˜mu + e
+η
+
+−
+e ˜
+Au ˜Au
+C + D + 2
+ 1
+˜Au
+∧1
+C+D+2
++
+e ˜
+Au
+C + D + 1
+ 1
+˜Au
+∧1
+C+D+1
++
+˜Au
+C + D + 2 −
+1 + ˜Au
+C + D + 1
+
+,
+and in particular, for u ≥1
+˜
+A,
+ˆκV G
+˜
+A (u) = −˜A ˜mu + e
+η
+ 1
+˜Au
+C+D+1
+e
+˜
+Au
+
+1
+C + D + 1 −
+1
+C + D + 2
+
++
+˜Au
+C + D + 2 −
+1 + ˜Au
+C + D + 1
+
+.
+Then we have ˆκV G
+˜
+A (u) ≥ˆκV G
+˜
+A (u), for all u ≥0.
+In order to compare the optimal strategy for the model involving a VG L´evy process and
+the optimal strategy for the corresponding model with a Brownian motion (i.e. when ˜L is a
+Brownian motion), we derive that the function ˆκ ˜
+A : [0, ∞) →[0, ∞) in (5.4), denoting it by
+ˆκBM
+˜
+A
+, is given by
+ˆκBM
+˜
+A
+(u) = −˜A
+
+˜µ + ˜σ2
+2
+
+u + 1
+2
+˜A2˜σ2u2,
+(6.3)
+18
+
+
+where ˜µ ∈R and ˜σ > 0 are some constants which represent the drift and volatility of ˜L,
+respectively. In the case, Assumption 5.1 is always satisﬁed.
+Throughout this section we use the following parameters for our VG L´evy process: θ =
+−0.002, ρ = 0.02 and η = 0.6 (timescale in days). For more details on empirical studies of
+parameters of the VG stock price model we refer to Rathgeber et al. (2013). For parameters
+in the Brownian motion case, we choose the parameters such that the expectation and the
+second moment of e˜Lt match that of the VG model. Hence, ˜µ and ˜σ in (6.3) are taken to be
+such that ˜µ+ ˜σ2
+2 = ˜κ(1) and 2˜µ+2˜σ2 = ˜κ(2), where ˜κ is given by (6.1). Therefore, throughout
+this section,
+˜µ = 2˜κ(1) −˜κ(2)
+2
+and
+˜σ2 = ˜κ(2) −2˜κ(1).
+Moreover, we choose ˜s = 100 for simplicity.
+6.1
+Power-law price impact function
+Consider the power-law temporary impact function, i.e. F : [0, ∞) →[0, ∞) is given by
+F(x) = βxγ,
+where β > 0 and γ > 0 are constants. This kind of impact function is widely believed to
+be realistic and has been well-studied in the literature of price impact (see e.g. Lillo et al.,
+2003; Almgren et al., 2005, etc). It can be checked that F satisﬁes Assumption 2.3, and the
+function G appearing in (5.5) is given by
+G(x) =
+ x
+βγ
+
+1
+γ+1
+,
+x ≥0.
+Applying Proposition 4.3, we see that if ˆL is a strict supermartingale, then τ in (4.3) is ﬁnite,
+for all γ > 0; if ˆL is a martingale, then τ = ∞for γ ∈(0, 1], and τ < ∞when γ > 1. It
+follows from (5.5) that the optimal liquidation speed takes the expression
+ξ∗
+t =
+ˆκ ˜
+A(Y ∗
+t )
+Aβγ
+
+1
+γ+1
+,
+for all t ≥0.
+(6.4)
+We adopt the values of β and γ suggested in Almgren et al. (2005) where parameters of the
+power-law temporary impact are studied empirically.
+In particular, we take γ = 0.6 and
+β = 4.7 × 10−5 2.
+2With our notations, the temporary impact function F in Almgren et al. (2005) is given by F(x) = βxγ =
+˜S0−˜β˜σ
+  x
+˜V
+γ, where ˜V denotes the daily volume of a given stock, the value of exponent γ is argued to be
+0.6 (as the main result in their paper) and ˜β is a constant which is suggested to be 0.142. From the values
+19
+
+
+Figure 1: Optimal liquidation trajectories for variance gamma L´evy process model and Brownian motion
+model with 0.6 power-law temporary impact function. Thin curves are for A = 10−6, dashed curves are when
+A = 10−5 and thick curves are for A = 10−4.
+20
+
+
+Consider a stock with average daily volume 2×106. Suppose the investor wants to liquidate
+a position of 2 × 105 3 of this stock.
+Figure 1 shows the optimal liquidation trajectories
+for both the VG L´evy process case and the Brownian motion case when the risk aversion
+parameter A takes values of 10−6, 10−5 and 10−4.
+4
+We see that when A = 10−6, the
+optimal strategies for the two models are almost identical. As A increases, the optimal speeds
+increase in both models, and in particular, speeds increase much faster in the VG model for
+big positions. In each case, liquidation ﬁnishes in a short time period, which conﬁrms that
+the linear approximation of the exponential model is reasonable.
+As shown in the ﬁrst graph of Figure 1 when A = 10−5 and A = 10−4, the stock positions
+drop immediately by a large proportion of its initial value. In order to get more details about
+these two trajectories, we compute that when A = 10−5 the time spent on liquidating 40%
+of 2 × 105 shares is about 0.00018 when the investor follows the optimal strategy for the VG
+case. If the time parametrisation is the same as clock time, then 0.00018 is just a few seconds.
+If the investor’s risk aversion is A = 10−4, then according to the optimal strategy for VG
+model, he spends roughly 1.34×10−14 amount of time to liquidate 90% of his initial position.
+With a large stock position, due to the nature of jumps of the VG L´evy process we expect
+that the investor would liquidate much faster than the optimal strategy for Brownian motion
+model. However, the above examples show that with the 0.6 power-law temporary impact
+function, in the VG case, optimal liquidation speeds can be too large for the optimal strategy
+to be practical, while speeds in the Brownian motion model stay in a reasonable range.
+Intuitively, an unrealistically high optimal liquidation speed can be due to price impact for a
+large trading speed being underestimated. In other words, the cost resulting from large speeds
+is too small. This argument can be conﬁrmed by the expression of the optimal liquidation
+speed in (5.5) that if the temporary impact function F has a small growth rate, then growth
+rate of function G is large, and therefore optimal speed can be very high, when stock position
+is large. It is mentioned in Ro¸su (2009); Gatheral (2010) that the impact function should
+be concave for small trading speeds and convex for large speeds. Therefore, we next try to
+explore a mode of growth of the price impact function for which the optimal liquidation speeds
+of parameters of the VG L´evy process that we have chosen, it can be calculated that the volatility ˜σ in the
+Brownian motion case is roughly equal to 0.02. Comparing this number to the values of volatilities and daily
+volumes of stocks provided in examples in Almgren et al. (2005), we may take ˜V = 2 × 106 as a reasonable
+choice. Moreover, we choose ˜s = 100 for simplicity. Then β is calculated to be 4.7 × 10−5.
+Note that the empirical study in Almgren et al. (2005) is based on a model parametrised by the volume time
+which is deﬁned as fractions of a daily volume. Therefore, any results of number regarding time derived from
+a model with power-law impact function in this section should be interpreted as volume time.
+3Since the study of parameters of impacts in Almgren et al. (2005) is based on liquidating the amount of
+shares that weighted as 10% of daily volume, in order to keep consistent with the values of parameters of the
+temporary impact function that we have chosen, we let the initial stock position to be 2 × 105 which is 10% of
+the daily volume that we have chosen as explained before.
+4In view of the general literature on preferences, these values of A may seem small. However, in the context
+of a liquidation model they can viewed as reasonable if the investor is not sensitive to any large costs which
+are insigniﬁcant compared to his total wealth. We refer to Almgren and Chriss (2000) and Almgren (2003) for
+more details about the risk aversion parameter for the Almgren-Chirss liquidation model.
+21
+
+
+for the L´evy model is realistic.
+6.2
+A relation between the impact functions of various models
+In this section we derive a connection between a temporary impact function for the L´evy
+liquidation model and a temporary impact function for the Brownian motion liquidation
+model such that the two respective optimal strategies coincide with each other.
+Let F L : [0, ∞) →[0, ∞) and F BM : [0, ∞) →[0, ∞) be temporary impact functions
+satisfying Assumption 2.3 considered in a L´evy model and a Brownian motion model, respec-
+tively. We denote by GL : [0, ∞) →[0, ∞) and GBM : [0, ∞) →[0, ∞) the inverse functions
+of x 7→x2(F L)′(x) and x 7→x2(F BM)′(x), respectively. Then in view of (5.5), the optimal
+liquidation speed at time t for each model, denoted by ξL
+t and ξBM
+t
+, are given by
+ξL
+t = GL
+ˆκL
+˜
+A(Y L
+t )
+A
+
+and
+ξBM
+t
+= GBM
+ˆκBM
+˜
+A
+(Y BM
+t
+)
+A
+
+,
+where ˆκL
+˜
+A and ˆκBM
+˜
+A
+are diﬀerent versions for of ˆκ ˜
+A, and Y L and Y BM are corresponding
+optimal liquidation strategies in each model. Suppose for all t ≥0, Y ∗
+t = Y L
+t = Y BM
+t
+, then
+GL
+ˆκL
+˜
+A(Y ∗
+t )
+A
+
+= GBM
+ˆκBM
+˜
+A
+(Y ∗
+t )
+A
+
+,
+t ≥0.
+(6.5)
+Write z = GBM ˆκBM
+˜
+A
+(Y ∗
+t )
+A
+
+. So by (6.3) we have
+Y ∗
+t = ˜u +
+p
+˜u2 + 2A˜σ2z2(F BM)′(z)
+˜A˜σ2
+,
+where ˜u = ˜µ + ˜σ2
+2 . Then from (6.5) we obtain that
+(F L)′(z) =
+1
+Az2 ˆκL
+˜
+A
+ 
+˜u +
+p
+˜u2 + 2A˜σ2z2(F BM)′(z)
+˜A˜σ2
+!
+,
+which is equivalent to
+F L(x) =
+Z x
+0
+1
+Az2 ˆκL
+˜
+A
+ 
+˜u +
+p
+˜u2 + 2A˜σ2z2(F BM)′(z)
+˜A˜σ2
+!
+dz.
+(6.6)
+It can be shown that Assumption 2.3 is satisﬁed by the above expression. We can therefore
+conclude that if F L and F BM satisfy (6.6), then Y L = Y BM.
+Suppose F BM in (6.6) follows a power-law such that the optimal speed for the Brownian
+motion case is practically realistic (this kind of model is indeed used in practice). Then it
+follows from the relation in (6.6) that in order for the optimal speed in VG case to be prac-
+tically realistic, the function F L needs to increase to inﬁnity faster than any power function.
+This is because for the VG L´evy process case, the lower bound of the function ˆκV G
+˜
+A
+given in
+Proposition 6.1 tends to inﬁnity faster than any power function.
+22
+
+
+7
+Proofs
+Proof of Lemma 2.4. For λ ∈(0, 1) and x ∈(0, ∞), Assumption 2.3 (ii) and (iii) imply
+that F(λx) < λF(x) < F(x), which shows that F is strictly increasing.
+The derivative of x 7→xF(x), together with the convexity of this function, implies that
+limx→0 xF ′(x) exists. As F ′(x) > 0, for all x > 0, it follows that limx→0 xF ′(x) ≥0. Suppose
+limx→0 xF ′(x) > 0. Then there exist constants ¯x > 0 and c > 0, such that for all x ∈(0, ¯x),
+F ′(x) > c
+x.
+But then,
+F(¯x) = lim
+x→0
+Z ¯x
+x
+F ′(u) du ≥lim
+x→0
+Z ¯x
+x
+c
+u du = ∞,
+which contradicts the continuity of F. Hence, limx→0 xF ′(x) = 0, and it therefore follows
+that limx→0 x2F ′(x) = 0.
+The next lemma is used in the proof of Proposition 2.5.
+Lemma 7.1. Let Z be a positive-valued, decreasing process satisfying
+R ∞
+0 Ztdt < ∞. Then
+tZt →0, as t →∞.
+Proof. Suppose lim inft→∞tZt > 0, then there exists some constant c such that
+lim inf
+t→∞tZt > c > 0.
+This implies that we can ﬁnd some s ≥0 such that for all t ≥s,
+Zt > c
+t.
+Hence
+Z ∞
+s
+Zt dt ≥
+Z ∞
+s
+c
+t dt = ∞,
+which contradicts
+R ∞
+0 Zt dt < ∞. Thus, we have shown that
+lim inf
+t→∞tZt = 0.
+(7.1)
+We know that Z is a decreasing process, which is of ﬁnite variation. By Itˆo’s formula we
+calculate that
+tZt =
+Z t
+0
+u dZu +
+Z t
+0
+Zu du.
+It can be observed that t 7→
+R t
+0 udZu is negative and decreasing while t 7→
+R t
+0 Zudu is positive
+and increasing. Then,
+0 ≤sup
+t≥r
+tZt ≤sup
+t≥r
+Z t
+0
+u dZu + sup
+t≥r
+Z t
+0
+Zu du =
+Z r
+0
+u dZu +
+Z ∞
+0
+Zu du.
+(7.2)
+23
+
+
+Also,
+inf
+t≥r tZt ≥inf
+t≥r
+Z t
+0
+u dZu + inf
+t≥r
+Z t
+0
+Zu du =
+Z ∞
+0
+u dZu +
+Z r
+0
+Zu du.
+(7.3)
+Taking r to inﬁnity in (7.3) and (7.2), and by (7.1) we have
+0 ≤lim sup
+t→∞
+tZt = lim
+r→∞sup
+t≥r
+tZt ≤
+Z ∞
+0
+u dZu +
+Z ∞
+0
+Zu du,
+0 = lim inf
+t→∞tZt = lim
+r→∞inf
+t≥r tZt ≥
+Z ∞
+0
+u dZu +
+Z ∞
+0
+Zu du.
+Therefore, we conclude that limt→∞tZt = 0.
+Proof of Proposition 2.5.
+(i) Let f be the characteristic function of Lt, so
+f(u) = E[eiuLt] = etψ(u),
+where ψ(u) is given by the L´evy-Khintchine representation of L. By Assumption 2.1 we
+know that f, hence ψ, are twice diﬀerentiable at 0. Hence, we calculate that f′(0) =
+iE[Lt] = tψ′(0) and f′′(0) = −E[L2
+t ], and therefore,
+E[L2
+t ] = (µt)2 −ψ′′(0)t.
+Then,
+E
+
+(LtYt)2
+≤E[L2
+t ]∥Yt∥2
+L∞(P) = µ2 t∥Yt∥L∞(P)
+2 −ψ′′(0)t∥Yt∥2
+L∞(P).
+(7.4)
+If µ ̸= 0, then for any Y ∈A(y),
+ ∥Yt∥L∞(P)
+
+t≥0 and
+ ∥Yt∥2
+L∞(P)
+
+t≥0 are continuous, pos-
+itive and decreasing. The integrability condition in (2.2) implies that
+R ∞
+0 ∥Yt∥2
+L∞(P) dt <
+∞. Therefore, according to Lemma 7.1 we have
+lim
+t→∞t∥Yt∥L∞(P) = 0
+and
+lim
+t→∞t∥Yt∥2
+L∞(P) = 0.
+Hence, by (7.4) and the ﬁniteness of µ and ψ′′(0) we conclude that
+lim
+T→∞E
+
+(LtYt)2
+= 0.
+When µ = 0, we get
+R ∞
+0 ∥Yt∥2
+L∞(P) dt < ∞directly as a condition of admissible strategies.
+Therefore, the same result follows.
+24
+
+
+(ii) Using Cauchy-Schwarz inequality and Itˆo isometry we obtain
+E
+ 
+Z T
+0
+Yt−dLt
+
+
+≤|µ|E
+ 
+Z T
+0
+Yt−dt
+
+
++ E
+ 
+Z T
+0
+Yt−d
+
+σWt +
+Z
+R
+x
+
+N(t, dx) −tν(dx)
+
+
+≤|µ|
+Z T
+0
+∥Yt∥L∞(P) dt + E
+ 
+Z T
+0
+Yt−d
+
+σWt +
+Z
+R
+x
+
+N(t, dx) −tν(dx)
+
+2  1
+2
+= |µ|
+Z T
+0
+∥Yt∥L∞(P) dt +
+
+σ2 +
+Z
+R\{0}
+x2ν(dx)
+ 1
+2
+E
+Z T
+0
+Y 2
+t dt
+ 1
+2
+≤|µ|
+Z T
+0
+∥Yt∥L∞(P) dt +
+
+σ2 +
+Z
+R\{0}
+x2ν(dx)
+ 1
+2
+E
+Z T
+0
+∥Yt∥2
+L∞(P) dt
+ 1
+2
+From the existence of the ﬁrst and second moments of L1, we know that µ, σ and
+R
+R\{0} x2ν(dx) are all ﬁnite. The result then follows from the integrability conditions in
+(2.2) and (2.3) of an admissible strategy.
+Proof of Lemma 3.3.
+(i) Let ψ(u) be given by the L´evy-Khintchine representation of L. Then for all u ∈[0, ¯δA),
+we have
+κA(u) = ψ(iAu) = −Aµu + 1
+2A2u2σ2 +
+Z
+R
+
+e−Aux −1 + Aux
+
+ν(dx).
+(7.5)
+Therefore, κA(0) = 0 follows directly.
+(ii) Observe that −Aµu, 1
+2A2u2σ2 and e−Aux−1+Aux are all convex in u, and in particular
+that 1
+2A2u2σ2 and e−Aux−1+Aux are strictly convex in u. Thus, with reference to (7.5),
+the strict convexity of κA can be concluded from the assumption that L is non-trivial.
+(iii) Let µ = 0. In view of (7.5), in order to proof limx→0
+κA(x)
+x2
+= K > 0, it suﬃces to show
+that
+lim
+u→0
+Z
+R
+e−Aux −1 + Aux
+A2u2
+
+ν(dx) = K′,
+for some constant K′ > 0. Let 0 < A¯u < ¯δA. It can be checked that for all u ∈(0, ¯u),
+
+e−Aux −1 + Aux
+A2u2
+ < x2
+2 ,
+if x > 0,
+25
+
+
+and
+
+e−Aux −1 + Aux
+A2u2
+ < e−A¯ux −1 + A¯ux
+A2¯u2
+,
+if x < 0.
+Because of the ﬁnite second moment of L1 and the fact that κA(¯u) < ∞, both x2
+2 and
+e−A¯ux−1+A¯ux
+A2¯u2
+are ν-integrable. Thus, by the dominated convergence theorem, it follows
+that
+lim
+u→0
+Z
+R
+e−Aux −1 + Aux
+A2u2
+
+ν(dx) =
+Z
+R
+x2
+2 ν(dx) = K′,
+where K′ is some strictly positive constant.
+(iv) Let µ ̸= 0. Then limx→0
+κA(x)
+x
+= −Aµ follows from (7.5) as well as (iii).
+Proof of Lemma 3.4. Let µ = 0. Then Lemma 3.3 (iii) implies that there exists strictly
+positive constants ¯x, C1 and C2 such that C1x2 < κA(x) < C2x2, for all x ∈(0, ¯x). Suppose
+that
+R ∞
+0 ∥Yt∥2
+L∞(P) dt < ∞. Then Yt tends to zero as t tends to inﬁnity. Hence, there exists
+s > 0, such that ∥Yt∥L∞(P) ∈(0, ¯x), for all t > s. Then
+C1
+Z ∞
+s
+∥Yt∥2
+L∞(P) dt <
+Z ∞
+s
+κA
+ ∥Yt∥L∞(P)
+
+dt < C2
+Z ∞
+s
+∥Yt∥2
+L∞(P) dt,
+(7.6)
+from which it follows that
+R ∞
+s
+κA
+ ∥Yu∥L∞(P)
+
+du < ∞. Since ∥Yt∥L∞(P) is bounded for t ∈
+[0, s], we have
+R s
+0 κA
+ ∥Yu∥L∞(P)
+
+du < ∞. A similar argument together with the inequality
+(7.6) also establishes the reverse implication. The proofs regarding the cases of µ < 0 and
+µ > 0 are similar to above.
+Proof of Lemma 3.5. By Itˆo’s formula and using the expression of κA in (7.5) we calculate
+that
+MY
+t =1 −
+Z t
+0
+MY
+u−AYu−
+ µ −
+Z
+R
+x ν(dx)
+
+du + σ dWu
+
+−
+Z t
+0
+MY
+u−
+
+κA
+ Yu−
+
+−1
+2A2Y 2
+u−σ2
+du
++
+Z t
+0
+Z
+R
+MY
+u−
+
+e−AYu−x −1
+  N(du, dx) −ν(dx)du
+
++ ν(dx)du
+
+=1 −
+Z t
+0
+MY
+u−AYu−σ dWu +
+Z t
+0
+Z
+R
+Mu−
+
+e−AYu−x −1
+  N(du, dx) −ν(dx)du
+
+,
+which shows M is a local martingale. Deﬁne
+Xt =
+Z t
+0
+−AYu−d˜Lu
+and
+K(θ)t =
+Z t
+0
+˜κA(θYu) du,
+26
+
+
+where θ ∈[0, 1], Y ∈A(y) with y ∈[0, ¯δA), ˜L is the martingale part of L and ˜κA is equal to
+κA with µ = 0. It can be checked that the process MY in (3.1) can be rewritten as
+MY = exp
+ X −K(1)
+
+.
+With reference to Deﬁnition 3.1 and Theorem 3.2 in Kallsen and Shiryaev (2002), in order to
+show MY is a uniformly integrable martingale, it is suﬃcent to check that
+lim
+δ↓0 sup
+t∈R+
+δ log
+ 
+E
+
+exp
+1
+δ
+
+(1 −δ)K(1)t −K(1 −δ)t
+!
+= 0,
+(7.7)
+for δ ∈(0, 1). Observe that
+lim
+δ↓0 sup
+t∈R+
+δ log
+ 
+E
+
+exp
+1
+δ
+
+(1 −δ)K(1)t −K(1 −δ)t
+!
+≤lim
+δ↓0 sup
+t∈R+
+δ log
+ 
+exp
+ 
+1
+δ
+
+(1 −δ)K(1)t −K(1 −δ)t
+
+L∞(P)
+!!
+= lim
+δ↓0 sup
+t∈R+
+(1 −δ)K(1)t −K(1 −δ)t
+
+L∞(P)
+= lim
+δ↓0 sup
+t∈R+
+(1 −δ)
+Z t
+0
+˜κA(Yu) du −
+Z t
+0
+˜κA
+ (1 −δ)Yu
+
+du
+
+L∞(P)
+≤lim
+δ↓0 sup
+t∈R+
+Z t
+0
+(1 −δ)˜κA(Yu) −˜κA
+ (1 −δ)Yu
+
+L∞(P) du
+≤lim
+δ↓0
+Z ∞
+0
+(1 −δ)˜κA(Yu) −˜κA
+ (1 −δ)Yu
+
+L∞(P) du.
+(7.8)
+For δ ∈(0, 1), we have that
+(1 −δ)˜κA(Yu) −˜κA
+ (1 −δ)Yu
+
+L∞(P)
+≤
+(1 −δ)˜κA(Yu)
+
+L∞(P) +
+˜κA
+ (1 −δ)Yu
+
+L∞(P)
+= (1 −δ)˜κA
+ ∥Yu∥L∞(P)
+
++ ˜κA
+ (1 −δ)∥Yu∥L∞(P)
+
+≤2˜κA
+ ∥Yu∥L∞(P)
+
+.
+The last two steps are because ˜κA(x) is positive and non-decreasing for x ≥0, which follow
+from Lemma 3.3 (i), (ii) and (iii). According to (2.2) or (2.3) as well as Lemma 3.4, we have
+Z ∞
+0
+˜κA
+ ∥Yt∥L∞(P)
+
+dt < ∞.
+27
+
+
+Then, by the dominated convergence theorem, (7.8) gives
+lim
+δ↓0 sup
+t∈R+
+δ log
+ 
+E
+
+exp
+1
+δ
+
+(1 −δ)K(1)t −K(1 −δ)t
+!
+≤
+Z ∞
+0
+lim
+δ↓0
+(1 −δ)˜κA(Yu) −˜κA
+ (1 −δ)Yu
+
+L∞(P) du
+= 0.
+(7.9)
+On the other hand, the convexity of ˜κA(x) and ˜κA(0) = 0 imply
+(1 −δ)˜κA(x) ≥˜κA
+ (1 −δ)x
+
+,
+for δ ∈(0, 1),
+hence,
+(1 −δ)K(1)t −K(1 −δ)t ≥0.
+Combining this with (7.9), we get (7.7).
+The next lemma is used in the proofs of Proposition 4.1 and Theorem 4.2.
+Lemma 7.2. Let the function F satisfy Assumption 2.3. Then x 7→
+x
+G(x) is continuous on
+[0, ∞), where G : [0, ∞) →[0, ∞) is the inverse function of x 7→x2F ′(x).
+Proof. Assumption 2.3 and Lemma 2.4 imply that G is continuous and G(0) = 0. Therefore,
+it is suﬃcient to check that limx→0
+x
+G(x) < ∞. Let x = u2F ′(u). Then it follows that
+x
+G(x) =
+uF ′(u). Hence, the result follows from the fact that u →0, as x →0, and limu→0 uF ′(u) = 0
+(see Lemma 2.4).
+Proof of Proposition 4.1. We ﬁrst show that the function v given by (4.2) is continuously
+diﬀerentiable, and note that it is suﬃcient to show that v′(y) =
+κA(y)
+G
+  κA(y)
+A
+ + AF
+ G
+  κA(y)
+A
+
+is continuous on [0, ¯δA). This is the case if x 7→
+x
+G(x) is continuous for x ≥0. But this is
+demonstrated by Lemma 7.2.
+Recall that the Hamilton-Jacobi-Bellman equation in our problem is
+κA(y) + inf
+x≥0
+
+AxF(x) −xv′(y)
+	
+= 0.
+In order to prove that v in (4.2) is a solution to this equation, because AxF(x) −xv′(y) is
+strictly convex in x, it is enough to show that for all y ∈[0, ¯δA), there exists x∗≥0 such that
+Ax∗F ′(x∗) + AF(x∗) −v′(y) = 0
+(7.10)
+and
+κA(y) + Ax∗F(x∗) −x∗v′(y) = 0,
+(7.11)
+28
+
+
+where the equality in (7.10) comes from the ﬁrst-order condition of optimality of the expression
+AxF(x) −xv′(y). But with v′(y) =
+κA(y)
+G
+  κA(y)
+A
+ + AF
+ G
+  κA(y)
+A
+
+, it can be checked that x∗=
+G
+  κA(y)
+A
+
+satisﬁes both (7.10) and (7.11). The boundary condition v(0) = 0 is a consequence
+of the expression of v(y) and the continuity of v(y) at y = 0.
+Proof of Theorem 4.2. We know that when t ≤τ,
+Z y
+Y ∗
+t
+1
+G
+  κA(u)
+A
+ du = t,
+from which it follows that
+ξ∗
+t = −dY ∗
+t
+dt
+= G
+κA(Y ∗
+t )
+A
+
+,
+t ≤τ.
+On the other hand, when t > τ, Y ∗
+t = 0. Hence,
+ξ∗
+t = 0 = G
+κA(Y ∗
+t )
+A
+
+,
+t > τ.
+We next prove that Y ∗∈AD(y).
+It is clear that Y ∗is deterministic and absolutely
+continuous. The non-negativity of G implies that Y ∗is non-increasing. It remains to show
+that if µ < 0, then
+R ∞
+0 Y ∗
+t dt < ∞; and if µ = 0, then
+R ∞
+0
+ Y ∗
+t
+2 dt < ∞. However, with
+reference to Lemma 3.4, it is enough to check that
+Z ∞
+0
+κA
+ Y ∗
+t
+
+dt =
+Z τ
+0
+κA
+ Y ∗
+t
+
+dt < ∞.
+By a change of variable, we have that
+Z τ
+0
+κA
+ Y ∗
+t
+
+dt =
+Z 0
+y
+−
+κA
+ Y ∗
+t
+
+G
+ κA(Y ∗
+t )
+A
+ dY ∗
+t < ∞,
+where the ﬁniteness is du to the continuity of the integrand on the compact interval [0, y],
+which is implied by Lemma 7.2.
+With reference to (7.10) and (7.11), the function v in (4.2) satisﬁes
+κA(y) + AξF(ξ) −ξv′(y) ≥0,
+for all ξ ≥0,
+(7.12)
+and equality holds only when ξ = G
+  κA(y)
+A
+
+. Let Y ∈AD(y). Observe that
+v(YT ) = v(y) −
+Z T
+0
+v′(Yt)ξt dt.
+29
+
+
+Taking T to inﬁnity and using the boundary condition v(0) = 0, it follows that
+v(y) =
+Z ∞
+0
+v′(Yt)ξt dt.
+Then by (7.12) we have
+v(y) ≤
+Z ∞
+0
+
+κA(Yt) + AξtF(ξt)
+
+dt.
+(7.13)
+Now consider the strategy Y ∗in (4.4), which has a speed process ξ∗satisfying ξ∗
+t = G
+  κA(Y ∗
+t )
+A
+
+,
+for all t ≥0. Then,
+κA
+ Y ∗
+t
+
++ Aξ∗
+t F
+ ξ∗
+t
+
+−ξ∗
+t v′ Y ∗
+t
+
+= 0,
+t ≥0,
+hence,
+v(y) =
+Z ∞
+0
+
+κA
+ Y ∗
+t
+
++ AξtF
+ ξ∗
+t
+
+dt.
+This together with (7.13) implies that V (y) = v(y), for all y ∈[0, ¯δA).
+Therefore, with
+reference to the analysis after equation (3.2), we get that Y ∗is the unique optimal strategy
+to problem (2.8).
+Proof of Proposition 4.3.
+(i) Suppose µ < 0 and let p < 1 be such that limx→0 xpF ′(x) = K, with K being some
+strictly positive constant. Write u = x2F ′(x). Then we have
+u
+1
+2−p
+G(u) =
+ xpF ′(x)
+
+1
+2−p .
+By letting x tend to 0, so u tends to 0 as well, it follows that
+lim
+u→0
+u
+1
+2−p
+G(u) = K
+1
+2−p .
+(7.14)
+Lemma 3.3 (iv) together with (7.14) gives
+lim
+x→0
+x
+1
+2−p
+G
+  κA(x)
+A
+ = K′,
+for some other constant K′ > 0. Therefore, there exist strictly positive constants K1,
+K2 and ¯x such that for all x ∈(0, ¯x),
+K1
+x
+1
+2−p
+<
+1
+G
+  κA(x)
+A
+ < K2
+x
+1
+2−p
+.
+30
+
+
+Integrating and taking limit on each term gives
+lim
+x→0
+Z ¯x
+x
+K1
+u
+1
+2−p
+du ≤lim
+x→0
+Z ¯x
+x
+1
+G
+  κA(u)
+A
+ du ≤lim
+x→0
+Z ¯x
+x
+K2
+u
+1
+2−p
+du.
+Observe that p < 1 implies
+1
+2−p < 1, and therefore
+R ¯x
+0
+1
+u
+1
+2−p du < ∞. Hence,
+lim
+x→0
+Z ¯x
+x
+1
+G
+  κA(u)
+A
+ du < ∞.
+Then the required result follows from (4.3) and the fact that
+R y
+¯x
+1
+G
+  κA(u)
+A
+ du < ∞, if the
+initial stock position y > ¯x.
+(ii) Suppose µ = 0. Observe that (7.14) implies
+lim
+x→0
+x
+2
+2−p
+G(x2) = C,
+for some constant C > 0. Combining this with Lemma 3.3 (iii), we obtain
+lim
+x→0
+x
+2
+2−p
+G
+  κA(x)
+A
+ = C′,
+for some other constant C′ > 0. Then there exist strictly positive constants C1, C2 and
+¯x such that for all x ∈(0, ¯x),
+C1
+x
+2
+2−p
+<
+1
+G
+  κA(x)
+A
+ <
+C2
+x
+2
+2−p
+.
+Therefore,
+lim
+x→0
+Z ¯x
+x
+C1
+u
+2
+2−p
+du ≤lim
+x→0
+Z ¯x
+x
+1
+G
+  κA(u)
+A
+ du ≤lim
+x→0
+Z ¯x
+x
+C2
+u
+2
+2−p
+du.
+If p < 0, then
+2
+2−p < 1. Hence τ < ∞is obtained by the same argument as in (i) of this
+proof. If p ∈[0, 1), then
+2
+2−p ≥1. It follows that
+R ¯x
+0
+1
+G
+  κA(u)
+A
+ du = ∞, and therefore
+τ = ∞.
+31
+
+
+Proof of Proposition 5.2. We show that ˆL given by
+ˆLt = ˜mt + ˜σ ˜Wt +
+Z t
+0
+Z
+R
+ ez −1
+   ˜N(dt, dz) −˜ν(dz)dt
+
+,
+t ≥0,
+(7.15)
+is a L´evy process. Deﬁne a random measure ˆN : Ω× B
+ [0, ∞)
+
+⊗B(R) →Z+ and a measure
+ˆν : B(R) →Z+ to be such that if B ∈B(R) and B ∩(−1, ∞) ̸= ∅, then
+ˆN(ω, A, B) = ˜N
+
+A , ln
+ B ∩(−1, ∞) + 1
+
+(ω),
+ˆν(B) = ˜ν
+
+ln
+ B ∩(−1, ∞) + 1
+
+;
+(7.16)
+otherwise, they are both equal 0, where Z+ is the set of all positive integers and ln(B ∩
+(−1, ∞) + 1) = {ln(x + 1) | x ∈B ∩(−1, ∞)} ( we have for all A ∈B([0, ∞)) and ω ∈Ω,
+˜N(A, {0})(ω) = ˜ν({0}) = 0 ). Write ˆN(·, ·) = ˆN(ω, ·, ·). Then by writing x = ez −1, it follows
+from (7.15) that
+ˆLt = ˜mt + ˜σ ˜Wt +
+Z t
+0
+Z
+R
+x
+  ˆN(dt, dx) −ˆν(dx)dt
+
+,
+t ≥0.
+(7.17)
+With reference to Kallenberg (2001) Corollary 15.7, to prove ˆL is a L´evy process, it suﬃces to
+show that for any B ∈B(R),
+  ˆN(t, B)
+
+t≥0 is a Poisson process with intensity ˆν(B) satisfying
+Z
+R
+ x2 ∧1
+
+ˆν(dx) < ∞.
+(7.18)
+But from the deﬁnition of ˆN, it is clear that
+  ˆN(t, B)
+
+t≥0 is a Poisson process. Observe that
+E[ ˆN(t, B)] = E
+ ˜N
+ t, ln(B ∩(−1, ∞) + 1)
+
+= t˜ν
+ ln(B ∩(−1, ∞) + 1)
+
+= tˆν(B),
+which proves that ˆν(B) is the intensity of
+  ˆN(t, B)
+
+t≥0. From the Taylor expansion of (ez−1)2,
+it can be shown that there exist constants ¯z > 0 and C > 0 such that for all z ∈(−¯z, ¯z),
+ ez −1
+2 ≤Cz2.
+For ϵ ∈(0, 1), consider interval S =
+ ln(1 −ϵ) , ln(ϵ + 1)
+
+. Then using (7.16) we calculate
+that for ϵ close enough to 0 so that S ⊆(−¯z, ¯z), we have
+Z
+(−ϵ,ϵ)
+x2 ˆν(dx) =
+Z
+S
+ ez −1
+2 ˜ν(dz) ≤C
+Z
+S
+z2 ˜ν(dz) ≤C
+Z
+(−¯z,¯z)
+z2 ˜ν(dz) < ∞,
+(7.19)
+where the ﬁniteness follows since ˜ν is a L´evy measure. Again by (7.16), we obtain
+Z
+R\(−ϵ , ϵ)
+ˆν(dx) =
+Z
+R\S
+˜ν(dz) < ∞,
+32
+
+
+where the ﬁniteness again follows since ˜ν is a L´evy measure . This implies that ˆν
+ R\(−1, 1)
+
+<
+∞and ˆν
+ (−1, −ϵ]∪[ϵ, 1)
+
+< ∞. Since x2 is bounded on (−1, −ϵ]∪[ϵ, 1), together with (7.19),
+we get
+Z
+(−1,1)
+x2 ˆν(dx) < ∞.
+Combining this with ˆν
+ R \ (−1, 1)
+
+< ∞, we get (7.18).
+We therefore conclude that ˆN
+and ˆν are Poisson random measure and L´evy measure associated with the L´evy process ˆL,
+respectively. Moreover, we calculate from (7.16) that for x > −1 and x ̸= 0,
+ˆν(dx) = ˜ν
+ d
+ ln(x + 1)
+ 
+= ˜f
+ ln(x + 1)
+
+d
+ ln(x + 1)
+
+=
+1
+x + 1
+˜f
+ ln(x + 1)
+
+dx.
+The relation L = ˜sˆL shows that L is also a L´evy process. The expression of L in (5.3)
+shows the adaptedness. Now we check Assumption 2.1 is satisﬁed by L, but it suﬃces to
+check for ˆL. According to Assumption 5.1, we know
+R
+|z|≥1 e2z ˜ν(dz) < ∞, and since for any
+ϵ > 0, ˜ν
+ R \ (−ϵ, ϵ)
+
+< ∞, it follows that on [ln 2, ∞), e2z and ez are both ˜ν-integrable and
+˜ν
+ [ln 2, ∞)
+
+< ∞. Therefore,
+Z
+|x|≥1
+x2 ˆν(dx) =
+Z
+[ln 2,∞)
+ ez −1
+2 ˜ν(dz) < ∞,
+which implies that ˆL1 has ﬁnite second moment (see e.g. Kyprianou, 2006, Theorem 3.8).
+Observe that when u ≤0, we have
+exp
+ u(ez −1)
+
+≤1,
+for all z ≥0.
+Hence,
+Z
+|x|≥1
+eux ˆν(dx) =
+Z
+[ln 2,∞)
+exp
+ u(ez −1)
+
+˜ν(dz) < ∞,
+(7.20)
+from which it follows that E[euˆL1] < ∞, for all u ≤0.
+Proof of Theorem 5.4. This is a direct consequence of Theorem 4.2.
+33
+
+
+Proof of Proposition 6.1. For u ≥0, we calculate that
+Z 0
+−1
+
+e−˜
+Aux −1 + ˜Aux
+
+ˆν(dx)
+=
+Z 0
+−1
+
+e−˜
+Aux −1 + ˜Aux
+
+−1
+η ln(x + 1)(x + 1)C+D−1 dx
+≥e
+η
+Z 0
+−1
+
+e−˜
+Aux −1 + ˜Aux
+
+(x + 1)C+D dx
+= e
+η
+Z 1
+0
+
+e−˜
+Au(x−1)xC+D
+dx + e
+η
+Z 1
+0
+
+˜AuxC+D+1
+dx + e
+η
+Z 1
+0
+
+−(1 + ˜Au)xC+D
+dx
+(7.21)
+where the ﬁrst inequality is due to
+−1
+(x+1) ln(x+1) ≥e, for all −1 < x < 0, since (x + 1) ln(x + 1)
+is convex with minimum value −e−1. Observe that
+Z 1
+0
+
+e−˜
+Au(x−1)xC+D
+dx
+≥e
+˜
+Au
+Z
+1
+˜
+Au ∧1
+0
+ −˜Aux + 1
+
+xC+D
+dx
+= −
+˜Aue ˜
+Au
+C + D + 2
+ 1
+˜Au
+∧1
+C+D+2
++
+e ˜
+Au
+C + D + 1
+ 1
+˜Au
+∧1
+C+D+1
+(7.22)
+and
+Z 1
+0
+
+˜AuxC+D+1
+dx +
+Z 1
+0
+
+−(1 + ˜Au)xC+D
+dx =
+˜Au
+C + D + 2 −
+1 + ˜Au
+C + D + 1,
+(7.23)
+where we have C + D > 0 and the inequality is because that e−˜
+Aux ≥−˜Aux + 1 on interval
+
+0,
+1
+˜
+Au ∧1
+
+. Therefore, the required result follows from (7.21)-(7.23) and the expression of
+ˆκV G
+˜
+A
+in (6.2) as well as the fact that e−˜
+Aux −1 + ˜Aux and ˆν are positive for all u ≥0 and
+x ∈R.
+References
+Alfonsi, A., Fruth, A., and Schied, A. (2010). Optimal execution strategies in limit order
+books with general shape functions. Quantitative Finance, 10:143–157.
+Alfonsi, A. and Schied, A. (2010). Optimal trade execution and absence of price manipulations
+in limit order book models. SIAM Journal on Financial Mathematics, 1:490–522.
+34
+
+
+Alfonsi, A., Schied, A., and Slynko, A. (2012). Order book resilience, price manipulation, and
+the positive portfolio problem. SIAM Journal on Financial Mathematics, 3:511–533.
+Almgren, R. (2003). Optimal execution with nonlinear impact functions and trading-enhanced
+risk. Risk, 10:1–18.
+Almgren, R. and Chriss, N. (1999). Value under liquidation. Risk, 12(12):61–63.
+Almgren, R. and Chriss, N. (2000). Optimal execution of portfolio transactions. Risk, 3(2):5–
+39.
+Almgren, R., Thum, C., Hauptmann, E., and Li, H. (2005).
+Direct estimation of equity
+market impact. Risk, 18(7):58–62.
+Barndorﬀ-Nielsen, O. E. (1997). Normal inverse gaussian distribution and stochastic volatility
+modelling. Scandinavian Journal of Statistics, 24(1):1–13.
+Bertsimas, D. and Lo, A. (1998). Optimal control of execution costs. Journal of Financial
+Markets, 1:1–50.
+Cartea, A., Jaimungal, S., and Penalva, J. (2015). Algorithmic and High-Frequency Trading.
+Cambridge University Press.
+Cont, R. and Tankov, P. (2004).
+Financial modelling with jump processes.
+Chapman &
+Hall/CRC.
+Eberlein, E. and Keller, U. (1995). Hyperbolic distributions in ﬁnance. Bernoulli, 1(3):281–
+299.
+Forsyth, P. A., Kennedy, J. S., Tse, S. T., and Windcliﬀ, H. (2012). Optimal trade execu-
+tion: a mean-quadratic variation approach. Journal of Economic Dynamics and Control,
+36(12):1971–1991.
+Gatheral, J. (2010).
+No-dynamic-arbitrage and market impact.
+Quantitative Finance,
+10(7):749–759.
+Gatheral, J. and Schied, A. (2011). Optimal trade execution under geometric brownian motion
+in the Almgren and Chriss framework. International Journal of Theoretical and Applied
+Finance, 14:353–368.
+Gu´eant, O. (2016). The Financial Mathematics of Market Liquidity. Chapman and Hall.
+Guo, X. and Zervos, M. (2015). Optimal execution with mulitplicative price impact. SIAM
+Journal on Financial Mathematics, 6(1):281–306.
+Kallenberg, O. (2001). Foundations of modern probability. Springer.
+35
+
+
+Kallsen, J. and Shiryaev, A. (2002). The cumulant process and Esscher’s change of measure.
+Finance and Stochastics, 6:397–428.
+Kyprianou, A. (2006). Introductory lectures on ﬂuctuations of Levy processes with applications.
+Springer.
+Lehalle, C.-A. and Laruelle, S. (2013). Market Microstructure in Practice. World Scientiﬁc.
+Lillo, F., Farmer, J. D., and Mantegna, R. N. (2003). Econophysics - master curve for price-
+impact function. Nature, 421(6919):129–130.
+Løkka, A. (2014). Optimal liquidation in a limit order book for a risk-averse investor. Math-
+ematical Finance, 24(4):696–727.
+Madan, D. and Seneta, E. (1990). The variance gamma (V.G.) model for share market returns.
+The Journal of Business, 63(4):511–524.
+Obizhaeva, A. and Wang, J. (2013). Optimal trading strategy and supply/demand dynamics.
+Journal of Financial Markets, 16:1–32.
+Rathgeber, A., Stadler, J., and St¨ockl, S. (2013). Modeling share returns - an empirical study
+on the variance gamma model. Proceedings of European Financial Management Association,
+Reading 2013.
+Ro¸su, I. (2009). A dynamic model of the limit order book. Review of Financial Studies,
+22:4601.
+Rogers, L. C. G. and Williams, D. (2000). Diﬀusions, Markov processes and martingales.
+Cambridge University Press.
+Schied, A. (2013). Robust strategies for optimal order execution in the Almgren-Chriss frame-
+work. Applied Mathematical Finance, 20(3):264–286.
+Schied, A. and Sch¨oneborn, T. (2009). Risk aversion and the dynamics of optimal liquidation
+strategies in illiquid markets. Finance and Stochastics, 13:181–204.
+Schied, A., Sch¨oneborn, T., and Tehranchi, M. (2010). Optimal basket liquidation for CARA
+investors is deterministic. Applied Mathematical Finance, 17:471–489.
+Sch¨oneborn, T. (2016). Adaptive basket liquidation. Finance and Stochastics, 20:455–493.
+36

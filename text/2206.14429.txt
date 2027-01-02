@@ -1,0 +1,1913 @@
+Equilibria and Convergence in Fire Sale Games
+Source: https://arxiv.org/abs/2206.14429
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Equilibria and Convergence in Fire Sale Games∗
+Nils Bertschinger†
+Martin Hoefer‡
+Simon Krogmann§
+Pascal Lenzner¶
+Steffen Schuldenzucker‖
+Lisa Wilhelmi∗∗
+Abstract
+The complex interactions between algorithmic trading agents can have a severe influence on the
+functioning of our economy, as witnessed by recent banking crises and trading anomalies. A common
+phenomenon in these situations are fire sales, a contagious process of asset sales that trigger further
+sales. We study the existence and structure of equilibria in a game-theoretic model of fire sales. We
+prove that for a wide parameter range (e.g., convex price impact functions), equilibria exist and form
+a complete lattice. This is contrasted with a non-existence result for concave price impact functions.
+Moreover, we study the convergence of best-response dynamics towards equilibria when they exist.
+In general, best-response dynamics may cycle. However, in many settings they are guaranteed to
+converge to the socially optimal equilibrium when starting from a natural initial state. Moreover, we
+discuss a simplified variant of the dynamics that is less informationally demanding and converges to
+the same equilibria. We compare the dynamics in terms of convergence speed.
+1
+Introduction
+On May 6, 2010, 2:45pm, one trillion dollars in stock market valuation disappeared. In an event known
+as a flash crash, the Dow Jones and many other stock indices collapsed by as much as 9%. The flash
+crash is generally seen as the product of a system of interacting agents, many of them computerized,
+that jointly exacerbated an initial shock.1 While prices recovered after approximately 30 minutes (after
+trading was briefly halted), it is by no means guaranteed that this will always be the case in a flash crash.
+Recent price crashes in cryptocurrency markets, such as the Bitcoin crash on April 17, 2021 [Ponciano,
+2021], may have resulted in permanently altered market conditions.
+As prices deteriorate very quickly, it is important to understand the amplification of stock price
+declines through the interaction between different (electronic or human) trading agents. In this paper,
+we study this problem through the lens of algorithmic game theory.
+Agents may amplify price deteriorations through many different processes. In this work, we focus on
+price-mediated contagion due to leverage caps. We study a collection of rational agents that interact with
+each other through overlapping portfolios. Each agent holds a share of the supply of one of several assets,
+where usually two or more agents hold a share in the same asset. Sales in any given asset depress its price,
+i.e., sales have price impact, which in turn may reduce the value of the asset holdings of another agent.
+We assume that agents are constrained by an upper bound on their leverage, i.e., the ratio between their
+(risky) asset holdings and their equity. The equity of an agent is the difference between the total value of
+her assets and her liabilities, and it includes cash proceeds from the liquidation of risky assets. Leverage
+caps can represent the agents’ own desire to limit their risk, or they might be regulatory constraints.2
+Because of leverage caps, a price depression in some of the assets may cause agents to perform further
+∗Supported by DFG Research Group ADYN under grant DFG 411362735 and by SNF grant P2ZHP2 187934.
+†Goethe University Frankfurt, Frankfurt Inst. of Advanced Studies, Germany. bertschinger@fias.uni-frankfurt.de
+‡Goethe University Frankfurt, Germany. mhoefer@em.uni-frankfurt.de
+§Hasso Plattner Institute, Potsdam, Germany. simon.krogmann@hpi.de
+¶Hasso Plattner Institute, Potsdam, Germany. pascal.lenzner@hpi.de
+‖Goethe University Frankfurt, Germany. schuldenzucker@em.uni-frankfurt.de
+∗∗Goethe University Frankfurt, Germany. wilhelmi@em.uni-frankfurt.de
+1The Joint CFTC-SEC Advisory Committee on Emerging Regulatory Issues [2010] stated that the flash crash was
+triggered by a single market participant employing an (arguably simplistic) trading algorithm. Other trading agents at
+first absorbed the resulting price pressure, but then amplified and spread it. Other examples of flash crashes are extreme
+movements in currency markets in recent years [Bank of International Settlements, 2017, Chatterjee and Hunnicutt, 2019].
+Anecdotal evidence suggests that smaller-scale flash crashes happen very frequently [Farrel, 2013, Chatterjee and Hunnicutt,
+2019].
+2The Basel III regulatory framework stipulates leverage caps for banks [Basel Committee on Banking Supervision, 2011].
+1
+arXiv:2206.14429v3  [cs.GT]  26 May 2023
+
+
+sales to satisfy their leverage constraints. This can give rise to a contagious fire sale process, where a
+small initial price drop quickly leads to a large number of asset sales and a corresponding price drop.
+1.1
+Related Work
+Fire sales are a well-known phenomenon and have been studied both academically and by regulators
+(e.g., central banks). A leverage cycle, in which banks’ reduction of leverage leads to price decline and
+further reduction of leverage, was first studied by Geanakoplos [2009].
+Aymanns and Farmer [2015]
+and Aymanns et al. [2016] studied a dynamic model of leveraged and unleveraged investors. Cont and
+Schaanning [2017] studied a model of overlapping portfolios and leverage constraints. Agents react to an
+initial shock following a specific iterative liquidation process, where they proportionally sell off a fraction
+of their portfolio. Our paper re-interprets a generalization of their model in a game-theoretic setting.
+Importantly, Cont and Schaanning [2017] did not study game-theoretic equilibria. In a later work [Cont
+and Schaanning, 2019], the same authors discuss risk indicators that help quantify the exposure of a
+given institution to price-mediated contagion. Baes and Schaanning [2020] studied worst-case scenarios
+when agents respond to price depreciations in an individually optimal way. Banerjee and Feinstein [2021]
+studied a fire sale process where liquidations occur at volume-weighted average prices. Price-mediated
+contagion has also received interest from regulators, e.g., in the European Central Bank’s STAMPe
+macro stress testing framework [Dees et al., 2017, Section 12.2.1].
+Another related model for studying contagion effects in financial networks was introduced by Elliott
+et al. [2014]. This general model considers banks and assets and allows for banks to own shares of other
+banks. Banks in the network are connected by linear dependencies, i.e., cross-holdings, and if any bank’s
+value drops below a critical threshold, its value suffers an additional failure cost, potentially impacting the
+value of other banks. Hemenway and Khanna [2016] study the sensitivity and computational complexity
+of this model.
+Recently, there has been considerable interest in analyzing financial networks from an algorithmic
+and game-theoretic point of view. A number of works are based on a classical model for systemic risk
+in financial networks by Eisenberg and Noe [2001] which studies the clearing problem, i.e., to determine
+which banks are in default and their exposure to systemic risk. A recent work by Bertschinger et al.
+[2020] proposes a strategic version, in which firms are rational agents in a given directed graph of debt
+contracts. To clear its debt, every agent strategically decides on a ranking-based payment strategy. The
+authors study the existence and computational complexity of pure Nash and strong equilibria, and provide
+bounds on the (strong) prices of anarchy and stability. Kanellopoulos et al. [2021] consider the same
+model but they focus on more general priority-proportional payments. Recently, Hoefer and Wilhelmi
+[2022] analyzed minimal clearing and the impact of seniorities (i.e., priorities over debt contracts) on
+the existence of equilibria. Moreover, Kanellopoulos et al. [2022] study complexity questions regarding
+centralized bailouts and the forgiving of certain debts for banks in default, along with game-theoretic
+incentives that emerge in such scenarios.
+The network model by Eisenberg and Noe [2001] has also been augmented by considering credit-
+default swaps (CDS) [Schuldenzucker et al., 2016]. The hardness of finding clearing payments with CDS
+is analyzed by Schuldenzucker et al. [2017] and the approximation perspective was considered recently
+by Ioannidis et al. [2022]. The impact of banks deleting or adding liabilities, donating to other banks,
+or changing external assets has been studied by Papp and Wattenhofer [2020]. These operations can
+be beneficial for the individual banks since the changes may enforce more favorable solutions. Still,
+after clearing some banks may end up in default. Papp and Wattenhofer [2021a] study the influence
+of the sequence of banks’ defaults.
+In [Papp and Wattenhofer, 2021c] several possible strategies for
+resolving default ambiguity, i.e., which banks end up in default and how much of their liabilities can
+these defaulting banks pay, are studied. In a different direction, in [Papp and Wattenhofer, 2021b] risk
+mitigation via local network changes (“debt swapping”) is investigated.
+Frequent call markets represent another financial game which has sparked research recently Liu et al.
+[2021, 2022]. Here, the focus lies on preventing fraud while maintaining efficiency.
+1.2
+Our Contribution
+In this paper, we innovate upon prior work by studying fire sales as a static fire sale game played by fully
+rational agents. Each agent decides on the fraction of her portfolio she sells and keeps, respectively.3 The
+3Note that the relative composition of each agent’s portfolio is kept constant in all of this paper except for Section 6.
+This is a standard assumption in the literature on price-mediated contagion [see, e.g., Cont and Schaanning, 2017, Duarte
+2
+
+
+agent derives a utility equal to her equity, i.e., the shareholder value of her firm, as long as she satisfies
+the leverage constraint.4 The equity depends on her own action (through sales choices and price impact)
+and the actions of others (through price impact). We study the Nash equilibria of this game under
+different restrictions on the strategy space, assumptions on the price impact function, and assumptions
+on how the price impact manifests while selling any given asset. We capture this latter dimension in a
+parameter α ∈[0, 1].
+We study the existence and the structure of equilibria. When α = 1 (i.e., price impact affects prices
+of assets sold as much as those of assets kept) or if the price impact function is convex, we show that
+an equilibrium always exists and the set of equilibria further has a desirable lattice structure. In this
+case, a process of iterative best responses converges to the point-wise maximal equilibrium, which sets
+each agent off best among all equilibria (Section 3). In contrast, if α < 1 and price impact is concave
+(Section 3.1), an equilibrium need not even exist.
+Under the assumptions that allow showing the above lattice structure result, the Pareto optima of
+the game form strong equilibria. This is not true for α < 1. In this case “bank-run” effects can manifest,
+where an agent is incentivized to sell more than strictly necessary to satisfy her leverage constraint.
+Moreover, even under severe restrictions, there are games where a Nash equilibrium yields devastating
+utility for every agent in comparison to the social optimum.
+Also, we study processes by which agents may actually converge to an equilibrium, where we focus
+on the case of α = 1 and linear price impact. We consider two kinds of best-response dynamics: the
+regular best-response dynamics and a simplified best-response dynamics, where agents do not take the
+fact into account that their own response to changing market prices in turn generates price impact. One
+may argue that the simplified dynamics serve as a more realistic model of agent behavior since it is less
+complex to execute and requires less information about the precise shape of the price impact function.
+We show that, under the assumptions of our lattice structure result, both of these dynamics converge
+to the maximal equilibrium. However, we show via computational experiments that they can do so at
+vastly different speeds. Our experiments further suggest that the convergence speed depends on the
+overall diversification of agents across assets, with the worst case depending on the specific parameters
+(Section 5).
+Finally, in Section 6 we briefly touch upon an extension of our model to a setting where agents are
+not restricted to selling off a share of their whole portfolio proportionally. Rather, they can choose which
+assets to sell to which degree. We show that the possibility of non-proportional sales leads to significantly
+more complex strategic interactions and less desirable outcomes. More in detail, even for α = 1 and
+linear price impact the social-welfare optimum need not be an equilibrium and the price of stability is
+greater than 1. Nevertheless, the single-agent best-response problem is still tractable.
+Overall, our results illustrate that the equilibrium structure arising from a strategic interaction
+through fire sales is crucially dependent on the agents’ strategy spaces and the way in which market
+impact manifests.
+Coordination on an equilibrium is of central importance, suggesting potential for
+regulatory assistance.
+2
+Preliminaries
+2.1
+The Model
+Our market model is based on Cont and Schaanning [2017]. We have sets of agents N = {1, . . . , n} and
+assets M = {1, . . . , m}. Each agent i holds an amount aI
+i > 0 of illiquid assets, which cannot be sold
+and are not subject to price impact. Agent i holds an amount of xij in the (liquid) asset j. We assume
+w.l.o.g. the amounts to be normalized, so that xij ∈[0, 1] for all i, j, if no agent sells any holdings in j.
+Each agent i’s strategic action consists of a number yi ∈[0, 1], which is the share of agent i’s holdings
+in each asset j that agent i keeps. Agent i thus sells an amount of 1 −yi of her total portfolio holdings
+on the market. The amount of asset j held by agent i after selling is yixij. Let xj(y) := P
+i∈N yixij be
+the amount of asset j that has not been sold if agents act according to y. We assume that the price of
+each asset j decays when assets are sold according to a function pj(y) = pj(xj(y)) such that pj(0) = 0,
+pj(1) = p0
+j, and pj(xj) is continuous and increasing in xj. We say that price impact is linear if for each
+j ∈M, the function pj simply linearly interpolates between the two given points, i.e., pj(xj) = xjp0
+j.
+and Eisenbach, 2021] and supported by empirical evidence [e.g., Girardi et al., 2021]. Our main reason to discuss this case
+is that it helps to simplify the presentation. Most of the results in this paper can be extended in a straightforward way to
+general monotone sales, see our discussion in Section 7.
+4We assume that agents that cannot satisfy the leverage constraint need to fully liquidate their position.
+3
+
+
+We say that price impact is convex if pj is convex for each j and concave if pj is concave for each j. If
+all agents sell according to y, the value of agent i’s remaining asset holdings is therefore
+ai(y) = aI
+i + yi
+X
+j∈M
+xijpj(y).
+Selling assets redeems a certain amount of money for each agent i. As the agents sell their assets,
+the corresponding price impact would usually manifest over time: amounts of assets that are sold at the
+very beginning would typically not be subject to price impact, while sales that happen late would bear
+significant price impact. Since we consider a static game, we do not model this effect directly. Instead, we
+follow Cont and Schaanning [2017] by capturing the effect using an implementation shortfall parameter
+α ∈[0, 1]. Agents redeem a share of α of their sales according to the post-price-impact price and a share
+of 1 −α according to the pre-price-impact price of an asset. If α = 0, the market reacts very slowly to
+asset sales, so that price impact does not manifest in the effective price that agents receive when they
+sell their assets (but it does manifest for the post-sale values of the remaining assets). If α = 1, then the
+full price impact manifests immediately; such a situation may arise when asset sales are conducted using
+an auction mechanism.5 If all agents sell according to y, the total revenue that agent i derives from her
+asset sales is now
+∆i(y) = (1 −yi)
+X
+j∈M
+xij((1 −α)p0
+j + αpj(y)).
+We assume that each agent i has liabilities of li to external creditors. Agent i’s equity is the difference
+between her total assets and liabilities, where her total assets consist of her (illiquid and liquid) assets
+and the risk-free money she has redeemed from asset sales:
+ei(y) = ai(y) + ∆i(y) −li.
+Note that the equity of an agent is what would remain if the agent’s (risky and risk-free) assets were
+used to pay off her liabilities. It therefore equals the agent’s shareholder value.
+If ei(y) > 0, then agent i’s leverage at y is the ratio between her risky assets and her equity:
+levi(y) = ai(y)
+ei(y) =
+ai(y)
+ai(y) + ∆i(y) −li
+.
+Note how an agent that holds no risky assets (i.e., ai(y) = 0) has a leverage of 0 (unless its equity is
+also 0) while an agent that holds high risky assets, only little risk-free assets and has high liabilities
+(i.e., ai(y) and li are large and ∆i(y) is small) has a high leverage. This is why leverage is used as an
+instrument to gauge the riskiness of an agent. If ei(y) ≤0, then levi(y) is not defined.
+We assume that regulatory constraints limit the admissible leverage of an agent to a constant λ > 1,
+i.e., agent i needs to choose its action yi such that
+levi(y) ≤λ.
+If no such yi exists, we say that agent i is illiquid given the actions y−i of the other agents. If no yi exists
+for which ei(y) > 0, we say that agent i is insolvent at y−i. Insolvent or illiquid agents need to sell their
+whole asset holdings (otherwise, we assume that they receive utility −∞); the other agents (which we
+call liquid agents) derive a utility equal to their equity. More in detail, we consider the following utility
+function. Define special strategies y0
+i := 0 and y1
+i := 1 and define the utility of agent i as
+ui(y) :=
+
+
+
+
+
+−∞
+if yi ̸= y0
+i and
+(ei(y) ≤0 or levi(y) > λ)
+ei(y)
+otherwise.
+Note that agents always have the option to sell everything (i.e., play yi = y0
+i ) and then receive a utility
+equal to their equity. This is motivated by the fact that it should always be possible to liquidate a firm;
+regulation must not prevent agents from exiting the market. Observe that, in any Nash equilibrium,
+insolvent or illiquid agents sell everything and liquid agents either play a yi for which ei(y) > 0 and
+levi(y) ≤λ or sell everything (i.e., play yi = y0
+i ). We call a collection (N, M, aI, x, α, λ) a fire sale game.
+See Figure 1 for an example instance.
+5An alternative approach is to compute the integral of of the price impact function with respect to a path of infinitesimal
+trades. This route was chosen by Banerjee and Feinstein [2021]. For the purpose of this paper, where we are interested in
+the strategic implications of fire sales, our approach using the α parameter provides a simple way of capturing the extent
+to which price impact affects agents.
+4
+
+
+agent 1
+agent 2
+agent 3
+asset 1
+asset 2
+aI
+1 = 100
+l1 = 78
+aI
+1 = 100
+l1 = 67
+aI
+1 = 100
+l1 = 79
+p0
+1 = 100
+p0
+2 = 50
+0.2
+0.8
+0.4
+0.4
+0.2
+y1
+y2
+y3
+lev1(y)
+u1(y)
+lev2(y)
+u2(y)
+lev3(y)
+u3(y)
+1.0
+1.0
+1.0
+1.95
+82.0
+1.92
+73.0
+2.11
+−∞
+1.0
+1.0
+0.7
+2.01
+−∞
+1.98
+68.18
+2.0
+65.58
+0.95
+1.0
+0.7
+2.0
+75.51
+1.99
+67.81
+2.01
+−∞
+0.95
+1.0
+0.65
+2.01
+−∞
+1.99
+67.02
+2.0
+63.94
+0.89
+1.0
+0.65
+2.0
+72.36
+2.01
+−∞
+2.02
+−∞
+0.89
+0.97
+0.65
+2.01
+−∞
+2.0
+66.02
+2.03
+−∞
+0.89
+0.97
+0.51
+2.04
+−∞
+2.04
+−∞
+2.0
+59.88
+0.0
+0.97
+0.51
+2.64
+e1(y)
+2.17
+−∞
+2.46
+−∞
+0.0
+0.0
+0.51
+3.32
+e1(y)
+2.43
+e2(y)
+3.47
+−∞
+0.0
+0.0
+0.0
+4.54
+e1(y)
+3.03
+e2(y)
+4.76
+e3(y)
+Figure 1: A fire sale game with three agents and two assets, α = 1, λ = 2.0, and linear price impact,
+i.e., pj(y) = p0
+j · P
+i∈N xijyi. Left: Asset holdings and initial prices. Right: Sequence of game states
+obtained by playing best responses starting from the state (1, 1, 1). Newly chosen strategies are red, all
+values are rounded to two digits. When Agent 3 starts selling to fulfill her leverage constraint, a fire sale
+starts that eventually forces all agents to sell everything.
+2.2
+Basic Properties
+Our first proposition shows that sales of one agent destabilize other agents with overlapping portfolios,
+in the sense that their leverage increases. This effect introduces fire sales into our model. For technical
+reasons, we need to consider a lower bound of 1 on the leverage; note that this is irrelevant to our
+discussion since the leverage cap is always λ > 1.
+Proposition 1. Let levi(y) = max(1, levi(y)). Then levi(yi, y−i) is monotonically decreasing in y−i.
+More in detail, if yi ∈[0, 1] and y−i ≤y′
+−i point-wise, then levi(yi, y−i) ≥levi(yi, y′
+−i).
+Proof. By assumption and monotonicity of the functions pj, we have pj(yi, y−i) ≤pj(yi, y′
+−i) for all j.
+It immediately follows from the definition that levi(yi, y−i) < 1 if and only if ∆i(yi, y−i) > li. If this is
+the case, then also ∆i(yi, y′
+−i) ≥∆i(yi, y−i) > li, where the first inequality immediately follows from the
+above statement about the prices pj. Now also levi(yi, y′
+−i) < 1 and thus levi(yi, y−i) = 1 = levi(yi, y′
+−i).
+Assume now that levi(yi, y−i), levi(yi, y′
+−i) ≥1 and write short a := ai(yi, y−i), a′ := ai(yi, y′
+−i), and
+likewise for ∆. Then
+levi(yi, y−i) = levi(yi, y−i) =
+a
+a + ∆−li
+≥
+a′
+a′ + ∆−li
+≥
+a′
+a′ + ∆′ −li
+= levi(yi, y′
+−i) = levi(yi, y′
+−i),
+where the first inequality holds since, by assumption, ∆−li ≤0 and a ≤a′, and the second inequality
+holds since ∆≤∆′, both of which immediately follow from monotonicity of the prices pj.
+Note that levi is not necessarily monotonically increasing in yi, i.e., selling more does not always
+reduce leverage. Whether or not this is the case depends on the price impact functions, the α parameter,
+and y−i.
+The leverage function levi is also continuous in y.
+Proposition 2. The leverage function levi is continuous in the strategy profile y in the region where
+agent i is solvent.
+Proof. This follows immediately from the definitions. More in detail, continuity of the price impact
+functions pj implies continuity of the functions ai and ∆i, which in turn imply continuity of levi on the
+domain where its denominator is non-zero.
+Agents become illiquid before they become insolvent. This technical property will be useful in our
+proofs.
+Proposition 3. Let i be an agent and let (yt)t be a sequence of strategy profiles such that ei(yt) > 0 for
+all t and ei(yt) →0. Then levi(yt) →∞. In particular, there exists a t such that levi(yt) > λ.
+Proof. This follows immediately from the definition levi(y) = ai(y)/ei(y), the assumption ei(yt) →∞,
+and the fact that ai(yt) ≥aI
+i > 0 for all t.
+5
+
+
+2.3
+Post-Sale Prices
+An important special case of the model is when α = 1.
+Here, agents liquidate their assets at an
+average price that is equal to the price after all assets have been sold. We also say that in this case the
+agents receive post-sale prices. Agents are highly affected by price devaluations in this case. Intuitively,
+agents will therefore avoid sales and only execute them to satisfy the leverage constraint. The following
+Proposition 4 formalizes this intuition. We will show that this further implies monotonicity of the best
+response of each agent, which will be an important building block towards our later results.
+The best-response function Φ : [0, 1]N →[0, 1]N is
+Φi(y) := arg maxyi∈[0,1] ui(yi, y−i).
+Ties in the arg max are w.l.o.g. broken in favor of largest yi.
+It is easy to see that for α = 1, the equity ei simplifies to
+ei(y) = aI
+i −li +
+X
+j
+xijpj(y).
+(1)
+The equity is equal to the assets, net of liabilities, under the assumption that the agent has not actually
+sold anything, but is still exposed to price impact on her asset holdings. This drives the following result.
+Proposition 4. Let α = 1. Then (1) each liquid agent i maximizes her utility by maximizing yi subject
+to the leverage constraint and (2) Φ is monotonic.
+Proof. First, observe that the equity is monotonic in yi since the functions pj are monotonic and by (1).
+The best response of agent i thus minimizes sales (i.e., maximizes yi) subject to the leverage constraint.
+Now consider the best response y∗
+i of i to a fixed y−i. First, assume the special case where y∗
+i = 0.
+Then, by monotonicity of the equity, agent i either exactly satisfies the leverage constraint or is illiquid or
+insolvent. In the latter scenario, the leverage is undefined, while the other cases imply levi(y∗
+i , y−i) ≥λ >
+1. By monotonicity of the equity and the leverage (Proposition 1) in y−i, the agent must maintain this
+strategy when the others increase their sales. Now assume that y∗
+i > 0. To maximize utility, the agent
+chooses the highest value yi as her strategy so that the leverage constraint is still satisfied. Whenever the
+agent fulfills the leverage constraint without liquidating any assets (i.e., y∗
+i = 1), her leverage is at least 1,
+since levi(y∗
+i , yi) = ai(y∗
+i , y−i)/(ai(y∗
+i , y−i) −li) ≥1. Now assume the agent to sell a share of her assets,
+i.e., y∗
+i ∈(0, 1). In particular, this means that levi(y∗
+i , y−i) = λ > 1 and levi(ˆyi, y−i) > λ for all ˆyi > y∗
+i .
+If the other agents now increase their sales, all ˆyi remain invalid (i.e., y′
+−i ≤y−i ⇒levi(ˆyi, y′
+−i) > λ for
+all ˆyi > y∗
+i , due to Proposition 1). Therefore, if y∗
+i no longer satisfies the constraint, i must also liquidate
+more assets.
+2.4
+Intermediate and Convex Prices
+Another case that we will show is relatively well-behaved is when the price function pj(xj) is convex,
+even if α ∈(0, 1). In this situation, agents receive a payoff somewhere between the pre- and post-sale
+prices, and any trade carries a higher price impact when little is sold overall compared to when a lot of
+assets are already being sold.
+When only few assets are being sold and prices are still high, we show that agents have an incentive
+to sell as little as possible while maintaining their leverage constraint, like in Section 2.3. Intuitively, by
+convexity of the price impact function and when the other agents only sell little, any additional sale by
+agent i carries a large price impact and is thus often undesirable. Once a sufficiently high amount of
+assets is being sold by the other agents, however, the price impact of any additional unit sold becomes
+small enough that it becomes profitable for an agent i to “run” on the market and sell all of their asset
+holdings.6 As an important technical tool for formalizing this intuition, we show that the equity of an
+agent is convex in her own strategy.
+Proposition 5. Let y−i be fixed. With convex price impact, the equity ei(yi, y−i) is convex in yi.
+6Depending on the game, either of the two “phases” may be absent. The point at which “running” on the market
+becomes profitable is also agent-specific and multi-dimensional. We express this in terms of a monotonicity statement
+regarding the vector y−i of the strategies of the other agents in Proposition 6.
+6
+
+
+Proof. We prove convexity of ei(yi, y−i) by showing that the first derivative e′
+i(yi, y−i) with respect to yi
+is monotonically increasing. Let ˆyi > yi, then by monotonicity of all price functions pj and derivatives
+p′
+j we have
+e′
+i(yi, y−i) =
+X
+j
+xij((α −1)p0
+j + (1 −α)pj(yi, y−i) + (yi + α −yiα)p′
+j(yi, y−i))
+≤
+X
+j
+xij((α −1)p0
+j + (1 −α)pj(ˆyi, y−i) + (yi + α −yiα)p′
+j(yi, y−i))
+≤
+X
+j
+xij((α −1)p0
+j + (1 −α)pj(ˆyi, y−i) + (ˆyi + α −ˆyiα)p′
+j(ˆyi, y−i))
+= e′
+i(ˆyi, y−i).
+Proposition 4 states that the best-response function is monotonic if α = 1. In case of convex price
+impact, monotonicity of the best-response function also follows without any restriction on α. Convexity
+of the equity gives rise to the aforementioned dichotomy of potential optimal strategies: either sell as
+little as possible or sell everything. Note that, different from the α = 1 case, the equity is not necessarily
+monotonic in yi for convex price impact.
+Proposition 6. Consider convex price impact. Then the best-response function Φ is monotonic.
+Proof. By convexity of the equity function, agent i maximizes her utility by either minimizing or max-
+imizing her sales. For every strategy profile y, it is therefore sufficient to consider the maximal and
+minimal feasible strategy (the minimal one being 0) as a potential best response. Let ymax
+i
+be the max-
+imal strategy fulfilling the leverage constraint for fixed y−i, or 0 if no such strategy exists. Then, the
+best-response function is
+Φi(yi, y−i) = arg maxyi∈{ymax
+i
+,y0
+i } ui(yi, y−i),
+where a potential tie is broken in favor of ymax
+i
+. The value ymax
+i
+is monotonic as a function of y−i, which
+follows from monotonicity of levi in y−i as in the proof of Proposition 4. Trivially, y0
+i is monotonic in y−i
+as well. It remains to show that the choice between the two cases y0
+i and ymax
+i
+is sufficiently monotonic
+in y−i.
+To this end, let y−i ≤y′
+−i and let y′max
+i
+be the value of ymax
+i
+corresponding to y′
+−i. We show that
+the above form for Φi implies that Φi(y−i) ≤Φi(y′
+−i). If agent i is insolvent or illiquid at y−i, then
+ymax
+i
+= y0
+i = 0 and the statement is trivial. So assume that i is liquid under y−i. By monotonicity of levi
+(Proposition 1) then i is also liquid under y′
+−i. It remains to be shown that if ei(y0
+i , y−i) ≤ei(ymax
+i
+, y−i),
+then also ei(y0
+i , y′
+−i) ≤ei(y′max
+i
+, y′
+−i). We proceed in two steps. Note that ymax
+i
+is feasible for agent i at
+y′
+−i by monotonicity of the leverage function.
+(i) ei(y0
+i , y′
+−i) ≤ei(ymax
+i
+, y′
+−i): Define
+δ0
+j = pj(y0
+i , y′
+−i) −pj(y0
+i , y−i)
+δmax
+j
+= pj(ymax
+i
+, y′
+−i) −pj(ymax
+i
+, y−i).
+Observe that δ0
+j , δmax
+j
+≥0 by monotonicity and δ0
+j ≤δmax
+j
+by convexity and monotonicity of the
+price function pj.7 It is easy to see from the definition that
+ai(ymax
+i
+, y′
+−i) =ai(ymax
+i
+, y−i) + ymax
+i
+X
+j
+xijδmax
+j
+∆i(ymax
+i
+, y′
+−i) =∆i(ymax
+i
+, y′
+−i) + (1 −ymax
+i
+)α
+X
+j
+xijδmax
+j
+and analogously for y0
+i . We therefore receive
+ei(ymax
+i
+, y′
+−i) =ai(ymax
+i
+, y′
+−i) + ∆i(ymax
+i
+, y′
+−i) −li
+=ai(ymax
+i
+, y−i) + ∆i(ymax
+i
+, y−i) −li + (ymax
+i
++ (1 −ymax
+i
+)α)
+X
+j
+xijδmax
+j
+7Recall that each price impact function pj is a one-dimensional function [0, 1] →[0, 1] and we use the short notation
+pj(y) := pj(xj(y)), where xj(y) = P
+i xijyi.
+7
+
+
+=ei(ymax
+i
+, y−i) + (α + (1 −α)ymax
+i
+)
+X
+j
+xijδmax
+j
+ei(y0
+i , y′
+−i) =ei(y0
+i , y−i) + α
+X
+j
+xijδ0
+j .
+The statement now follows because, by assumption, ei(ymax
+i
+, y−i) ≥ei(y0
+i , y−i) and furthermore
+δmax
+j
+≥δ0
+j ≥0.
+(ii) ei(y0
+i , y′
+−i) ≤ei(y′max
+i
+, y′
+−i): By convexity of ei( · , y′
+−i), this function takes on its maximal value
+at one of the two extreme feasible values 0 or y′max
+i
+. By (i), this is not at y0
+i (up to tie-breaking,
+which is decided in favor of y′max
+i
+). Therefore, it must be at y′max
+i
+.
+3
+Equilibrium Existence and Convergence of Dynamics
+In this section, we discuss the existence of equilibria in a given fire sale game and the convergence of
+best-response dynamics to equilibrium. Our first main result is that, in the above-discussed cases where
+the best-response function is monotonic, the set of equilibria has a particularly desirable lattice structure.
+This in particular implies that (1) an equilibrium always exists and (2) there is always an equilibrium
+that minimizes the sales of each asset by each agent simultaneously and maximizes the equity of each
+individual agent among all equilibria. This equilibrium is in particular a Pareto optimum and maximizes
+social welfare among all equilibria. We first state this result in abstract terms in Lemma 1. The lemma
+together with Proposition 4 yields the main structural result.
+Lemma 1. Assume that the best-response function Φ is monotonic. Let E be the set of Nash equilibria.
+Then E is non-empty, and the pair (E, ≥) forms a complete lattice.
+Proof. The set of all strategy profiles is D = [0, 1]n×m, and (D, ≥) is a complete lattice. The map
+Φ : D →D computes, for a given strategy profile y, the best response y∗
+i for every agent i with respect
+to y−i. Thus, Φ(y) = (y∗
+1, y∗
+2, . . . , y∗
+n) equals the strategy profile after every agent deviated to her best
+response simultaneously. The fixed points of the map are the Nash equilibria of the fire sale game. By
+assumption, Φ is monotonic. Applying the Knaster-Tarski Theorem, the statement follows.
+Lemma 1 together with Propositions 4 and 6 yield:
+Theorem 1. Assume that (1) α = 1 or (2) pj is convex for all j. Let E be the set of Nash equilibria.
+Then E is non-empty, and the pair (E, ≥) forms a complete lattice.
+Under the assumptions of the above theorem, iterating the best-response function further converges
+to the point-wise maximal equilibrium.
+Theorem 2. Assume that (1) α = 1 or (2) pj is convex for all j. Let (yt) be the iteration sequence defined
+as y1 = (1, 1, . . . , 1) and yt+1 = Φ(yt). Then (yt) converges to the point-wise maximal equilibrium.
+Proof. The statement follows from the fact that Φ is monotonic and continuous from above. This is
+a standard technique and can be seen as a special case of the Kleene fixed point theorem (see, e.g.,
+[Schuldenzucker et al., 2020, Lemma 3] for a direct proof). Monotonicity follows from Propositions 4
+and 6. We show continuity from above.
+Given y−i, let Di(y−i) = {yi | ei(yi, y−i) > 0 ∧levi(yi, y−i) ≤λ}. Let Eλ
+i = {y−i | Di(y−i) ̸= ∅}.
+Proposition 3 implies that the set {y | ei(y) > 0 ∧levi(y) ≤λ} is closed. This shows that Di(y−i)
+for any y−i and Eλ
+i are closed because they are projections of this set (all involved sets are bounded,
+so being closed and being compact are equivalent). Di( · ) is monotonic in the sense that if y−i ≤y′
+−i
+point-wise, then Di(y−i) ⊆Di(y′
+−i). This follows from monotonicity of ei and inverse monotonicity of
+levi in y−i (where levi(y) > 1, cf. Proposition 1). By the same argument, Ei is monotonic in the sense
+that if y−i ≤y′
+−i and y−i ∈Ei, then y′
+−i ∈Ei.
+In case (1) with α = 1 Proposition 4 yields Φi(y) = φi(y−i) := max Di(y−i) if y−i ∈Eλ
+i and 0
+otherwise.
+Let now (yt
+−i)t be any point-wise decreasing sequence in [0, 1]n−1 and let y+
+−i = limt yt
+−i. By mono-
+tonicity and closedness of Ei, we know that, if y+
+−i /∈Ei, then yt
+−i /∈Ei for almost all t, so Φi(yt
+−i) = 0
+for almost all t, and we have limt Φi(yt
+−i) = Φi(y+
+−i). So assume y+
+−i ∈Ei and, thus, yt
+−i ∈Ei for all t,
+since yt
+−i ≥y+
+−i. It remains to prove that φi(y+
+−i) = limt φi(yt
+−i).
+8
+
+
+By continuity of levi, we have levi(limt φi(yt
+−i), y+
+−i) = limt levi(φi(yt
+−i), yt
+−i) ≤λ, where the in-
+equality is by definition of φi. Thus, limt φi(yt
+−i) ∈Di(y+
+−i) and thus, by choice of φi(y+
+−i), we have
+limt φi(yt
+−i) ≤φi(y+
+−i). On the other hand, by monotonicity of levi in y−i, Di(y+
+−i) ⊆Di(yt
+−i) for all t
+and thus, by choice of the φi( · ), we have φi(y+
+−i) ≤limt φi(yt
+−i). We obtain equality as required.
+Consider case (2), where α ∈(0, 1) and pj is convex. From the proof of Proposition 6, we know the
+following:
+• Φi(y−i) ∈{0, φi(y−i)} if y−i ∈Ei.
+• Φi(y−i) = 0 if y−i /∈Ei.
+• If Φi(y−i) = 0 and y′
+−i ≤y−i, then also Φi(y′
+−i) = 0.
+Hence, if it is ever the case that Φi(yt
+−i) = 0, then this will be the case for almost all t and for y+
+−i, and
+thus convergence holds trivially. If this is never the case, then our above argument regarding continuity
+of φi applies unmodified and implies the statement of the theorem.
+Equilibrium existence and convergence do not hold for α ∈(0, 1) and concave price impact.
+In
+Section 3.1 we describe games in which no equilibrium exists.
+In Theorem 2, we assume that agents concurrently deviate to best responses, i.e., Φ(yt) applies best
+responses simultaneously to each component of the vector y. It is, however, straightforward to observe
+that the result in the previous theorem can be shown also for any sequential best-response dynamics
+starting from y1 = (1, . . . , 1), in which agents deviate one-by-one. We omit a formal adjustment of the
+proof.
+In many game-theoretic scenarios, concurrent deviation gives rise to oscillation. The next example
+shows that fire sale games are no exception to this rule. We work out the example below for linear
+prices pj and α = 1. It is easy to see that similar examples exist for α = 1 with monotonic prices pj, or
+α ∈(0, 1) with convex prices.
+Example 1. Consider a game with two agents, a single asset, and linear price impact, where p0
+1 = 1,
+and α = 1. The external assets and liabilities are such that aI
+1 = aI
+2 = 1 and ℓ1 = ℓ2 = 5/4. Moreover,
+both players hold half of the security, i.e., x11 = x21 = 1/2. We assume λ = 6. If both agents play
+y1 = y2 = 1, then the leverage is 1.5/(1/4) = 6 = λ. If Agent 1 plays y1 = 0, then Agent 2 is illiquid and,
+thus, her best response is y2 = 0. Now suppose we start in state y1 = (1, 0) and let the agents deviate
+simultaneously. Then the resulting state oscillates between y2i = (0, 1) and y2i+1 = (1, 0).
+◁
+If in the example the two agents deviate sequentially, then after one step an equilibrium is reached.
+More generally, we show below that for all fire sale games with two agents and monotonic best responses,
+there can be no cycle in sequential best-response dynamics, no matter from which initial state the
+dynamics starts.
+Proposition 7. Consider a fire sale game with two agents and assume that the best-response function
+is monotonic. Then every sequential best-response dynamics is acyclic.
+Proof. First, consider the case that in some round t we have Φ(y(t)) ≥y(t), i.e., the best response is at
+least the current strategy for both agents. By monotonicity of the best-response function, the agents
+will only keep increasing their strategies, which makes a cycle impossible. A similar argument shows the
+result when in some round t we have Φ(y(t)) ≤y(t).
+Now suppose that in some round t, the best response for Agent 1 is at most y(t)
+1
+and for Agent 2 it is
+at least y(t)
+2 . Suppose Agent 1 moves in round t + 1. By monotonicity, this decreases the best response
+for Agent 2. After round t + 1, the best response of Agent 2 is either at most or at least y(t+1)
+2
+= y(t)
+2 .
+Agent 1 is playing her exact best response (i.e., at most and at least the best response). Hence, one of
+the previously considered cases applies. A symmetric argument applies if Agent 2 moves first.
+We conjecture that there are fire sale games with two agents, for α = 1 and monotonic prices or
+α ∈(0, 1) and convex prices, in which the best-response function is not continuous from below. Then
+given a state where all agents want to increase their strategies, sequential best-response dynamics might
+not reach an equilibrium in the limit. In contrast, suppose that the agents are in a state where they all
+want to decrease their strategies. Then the proof of Theorem 2 can be applied to show that, for α = 1
+and monotonic prices or α ∈(0, 1) and convex prices, the limit of the best-response dynamics is indeed
+an equilibrium, for any number of agents.
+9
+
+
+For three or more agents, if in the initial state there are agents above and below their best response,
+sequential best-response dynamics can again exhibit cyclical behavior. Below we discuss an example with
+three agents, α = 1, and convex price impact. It is minimal in the sense that for two agents, sequential
+best-response dynamics are always acyclic in this case.
+Example 2. Consider a fire sale game with three agents and three assets where α = 1 and λ = 6.2.
+Furthermore, let aI
+i = 100 and li = 90 for all i ∈{1, 2, 3} and let the asset holdings be as follows:
+x11 = 0.8
+x12 = 0.2
+x22 = 0.8
+x23 = 0.2
+x31 = 0.2
+x33 = 0.8
+Let pj(y) = 10 · (P
+i xijyi)2 be the price function for all assets j ∈{1, 2, 3}. Note that price impact
+is convex. A best-response cycle is given in the following table:
+y1
+y2
+y3
+u1(y)
+u2(y)
+u3(y)
+1
+1
+0
+−∞
+18.08
+11.6
+0
+1
+0
+11.28
+−∞
+10.32
+0
+1
+1
+11.6
+−∞
+18.08
+0
+0
+1
+10.32
+11.28
+−∞
+1
+0
+1
+18.08
+11.6
+−∞
+1
+0
+0
+−∞
+10.32
+11.28
+1
+1
+0
+−∞
+18.08
+11.6
+...
+...
+Every agent maximizes her utility by selling as little as possible. Due to convex price impact, each agent
+is particularly affected by price devaluation of an asset of which she holds a large share. These properties
+lead to the following cyclic behavior: Consider the first entry in the table. Agent 1 is illiquid due to
+the sales of Agent 3, with Agent 3 overselling. In the next step, Agent 1 liquidates all assets, causing
+illiquidity of Agent 2. Only afterwards does Agent 3 deviate to her best response and sell nothing. This
+again leaves Agent 1 overselling and Agent 2 illiquid.
+In this game, the pointwise maximal equilibrium is obtained when no assets are sold, i.e., y1. Thus,
+all strategy profiles played in the best-response cycle are point-wise below the maximal equilibrium.
+Also, note that the best-response cycle in this example is robust to different choices of α (e.g., using
+α = 0.5).
+◁
+3.1
+Concave Price Impact
+Theorem 1 shows that the equilibria of a fire sale game have a very desirable shape if α = 1 or price
+impact is convex. In this subsection, we discuss the converse case. When α < 1 and price impact is not
+convex, we show that the set of equilibria need not exhibit a lattice structure.
+We first show that the best-response function need not be monotonic in this case. To develop some
+intuition for this, consider α < 1 and a concave and piecewise-linear price impact function for a given
+asset j. This means that there are tipping points such that, whenever the total sales in an asset reach such
+a point, the price decreases according to a linear function with greater slope. By applying Proposition 5
+to each linear (and thus trivially convex) segment, we receive that the equity function is piece-wise
+convex (but not necessarily globally convex). More in detail, for every linear section we receive high
+initial losses due to sales and a “bank run” effect as the sales progress further. Whenever the overall
+sales pass a tipping point, the equity function enters the next convex section. Therefore, for a fixed asset
+and a sufficiently small α, each agent maximizes their utility by either (1) selling as little as possible, (2)
+selling everything or (3) selling such that the overall sales equal a tipping point. In case (3), the agent’s
+strategy depends directly on the other agents. The following example shows that this effect can lead to
+non-monotonicity of the best-response function.
+Proposition 8. There exists a fire sale game with a single asset, α ∈(0, 1), and concave price impact
+such that the best-response function Φ is not monotonic.
+Proof. Consider the following example with one asset; omit the j index for assets. Agent 1 is defined
+by aI
+1 = 10, l1 = 9, x1 = 0.5, where all other agents together hold half of the asset. Furthermore, the
+10
+
+
+leverage constraint is given by λ = 8.3 and the price function is defined as
+p(y1, y−1) =
+(
+7 + 0.1 P
+i xiyi
+, if P
+i xiyi ≥0.5
+5.05 + 4 P
+i xiyi
+, otherwise.
+Assume that the other agents sell according to a strategy profile ˆy where Pn
+i=2 xiˆyi = 0.4. Agent 1 then
+fulfills the leverage constraint when selling at least according to ˆy1 = 0.7899, leading to u1(ˆyi, ˆy−i) ≈
+1.541. The best response of agent 1 is given by ˆy∗
+1 = (0.5 −Pn
+i=2 xiˆyi)/x1 = 0.2 where exactly the
+tipping point of p is reached.
+This strategy satisfies the leverage constraint and yields a utility of
+u1(0.2, ˆy−1) ≈1.543.
+Now, assume the other agents increase the sales to y−1 ≤ˆy−1 where Pn
+i=2 xiyi = 0.3. Then, agent 1
+is forced to sell at least according to y1 = 0.781 with u1(y1, y−1) ≈1.538. Again, the best response of
+Agent 1 is to exactly match the tipping point of p. Therefore, the maximal utility of agent 1 is attained
+at y∗
+1 = (0.5 −Pn
+i=2 xiyi)/x1 = 0.4 > 0.2 with u1(y∗
+1, y−1) ≈1.539.
+The proposition implies that our proof for Theorem 1 cannot be applied in the case of non-convex
+price impact and α ∈(0, 1). Indeed, an equilibrium need not even exist in this case.
+Proposition 9. There exists a fire sale game with α ∈(0, 1) and concave price impact where no equi-
+librium exists.
+Proof. Consider a game with two agents and three assets. Let agent 1 be defined by aI
+1 = 750, l1 = 900
+and x11 = 1, x12 = 0.8, x13 = 0. Agent 2 is defined by aI
+2 = 11850, l2 = 11000 and x21 = 0, x22 =
+0.2, x23 = 1. Furthermore, let α = 0.000006 and λ = 2 and let the price functions be given by
+p1(y) =
+(
+9.99 + 0.01 P xi1yi
+, if P xi1yi ≥0.1
+9.991
+0.1
+P xi1yi
+, otherwise
+p2(y) =
+(
+999.99 + 0.01 P xi2yi
+, if P xi2yi ≥0.3
+999.993
+0.3
+P xi2yi
+, otherwise
+p3(y) = 10000
+X
+xi3yi.
+The game has no equilibrium if for every strategy profile y at least one agent profits by unilaterally
+deviating. First, consider Agent 2 who holds a fraction of Assets 2 and 3. As Asset 3 has much higher
+value than Asset 2 and x23 > x22, the utility of Agent 2 is dominated by the sales of Asset 3. Hence,
+Agent 2 will optimize her strategy with respect to Asset 3. Consequently, she either minimizes her sales
+or liquidates all assets due to a “bank run” effect. Therefore, we restrict our discussion to these two
+strategies. Strategy y1
+2 is feasible for all y1 ∈[0.031, 1] and maximizes the equity for all y1 ∈[0.125, 1].
+Hence, y1
+2 is the best response for y1 ∈[0.125, 1]. In contrast, strategy y0
+2 is always feasible by definition
+and is therefore the best response for y1 ∈[0, 0.125).
+Since Agent 2 will always deviate to one of the two strategies, it is sufficient to consider the corre-
+sponding best responses of Agent 1. First, assume Agent 2 plays y1
+2, in which case the feasible strategies
+of Agent 1 are given by y1 ∈[0, 0.7037]. The best response is y0
+1 with utility u1(y0
+1, y1
+2) = 659.9983.
+Now, if Agent 2 sells everything according to y0
+2, the best response of Agent 1 is y∗
+1 = 0.375 with utility
+u1(y∗
+1, y0
+2) = 659, 996, which exactly corresponds to the tipping point of p2.
+In conclusion, for any starting point, the agents deviate cyclically where Agent 1 plays strategies 0
+and 1 and Agent 2 sells according to 0 and 0.375. In particular, no equilibrium exists.
+In the example above, the non-monotonicity of the best-response function of Agent 1 is exploited.
+The agent either liquidates all assets or sells in such a way that the overall sales correspond to the tipping
+point of Asset 2. Suppose Agent 2 sells nothing, then strategy yt1
+1 = 0.3 corresponds to the tipping point.
+In this case, Agent 1 maximizes her utility by selling everything. However, if Agent 2 sells everything,
+the strategy corresponding to the tipping point shifts to yt0
+1 = 0.375 and becomes more profitable than
+y0
+1. In conclusion, Agent 1’s best-response function is monotonic, while Agent 2 wants to reduce her sales
+when Agent 1 liquidates more. Thus, the agents deviate in a circular fashion.
+11
+
+
+4
+Quality of Equilibria
+In this section, we discuss the quality of Nash equilibria of fire sale games. We show that in the case of
+monotonic equity (for instance, α = 1), every Pareto-optimal strategy profile forms a Nash equilibrium.
+Moreover, it even represents a strong equilibrium.
+We consider utilitarian welfare as the social welfare measure. Consider a strategy profile y and assume
+w.l.o.g. that every insolvent or illiquid agent i plays yi = 0 (otherwise the social welfare is −∞). Then
+we have
+sw(y) =
+X
+i
+ui(y) =
+X
+i
+ei(y) =
+X
+i
+aI
+i −
+X
+i
+li + α
+X
+i,j
+xijpj(y) + (1 −α)
+X
+i,j
+xij
+ yipj(y) + (1 −yi)p0
+j
+
+.
+Note that, if α < 1, it can be optimal in terms of social welfare to have a large number of asset
+sales because price impact is partially avoided by high sales. For α = 0, it is easy to see that y = y0
+is a dominant-strategy equilibrium and always social-welfare optimal. We consider this effect largely an
+artifact of the model for unrealistic values of α. For α = 1, the expression simplifies to
+sw(y) =
+X
+i
+aI
+i −
+X
+i
+li +
+X
+j
+pj(y),
+so that social welfare is maximized by maximizing the overall value of the market, subject to satisfying
+all leverage constraints or choosing yi = 0 for illiquid banks. The following theorem shows that in fire
+sale games with monotonic equities, every profile with optimal social welfare is also very stable. More
+precisely, we show that all Pareto optima are strong equilibria.
+Theorem 3. Suppose the equity ei(yi, y−i) of each player i is monotonic in yi. Then every Pareto
+optimum is a strong equilibrium.
+In particular, every profile with optimal social welfare is a strong
+equilibrium.
+Proof. Let y be a Pareto optimum and assume towards a contradiction that y is not a strong equilibrium.
+Then there is a coalition C ⊆N such that all agents in C strictly benefit by deviating to some strategy
+profile y′ = (y′
+C, y−C). Let C+ = {i ∈C | y′
+i > yi} be the set of agents that reduce their sales. C+ is
+non-empty; otherwise, ei(y′) ≤ei(y) ∀i by monotonicity of the equity (by assumption).
+Let y′′ = (y′
+C+, y−C+), i.e., only the agents in C+ deviate. Note that y′′ ≥y′, y. We show that y′′
+is a strict Pareto improvement over y, contradicting y’s optimality. We perform a case distinction over
+whether an agent i is a member of the set C+.
+First, consider i ∈C+. We show that ui(y′′) > ui(y). Since by assumption, agent i had an incentive
+to change her strategy to y′
+i > 0 under y′
+−i, it must be the case that she satisfies the leverage constraint
+at y′ (otherwise, she would derive utility −∞). Therefore, levi(y′′) = levi(y′
+i, y′′
+−i) ≤levi(y′
+i, y′
+−i) ≤λ,
+where the equality is by definition and the first inequality is by monotonicity of levi (Proposition 1).
+Now we have
+ui(y′′) = ei(y′′) = ei(y′
+i, y′′
+−i) ≥ei(y′
+i, y′
+−i) = ui(y′) > ui(y).
+Here, the first inequality is by monotonicity of the equity in y−i and the second is by assumption.
+Now consider i /∈C+. Then we have ui(y′′) = ui(yi, y′′
+−i) ≥ui(yi, y−i) because y′′
+−i ≥y−i. More
+in detail, going from y−i to y′′
+−i while keeping yi the same can only move agent i from insolvency to
+solvency (but not the other way round, by monotonicity of ei in y−i) and from illiquidity to liquidity
+(but not the other way round, by monotonicity of levi in y−i, see Proposition 1), and ei increases.
+For games with post-sale prices and α = 1, Theorem 1 shows that the set of Nash equilibria forms a
+complete lattice. Moreover, due to Proposition 4 and the definitions of equity and utility, the supremum
+of the Nash equilibria has the highest social welfare among all Nash equilibria. Theorem 3 shows that
+in these games, every profile with optimal social welfare is a strong equilibrium. Since every strong
+equilibrium is a Nash equilibrium, we obtain the following corollary.
+Corollary 1. For fire sale games with α = 1, the supremum of all Nash equilibria is a strong equilibrium
+and represents a profile with optimal social welfare.
+The previous theorem depends on monotonicity of the equity. In the following theorem, we observe
+that a monotonic best-response function Φ alone is not sufficient to show the result. More precisely, we
+show that in games with α ∈(0, 1) and convex prices, the social optimum does not necessarily form an
+equilibrium. Moreover, strong equilibria may not even exist.
+12
+
+
+Theorem 4. There is a fire sale game with α ∈(0, 1) and convex prices without strong equilibria. The
+social optimum does not form a Nash equilibrium.
+Proof. Consider the following fire sale game with two agents and two assets. The implementation shortfall
+is α = 0.5 and the leverage constraint is defined as λ = 1.48971. The price function p1(y) = (P
+i∈N xi1yi)2
+is convex with p0
+1 = 1 while p2 is linear with p0
+2 = 0.5. Let Agent 1 be defined by aI
+1 = 2.2, l1 = 1 and
+the share x11 = 0.5.
+Furthermore, Agent 2 is given by aI
+2 ≈2.35, l2 = 1 and x21 = 0.5, x22 = 1.
+The social optimum of ca. 3.55 is achieved with the strategy profile yopt = (0.25, 1), where both agents
+satisfy the leverage constraint with minimal sales. For this strategy profile, the utilities of the agents are
+u1(yopt) ≈1.51 and u2(yopt) ≈2.04. However, Agent 1 can strictly improve her utility by unilaterally
+deviating due to the bank-run effect. When liquidating all assets, the utility of Agent 1 is given by
+u1(0, yopt
+−1 ) ≈1.51. As a consequence, Agent 2 has to increase her sales to y2 ≈0.93 resulting in the
+unique equilibrium y = (y0
+1, y2). Since the utilities are given by u1(y) ≈1.5 and u2(y) ≈1.92, the agents
+have an incentive to coalitionally deviate to the social optimum.
+Corollary 1 states that, for fire sale games with post-sale prices, the supremum of the Nash equilibria
+is an optimum in terms of social welfare (and, hence, a Pareto optimum) and forms a strong equilibrium.
+The next theorem extends this result and shows that this profile is the unique strong equilibrium and,
+hence, the unique Pareto optimum and the unique optimum in terms of social welfare.
+Theorem 5. For fire sale games with α = 1 there is a unique strong Nash equilibrium.
+Proof. The supremum of all Nash equilibria yopt forms a strong equilibrium that is optimal in terms of
+social welfare (Corollary 1). We will show that yopt is the unique strong equilibrium.
+For contradiction, suppose there is some other strong equilibrium y ̸= yopt. Then y must also be a
+Nash equilibrium, and by the lattice structure of Nash equilibria (Theorem 1) we know yi ≤yopt
+i
+for all
+i ∈N. Let C = {i ∈N | yi < yopt
+i
+} be the set of agents that play different strategies in y and yopt.
+Consider the coalitional deviation from agents in C from y to yopt. We denote the resulting profile by
+(yopt
+C , y−C). For every affected security j with P
+i∈C xij > 0 we obtain
+X
+i∈N
+yixij <
+X
+i∈C
+yopt
+i
+xij +
+X
+i/∈C
+yixij .
+Hence, for the price of that security,
+pj(y) = pj
+ X
+i∈N
+yixij
+!
+< pj
+ X
+i∈C
+yopt
+i
+xij +
+X
+i/∈C
+yixij
+!
+= pj(yopt
+C , y−C),
+since prices of all securities are increasing. Thus, by the definition of utility and equity, every agent in
+C strictly profits. This contradicts the fact that y is a strong equilibrium.
+In contrast to Theorem 5 for strong equilibria, there can exist multiple Nash equilibria, some with
+devastating social welfare. The next example represents a game with α = 1 and linear price impact, in
+which every agent satisfies the leverage constraint when liquidating no assets. However, when all agents
+sell all securities, this also represents a Nash equilibrium. Hence, while the optimal profile is a Nash
+equilibrium, the worst Nash equilibrium is a profile in which all agents are illiquid.
+Example 3. Consider a game with n agents where all agents are characterized by the same properties.
+More in detail, let aI
+i > 0 be arbitrary, but equal across i ∈N and let xi1 = 1
+n for all i and the single
+security. Further, let the p0
+1 = n
+2 , and let li = aI
+i for all i. We define λ as the leverage of every agent
+before fire sales, i.e.,
+levi(y1) =
+aI
+i + 1
+n
+n
+2
+aI
+i −aI
+i + 1
+n
+n
+2
+= 2aI
+i + 1 =: λ ,
+where y1 = (1, 1, . . . , 1). By definition of li and λ, no agent is insolvent or illiquid. Since every agent
+maximizes her utility by playing according to y1, the strategy profile is optimal and yields a social welfare
+of
+sw(y1) = n ·
+ aI
+i −li + xi1p0
+1
+
+= n ·
+
+aI
+i −aI
+i + 1
+n
+n
+2
+
+= n
+2 .
+13
+
+
+Now, let all agents sell according to y0 = (0, 0, . . . , 0). No agent i can unilaterally profit from a
+strategy yi ∈(0, 1], since, for every i ∈N,
+levi(yi, y0
+−i) =
+aI
+i + yixi1p1(yi, y0
+−i)
+aI
+i −li + xi1p1(yi, y0
+−i) =
+aI
+i + yi 1
+n
+n
+2 · (yi 1
+n)
+aI
+i −aI
+i + 1
+n
+n
+2 · (yi 1
+n)
+= 2aI
+i n
+yi
++ yi > 2aI
+i + 1 = λ
+where the inequality holds for sufficiently large n. Thus, y0
+i is the unique feasible strategy for every agent
+i with respect to y0
+−i. Hence, y0 forms a Nash equilibrium with social welfare
+sw(y0) = n ·
+ aI
+i −li + xi1p1(y0)
+
+= n ·
+
+aI
+i −aI
+i + 1
+np0
+1 · (0)
+
+= 0 .
+◁
+5
+Convergence Speed of Dynamics
+In this section, we study two dynamics by which agents may reach an equilibrium: the standard best-
+response dynamics and a simplified dynamics where agents neglect their own price impact. We examine
+the convergence of these dynamics towards an equilibrium. We focus on α = 1 and linear price impact.
+5.1
+Best-Response Dynamics
+Theorem 2 shows that (in particular) for the case α = 1, best-response dynamics starting at y1 always
+converge to the point-wise maximal equilibrium (where asset sales are collectively minimized). If the
+sequence proceeds for a finite number of steps, we show that it reaches an approximate equilibrium
+quickly, assuming the numeric values of the game are reasonably large.
+The traditional concept of an approximate Nash equilibrium is not appropriate for fire sale games
+because even a small violation of the leverage constraints leads to an infinite decrease in utility. We
+therefore define an approximate equilibrium in a fire sale game as a strategy profile where agents can
+only improve their equity by a small amount and where the leverage constraints are approximately
+satisfied.
+Definition 1. Let y be a strategy profile in a fire sale game and let ε > 0. Then y is an ε-approximate
+equilibrium iff the following hold for every agent i:
+1. If i is liquid, then for any y′
+i such that i is liquid for (y′
+i, y−i) we have ei(y) ≥ei(y′
+i, y−i) −ε.
+2. If i is liquid, then levi(y) ≤λ + ε.
+3. If i is insolvent or illiquid, then yi ≤ε.
+◁
+An approximate equilibrium might not be close to any exact equilibrium in terms of norm distance
+in strategy space, a common property of approximate equilibrium concepts (see, e.g., Etessami and
+Yannakakis [2010] for a discussion of this phenomenon in the context of approximate Nash equilibria).
+We show that best-response dynamics reach an ε-approximate equilibrium in pseudo-polynomial time.
+Theorem 6. Consider a fire sale game with α = 1 and linear price impact. Let xmax be the maximum
+over all values x and x−1, where x is a numeric value contained in the input. Let ε > 0. Then the
+best-response dynamics, after n/ε steps, reaches a point y∗such that ∥Φ(y∗) −y∗∥∞≤ε and y∗is a
+(poly(xmax) · ε)-approximate equilibrium.
+Proof. As long as ∥Φ(y∗) −y∗∥> ε, trivially, some y∗
+i decreases by at least ε in every step. As y∗is
+bounded below by (0, . . . , 0), there can be at most n/ε such steps.
+We now show that y∗is an ε-approximate equilibrium. First, consider an insolvent or illiquid agent
+i. Then Φi(y∗) = 0 and thus, since ∥Φi(y∗) −y∗
+i ∥≤ε, we have y∗
+i ≤ε as required.
+Let now i be liquid.
+Let y′ = Φ(y∗) and assume that y′
+i < 1 (otherwise, y∗even satisfies the
+requirements for an exact equilibrium at i).
+Then by choice of y′
+i we have levi(y′
+i, y∗
+−i) = λ.
+We
+14
+
+
+bound the difference levi(y∗
+i , y∗
+−i) −levi(y′
+i, y∗
+−i). To do this note that, as the sequence is descending,
+y′
+i ≤y∗
+i ≤y′
+i + ε. Consider the derivative
+d levi(y)
+dyi
+=
+ dai
+dyi ei −dei
+dyi ai
+e2
+i
+!
+(y) =: N(y)
+e2
+i (y).
+As ei is increasing in yi, for any yi ∈[y′
+i, y∗
+i ] we have ei(yi, y∗
+−i) ≥ei(y′
+i, y∗
+−i) = ai(y′
+i, y∗
+−i)/λ ≥aI
+i /λ ≥
+x−2
+max, where the first equality is because levi(y′
+i, y∗
+−i) = λ.
+It is easy to see that N(y) is a polynomial (of degree 2) in y where values of the coefficients, but not
+the structure of the function, depend on the input. Since further y ∈[0, 1]n, we have N(y) ≤poly(xmax)
+and thus
+d levi(y)
+dyi
+≤poly(xmax).
+By integration, we have levi(y∗) ≤λ + poly(xmax) · ε.
+Finally, we show that no liquid agent can improve her equity by more than poly(xmax) · ε. This
+follows using the same technique as above because we can bound the derivative dei(y)
+yi
+to receive ei(y∗) ≥
+ei(y′
+i, y∗
+−i) −poly(xmax) · ε and y′
+i maximizes ei( · , y∗
+−i) by definition.
+5.2
+Simplified Best-Response Dynamics
+Computing a best response is relatively complex as the agent needs to take into account the price impact
+of the very sales she is about to decide on. For some agents, this may be unrealistic. Hence, we consider
+a simplified dynamics, where agents neglect their own price impact. Similar “best-response” dynamics
+have been considered by Cont and Schaanning [2017]. Here, liquidations proceed in several rounds and
+agents consider prices as fixed during each round.
+We first define simplified versions of the different components of each agent’s wealth where the price
+impact of the agent’s current choice of strategy is excluded. These functions take one parameter more
+compared to the full versions in Section 2.1 to differentiate between the current choice and a previous
+choice by the agent.
+Definition 2. For ˜yi ∈[0, 1] and y ∈[0, 1]N, define the simplified assets, revenue, equity, and leverage
+as the respective terms from Section 2.1 where, however, the price impact is calculated based on y, but
+agent i’s sales are calculated according to ˜yi. More in detail, let
+˜ai(˜yi, y) := aI
+i + ˜yi
+X
+j
+xijpj(y) = aI
+i + ˜yiVi(y)
+˜∆i(˜yi, y) :=
+X
+j
+xij(1 −˜yi)pj(y) = (1 −˜yi)Vi(y)
+˜ei(˜yi, y) := ˜ai + ˜∆i −li
+= aI
+i −li + Vi(y)
+˜
+lev(˜yi, y) := ˜ai(˜y, y)
+˜ei(y)
+where
+Vi(y) :=
+X
+j
+xijpj(y).
+◁
+Observe that Vi(y) is the value of i’s liquid asset holdings if i sells nothing and price impact is given
+by y. Further observe that ˜ei(˜yi, y) is in fact independent of ˜yi and (thus) we have ˜ei(˜yi, y) = ei(y) for
+all ˜yi. This is because, under the assumption of the simplified best-response dynamics, sales according to
+˜yi do not generate any additional price impact and thus they transform assets (valued at market price)
+into risk-free assets at a rate of 1; these terms cancel out in the calculation of the equity. We extend our
+model by making the realistic assumption that agents still aim to sell as little as possible (i.e., maximize
+˜yi) subject to meeting their leverage constraint. In this case, the best response of i according to the
+simplified dynamics is easily calculated:
+Definition 3. For y ∈[0, 1]N let
+gi(y) := λ −λli −(λ −1)aI
+i
+Vi(y)
+.
+15
+
+
+The simplified best-response function Ψ : [0, 1]N →[0, 1]N is given by
+Ψi(y) :=
+(
+min(1, max(0, gi(y)))
+if ei(y) > 0
+0
+if ei(y) ≤0.
+◁
+Lemma 2. The value ˜yi := Ψi(y) is the maximal ˜yi such that ˜ei(˜yi, y) > 0 and ˜
+levi(˜yi, y) ≤λ, if such
+a ˜yi exists. Otherwise, Ψi(y) = 0.
+Proof. Recall that ˜e(˜yi, y) = ei(y) ∀y. If ei(y) ≤0, then the statement is trivial. So assume ei(y) > 0.
+It is easy to see that gi(y) is such that
+0 = ˜ai(gi(y), y) −λ˜ei(gi(y), y) = ˜ai(gi(y), y) −λei(y).
+(2)
+If ei(y) ≤0, then we must have gi(y) ≤0 and thus Ψi(y) = 0 by definition. If ei(y) > 0, then Equality (2)
+implies that (a) gi(y) ≥0 and (b)
+˜
+levi(gi(y), y) = λ. Because
+˜
+levi(˜yi, y) is strictly monotonic in ˜yi
+(because of linear price impact), this implies that Ψi(y) = min(1, gi(y)) has the properties of ˜yi as
+needed.
+When agents act according to the simplified best-response function Ψ, they ignore their own price
+impact. However, the price impact resulting from these sales enters in the next round, where it affects
+all agents, including the ones who increased their sales in this round. Thus, no information is lost. As
+the following theorem shows, this implies that simplified best-response dynamics also converge to the
+maximal equilibrium, just like the best-response dynamics.
+Theorem 7. Consider a fire sale game with α = 1 and linear price impact. Then the following hold:
+1. Ψ is monotonic and continuous.
+2. Φ and Ψ have the same fixed points.
+3. Let (˜yt) be a sequence of strategy profiles defined by ˜y0 = (1, . . . , 1) and ˜yt+1 = Ψ(yt). Then (˜yt)
+is point-wise monotonically decreasing and converges to the point-wise maximal equilibrium of the
+fire sale game.
+Proof. 1. Monotonicity follows from the definition because the condition ei(y) is increasing in y (i.e.,
+it can only switch from false to true as y increases point-wise, but not vice versa) and the function gi
+is obviously monotonic. Towards continuity, first note that gi is obviously continuous. For continuity
+between the two cases of the case distinction, it follows from the proof of Lemma 2 that, as ei(y) →0,
+gi(y) converges to a value ≤0.
+2. This follows from Lemma 2 and the fact that ˜ei(yi, y) = e(y) and ˜
+levi(yi, y) = levi(y). More in
+detail, if y is any strategy profile for which some agent i is insolvent or illiquid at y−i, then Φi(y) = 0 and
+by Lemma 2 also Ψi(y) = 0. Thus, Φi(y) = yi iff yi = 0 iff Ψi(y) = yi. If agent i is liquid at y−i, then
+yi = Φi(y) iff yi is maximal such that ei(yi, y−i) > 0 and levi(yi, y−i) ≤λ. Since levi(yi, y−i) = ˜
+levi(yi, y)
+and by Lemma 2, this is equivalent to yi = Ψi(y).
+3.
+By part 1 and the same argument as in Theorem 2, the sequence converges to the maximal
+fixed point of Ψ. By part 2, this is also the maximal fixed point of Φ, i.e., the point-wise maximal
+equilibrium.
+While Φ and Ψ have the same fixed points (i.e., equilibria of the fire sale game) and both converge to
+the maximal equilibrium, the speed of convergence can be vastly different, as illustrated in the following
+subsection.
+5.3
+Experiments and Diversification
+We now study what properties of the asset holdings matrix x affect the stability of the financial system.
+Specifically, we are interested in the effect of diversification, i.e., to which degree each agent spreads
+her investments across multiple assets. Higher diversification reduces the effect of each asset on each
+agent (increasing stability), but also increases the number of channels by which one agent may affect
+another (decreasing stability). We are interested in the convergence speed of both standard and simplified
+16
+
+
+10
+20
+step
+10−3
+10−1
+step size (log)
+br, τ=0.2
+br, τ=0.6
+br, τ=1.0
+s, τ=0.2
+s, τ=0.6
+s, τ=1.0
+Figure 2: Comparison of the average step size over time of the best-response (br) and the simplified
+dynamics (s) for various values of diversification τ for games with 10 agents.
+0.0
+0.5
+1.0
+τ
+0
+10
+20
+30
+number of steps
+br, n=5
+br, n=15
+br, n=25
+s, n=5
+s, n=15
+s, n=25
+0.0
+0.5
+1.0
+τ
+0
+5
+10
+15
+Figure 3: Comparison of the convergence time of the best-response (br) and the simplified dynamics (s)
+for varying number of banks and diversification τ. The two graphs use different sets of parameters.
+best-response dynamics. To that end, we perform a computational experiment with the required code
+available online [Bertschinger et al., 2023]:
+We consider games with an equal number of agents and assets n = m. For each agent i, we draw aI
+i
+uniformly in [80, 120] and li in [40, 60]. Price impact is linear, with α = 1, and we set p0
+j = 100 for each
+asset j. We choose the asset holdings based on a parameter τ ∈[0, 1], which measures diversification.
+We set xij = τ · 1/n + (1 −τ) · δij, where δij is the Kronecker symbol.8 Let λ1 be the highest leverage of
+any agent at y1 = (1, . . . , 1). We draw λ from [0.6λ1, 0.99λ1] to ensure that y1 is not a Nash equilibrium.
+We reject all instances with λ ≤1. We let both dynamics converge from y1 until all strategy changes
+in a step become smaller than 10−5. Figure 2 depicts the average size of strategy changes over time,
+while Figure 3 displays the number of steps to convergence. For Figure 3 (right) we uniformly drew aI
+i
+from [0, 100], li from [40, 100], p0
+j from [50, 150], and λ from [0.9λ1, 0.99λ1], with all other parameters
+unchanged. For each data point, we average over 106 runs.
+In Figure 2, we see that the step size over time does not decrease exponentially for both dynamics,
+which suggests that convergence requires pseudo-polynomially many steps before reaching an approxi-
+mate equilibrium on average. We also see that diversification has a significant effect on the best-response
+dynamics, since an agent is less exposed to other agents for low values and thus needs to make smaller
+corrections after the initial steps. The simplified dynamics, on the other hand, does not exhibit this
+behavior, as an agent is not accurately measuring her own price impact. Figure 3 shows that for our
+examples, the simplified dynamics converge more slowly, but for many values of diversification not by a
+large amount. Interestingly, a “hump” in convergence times appears at a certain diversification value,
+reminiscent of similar results on systemic risk [Elliott et al., 2014]. However, a change of parameters
+may lead to wildly different effects of diversification on the convergence of the system for the simpli-
+fied dynamics. Thus, to draw further conclusions about convergence times, there needs to be sufficient
+information on the asset holdings.
+6
+Even and Non-Even Sales
+In the previous sections, we have focused on the case of proportional, or even, sales, where each agent
+can only choose a single number as her strategy and a fraction of her whole portfolio is sold off according
+8For τ = 0, each agent only holds a single (different) asset with no agent interactions; for τ = 1, all agents hold all
+assets equally.
+17
+
+
+to this number. As a result, the relative composition of each agent’s portfolio does not change. In this
+section, we discuss how this model differs from an extended case of (potentially) non-even sales, where
+agents can choose each individual fraction of each asset they want to keep. We will see that the non-even
+case displays significant differences from the even case.
+Hence, we extend the model in the following way: The strategy of each agent i now consists of a
+vector (rather than a number) (yij)j∈M ∈[0, 1]M, where yij is the share of her holdings of asset j that
+agent i keeps. Consequently, we adjust the definitions for the total assets held and for the value of agent
+i’s assets and revenue from sales as follows:
+xj(y) =
+X
+i
+yijxij
+ai(y) = aI
+i +
+X
+j
+yijxijpj(y)
+∆i(y) =
+X
+j
+(1 −yij)xij((1 −α)p0
+j + αpj(y))
+The other definitions, in particular those for the leverage levi and the equity ei, stay the same up to
+these replacements. We receive our original model in the special case where the yij happen to be the
+same across j for all i; thus, this is a true extension of our previous model.
+We first highlight an important difference between the even-sales and the non-even-sales case when
+α = 1: while in the case of even sales, we know that higher sales by some agent will always lead to point-
+wise higher sales by all other agents (i.e., the best-response function Φ is monotonic, see Proposition 4),
+this is no longer true when non-even sales are allowed. In this case, the following theorem shows that
+agents may respond to higher sales by shifting their own sales from one asset to another.
+Note that one cannot state this result in terms of a best-response function because, for non-even
+sales, there may be complicated ties between several strategies that are all best responses. In general,
+there can be a surface of best responses. This is why we do not define a best-response function here but
+instead frame our statement in terms of point-wise dominance of vectors.
+Proposition 10. There exists a fire sale game with non-even sales, α = 1, and linear price impact such
+that the following holds. There is an agent i and strategy profiles of the other agents y−i ≤y′
+−i such that,
+whenever yi is a best response to y−i and y′
+i is a best response to y′
+−i, then yi ̸≤y′
+i.
+Proof. Consider a game with multiple agents and two assets. Agent 1 is characterized by aI
+1 = 100,
+l1 = 70, x11 = 0.5, and x12 = 0.5 whereas the other agents together hold half of each asset, i.e.,
+P
+i̸=1 xi1 = 0.5 and P
+i̸=1 xi2 = 0.5. Let p0
+1 = 99, p0
+2 = 100, and λ = 1.5. In reaction to the strategy
+y1
+−i = (1, . . . , 1) of the other agents, Agent 1 maximizes her utility by selling according to y11 = 0.925998
+and y12 = 0.925997 yielding the utility u1(y) = 125.818. Now assume that the other agents increase
+their sales of Asset 2 in such a way that still yi1 = 1 ∀i ̸= 1, but the strategies yi2 are reduced so that
+P
+i yi2xi2 = 0.4. Agent 1 now benefits from redistributing her sales to Asset 1. Specifically, agent 1
+maximizes her utility by selling according to y11 = 0.829974 and y12 = 0.929974 > 0.925997, yielding
+the utility u1(ˆy) = 118.541.
+Recall Theorem 3, which stated that for even sales with α = 1, the social-welfare optimum is also a
+strong equilibrium. The following proposition shows that this is no longer true for non-even sales even
+if price impact is also linear.
+Proposition 11. There is a fire sale game with non-even sales, α = 1, and linear price impact such
+that there exists a social-welfare optimum yopt that is not an equilibrium.
+agent 1
+agent 2
+asset 1
+asset 2
+aI
+1 = 100
+l1 = 79
+aI
+2 = 95
+l2 = 40
+p0
+1 = 50
+p0
+2 = 100
+0.5
+1.0
+0.5
+Figure 4: Fire sale game where the social-welfare optimum is not an equilibrium (Proposition 11). Let
+α = 1 and consider linear price impact.
+18
+
+
+Proof. Consider the game illustrated in Figure 4. There are two agents and two assets and the game
+is defined by aI
+1 = 100, l1 = 79, x11 = 0.5, x12 = 1 and aI
+2 = 95, l2 = 40, x21 = 0.5 with asset prices
+p0
+1 = 50, p0
+2 = 100 and λ = 1.5. Initially, agent 1 violates the leverage constraint, since lev1(y1) = 1.5411.
+The optimum is defined by
+max
+sw(y)
+s.t.
+levi(y) ≤λ
+∀i ∈{1, 2}
+yij ∈[0, 1]
+∀i, j ∈{1, 2}.
+It is attained at yopt
+11
+≈0.8556, yopt
+12
+≈0.9, and yopt
+21
+= 0.9444 yielding the social welfare sw(yopt) =
+u1(yopt) + u2(yopt) = 133.5 + 77.5 = 211. Agent 1 can increase her utility to u1(y) ≈138 by deviating
+to ˆy1 := (ˆy11 ≈0.5167, ˆy12 ≈0.9889).
+Due to the decrease in price, Agent 2 violates the leverage
+constraint and, therefore, receives a utility of u2(y2, ˆy1) = −∞. As Agent 2 deviates to her best response
+ˆy21 ≈0.6212 to ˆy1, the social welfare is reduced to sw(ˆy) ≈138 + 69 = 207. Hence, the strategy profile
+maximizing the social welfare yopt forms no equilibrium.
+With regard to the stability of equilibrium dynamics, we show that improving-response cycles can
+exist even for α = 1 and linear price impact, as the following example shows. Recall that Example 2,
+which illustrates a best-response cycle for the case of even sales, assumed α < 1 and strictly convex price
+impact.
+Example 4. Consider the fire sale game in the proof of Proposition 11. Then the following is a cycle of
+improving responses:
+y11
+y12
+y21
+u1
+u2
+0.73541
+0.749823
+0.579619
+112.42
+71.4379
+0.73541
+0.749823
+0.802502
+115.206
+74.2239
+0.517823
+0.933928
+0.802502
+130.897
+−∞
+0.517823
+0.933928
+0.579619
+−∞
+68.718
+◁
+7
+Discussion and Conclusions
+We have studied price-mediated contagion from the perspective of algorithmic game theory. The ex-
+istence and the shape of equilibria are heavily dependent on the assumptions regarding price impact.
+For α = 1 or convex price impact, the set of equilibria forms a lattice and the Pareto optima form
+strong equilibria.However, agents face a twofold equilibrium coordination problem: (1) while the max-
+imal equilibrium is the social optimum, the minimal equilibrium can be arbitrarily poor; (2) simplified
+best-response dynamics can take a long time to converge. This may lead to a delay in resolution and
+exacerbates a financial crisis. To help alleviate this problem, a regulator may estimate the maximal
+equilibrium and help guide agents towards it.
+For α ∈(0, 1) and concave price impact, an equilibrium need not exist. It is an interesting open
+problem to study the computational complexity of deciding existence of equilibria in a given fire sale
+game. Another open problem is characterizing existence and computation of equilibria for non-even
+sales.
+Several interesting directions arise for future work. A prominent research direction are the economic
+implications of bailouts. In fire sale games, it can be beneficial to an agent to transfer assets to another
+one without any compensation.
+Example 5. Consider a fire sale game with two agents, one asset, and linear price defined by α = 1,
+λ = 3.84615, p0
+1 = 1, and the following matrix of asset holdings:
+x11 = 0.8
+aI
+1 = 1000
+l1 = 0
+x21 = 0.2
+aI
+2 = 1
+l2 = 0.9
+Consider the Nash equilibrium (1, 0). The equity of Agent 1 is 1000.64. If now Agent 1 transfers
+a share of 0.1 of Asset 1 to Agent 2, this leads to the new Nash equilibrium (1, 1), i.e., no agent sells
+anything. The equity of Agent 1 in this new game is 1000.7. Agent 1 has thus improved her equity by
+giving away assets for free.
+◁
+19
+
+
+The bailout in the example benefits both agents and seems to be desirable. It appears prudent to en-
+able such bailouts, e.g., via rescue funds or mutual insurances put into place during normal times to apply
+in times of crises. Our results demonstrate that price impact can make bailouts economically efficient
+and incentive-aligned. There are many important further questions surrounding the implementation of
+bailouts.
+References
+Christoph Aymanns and J. Doyne Farmer. The dynamics of the leverage cycle. Journal of Economic
+Dynamics and Control, 50:155–179, 2015.
+Christoph Aymanns, Fabio Caccioli, J. Doyne Farmer, and Vincent Tan. Taming the basel leverage
+cycle. Journal of Financial Stability, 27:263–277, 2016.
+Michel Baes and Eric Schaanning. Reverse stress testing: Scenario design for macroprudential stress tests,
+2020. URL https://papers.ssrn.com/sol3/papers.cfm?abstract id=3670916. Working Paper.
+Tathagata Banerjee and Zachary Feinstein. Price mediated contagion through capital ratio requirements
+with VWAP liquidation prices. Europ. J. Oper. Res., 295(3):1147–1160, 2021.
+Bank of International Settlements. The sterling ’flash event’ of 7 October 2016. BIS Markets Committee
+Paper, 9, January 2017. URL https://www.bis.org/publ/mktc09.htm.
+Basel Committee on Banking Supervision. Basel III: A global regulatory framework for more resilient
+banks and banking systems, Jun 2011. URL http://www.bis.org/publ/bcbs189.pdf.
+Nils Bertschinger, Martin Hoefer, and Daniel Schmand. Strategic payments in financial networks. In
+Proc. 11th Symp. Innov. Theoret. Comput. Sci. (ITCS), pages 46:1–46:16, 2020.
+Nils Bertschinger, Martin Hoefer, Simon Krogmann, Pascal Lenzner, Steffen Schuldenzucker, and Lisa
+Wilhelmi. Code for ”equilibria and convergence in fire sale games”, 2023.
+Saikat Chatterjee and Trevor Hunnicutt. Bump in the night: FX flash crashes put regulators on alert.
+Reuters, May 2019. URL https://www.reuters.com/article/us-markets-currencies-insight-
+idUSKCN1T00J0. News Item.
+Rama Cont and Eric Schaanning. Fire sales, indirect contagion and systemic stress testing, 2017. URL
+https://ssrn.com/abstract=2541114. Working Paper.
+Rama Cont and Eric Schaanning. Monitoring indirect contagion. J. Bank. Financ., 104:85–102, 2019.
+St´ephane Dees, J´erˆome Henry, and Reiner Martin, editors. STAMPe: Stress-Test Analytics for Macro-
+prudential Purposes in the euro area. European Central Bank, Frankfurt, Feb 2017.
+Fernando Duarte and Thomas Eisenbach.
+Fire-sale spillovers and systemic risk.
+J. Finance, 76(3):
+1251–1294, 2021.
+Larry Eisenberg and Thomas Noe.
+Systemic risk in financial systems.
+Management Science, 47(2):
+236–249, 2001.
+Matthew Elliott, Benjamin Golub, and Matthew Jackson. Financial networks and contagion. Amer.
+Econ. Rev., 104(10):3115–53, 2014.
+Kousha Etessami and Mihalis Yannakakis. On the complexity of Nash equilibria and other fixed points.
+SIAM J. Comput., 39(6):2531–2597, 2010.
+Maureen Farrel. Mini flash crashes: A dozen a day. CNN, March 2013. URL https://money.cnn.com/
+2013/03/20/investing/mini-flash-crash/index.html. News Item.
+John Geanakoplos. The leverage cycle. Cowles Foundation Discussion Paper, 1715, 2009. URL https:
+//papers.ssrn.com/sol3/papers.cfm?abstract id=1441943.
+Giulio Girardi, Kathleen Hanley, Stanislava Nikolova, Loriana Pelizzon, and Mila Sherman. Portfolio
+similarity and asset liquidation in the insurance industry. Journal of Financial Economics, 142(1):
+69–96, 2021.
+20
+
+
+Brett Hemenway and Sanjeev Khanna. Sensitivity and computational complexity in financial networks.
+Algorithmic Finance, 5(3–4), Mar 2016.
+Martin Hoefer and Lisa Wilhelmi. Seniorities and minimal clearing in financial network games. In Proc.
+15th Symp. Algorithmic Game Theory (SAGT), pages 187–204, 2022.
+Stavros D. Ioannidis, Bart de Keijzer, and Carmine Ventre. Strong Approximations and Irrationality in
+Financial Networks with Derivatives. In 49th International Colloquium on Automata, Languages, and
+Programming (ICALP 2022), pages 76:1–76:18, 2022.
+Joint CFTC-SEC Advisory Committee on Emerging Regulatory Issues. Findings regarding the mar-
+ket events of May 6, 2010, September 2010.
+URL https://www.sec.gov/news/studies/2010/
+marketevents-report.pdf. Report.
+Panagiotis Kanellopoulos, Maria Kyropoulou, and Hao Zhou. Financial network games. In ICAIF’21:
+2nd ACM Int. Conf. AI in Finance, pages 26:1–26:9, 2021.
+Panagiotis Kanellopoulos, Maria Kyropoulou, and Hao Zhou. Forgiving debt in financial network games.
+In Proc. 21st Conf. Auton. Agents and Multi-Agent Syst. (AAMAS), pages 1651–1653, 2022.
+Buhong Liu, Maria Polukarov, Carmine Ventre, Lingbo Li, and Leslie Kanthan.
+Call markets with
+adaptive clearing intervals.
+In Proc. 20th Conf. Auton. Agents and Multi-Agent Syst. (AAMAS),
+pages 1587–1589, 2021.
+Buhong Liu, Maria Polukarov, Carmine Ventre, Lingbo Li, Leslie Kanthan, Fan Wu, and Michail Basios.
+The spoofing resistance of frequent call markets. In Proc. 21st Conf. Auton. Agents and Multi-Agent
+Syst. (AAMAS), pages 825–832, 2022.
+P´al Andr´as Papp and Roger Wattenhofer. Network-Aware Strategies in Financial Systems. In Proc.
+47th Int. Colloq. Autom. Lang. Programming (ICALP), pages 91:1–91:17, 2020.
+P´al Andr´as Papp and Roger Wattenhofer. Sequential defaulting in financial networks. In Proc. 12th
+Symp. Innov. Theoret. Comput. Sci. (ITCS), pages 52:1–52:20, 2021a.
+P´al Andr´as Papp and Roger Wattenhofer. Debt swapping for risk mitigation in financial networks. In
+Proc. 22nd Conf. Econ. Comput. (EC), pages 765–784, 2021b.
+P´al Andr´as Papp and Roger Wattenhofer. Default ambiguity: Finding the best solution to the clearing
+problem. In Proc. 17th Conf. Web and Internet Econ. (WINE), pages 391–409, 2021c.
+Jonathan Ponciano. Crypto flash crash wiped out $300 billion in less than 24 hours, spurring massive
+bitcoin liquidations. Forbes, April 2021. URL https://www.forbes.com/sites/jonathanponciano/
+2021/04/18/crypto-flash-crash-wiped-out-300-billion-in-less-than-24-hours-spurring-
+massive-bitcoin-liquidations/. News Item.
+Steffen Schuldenzucker, Sven Seuken, and Stefano Battiston. Clearing payments in financial networks
+with credit default swaps. In Proc. 17th Conf. Econ. Comput. (EC), page 759, 2016.
+Steffen Schuldenzucker, Sven Seuken, and Stefano Battiston. Finding clearing payments in financial
+networks with credit default swaps is PPAD-complete. In Proc. 8th Symp. Innov. Theoret. Comput.
+Sci. (ITCS), 2017.
+Steffen Schuldenzucker, Sven Seuken, and Stefano Battiston. Default ambiguity: Credit default swaps
+create new systemic risks in financial networks. Manag. Sci., 66(5):1783–2290, 2020.
+21

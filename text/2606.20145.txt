@@ -1,0 +1,1851 @@
+Volatility Forecasts with Market Trends
+Source: https://arxiv.org/abs/2606.20145
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Volatility Forecasts with Market Trends
+Sara A. Safari1,2
+Christof Schmidhuber1
+November 26, 2026
+Abstract
+We show how volatility forecasts for financial markets can be refined by accounting
+for the current trends in these markets. Empirically, volatilities tend to increase day
+after day in times of strong up- or down-trends. This effect is particularly pronounced
+during down-trends. We find that it can accurately be modeled by including quadratic
+polynomials of the current trend strength as explanatory factors. Such factors can
+improve the predictive power of a wide range of volatility models, ranging from lin-
+ear EWMA-based models over GARCH models and range-based models to stochastic
+volatility models. Our results are based on a robust statistical analysis of three decades
+of daily futures prices across equity-, bond-, FX- and commodity markets.
+1Zurich University of Applied Sciences, School of Engineering, Technikumstrasse 9, CH-8401
+Winterthur, Switzerland
+2University of Zurich, Department of Mathematical Modeling and Machine Learning (DM3L),
+Winterthurerstrasse 190, CH-8057 Zurich, Switzerland
+arXiv:2606.20145v2  [q-fin.ST]  25 Nov 2026
+
+
+1
+Introduction
+Over the past decades, market trends have proven to have a tiny but still statistically signif-
+icant predictive power for future returns. This effect has been very profitably exploited by
+the trend-following industry at least since the turtle traders in the 1980’s. It has also been
+confirmed in many academic studies, such as [1, 2, 3, 4, 5]. More recently, it has been shown
+that the predictive power of market trends is not a new phenomenon but dates back at least
+a few centuries [6, 7, 8, 9].
+In [6], it has been noted that trends tend to revert once they become too strong, and
+this has been modeled quantitatively in [10]. In [11], these results were independently con-
+firmed by carefully measuring the next-day mean return in a market as a function of its
+trend strength on a given day. To filter out the statistical noise and get sufficiently precise
+results, it was crucial to aggregate not only across decades of daily market data for a broadly
+diversified set of financial markets, but also across 10 different trend horizons ranging from
+days to years. This aggregation makes sense, because - as is well-known in practice - similar
+trend-following strategies tend to work over a wide range of time scales.
+A key finding of [11] is illustrated in fig.
+1 (left): trends tend to revert before they
+become statistically strongly significant. This means that as soon as a trend has become
+so obvious that it is clearly visible in a price chart, it is already too late to join it. This is
+consistent with the hypothesis [12] that any obvious market inefficiency is quickly eliminated
+by investors. More precisely, for a given market and a given time horizon, one defines the
+strength ϕ of a trend as its t-statistics. It was found that tomorrow’s return rt+1 (normalized
+to have variance 1) is modeled well by a cubic polynomial of today’s trend strength ϕt:
+rt+1
+=
+a + b · ϕt + c · ϕ3
+t + ϵt+1,
+(1)
+with
+b = 0.013 ± 0.004 ,
+c = −0.006 ± 0.002,
+where the random noise ϵ is not required to be identically and independently distributed.
+Here, a is a risk premium, which depends on the asset. However, the kinetic coefficients
+2
+
+
+Figure 1: Left: The expectation value E(r) of tomorrow’s return in a futures market can
+be modeled by a cubic polynomial of the t-statistics ϕ of today’s trend. The linear term
+models trend-persistence. The cubic term models trend-reversion. The large standard errors,
+indicated by bars, reflect the huge amount of noise in market returns. Right: The variance
+of the next-day return is higher in times of strong trends and can be modeled by a parabola.
+b and c are universal in the sense that they seem to be the same for all assets within the
+limits of statistical significance. b is interpreted as the persistence of trends, and c, which is
+negative, as the strength of trend reversion. Both are statistically highly significant, while
+quadratic and higher-order polynomial terms in (1) are not or only weakly significant. Model
+(1) is in line with practical experience of the trend-following industry. It has been extended
+to intraday- and many-year-time scales [6, 9].
+In this paper, we empirically analyze what is denoted as “noise” ϵ in (1) in more detail
+and find that it also has a rich and interesting structure. As a simple illustration, fig. 1
+(right) plots the expectation value of tomorrow’s square return r2
+t+1 against today’s trend
+strength. This yields a slightly skewed parabola with only small estimation errors. It shows
+that the variance of tomorrow’s return is much higher in times of strong up- or down-trends.
+We will quantify and refine this observation by precisely measuring the next day’s ex-
+pected variance as a function of both the trend strength and the variance on a given day.
+Our analysis is based on more than 35 years of daily futures returns for 24 different markets,
+3
+
+
+diversified across different asset classes (equity indices, interest rates, FX rates and commodi-
+ties) and across different time zones (Americas, Europe and Asia). We use futures returns
+instead of index returns, as they are guaranteed to be marked-to-market daily. We find that
+tomorrow’s variance can be modeled well by today’s variance, supplemented by second-order
+polynomials in today’s trend strengths. Including the latter as explanatory factors turns out
+to yield a moderate, but statistically highly significant increase of the predictive power of
+simple mean-reverting volatility models as well as more advanced ones.
+This paper is organized as follows. Section 2 describes our data, our trend definition,
+and our statistical methodology including bootstrapping and out-of-sample cross validation,
+which follows that of [11]. Section 3 presents our empirical measurements and analyses of
+the next-day variance for a simple linear model based on EWMA volatility [13]. We ob-
+serve that taking current market trends into account significantly improves the predictive
+power of the model, as measured by the out-of-sample R-squared in the case of ordinary
+least squares (OLS) regression, and by the out-of-sample quasi-likelihood in the case of max-
+imum likelihood (MLE) estimation. We also analyze how our results depend on the trend
+horizon and the asset class, assess their stability in time, and discuss longer-term predictions.
+In section 4, we consider advanced volatility models, and we show that adding trends as
+explanatory factors can improve their predictive power as well. Specifically, we consider the
+GARCH(1,1) model [14], its GJR generalization [15], a GARCH model based on daily price
+ranges [16], the HAR model [17], the Heston model [18], and the leverage stochastic volatility
+(SV) model [19, 20]. We find a moderate, but statistically highly significant improvement of
+the out-of-sample predictive power for all of these models.
+Section 5 summarizes our results. They have the potential to help improve market risk
+management tools by taking market trends into account, especially in periods of market
+crises, which are typically accompanied by strong trends. Beyond immediate practical appli-
+cations, our empirical observations may also help in the search of a financial market model
+that can derive the stylized facts of finance [21, 22] from first principles.
+4
+
+
+2
+Data and Methodology
+2.1
+Markets and Data
+Our analysis is based on historical daily log-returns for the set of futures markets shown
+in table 1. This set is diversified across four asset classes (equity indices, interest rates,
+currencies, commodities), across three regions (Americas, Europe, Asia), and across three
+commodity sectors (energy, metals, agriculture).
+Regions:
+America
+Europe
+Asia
+Equities
+S&P 500
+DAX 30
+Nikkei 225
+TSE 60
+FTSE 100
+Hang Seng
+Interest rates
+US 10-year
+Germany 10-year
+Japan 10-year
+Canada 10-year
+UK 10-year
+Australia 3-year
+Currencies
+CAD/USD
+EUR/USD
+JPY/USD
+GBP/USD
+AUD/USD
+NZD/USD
+Commodities
+Crude Oil
+Gold
+Soybeans
+Natural Gas
+Copper
+Live Cattle
+Com.-Sectors:
+Energy
+Metals
+Agriculture
+Table 1: The diversified set of futures markets used for our analyses.
+For all contracts, our data set consists of daily prices from Jan 1, 1990, to Sep 15, 2026.
+Daily prices Pi(t) were taken from Bloomberg, where i labels the asset. Futures are rolled 5
+days prior to first notice. Our data are a slightly updated version of the data set [23] used in
+[11] (the updated version is available upon request). The actual analysis begins in May 1991,
+covering N = 9216 = 9 · 210 daily log returns for each asset (for our analysis, it is convenient
+that N is divisible by 210). Earlier data are only used to compute the initial trend strengths
+and variances in May 1991. Some early data had to be reconstructed as follows:
+• The history of TSE 60 futures prices begins in September 1999. Before, they were
+reconstructed from TSE 300 index prices, dividend yields, and Canadian Libor rates.
+5
+
+
+• The history of Hang Seng index future prices only begins in April 1992. In the first
+year, they are proxied by Nikkei 225 futures.
+• The history of EUR futures prices begins in May 1998. Before, they were reconstructed
+from the Deutsche Mark/USD spot exchange rate and German/U.S. Libor differentials.
+• The history of NZD futures prices begins in May 1997. Before, they were reconstructed
+from the spot exchange rates and NZD/USD Libor differentials.
+For the analysis of range-based models in subsection 4.3, we use daily High/Low prices for
+the same set of assets, although those cover only 8192 days since April 1995.
+2.2
+Definition of Trend Strength and Variance
+We consider trends of 8 different time horizons:
+Tk = 2k business days with k ∈{1, 2, 3, ..., 8}
+This represents periods of approximately 2 days, 4 days, 8 days, 3 weeks, 6 weeks, 3 months,
+6 months, and 1 year. Thus, there are 8 different trend strengths at each point in time. A
+given asset may well be, e.g., in a long-term up-trend at the 1-year time scale, and at the
+same time in a short-term down-trend at the 3-week time scale.
+We define the trend strengths as follows: Let Pi(t) be the daily closing price of market i.
+We define normalized log-returns Ri(t):
+Ri(t) = ri(t)
+σi
+,
+ri(t) = ln
+Pi(t)
+Pi(t −1) ,
+σ2
+i = var(ri) ,
+µi = mean(ri) ,
+where µi is the long-term daily risk premium of a market i, and σi is its long-term daily
+standard deviation. For a given horizon T and a given market i, the trend strength ϕi,T(t)
+at the close of trading on day t ∈Z is a weighted average of previous log-returns of that
+market in excess of the long-term risk premium:
+ϕi,T(t) =
+∞
+X
+n=0
+wT(n) · ˆRi(t −n)
+with
+ˆRi(t −n) = Ri(t −n) −µi
+σi
+.
+6
+
+
+Here, wT(n) is a weight function (see [24] for different variants). We normalize wT such that
+the trend strength ϕi,T has standard deviation 1. Assuming that returns on different days
+are independent of each other (which is true to high accuracy), this implies:
+∞
+X
+n=0
+w2
+T(n) = 1.
+With this normalization, ϕi,T is the t-statistics of the trend. All trend strengths are then
+comparable with each other, so we can aggregate them across all markets and time scales.
+As in [11], we use the following weight function for the trend strength ϕT:
+˜wT(n)
+=
+MT · n · e−2n/T
+with normalization factor MT.
+This “smooth weight function” is compared in fig. 2 (left) with an equally-weighted and an
+exponentially weighted moving average (EWMA), which are both more volatile. While the
+precise definition of the weight function does not matter much, we use this one, because it
+has only one single free parameter T (which reduces the risk of overfitting the data), and
+because it can efficiently be computed recursively. It is similar to a moving average cross-over
+(also shown in fig. 2, left), where the trend strength is proportional to the average price over
+a short time period T/6 minus the average price over a long time period T. To reduce the
+effect of outliers, we cap/floor the trend strength at ±2.5. We also cap/floor returns at 20
+standard deviations from their mean when computing trend strengths.
+In addition to the trend strengths, we also need the variance σ2
+t of each asset on day t.
+It is not constant but well-known to vary in time. Following the industry standard [13], we
+measure the variance by an exponentially-weighted moving average (EWMA), defined as
+σ2
+t = (1 −α)
+∞
+X
+i=0
+αi · r2
+t−i = ασ2
+t−1 + (1 −α)r2
+t
+with
+α = 0.94.
+(2)
+Here, we neglect the tiny mean of rt that we have modeled in (1).
+We then combine returns, volatilities, and trend strengths in a single data table, a small
+extract of which is shown in table 2.
+This table is the basis of our analyses.
+E.g., by
+7
+
+
+Figure 2: Left: Different weight functions for weighting past returns in today’s trend strength.
+We use the “smooth weight function”. Right: Bootstrap samples for the regression coeffi-
+cients b and c in (1). We read off their estimation errors from the widths of their distributions.
+regressing column 3 against the last column and its third power, the regression results (1) can
+be obtained for a 1-year trend horizon. The regression coefficients turn out to be remarkably
+similar across different horizons. Therefore, it makes sense to also define “aggregate factors”
+as the averages of the n-th powers of the 8 trend strengths ϕk with horizons T = 2k days:
+ϕagg(t)
+=
+1
+8
+
+ϕ1(t) + ... + ϕ8(t)
+
+,
+ϕ(n)
+agg(t) = 1
+8
+
+ϕn
+1(t) + ... + ϕn
+8(t)
+
+.
+(3)
+By regressing column 3 against ϕagg and ϕ(3)
+agg, we obtain what we call the “aggregate regres-
+sion results”, which apply the same factor loadings b, c to all trend horizons. In our analyses,
+we will first compute the aggregate results, and then split them up by trend horizon.
+2.3
+Statistical Analysis
+Most of our analyses are based on ordinary least squares (OLS) regression.
+In the case
+where we want to predict the variance ˆσ2
+i of returns ri with i ∈{1, ..., N}, this minimizes
+the mean squared error MSE of predicted values ˆσ2 and realized values r2
+i . We then report
+the resulting R2:
+MSE = 1
+N
+X
+i
+(r2
+i −ˆσ2
+i )2
+,
+R2 = 1 −MSE
+var(r2).
+(4)
+8
+
+
+Database
+Ri(t + 1)
+σ2
+EWMA(t)
+Trend strengths ϕT (t) for 8 time scales
+Day
+Market
+Next-day
+α = 0.94
+2d
+4d
+8d
+3w
+6w
+3m
+6m
+1y
+1
+S&P 500
+-0.2
+1.7
+0.3
+0.7
+1.0
+0.6
+0.2
+0.3
+0.6
+0.6
+1
+EUR/$
+-0.1
+0.6
+0.2
+0.2
+0.0
+-0.4
+-0.6
+-0.6
+-0.8
+-0.9
+1
+Gold
+-0.5
+1.1
+-0.3
+-0.7
+-0.7
+0.1
+1.1
+1.5
+1.1
+0.4
+2
+S&P 500
+-0.3
+1.5
+-0.1
+0.4
+0.9
+0.7
+0.2
+0.3
+0.6
+0.6
+2
+EUR/$
+-1.0
+0.8
+-0.7
+-0.2
+-0.2
+-0.4
+-0.6
+-0.6
+-0.8
+-0.9
+2
+Gold
+0.8
+1.1
+0.3
+-0.2
+-0.6
+0.1
+1.1
+1.5
+1.1
+0.4
+Table 2: Small extract of the data table used in our analysis. Only two of the 9216 business
+days and only three of the 24 markets are shown. Column 3 shows the normalized daily log-
+returns, whose long-term variance is 1. Column 4 shows their shorter-term EWMA variance.
+The other columns contain the 8 trend strengths on the given day for the given market.
+We also perform Gaussian quasi-maximum likelihood estimation (QMLE) in some cases.
+The negative quasi-log-likelihood for a univariate forecast ˆσ2
+i is
+QLIKE =
+X
+i
+h
+log(ˆσ2
+i ) + r2
+i
+ˆσ2
+i
+i
+.
+(5)
+In this case, we report QLIKE per observation, QLIKE/N. We prefer OLS minimization
+over QMLE in this paper, because OLS places greater weight on observations with high
+volatility, which are the most important ones for risk management.
+Given the small values of many of our regression coefficients, and the huge amount of
+noise in financial market data, we must be very careful in assessing the statistical signifi-
+cance of the results. Since market returns cannot be assumed to be identically distributed
+normal random variables, we cannot trust standard formulas for the t-statistics, adjusted
+R-squared’s, and other statistics.
+Instead, the test statistics reported in this paper are measured empirically as follows. The
+error of all regression coefficients (a, b, c, ...) and their t-statistics are computed by bootstrap-
+ping: we draw 100 or more samples with replacement from the 9216 trading days covered by
+9
+
+
+our analysis, two of which are shown in table 2. Regression on these ≥100 bootstrap sam-
+ples of days yields a distribution of ≥100 regression coefficients. This is illustrated in fig. 2
+(right) at the example of the coefficients b and c in (1). The estimation errors that we report
+are half of the difference between the 84th and the 16th quantile of this distribution. These
+actual errors are typically 3-4 times as large as the errors reported by standard regression
+tools, which significantly under-estimate them.
+Drawing bootstrap samples of our days must not destroy the serial dependence of the
+time series and thereby the trends, variance clusters, and cross-correlations of market returns.
+For the regression analyses of section 3, this is not an issue, because we first compute the
+trends and variances on each day, combine them with the next-day returns in the same lines
+of table 2, and only afterwards resample the complete 1-day blocks in table 2. To preserve
+cross-correlations, each bootstrap sample includes the same days for each asset. However,
+this procedure cannot be applied to the GARCH and stochastic volatility models of section
+4, where variances and correlations must be computed day by day for each sample. For these
+models, we therefore use block-bootstrapping: we split the data into 18 contingent blocks of
+512 days each, and resample the whole blocks.
+The adjusted R-squared is computed by 16-fold cross validation: we split our 9216-day
+time period into 16 adjacent 576-day periods. We then combine 15 of these sub-periods into
+a training sample. This yields an out-of-sample prediction of the target variable for the 16th
+period (the validation sample). Repeating this 16 times such that each sub-period appears
+once as the validation sample, we get an out-of-sample prediction for the target variable over
+the whole period. Our out-of-sample R-squared R2
+adj is obtained from the MSE of this pre-
+dicted target variable and the actual target variable (the results do not change significantly
+if we use only training periods before the validation period). The estimation error of the
+R-squared’s is computed by block-bootstrapping of the 16 sub-periods.
+Analogous procedures are used for the out-of-sample QLIKE in the case of QMLE.
+10
+
+
+Figure 3: Left: Tomorrow’s variance σ2
+t+1 as a function of today’s trend strength ϕt, both
+overall (dots) and for deciles of the variance (lines). Right: contour plot of the mean daily
+change of the variance as a function of the current trend strength (horizontal axis) and the
+current variance (vertical axis). Arrows indicate the changes of variance and trend strength.
+3
+EWMA-based Volatility Model
+We will model the future volatility of returns or its square, the variance, as a function of
+the current trend strength, aggregated across our 24 markets, 8 time scales, and 35 years of
+data. We proceed in analogy with model (1) of future returns.
+A new element is that we must also include the current variance as a regression factor,
+as it is an important explanatory variable for the future variance. In fact, it turns out to be
+the most important factor by far. Our task is then to quantify by how much its predictive
+power can be enhanced by adding trends as additional factors. In this section, we do this
+for a basic model, in which we measure the current variance as the EWMA variance (2). In
+section 4, we will generalize the analysis to more advanced volatility models.
+3.1
+Visualization of the Data
+We first visualize our data by grouping them into 15 bins bk of similar trend strength:
+ϕ ∈bk
+with
+k ∈{−7, +7},
+bk = [ k
+3 −1
+6 , k
+3 + 1
+6 [ .
+11
+
+
+Figure 4: Left: The next day square-return (vertical axis) appears to be an almost linear
+function of today’s variance σ2 (horizontal axis). Right: However, a log-log plot suggests
+that it could also be a power slightly below 1 (slope of the red line) of today’s variance.
+I.e., bucket b0 covers trend strengths from −1/6 to +1/6, b1 from +1/6 to +1/2, and so on.
+We extend the outermost buckets b±7 to ±∞. We then measure the variance of next-day re-
+turns rt+1, given that the trend strength lies in bin bk on day t. For daily data, the dots in fig.
+1 (right) and in fig. 3 (left) show this variance for each bin as a function of the average trend
+strength in that bin. The error bars in fig. 1 (right) are the estimation errors for each bin.
+The results are aggregated across the 8 different trend horizons T ∈{2, 4, 8, ..., 256} days.
+The figures suggest to model tomorrow’s variance by an at least second-order polynomial of
+today’s trend strength. This polynomial appears to have a negative linear component: the
+parabola in fig. 3 (left) looks like a skewed ”smile”.
+The variance σ2
+t of financial market returns on day t is well-known to be auto-correlated
+and to come in clusters. As discussed, we therefore also include today’s EWMA variance σ2
+t
+(2) as an explanatory variable for tomorrow’s variance. Fig. 3 (left) repeats the above anal-
+ysis for each decile of the past 60-day variance (solid lines). The dependence of tomorrow’s
+variance on today’s trend strength still looks like a skewed smile, but with much smaller cur-
+vature. In addition, there is a dependence on today’s variance, which grows monotonously
+with today’s trend strength. Apparently, much of the quadratic dependence of tomorrow’s
+variance on today’s trend strength is already contained in today’s variance.
+12
+
+
+Fig. 4 (left) plots the average of tomorrow’s square return ⟨r2
+t+1⟩(as an estimate of the
+future variance) against today’s variance σ2
+t . At first sight, ⟨r2
+t+1⟩seems to be an almost
+linear function of σ2
+t . However, a more fine-grained log-log plot (fig. 4, right) suggests that
+⟨r2
+t+1⟩could alternatively be modeled as a power (σ2
+t )κ. We will discuss the linear model in
+this section, and return to the alternative power-law ansatz in subsection 4.3. in the context
+of stochastic volatility models, where it naturally arises.
+Fig. 3 (right) shows a contour plot of the change of the variance ⟨r2
+t+1 −σ2
+t ⟩as a function
+of both the trend strength (horizontal axis) and today’s variance (vertical axis). Arrows
+indicate the changes of the variance and the trend strength; it follows from (1) that the
+trend strength is driven to ϕ =
+p
+−b/c ≈±1.5, where the expected next-day excess return
+over the long-term risk premium is zero. This yields a fixed line in the flow diagram of fig.
+3 (right) with 2 stable and 1 unstable fixed points. In times of strong trends, the variance
+tends to increase day after day towards the fixed line. This explains why the variance is
+high after strong trends have been developing: it is natural to identify the fixed line in fig.
+3 (right) with the parabola of dots in fig 3 (left).
+3.2
+Regression Analysis
+We now quantify these qualitative observations. We start with a simple linear EWMA-based
+variance model analogous to ([13, 25]) that predicts tomorrow’s variance σ2
+t+1 from today’s
+variance σ2
+t and the long-term variance σ2
+0:
+σ2
+t+1 = λσ2
+0 + (1 −λ)σ2
+t ,
+such that the variance reverts to its equilibrium value σ2
+0 within a time span of order 1/λ
+trading days. In our case, σ2
+0 = 1. Fig. 3 (left) suggests to refine this model by taking
+not only the current variance, but also the current trend strength ϕt into account. We thus
+include linear and quadratic powers of today’s trend strength on the right-hand side, and
+estimate σ2
+t+1 on the left-hand side by the next-day squared return r2
+t+1:
+r2
+t+1 = a + dσ2
+t + eϕagg,t + fϕ(2)
+agg,t + ϵt+1,
+(6)
+13
+
+
+where ϵ represents the noise.
+Here, we use the aggregate trend strength (3) to include
+all trend horizons. We have also tried out other functions of the trend strength, such as
+trigonometric functions, n-th roots, etc., but the second order polynomial regression has
+yielded the best out-of-sample (or “adjusted”) R-squared.
+Variance Model
+Trends & Variance
+Only Trends
+EWMA Variance
+Coefficient
+Value
+t-stat.
+Value
+t-stat.
+Value
+t-stat.
+a
++0.05
+1.4
++0.24
+11
++0.16
+3.6
+d
++0.67
+10
+-
+-
++0.84
+16
+e
+−0.21
+8.5
+−0.36
+11
+-
+-
+f
++0.34
+10
++0.91
+23
+-
+-
+MSE
+8.662
+4.5
+9.096
+3.7
+8.721
+4.5
+MAE
+1.059
+14
+1.094
+16
+1.063
+14
+R2 · 104
+1144
+7.7
+738
+9.3
+1072
+9.4
+R2
+adj · 104
+1127
+6.5
+682
+5.1
+1067
+28
+∆R2
+adj · 104
+60
+7.5
+-
+-
+-
+-
+Table 3: Regression results for the next-day variance for model (6) (left), for a pure trend
+model without d (center), and for a pure variance model without e and f (right).
+The
+estimation errors and t-statistics are measured empirically from 300 bootstrap samples. The
+out-of-sample R-squared R2
+adj is computed by 16-fold cross validation. The last line reports
+the increase of R2
+adj of the ”Trends and Variance” model over the ”EWMA Variance” model.
+Table 3 shows the regression results. We observe that the variance is the most signifi-
+cant factor, with the difference d −1 ≈−0.2 measuring how strongly the variance tends to
+revert to its equilibrium value. However, the linear (e) and quadratic (f) dependencies on
+the trend strength are also highly significant. f is positive, which explains why the variance
+keeps growing during strong trends. e is negative, which reflects the asymmetry of fig. 3
+(left). Given that trends measure cumulative recent returns, this is in line with the so-called
+“leverage effect” that is well-known in equity markets: strong negative returns tend to trig-
+ger a subsequent rise of volatility.
+14
+
+
+For comparison, table 3 also shows the regression results with only trends or only variance
+as explanatory factors. Clearly, all three factors are needed to optimize the out-of-sample
+R2. The same is true for the out-of-sample mean-squared error (MSE) or the mean absolute
+error (MAE). The estimation errors and thereby the t-statistics of the out-of-sample R2
+adj
+and the MSE/MAE are estimated from 300 block-bootstrap samples. The last line shows
+how much R2
+adj one gains by adding trends as regression factors, compared with using only
+the variance. The gain of 0.006 may seem small, but it is statistically highly significant. The
+economic significance is significant for predictions longer than 1 day (see subsection 3.6).
+3.3
+Maximum Likelihood Estimation
+Table 3 is based on ordinary least squares (OLS) regression. For comparison, the results of
+a quasi maximum likelihood estimation (QMLE) of the parameters are shown in table 4.
+Maximum Likelihood
+Trends and variance
+Only trends
+EWMA variance
+Estimation
+Value
+t-stat.
+Value
+t-stat.
+Value
+t-stat.
+a
++0.110
+15
++0.384
+58
++0.104
+15
+d
++0.717
+44
+-
+-
++0.914
+67
+e
+−0.072
+9.0
+−0.201
+16
+-
+-
+f
++0.209
+18
++0.703
+49
+-
+-
+1-QLIKE/N
+0.2532
+29
+0.1872
+17
+0.2448
+26
+1-QLIKE/N (o.o.s.)
+0.2528
+3.9
+0.1853
+3.1
+0.2445
+4.1
+∆QLIKE/N (o.o.s.)
+0.0084
+8.7
+-
+-
+-
+-
+Table 4: Maximum likelihood estimation for the same models as in table 3.
+Here we report 1-QLIKE/N, which is zero for a constant variance benchmark model,
+and which we want to maximize. We again observe that this measure is increased by adding
+trends as explanatory factors. The increase for next-day predictions is small, but statistically
+highly significant. Note that the trend coefficients e and f are smaller than for the OLS
+regression analysis. This has a transparent explanation. OLS regression minimizes the mean
+15
+
+
+square error (4) of the predicted variance ˆσ2
+t+1 on day t + 1 relative to the realized variance
+r2
+t+1. With a factor ansatz such as (6), differentiating with respect to the factor loadings ⃗β
+yields the condition
+ˆσ2
+t+1 = α + ⃗β · ⃗ft,
+⇒
+X
+t
+⃗ft(r2
+t+1 −α −⃗β · ⃗ft) = 0,
+where ⃗f is the vector of factors. By contrast, Gaussian QMLE minimizes the quasi-maximum
+likelihood loss (5). Differentiating with respect to ⃗β now yields the condition
+X
+t
+w2
+t · ⃗ft(r2
+t+1 −α −⃗β · ⃗ft) = 0,
+with
+wt =
+1
+ˆσ2
+t+1
+wt can be interpreted as the weights of a weighted OLS regression (since the weights them-
+selves depend on the predicted variance, this equation must be solved iteratively). Thus,
+days with high predicted variance ˆσ2
+t+1 have less weight in QMLE. But those are the days
+on which trends tend to be strong and, in particular, the leverage effect is important. This
+weighting can thus reduce the significance of the trend coefficients. Since accurate volatil-
+ity forecasts are most-needed in crises, when volatility is high, we do not consider this a
+disadvantage of OLS regression, on which we will primarily focus in the following.
+3.4
+Refinements by Trend Horizon, Asset Class and Time Period
+The regression results of table 3 are aggregated over trend time horizons T = 2k days with
+k ∈{1, ..., 8}. In a second step, we repeat this analysis for each k individually (fig. 5, left).
+One observes that the coefficients related to the trend strength (e, f) become insignificant
+for T ≥27 business days ≈6 months. Thus, only trends with horizons up to 3 months
+have significant predictive power for the future variance. The linear term, which captures
+the leverage effect, mostly stems from even shorter trend horizons from 1 day up to about a
+month. It becomes insignificant for horizons of 3 months or more.
+To check in how far the results depend on the asset class, we have repeated the analysis
+separately for equity indices, interest rates, currencies and commodities.
+16
+
+
+Figure 5: Left: variance regression coefficients as a function of the trend horizon. Only
+trends with horizon up to 3 months can help to predict the variance. Right: coefficients for
+an 8-year rolling time window. They are relatively stable in time within error bars.
+The results are shown in table 5. One observes that the results for interest rates, cur-
+rencies, and commodities are universal within estimation errors, so we may apply the same
+volatility model to all of them. However, equities differ in that they display a much stronger
+linear dependence e on the trend strength. In fact, each of our six equity indices turns out
+to yield the same high value of e within error bars. This confirms that the leverage effect is
+mostly an equity phenomenon. Equities also tend to have a higher quadratic trend coefficient
+f and - as a result of the higher e and f - a higher out-of-sample R-squared.
+Asset Class
+Equities
+Interest rates
+Currencies
+Commodities
+Coefficient
+Value
+Error
+Value
+Error
+Value
+Error
+Value
+Error
+a
++0.06
+0.05
++0.13
+0.03
++0.10
+0.05
++0.03
+0.07
+d
++0.62
+0.09
++0.62
+0.05
++0.65
+0.08
++0.66
+0.13
+e
+−0.60
+0.05
+−0.10
+0.03
+−0.10
+0.03
+−0.11
+0.05
+f
++0.46
+0.08
++0.27
+0.03
++0.28
+0.04
++0.37
+0.07
+R2
+adj
++0.17
+0.03
++0.10
+0.02
++0.09
+0.02
++0.08
+0.01
+Table 5: Variance regression results for individual asset classes. The coefficient for interest
+rates, currencies and commodities agree within estimation errors, while equity indices have
+a much stronger linear trend dependence e, reflecting the leverage effect.
+17
+
+
+We have also tested to what extent our regression coefficients have changed over time.
+To this end, we have repeated the analysis of table 3 for the “trends and variance” model
+for an 8-year rolling window, where two adjacent rolling windows overlap by 4 years. Fig. 5
+(right) shows the resulting regression coefficients. As one can see, they are relatively stable
+in time in the sense that they agree within their estimation errors. There are no obvious
+long-term trends of these coefficients.
+3.5
+Enhancement of the Model
+A closer look at fig. 3 (left, top line) reveals that its asymmetry, which reflects the leverage
+effect, is more pronounced when the variance is high. To test this, we generalize ansatz (6)
+to also include products of the trend strength ϕt and the current variance σ2
+t as factors:
+r2
+t+1 = a + dσ2
+t + e1ϕagg,t + e2σ2
+t ϕagg,t + f1ϕ(2)
+agg,t + f2σ2
+t ϕ(2)
+agg,t + ϵt+1.
+(7)
+The regression results are shown in table 6 (left columns). The out-of-sample R2
+adj is sig-
+nificantly higher than that of the original model in table 3. f2 is insignificant, so we can
+drop it. On the other hand, e2 is highly significant. Within estimation errors (values divided
+t-statistics), e2 ≈−e1. We therefore simplify ansatz (7) to
+r2
+t+1 = a + dσ2
+t + eϕagg,t · (σ2
+t −1) + fϕ(2)
+agg,t + ϵt+1.
+(8)
+As seen from table 6 (center columns), this simplification slightly decreases the in-sample R2,
+but it further increases the out-of-sample R2. The simple enhancement (8) of our original
+model (6) captures the asymmetry observed in fig. 3 (left). The linear trend coefficient e,
+which reflects the leverage effect, is now multiplied by a positive number in times of above-
+average variance, and by a negative number in times of below-average variance.
+We can further enhance the model based on what we have observed in fig. 5: trends with
+horizons of 6 months or longer are irrelevant for predicting the variance. Therefore we only
+include time horizons T = 2k days with k ∈{1, ..., 6} in the aggregate trend strength (3).
+This further improves the adjusted R-squared, as shown in table 6 (right columns).
+18
+
+
+Enhancement
+Step 1
+Step 2
+Step 3
+Coeff.
+Value
+t-stat
+Coeff.
+Value
+t-stat
+Value
+t-stat
+a
++0.20
+4.9
+a
++0.19
+10
++0.20
+9.7
+d
++0.39
+6.4
+d
++0.40
+12
++0.44
+13
+e1
++0.23
+3.8
+e
+−0.31
+5.1
+−0.29
+5.9
+e2
+−0.30
+6.2
+-
+-
+-
+-
+-
+f1
++0.43
+12
+f
++0.43
+14
++0.39
+13
+f2
++0.00
+0.1
+-
+-
+-
+-
+-
+R2 · 104
+1263
+10
+R2 · 104
+1261
+10
+1305
+11
+R2
+adj · 104
+1219
+4.9
+R2
+adj · 104
+1225
+4.8
+1264
+4.8
+∆R2
+adj · 104
+92
+2.1
+∆R2
+adj · 104
+98
+2.1
+137
+2.2
+Table 6: Enhancement of the model by variance-dependent trend terms. In step 1, all terms
+linear in σ2 are included. In step 2, the insignificant term f2 is excluded and e1 and e2 are
+combined. In step 3, the irrelevant trend horizons T > 3 months are removed. The last line
+shows the improvement of the out-of-sample R2
+adj relative to the original model (6).
+3.6
+Longer-term Predictions
+In view of the very strong parabolic dependence of tomorrow’s variance on today’s trend
+strength observed in fig.
+1 (right), it may at first be surprising that the additional R-
+squared achieved by trends is relatively small. The reason is that our regression analyses
+also contain today’s variance. As we have seen, the variance tends to increase day after day
+in times of significant trends. This increase accumulates over weeks or months, depending
+on the duration of the trend. The parabola of fig. 1 (right) reflects this cumulative increase.
+However, most of this cumulative increase is already contained in today’s variance, which is
+therefore the dominant factor when predicting the next-day variance.
+The situation changes when we try to predict the next-week, next-month, or longer-term
+variance from today’s variance and trends. This is relevant, e.g., for investment portfolios
+that are rebalanced on a weekly, monthly, or quarterly basis, based on expected returns and
+19
+
+
+variances. For a rebalancing horizon of T = 2k−1 days, one should use as explanatory factors
+only trends with trend horizon T ≥2k. Likewise, the EWMA variance should take the
+rebalancing horizon into account. We will use α = 0.94 in (2) for k ≤3, and α = 1 −2−(k+1)
+for k > 3, corresponding to half-lifes −ln 2/ ln α of 11 resp. 1.4 · 2k days. For k = 1, this
+recovers our previous analyses. These values of α also turn out to ensure that the changes
+of the EWMA variance and of the shortest trend strength, which both contribute to the
+rebalancing costs, are of the same order of magnitude.
+Period
+a
+ta
+d
+td
+e
+te
+f
+tf
+R2,EW
+adj
+R2
+adj
+∆R2
+1-day
+0.20
+9.7
+0.44
+13
+−0.29
+5.9
+0.39
+13
+0.107
+0.126
++18%
+2-day
+0.21
+9.8
+0.43
+13
+−0.23
+6.4
+0.40
+14
+0.168
+0.196
++17%
+1-week
+0.23
+8.7
+0.46
+12
+−0.15
+5.2
+0.34
+15
+0.231
+0.265
++14%
+2-week
+0.23
+6.5
+0.48
+11
+−0.13
+3.8
+0.32
+13
+0.233
+0.280
++20%
+1-month
+0.26
+5.0
+0.49
+9.3
+−0.12
+3.2
+0.28
+11
+0.203
+0.268
++32%
+2-month
+0.30
+4.3
+0.48
+7.4
+−0.10
+1.8
+0.24
+10
+0.168
+0.238
++41%
+3-month
+0.34
+3.8
+0.46
+5.5
+−0.09
+1.1
+0.22
+10
+0.115
+0.176
++53%
+Table 7: Regression results for the next-T-day variance instead of the next-day variance for
+various prediction horizons T. The last three columns show the out-of-sample R-squared’s
+for (i) the EWMA-based model without trends and (ii) the enhanced model (8), as well as
+the improvement of (ii) over (i) in %. The improvement grows with the prediction horizon.
+Table 7 shows the regression results for predicting the T-day variance for the refined model
+of subsection 3.5. They were computed for T = 2k days and then linearly interpolated to
+5, 10, 22, and 44 days. All coefficients except e remain highly significant up to a 3-month
+prediction horizon. In fact, they do not depend much on the horizon. The linear trend
+coefficient e, which represents the shorter-term leverage effect, naturally decreases for longer
+prediction horizons.
+The increase in R2 of the ”Trend+Variance” model over the linear
+EWMA-based model is indeed larger for longer trend horizons. Thus, while the economic
+value of adding trends as explanatory factors may be small for next-day variance predictions,
+it can certainly be economically significant for longer-term predictions.
+20
+
+
+4
+Advanced Volatility Models
+In section 3, we have illustrated at a simple linear EWMA-based regression model how vari-
+ance forecasts can be improved by including medium-term trends as explanatory factors. In
+this section, we investigate more briefly whether accounting for trends can similarly improve
+more advanced volatility/variance models.
+Out of the many variance models, we select as key representatives the GARCH(1,1)
+and GJR-GARCH models, a GARCH(1,1) model based on price ranges, the HAR model,
+the Heston model, and the Leverage stochastic volatility (SV) model. We find that adding
+medium-term trends as explanatory factors can moderately, but statistically highly signifi-
+cantly improve the 1-day forecasts of all of these models.
+4.1
+GARCH(1,1) and GJR-GARCH Models
+We begin with the GARCH(1,1) model [14] as a benchmark:
+rt = σtϵt,
+σ2
+t+1 = ω + αr2
+t + βσ2
+t ,
+E(r2
+t ) ∼σ2
+t
+where the GARCH variance σ2
+t is computed iteratively day by day. We extend the second
+equation to also include trends based on the refined model of subsection 3.5:
+σ2
+t+1 = ω + αr2
+t + βσ2
+t + λ(σ2
+t −1)ϕagg,t + ζϕ(2)
+agg,t.
+(9)
+Table 8 (left columns) shows the regression results with and without trends for our 35 years
+of daily returns across 24 diversified markets. The trend coefficients λ and ζ are statistically
+highly significant. The improvement of the GARCH(1,1) model with trends (R2
+adj = 0.1219)
+over the GARCH(1,1) model without trends (R2
+adj = 0.1121) is also highly significant. Note
+that the increase by 0.0098 (for 1-day variance forecasts) is bigger than the increase by
+0.0054 of the established GARCH(1,1) model over the simple linear EWMA-based variance
+model of section 3.5, for which R2
+adj = 0.1067 without trends (based on the same data set).
+We conclude that including trends as explanatory factors can also improve GARCH(1,1)
+volatility forecasts, just like it can improve the EWMA volatility forecasts.
+21
+
+
+GARCH
+With trends
+GJR-GARCH
+With trends
+All assets
+Value
+t-st.
+Value
+t-st.
+Value
+t-st.
+Value
+t-st.
+ω
++0.029
+2.4
++0.096
+3.9
++0.031
+3.4
++0.071
+2.9
+α
++0.107
+4.5
++0.114
+5.5
++0.035
+4.2
++0.024
+2.1
+β
++0.865
+24
++0.679
+10
++0.875
+31
++0.746
+13
+λ
+-
+-
+−0.095
+3.1
+-
+-
+−0.066
+2.5
+ζ
+-
+-
++0.133
+3.6
+-
+-
++0.089
+4.1
+γ
+-
+-
+-
+-
++0.115
+3.4
++0.133
+3.7
+R2 · 104
+1163
+6.3
+1274
+6.8
+1265
+5.5
+1355
+5.7
+R2
+adj · 104
+1121
+5.8
+1219
+6.3
+1210
+5.5
+1294
+5.7
+∆R2
+adj · 104
+-
+-
+98
+3.6
+-
+-
+83
+5.1
+Table 8: Adding medium-term trends as explanatory variables to a GARCH(1,1) model
+or to a GJR-GARCH model can improve their predictive power. The last line shows the
+improvement of the out-of-sample R2 (as measured by cross-validation) relative to the models
+without trends, as well as its t-statistics (as measured by block-bootstrapping).
+The GARCH(1,1) model does not capture the asymmetric leverage effect discussed in sec-
+tion 3 (large negative returns increase the future volatility more than large positive returns).
+A popular refinement that does is the GJR-GARCH model [15]:
+rt = σtϵt
+,
+σ2
+t+1 = ω + (α + γIrt<0)r2
+t + βσ2
+t ,
+where Irt<0 is 1 when rt is negative, and zero otherwise. We extend the GJR model to trends
+by adding the same factors as in (9). The results are also shown in table 8 (right columns).
+Our conclusion is the same as for the GARCH model and the EWMA-based model: Account-
+ing for trends can significantly improve the predictive power of the GJR GARCH model.
+Our reported out-of-sample R-squared’s of 10-13% seem relatively small. However, here
+we have aggregated across all assets and 35 years to compare models with and without
+trends for as many data points as possible. For sub-periods or sub-sets of assets, R2
+adj can be
+higher. E.g., for equities over the whole 35-year period, we find R2
+adj ≈18% and 19.5% for
+22
+
+
+the GARCH(1,1) model without and with trends, respectively. For longer-term predictions,
+one expects the R-squared’s to grow further as for the EWMA model (subsection 3.6).
+4.2
+Models based on Price Ranges
+It has been proposed that the square of the range of intraday prices is a more efficient
+estimator of the unobservable current variance than the square of the close-to-close daily
+return [16]. To test whether trends can also improve the predictive power of models based
+on price ranges, we have repeated the analysis of the GARCH(1,1) model (9), but with
+replacement of the squared returns r2
+t by the squared ranges R2
+t, based on the high-and
+low-prices Ht and Lt on day t:
+R2
+t = N
+Ht −Lt
+Ht + Lt
+2
+.
+(10)
+Here, the normalization factor N is chosen for each asset such that the expectation value of
+R2 is equal to 1. Thus, the range-based GARCH(1,1) model is
+Rt = σtϵt,
+σ2
+t+1 = ω + αR2
+t + βσ2
+t + λ(σ2
+t −1)ϕagg,t + ζϕ(2)
+agg,t,
+(11)
+in analogy with range-based stochastic volatility models [26].
+The regression results are
+shown in table 9 (left columns). A comparison with table 8 shows that, as expected, the
+squared range can be forecast with higher R2
+adj than the squared return. Importantly, our
+results confirm that including medium-term trends as explanatory factors can also signifi-
+cantly improve the volatility forecasts of the range-based GARCH(1,1) model.
+Another popular range-based model is the HAR model [17], which we implement using
+(10), and to which we also add trends as explanatory factors. To preserve the simplicity of
+the model as much as possible, in this case we use the factors of the simplest model (6):
+R2
+t+1 = c + βdR2
+t + βw
+1
+5
+4
+X
+i=0
+R2
+t−i + βm
+1
+22
+21
+X
+i=0
+R2
+t−i + λϕagg,t + ζϕ(2)
+agg,t + ϵ2
+t+1.
+Here Rt,5 and Rt,22 are the equally-weighted weekly (5-day) and monthly (22-day) averages
+of the range-squared. The regression results with and without trends are also shown in table
+23
+
+
+Range GARCH(1,1)
+With Trends
+Range HAR
+With Trends
+Coeff.
+Value
+t-stat
+Value
+t-stat
+Coeff.
+Value
+t-stat
+Value
+t-stat
+ω
++0.07
+3.3
++0.06
+4.0
+c
++0.22
+6.0
++0.08
+3.1
+α
++0.18
+8.0
++0.20
+6.7
+βd
++0.18
+2.9
++0.17
+3.2
+β
++0.75
+29
++0.61
+15
+βw
++0.28
+4.7
++0.25
+4.3
+-
+-
+-
+βm
++0.32
+6.4
++0.22
+5.1
+λ
+-
+-
+−0.03
+4.1
+λ
+-
+-
+−0.15
+7.2
+ζ
+-
+-
++0.16
+3.3
+ζ
+-
+-
++0.34
+11
+R2
+2044
+2.9
+2144
+3.0
+R2
+2105
+3.0
+2210
+3.0
+R2
+adj
+1940
+2.9
+2015
+2.9
+R2
+adj
+2057
+2.5
+2156
+3.6
+∆R2
+adj
+-
+-
+75
+3.9
+∆R2
+adj
+-
+-
+99
+5.8
+Table 9: Medium-term trends can also improve variance forecasts of range-based models
+such as the range-based GARCH(1,1) model (left) or the HAR model (right). The last line
+shows the increase of the out-of-sample R-squared relative to the models without trends.
+9 (right columns). As observed for the other models, we see that trends can significantly
+increase the out-of-sample R2. As in the case of the GARCH(1,1) model, we have verified
+that the R2’s can be further increased by applying the model to sub-sets of our data. E.g.,
+for equity indices we find out-of-sample R2’s over the whole period close to 50%.
+4.3
+Stochastic Volatility Models
+In stochastic volatility (SV) models [27, 28], the variance σ2
+t is a new random variable with
+its own noise, in addition to the asset price. This includes the Heston model [18]:
+rt = σtzt
+,
+σ2
+t+1 −σ2
+t = κ(θ −σ2
+t ) + ξσtϵt.
+Here, the two noise terms zt for the asset price and ϵt for the variance are assumed to have
+have variance 1 and correlation ρ =cor(zt, ϵt), where one expects ρ < 0 to reflect the leverage
+effect. Let us refine the Heston model by including the aggregate trend factors (3):
+σ2
+t+1 −σ2
+t = κ(θ −σ2
+t ) + λϕagg,t + ζϕ(2)
+agg,t + ξσtϵt.
+24
+
+
+Since OLS regression cannot be used for such models, we fit the model parameters by max-
+imum likelihood estimation and use the out-of-sample quasi likelihood per observation to
+measure the predictive power. The results are shown in table 10. We see that λ and ζ are
+statistically highly significant, partly at the expense of (1 −κ). The leverage effect is now
+reflected both in the negative correlation ρ and in the linear trend coefficient λ (if one set
+the correlation ρ to zero, λ would compensate for it by becoming negative). The increase
+of quasi-likelihood per observation by 0.0088 is statistically highly significant. Thus, trends
+can also improve the predictive power of the Heston model.
+Instead of the variance, one may alternatively model the log-variance as a new random
+variable, as in the Taylor model [29]:
+rt = σtzt,
+,
+σ2
+t = eht
+,
+ht+1 −µ = γ + β(ht −µ) + ξϵt.
+In the original Taylor model, the correlation ρ =cor(zt, ϵt) is assumed to be zero; the Leverage
+SV model [19, 20] generalizes this to nonzero correlation in analogy with the Heston model.
+We have already seen in fig. 4 (right) that, in the absence of trends, the next-day variance
+can possibly be modeled more accurately in terms of its logarithm:
+⟨ln σ2
+t+1⟩≈˜d · ln σ2
+t
+with
+˜d < 1,
+where σ2
+t was the EWMA variance and the brackets denote the expectation value. The LSV
+model precisely implements this alternative approach, but with the latent log-variance ht.
+Let us refine the LSV model as well by including trends as factors:
+ht+1 −µ = β(ht −µ) + λϕagg,t + ζϕ(2)
+agg,t.
+The MLE results are also shown in table 10 (right columns). They are quite similar to those
+for the Heston model: both λ and ζ are statistically highly significant. Thus, trends can also
+improve the predictive power of the Leverage SV model.
+We leave it for future work to examine whether trends can also add value to other
+stochastic volatility models such as the multi-fractal random walk [30, 31].
+25
+
+
+Heston model
+With Trends
+LSV model
+With Trends
+Coeff.
+Value
+t-st.
+Value
+t-st.
+Coeff.
+Value
+t-st.
+Value
+t-st.
+θ
++0.938
+13
++0.930
+16
+µ
+−0.382
+5.6
+−0.382
+10
+κ
++0.018
+6.0
++0.042
+5.3
+β
+−0.018
+6.0
+−0.040
+14
+ρ
+−0.223
+8.6
+−0.293
+7.5
+ρ
+−0.206
+8.2
+−0.254
+9.1
+ξ
++0.134
+8.4
++0.156
+8.2
+ξ
++0.150
+10
++0.176
+13
+λ
+-
+-
++0.006
+4.3
+λ
+-
+-
++0.007
+4.3
+ζ
+-
+-
++0.025
+8.9
+ζ
+-
+-
++0.025
+19
+1 −Q/N
+0.2315
+-
+0.2406
+-
+1 −Q/N
+0.2404
+-
+0.2485
+-
+Out-of-s.
+0.2307
+-
+0.2395
+-
+Out-of-s.
+0.2398
+-
+0.2479
+-
+∆Q/N
+-
+-
+0.0088
+8.4
+∆Q/N
+-
+-
+0.0081
+12
+Table 10: Trends can also improve volatility forecasts of the Heston- and Leverage Stochastic
+Volatility (SV) models, based on maximum likelihood estimation. Here, daily returns are
+normalized to have standard deviation 1, and the coefficients are not annualized. Q/N is
+QLIKE per observation. As its level is arbitrary, no t-statistics are reported for it. The last
+line shows the improvement of Q/N relative to the models without trends, and its t-statistics.
+5
+Summary and Conclusions
+Let us summarize our results. In analogy with our previous model (1) of expected next-day
+returns rt+1 in financial markets, we have modeled the next-day variance σ2
+t+1 based on the
+current day’s trends. While tomorrow’s expected return is modeled by a cubic polynomial
+in today’s trend strength ϕt, second-order polynomials in ϕt seem to be sufficient to model
+tomorrow’s variance. More precisely, we use the linear and quadratic trend strengths ϕagg
+and ϕ(2)
+agg, aggregated across trend horizons (3). However, today’s variance σ2
+t must also be
+included as an explanatory factor, as market variances come in clusters and tend to revert
+to their longer-term means. In fact, σ2
+t turns out to be the dominant factor. The question
+then becomes to what extent its predictive power can be enhanced by the trend factors.
+We have first addressed this question at the example of a simple linear EWMA-based
+26
+
+
+variance model, which leads to the following forecast of the square of the next-day return:
+r2
+t+1
+=
+a + d · σ2
+t + e · ϕagg,t + f · ϕ(2)
+agg,t + ϵt+1
+with
+a = 0.05 ± 0.03,
+d = 0.67 ± 0.07,
+e = −0.21 ± 0.03,
+f = 0.34 ± 0.04.
+The a and d terms are already present in ordinary linear EWMA-based variance models,
+where d −1 is negative and measures how quickly the variance reverts to its equilibrium
+value, which in our case has been normalized to 1.
+The e and f terms refine such models by also taking current trends into account. The
+positive value of f implies that the variance tends to grow day after day in times of strong
+trends. This explains why it is high after trends have built up (fig. 1, right). The negative
+value of e shows that the variance grows faster in times of strong down-trends as opposed to
+up-trends. Since trends measure cumulative recent returns, this can be interpreted in terms
+of the “leverage effect”: strong negative returns tend to be followed by an increase of the
+variance. We have confirmed that this effect is particularly strong for equities and mostly
+stems from trends with trend horizons of up to several weeks.
+Adding the linear and quadratic trend factors to the model yields a modest, but statisti-
+cally highly significant improvement of the out-of-sample R-squared in the case of ordinary
+least squares regression, and of the quasi-likelihood per observation in the case of maximum
+likelihood estimation. This improvement is higher, and thus economically more significant,
+for forecasting horizons that are longer than 1 day (up to 3 months). Within their estimation
+errors, our results are stable over the 35-year time period of our analysis.
+We have also carried out a less detailed analysis for advanced variance models: the
+GARCH(1,1) model, the GJR GARCH model, the range-based GARCH(1,1) model, the
+HAR model, the Heston model and the Leverage Stochastic Volatility model. In each case,
+the conclusion is the same as for the EWMA model: adding the current trend strengths
+and their squares on multiple time horizons as explanatory factors for the next-day variance
+yields a moderate but statistically highly significant improvement of the predictive power.
+27
+
+
+Let us propose a general explanation for this improvement: all of these advanced models
+include today’s squared return as a key explanatory factor for tomorrow’s variance. However,
+as is well-known among practitioners, financial markets are characterized by approximate
+scale invariance. In particular, market trends are empirically observed on all scales from a
+few days to several months, and the persistence b of trends and the strength of reversion c
+in (1) are remarkably similar across all trend horizons. In view of this approximate scale
+invariance, one indeed expects that the recent T-day return and its square should enter a
+variance forecast in a similar way as the recent 1-day return. This recent T-day return is
+just what is measured by the T-day trend.
+The fact that current trends can help to predict future returns has successfully been
+exploited for decades by the trend-following industry. Our observation that trends can also
+help to predict future variances should allow for a refinement of market risk management
+tools. However, our results might also have a wider significance. Each of the different vari-
+ance models we have tested here contains its own set of parameters that must be fitted to
+historical data, which brings with it the risk of overfitting the data. It would of course be
+very helpful to have a fundamental model of financial markets that can not only replicate the
+empirically observed stylized facts of finance [21, 22, 32], but also derive the true stochastic
+processes for returns, variances and correlations from first principles.
+In this context, let us conclude on a speculative note. The previous results (1) have led
+to the proposal of a lattice gas model of financial markets [33]. The lattice represents the
+social network of investors, while the gas molecules represent the shares of an asset (such as a
+stock) that are distributed across this network. In efficient markets [12], arbitrageurs should
+drive this gas to its critical temperature, where it is indeed characterized by approximate
+scale invariance. This model can replicate the observed interplay (1) of trends and trend
+reversals. It will be very interesting to work out the precise stochastic process that it predicts
+for the variance, and to compare with the empirical observations reported here.
+28
+
+
+Acknowledgements
+We would like to thank Ashkan Nikeghbali, Gisela Reichmuth, and Stefan Ask for discus-
+sions. This research is supported by the Swiss National Science Foundation under grant no.
+PT00P2 206333.
+The authors used ChatGPT (OpenAI) to assist with reviewing the literature on volatility
+models, and to find errors in the R code, which was independently written by the authors.
+Claude (Anthropic) was used for the computationally intensive fitting of the parameters
+of the stochastic volatility models in subsection 4.3. All analyses were performed by the
+authors, who take full responsibility for the content of the published article.
+References
+[1] Cutler, D.M., Poterba, J.M. and Summers, L.H., 1991. Speculative dynamics. The Review
+of Economic Studies, 58(3), pp.529-546.
+[2] Erb, Claude B., and Campbell Harvey. The Tactical and Strategic Value of Commodity
+Futures. No. 11222. National Bureau of Economic Research, Inc, 2005.
+[3] Miffre, J. and Rallis, G., 2007. Momentum strategies in commodity futures markets.
+Journal of Banking & Finance, 31(6), pp.1863-1886.
+[4] Moskowitz, T.J., Ooi, Y.H. and Pedersen, L.H., 2012. Time series momentum. Journal
+of financial economics, 104(2), pp.228-250.
+[5] Baz, J., Granger, N., Harvey, C.R., Le Roux, N. and Rattray, S., 2015. Dissecting in-
+vestment strategies in the cross section and time series. Available at SSRN 2695101.
+[6] Lemp´eri`ere, Y., Deremble, C., Seager, P., Potters, M., and Bouchaud, J. -P. 2014. “Two
+Centuries of Trend Following.” Journal of Investment Strategies 3 (3): 41–61.
+[7] Hurst, B., Ooi, Y.H. and Pedersen, L.H., 2017. A century of evidence on trend-following
+investing. The Journal of Portfolio Management, 44(1), pp.15-29;
+29
+
+
+[8] Greyserman, Alex, and Kathryn Kaminski. Trend following with managed futures: The
+search for crisis alpha. John Wiley & Sons, 2014.
+[9] A. Safari, Sara, and Christof Schmidhuber. ”Trends and reversion in financial markets
+on time scales from minutes to decades.” Physica A: Statistical Mechanics and its Ap-
+plications 675 (2025): 130796.
+[10] Bouchaud, Jean-Philippe, et al. ”Black was right: Price is within a factor 2 of Value.”
+Available at SSRN 3070850 (2017).
+[11] Schmidhuber, Christof. ”Trends, reversion, and critical phenomena in financial mar-
+kets.” Physica A: Statistical Mechanics and its Applications 566 (2021): 125642.
+[12] Fama, Eugene (1970). ”Efficient Capital Markets: A Review of Theory and Empirical
+Work”. Journal of Finance. 25 (2): 383. doi:10.2307/2325486. JSTOR 2325486.
+[13] J.P. Morgan/Reuters (1996). RiskMetrics–Technical Document, 4th ed. J.P. Morgan,
+New York.
+[14] Bollerslev, T. (1986). ”Generalized Autoregressive Conditional Heteroskedasticity.”
+Journal of Econometrics, 31(3), 307–327.
+[15] Glosten, L.R., Jagannathan, R. and Runkle, D.E. (1993). ”On the Relation between the
+Expected Value and the Volatility of the Nominal Excess Return on Stocks.” Journal of
+Finance, 48(5), 1779–1801.
+[16] Parkinson, Michael. ”The extreme value method for estimating the variance of the rate
+of return.” Journal of business (1980): 61-65.
+[17] Corsi, F. (2009). ”A Simple Approximate Long-Memory Model of Realized Volatility.”
+Journal of Financial Econometrics, 7(2), 174–196.
+[18] Heston, S.L. (1993). ”A Closed-Form Solution for Options with Stochastic Volatility
+with Applications to Bond and Currency Options.” The Review of Financial Studies,
+6(2), 327–343.
+30
+
+
+[19] Jacquier, E., Polson, N.G. and Rossi, P.E. (2004). ”Bayesian Analysis of Stochastic
+Volatility Models with Fat-Tails and Correlated Errors.” Journal of Econometrics, 122(1).
+[20] Yu, J. (2005). ”On Leverage in a Stochastic Volatility Model.” Journal of Econometrics,
+127(2), 165–178.
+[21] Mantegna, Rosario N., and H. Eugene Stanley. Introduction to econophysics: correla-
+tions and complexity in finance. Cambridge university press, 1999.
+[22] Cont, Rama. ”Empirical properties of asset returns: stylized facts and statistical issues.”
+Quantitative finance 1.2 (2001): 223.
+[23] Schmidhuber, Christof (2020), “Data for: Trends, Reversion, and Critical Phenomena
+in Financial Markets”, Mendeley Data, V1, doi: 10.17632/v73nzdt7rt.1
+[24] Levine, Ari, and Lasse Heje Pedersen. ”Which trend is your friend?.” Financial Analysts
+Journal 72.3 (2016): 51-66.
+[25] Mincer, J. and Zarnowitz, V. (1969). ”The Evaluation of Economic Forecasts.” In Eco-
+nomic Forecasts and Expectations: Analysis of Forecasting Behavior and Performance,
+NBER, pp. 3–46.
+[26] Alizadeh, S., Brandt, M.W. and Diebold, F.X. (2002). ”Range-Based Estimation of
+Stochastic Volatility Models.” Journal of Finance, 57(3), 1047–1091.
+[27] Hull, J.C. and White, A. (1987). ”The Pricing of Options on Assets with Stochastic
+Volatilities.” The Journal of Finance, 42(2), 281–300.
+[28] Harvey, Andrew, Esther Ruiz, and Neil Shephard. ”Multivariate stochastic variance
+models.” The Review of Economic Studies 61.2 (1994): 247-264.
+[29] Taylor, Stephen John. ”Financial returns modelled by the product of two stochastic
+processes, a study of daily sugar prices.” Volatility. Edward Elgar, 2018. 423-446.
+[30] Bacry, Emmanuel, Jean Delour, and Jean-Fran¸cois Muzy. ”Multifractal random walk.”
+Physical review E 64.2 (2001): 026103.
+31
+
+
+[31] Borland, L., Bouchaud, J. P., Muzy, J. F., & Zumbach, G. (2005). The Dynamics of
+Financial Markets–Mandelbrot’s multifractal cascades, and beyond. arXiv preprint cond-
+mat/0501292.
+[32] A. Safari, Sara, Maximilian Janisch, and Thomas Leh´ericy. ”International Financial
+Markets Through 150 Years: Evaluating Stylized Facts.” arXiv preprint arXiv:2504.08611
+(2025), to appear in the Journal of Finance and Data Science.
+[33] Schmidhuber, Christof. ”Financial markets and the phase transition between water and
+steam.” Physica A: Statistical Mechanics and its Applications 592 (2022): 126873
+[34] Schmidhuber, Christof. ”Critical dynamics of random surfaces: Time evolution of area
+and genus.” Physica A: Statistical Mechanics and its Applications (2025): 130959.
+32

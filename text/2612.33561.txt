@@ -1,0 +1,2790 @@
+Robust Reward Scheduling under Endogenous Participation: Hyperbolic Sharing and an Application to Bitcoin
+Source: https://arxiv.org/abs/2612.33561
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Robust Reward Scheduling under Endogenous Participation:
+Hyperbolic Sharing and an Application to Bitcoin
+Hung-Nghiep Tran1,2
+1University of Information Technology, Ho Chi Minh City, Vietnam
+2Vietnam National University, Ho Chi Minh City, Vietnam
+Abstract
+A community may split recovered assets between finders and a common reserve. Larger rewards can accelerate recovery but reduce
+funding per claim. Early recoveries may attract participants or deplete future opportunities. Classical pricing models often derive
+optimal schedules from assumptions about demand. We approach the problem in reverse. Given a reward schedule, we derive a
+sharp threshold for how strongly past recoveries can increase future opportunities. Up to this threshold, a competing schedule must
+raise less for the reserve if it never trails in cumulative recovery, leads at some point and reaches the same final volume. When
+participation is proportional to the reward share, the hyperbolic sharing rule uniquely maximizes this threshold in continuous time
+among schedules that decline immediately from full payment to a fixed final share. Its reserve-to-claimant ratio increases linearly. A
+pooling algorithm maximizes nominal funding under robustness and recovery constraints. A convex program bounds potential gains
+beyond the threshold. In a four-year model, the hyperbolic rule achieves 97.93% of optimal funding at its original recovery volume.
+Pooling reveals when alternative schedules offer substantial gains. The framework provides a quantitative basis for evaluating
+alternative sharing rules for legacy claims during Bitcoin’s proposed post-quantum migration.
+Keywords: Reward scheduling, robust efficiency, revenue sharing, dynamic pricing, Bitcoin, post-quantum migration
+1. Introduction
+Consider a community trying to recover lost assets. Searching
+takes effort, so the community lets each finder keep a share of
+the value recovered. The rest goes into a common reserve. A
+larger reward can encourage earlier recovery but leaves less for
+the reserve per claim. Could another reward schedule recover
+the same total value sooner while raising just as much?
+Even if the response to today’s reward is known, each success
+may attract new participants while leaving fewer assets to find.
+The community must choose a schedule before it knows which
+effect will dominate.
+We study a finite pool of claims. Each recovery corresponds
+to the settlement of a claim. The claimant receives the share in
+force on the settlement date. We call the effect of past settlements
+on the rate of future opportunities participation feedback.
+Compare two schedules in the same environment that settle
+the same total value by a deadline. One is faster if it leads in
+cumulative settlement at some date and never falls behind. If
+it also raises at least as much, the designer can improve timing
+without sacrificing funding. We ask how much positive feed-
+back can a given schedule tolerate before such an improvement
+becomes possible?
+Bitcoin’s proposed post-quantum migration illustrates the
+stakes [1, 2]. After a grace period and any stronger recovery
+procedures, some legacy outputs may have several possible
+claimants whose signatures give no way to identify the prior
+Email address: nghiepth@uit.edu.vn (Hung-Nghiep Tran)
+owner. A freeze can exclude returning owners. Unrestricted
+redemption can award the full value to another signer. For the
+residual claims a community elects to honor, a third option is to
+divide redeemed value between the signer and a reserve for fu-
+ture miners. Existing proposals include a declining entitlement
+[3] and a fixed claimant ceiling of one quarter [4]. A higher
+deduction on each claim can leave the reserve with less if too
+few claims settle.
+One additional reserve share per period. Give the claimant
+one share and add one share for the reserve per period. After
+k periods the claimant receives 1/(k + 1) of the value. The
+allowance halves over the first period but stays positive at every
+finite date (Fig. 1).
+Why should equal increments protect the schedule? When
+participation is proportional to the reward, the weakest interval
+is the one where the reserve-to-claimant ratio increases most
+slowly. A rival can concentrate its lead there and exploit the extra
+opportunities created by early settlement. Once rewards start
+falling, a steeper increase elsewhere offers no protection in that
+interval. With the end of full payment and the final share fixed,
+spreading the increase evenly gives the strongest guarantee.
+Two comparisons at the same final volume. To measure the cost
+of simplicity, we ask how much more a robust schedule could
+raise if settlement may temporarily fall behind. To measure the
+cost of underestimating feedback, we ask how much a faster
+rival could gain if it must keep pace throughout.
+1
+arXiv:2612.33561v1  [cs.GT]  20 Dec 2026
+
+
+Contributions.
+1. A sharp feedback threshold. We characterize exactly
+when every acceleration costs funding across a class of
+time-varying opportunity laws. With linear participation
+and immediate decline from full payment, hyperbolic shar-
+ing uniquely maximizes feedback tolerance in continuous
+time. The result holds both at a fixed final reward and
+at a fixed settlement target in a nominal environment. A
+change of variable extends the characterization to nonlinear
+responses.
+2. The cost of a simple schedule. For K settlement targets,
+our pooling algorithm uses at most 2K −1 scalar block
+solves. Even when state transitions do not commute, it
+finds the pointwise least cumulative path among robust
+schedules meeting the targets and thus maximizes nominal
+deposits. At the continuous threshold, the sampled hyper-
+bola’s funding gap per unit settled vanishes uniformly as
+the grid is refined.
+3. The cost of underestimating feedback. We characterize
+which pairs of settlement paths a common opportunity law
+can generate up to scaling and limits. The resulting convex
+dual gives the exact supremum of a faster rival’s funding
+gain per unit settled across environments. On a fixed grid
+this gain grows quadratically just beyond the schedule’s
+threshold.
+2. Background and related work
+2.1. Legacy claims and miner funding
+A Bitcoin unspent transaction output (UTXO) specifies the
+conditions for spending its value. Introducing new spending
+conditions and restricting old ones are separate decisions [1, 9].
+Draft Bitcoin Improvement Proposal (BIP) 361 discusses a res-
+cue procedure and identifies pay-to-public-key (P2PK) outputs
+as a possible case for separate treatment [2]. Evidence of prior
+control could give some owners a stronger claim [10]. Inactivity
+alone does not establish abandonment [11].
+Table 1 separates limits on the volume redeemed from rules
+for dividing that volume. Hourglass restricts outflow [5]. Other
+proposals assign part of redeemed value to miners [12, 6] or
+reduce the claimant’s allowance after grace [3, 7]. The clos-
+est operational comparison is Proof-of-Work Restricted Legacy
+Redemption (PWLR) [4, 8]. Its December revision caps the
+claimant’s allowance including fees at one quarter and releases a
+fraction of the reserve each block. We study how the split should
+change over time. A constant share fitted to match a settlement
+target in our experiments generally differs from PWLR’s ceiling.
+2.2. Dynamic pricing and robust efficiency
+Posted rewards connect the probability of acceptance to the
+expected payment for a task [13, 14]. Adoption models explain
+how early participation can justify larger initial subsidies [15,
+16, 17]. In particular, Kalish [18, Eq. (10) and Theorem 2]
+studies a price z with separable demand ˙X = m(X)g(z). With
+zero discounting, price z = 1 −r and g(z) = 1 −z, the interior
+pricing condition reads
+−2˙r = m′(X)r2.
+A constant positive marginal effect therefore gives a hyper-
+bola. This classical relation suggests asking the inverse question.
+Given a schedule, how much feedback can it tolerate when the
+designer knows only an upper bound on that effect?
+Robust pricing models allow demand parameters to vary
+within bounds [19] or constrain changes in the demand law
+by relative entropy [20] or other means [21]. Ahn et al. [22]
+study state-dependent demand with limited repricing. We adapt
+scenario-wise Pareto efficiency [23, 24, 25, 26]. In each envi-
+ronment, faster rivals must deposit less at equal volume under
+the same law. Theorem 1 gives an exact test across time-varying
+laws.
+2.3. Computing the two comparisons
+Cumulative constraints occur in transmission scheduling [27]
+and separable convex allocation [28, 29]. Adjacent pooling ex-
+ploits an averaging property of fitted blocks [30, 31]. Our period
+cost for linear participation is x2
+i /Mi(Xi), where xi is current
+flow and Xi sums prior flows. In the diffusion model the transi-
+tions need not commute, ruling out a common transformation
+to translations (Supplement S2). We derive block averaging and
+path minimality from the order of the transitions. Comparing
+two schedules on the same grid complements error estimates for
+discretized control problems [32, 33].
+As in performance estimation [34], interpolation reduces op-
+timization over functions to a finite problem. We construct a
+single law per date supporting both paths. A backward interval
+test related to uniform isotonic regression [35] computes the
+sharp bound. To our knowledge, prior work on legacy claims
+gives neither a feedback threshold for sharing schedules nor a
+bound on a faster rival’s gain beyond it.
+3. Time-dependent revenue sharing
+3.1. A finite pool of claims
+Consider a fixed pool of claims with total face value U0 > 0.
+Each unit can be settled once. In period t, a successful claimant
+receives fraction rt ∈[0, 1] of its value. The remainder enters a
+reserve for future payments. Claims still open at the horizon con-
+tribute nothing. We use retirement to mean permanent removal
+of value from this pool through settlement.
+For example, completing a task can transfer part of its as-
+signed budget to the solver and the rest to a common mainte-
+nance fund. Retirement then measures completed work weighted
+by budget.
+3.2. Derivation of the hyperbolic sharing rule
+We choose a sharing convention before evaluating its eco-
+nomic consequences. Keep the claimant’s share count fixed at
+one and add reserve shares at a constant rate. Two requirements
+formalize this convention before rounding.
+2
+
+
+0
+T
+3T
+5T
+7T
+10T
+Blocks since the end of grace
+0
+25%
+50%
+75%
+100%
+PWLR cap (25%)
+50%
+25%
+9.1%
+Grace
+Miner reserve
+Claimant
+Time
+Share count
+Claimant
+Reserve
+0
+1
+0
+T
+1/2
+1/2
+2T
+1/3
+2/3
+3T
+1/4
+3/4
+4T
+1/5
+4/5
+kT
+1 + k
+1
+k + 1
+k
+k + 1
+A   Division of redeemed value
+B   One more reserve share per interval
+Figure 1: Bitcoin Treasure Hunt. (A) The claimant keeps the full value during grace and at activation. A claim confirmed t blocks later retains T/(T + t), where T is
+the time to equal division. The remainder enters a reserve for future miners. The claimant fraction reaches the 25% ceiling of the PWLR proposal [4] at 3T and still
+equals 1/11 at 10T. The dashed line compares allowances alone. (B) Each row divides the same value at a different date. At kT, one of k + 1 equal shares goes to the
+claimant and k go to the reserve. Tiles count shares, so their value decreases down the rows. The rule treats all valid signers alike. Unspent outputs contribute nothing.
+The figure is computed from the sharing rule.
+Table 1: Legacy claim proposals as of 18 December 2026. A cap limits redemption volume. A sharing rule divides redeemed value. Figure 1 illustrates the last row.
+Proposal
+Claimant allowance
+Miner funding
+Timing or limit
+Hourglass V2 [5]
+All permitted outflow. The rest
+waits.
+Ordinary fees only.
+One P2PK input and at most 1 BTC
+net per block.
+Restricted pool example [6]
+Up to 10% in the example.
+At least 90% enters a pool miners
+could draw from.
+Pool withdrawals at most 0.1 BTC
+per block.
+Proof-of-Decay [3, 7]
+Less with each interval after grace.
+Withheld value could go to miners
+or be burned.
+Rate of decay. Payout details
+remain open.
+PWLR v0.16.0 [4, 8]
+Up to 25% at any date.
+At least 75% enters a reserve paying
+future blocks.
+Redemption cap falls with
+cumulative volume.
+Bitcoin Treasure Hunt
+(Fig. 1)
+One share, or 1/(k + 1) at t = kT.
+At 3T the claimant keeps 25%.
+The reserve receives k shares, or
+k/(k + 1) at t = kT. At 3T it
+receives 75%.
+The split changes every block after
+grace. A separate rate governs
+payouts.
+Axiom 1 (invariance to splitting). Splitting a claim into smaller
+claims settled on the same date leaves the total payment un-
+changed. At any fixed date the payment is then additive in face
+value. Nonnegativity implies monotonicity and hence propor-
+tionality, so a common fraction r(t) applies to every size.
+Axiom 2 (equal increments in the sharing ratio). The claimant
+retains a positive fraction at every finite date. For any interval of
+length s, the increase in the reserve contribution per unit retained
+is independent of the starting date t. Write k(t) = (1 −r(t))/r(t).
+With full payment at activation, k(0) = 0, and thus
+k(t + s) −k(t) = k(s).
+Exclude the case of a permanently zero reserve share. Since k
+is nonnegative and additive, it is nondecreasing. Let T be the
+time to equal division, so k(T) = 1 (extend the additive sequence
+linearly between integer dates). Additivity gives k(t) = t/T
+by induction for integer dates, or by monotonicity and rational
+approximation in continuous time. This normalization and the
+two axioms uniquely give
+rH(t) =
+T
+T + t,
+1 −rH(t) =
+t
+T + t.
+(1)
+The cost of waiting falls with time. The first interval of
+delay reduces the claimant’s fraction from 100% to 50%.
+The fourth reduces it from 25% to 20%.
+The proportional loss from waiting one more interval is
+rH(t) −rH(t + T)
+rH(t)
+=
+T
+2T + t.
+A positive allowance can sustain late claims only if it covers the
+cost of acting.
+Why add shares? Adding a fixed levy in percentage points
+would exhaust the reward in finite time. Halving the reward each
+interval gives rE(t) = 2−t/T. When both rules reach 1/2 at T, the
+hyperbola has a steeper initial slope (−1/T versus −(log 2)/T).
+At 4T it still leaves 1/5, compared with 1/16 under exponential
+3
+
+
+decay. These pointwise comparisons alone do not rank total
+deposits.
+Scope. We take the end of grace as time zero. A common
+clock applies to all residual claims. We first analyze the rule
+for a general pool, then consider eligibility, prior owners and
+payments to Bitcoin miners in Section 7.
+3.3. Opportunities and participation
+Normalize the post-grace pool U0 to one. Let X(t) be the frac-
+tion of its value settled by time t, with X(0) = 0. An opportunity
+at gross share r induces participation u = F(r). We assume that
+F is continuous, strictly increasing and common across dates,
+with F(0) = 0 and F(1) = 1. A smaller positive maximum can
+be absorbed into the opportunity rate by normalizing F. All
+bounds on that rate refer to this normalization.
+In continuous time, over horizon H, let
+˙X(t) = M(t, X(t))u(t),
+(2)
+Q =
+∫︂H
+0
+r(t) dX(t),
+D = X(H) −Q.
+(3)
+Here M is settlement flow at full participation, Q is total
+gross claimant payment and D is cumulative deposits. The
+corresponding period model uses Xi+1 −Xi = Mi(Xi)ui and
+Q = ∑︁
+i ri(Xi+1 −Xi). We study deterministic aggregate paths
+with immediate service. In a finite stochastic population with
+nonlinear M, substituting the mean state need not give the mean
+flow.
+Reward sensitivity. For example, if F is the distribution of a
+private cost c per unit, an agent accepts when c ≤r. Write ψ for
+payment per opportunity, P for marginal payment and L for the
+marginal saving from an additional opportunity.
+ψ(u) = uF−1(u),
+P(u) = ψ′(u),
+L(u) = uP(u) −ψ(u).
+(4)
+Assume ψ is strictly convex and C1 on [0, 1] with finite one-
+sided derivatives, and C2 with ψ′′ > 0 on (0, 1]. With a positive
+density f, the marginal payment P = c + F(c)/f(c) is the pro-
+curement virtual cost at c = F−1(u) [13]. For a fixed flow x, the
+required payment is mψ(x/m) when opportunities have mass m.
+Its derivative in m is −L(x/m). Thus an extra opportunity saves
+L in payments at the margin. All F(r) = rγ, γ > 0, meet these
+assumptions.
+What changes after a settlement? With independent opportu-
+nities at rate a(t) per outstanding unit, M(t, X) = a(t)(1 −X).
+Settlement depletes future opportunities. A diffusion specifica-
+tion M = (p+qX)(1−X) adds a participation effect, for instance
+wider awareness of a new service. Even here the relevant slope is
+q−p−2qX, which can turn negative as the pool shrinks. We use
+this model to test the sensitivity of a policy, without attributing a
+measured diffusion rate to Bitcoin.
+Suppose a fraction Mi(X)/(1−X) of outstanding value receives
+offers in period i. Each contact brings a new candidate with one
+chance to act. If the value-weighted cost distribution among
+contacts is F after every history, acceptance at c ≤ri gives
+flow Mi(X)F(ri) for either schedule, even with rising rewards.
+Repeated offers to the same candidate can induce waiting [36].
+Supplement S3 treats persistent costs under declining offers. The
+guarantee excludes strategic waiting and queues.
+4. When does faster settlement cost funding?
+4.1. A sharp threshold for participation feedback
+Suppose advancing a claim today raises tomorrow’s settlement
+opportunities. An earlier claim costs more under a declining
+reward, but the extra opportunities can make later settlement
+cheaper. The threshold compares these two effects at each in-
+stant.
+Fix the response F. For β ≥0, let Mβ contain all continuous
+opportunity rates M on [0, H] × [0, 1] with continuous spatial
+derivative, M(t, 1) = 0, M(t, x) > 0 for x < 1, and
+Mx(t, x) ≤β.
+Thus β bounds the extra opportunities per unit of additional
+settlement per unit time. A declining stock can give Mx < 0
+even if each remaining unit becomes easier to settle. The state
+stays below one over a finite horizon, since M is uniformly
+Lipschitz in x and vanishes at one.
+Let the reference reward r be positive and nonincreasing.
+Assume u = F(r) is continuous and C1 on each of finitely many
+pieces. The rival may use any measurable share˜︁r ∈[0, 1]. Write
+∆= ˜︁X −X. An acceleration in a given environment satisfies
+∆(t) ≥0 for all t,
+∆(H) = 0,
+∆. 0.
+Call r robust at level β if every acceleration in every M ∈Mβ
+has ˜︁D < D. The two schedules face the same environment within
+each comparison. Both the rival and the common final volume
+may vary across environments. This tests whether a rival can
+gain on timing without sacrificing funding. It gives no lower
+bound on the amount collected.
+Theorem 1 (Feedback threshold). Along the reference path
+write P(t) = ψ′(u(t)) and L(t) = u(t)P(t)−ψ(u(t)). The reference
+is robust at level β if and only if
+β ≤BF(r) := ess inf
+t: u(t)<1
+−˙P(t)
+L(t) .
+(5)
+We call BF(r) the robustness radius. The empty infimum is +∞.
+If the test fails, a counterexample exists at any prescribed final
+settlement Y ∈(0, 1).
+Proof. Strict convexity and ψ(0) = 0 give L > 0 at u > 0. Set
+m = M(t, X(t)), ˜︁m = M(t, ˜︁X(t)) and
+R = ψ(˜︁u) −ψ(u) −P(˜︁u −u) ≥0.
+The instantaneous payment difference equals P ˙∆+L(m−˜︁m)+˜︁mR.
+Integrating by parts at equal final settlement gives
+˜︁Q −Q =
+∫︂H
+0
+[︁−˙P∆+ L(m −˜︁m) + ˜︁mR]︁dt
+(6)
+≥
+∫︂H
+0
+[︁(−˙P −βL)∆+ ˜︁mR]︁dt.
+4
+
+
+The inequality uses ∆≥0. On any initial interval with u = 1,
+no rival can lead. Indeed, scalar comparison orders paths from
+ordered starting states whenever their controls are ordered. This
+follows by writing the state difference equation as a linear equa-
+tion in ∆with a bounded spatial secant coefficient and forcing
+m(˜︁u−u). A strictly positive forcing over a set of positive measure
+gives a strict terminal advantage when the forcing is everywhere
+nonnegative. Hence ∆= 0 during initial full payment. Else-
+where (5) makes the first term in the bound nonnegative. An
+acceleration changes participation on a set of positive measure,
+so the remainder integrates to a strictly positive amount. This
+proves D −˜︁D = ˜︁Q −Q > 0.
+For necessity, failure of the essential-infimum test gives a
+violation on a set of positive measure. By continuity within
+a smooth piece there is an open interval with 0 < u < 1 and
+˙P + βL > 0. Necessarily β > 0. Put A =
+∫︁H
+0 u(t) dt and choose
+M(x) = a + βx
+(0 ≤x ≤Y),
+a =
+βY
+exp(βA) −1.
+For x > Y multiply this affine expression by 1−[(x−Y)/(1−Y)]2.
+The multiplier equals one with zero derivative at Y, decreases
+to zero at one and keeps the derivative of the product at most β.
+Thus the extension belongs to Mβ. The reference state satisfies
+X(t) = a
+β
+(︄
+exp
+(︄
+β
+∫︂t
+0
+u(s) ds
+)︄
+−1
+)︄
+and reaches Y at H. Take a smooth nonnegative nonzero function
+h supported strictly inside the violating interval. Set ˜︁X = X + ϵh
+and ˜︁u = ˙˜︁X/M(˜︁X). For sufficiently small ϵ > 0 this is feasible,
+since u is bounded away from both endpoints on the support and
+˜︁u −u = O(ϵ) there. In particular, ˜︁X stays in the affine region.
+The bound in (6) is then exact, with R = O(ϵ2), so
+˜︁Q −Q = −ϵ
+∫︂H
+0
+( ˙P + βL)h dt + O(ϵ2) < 0.
+This acceleration raises funding.
+At β = 0, every nonincreasing reference passes the test. A
+constant share strictly between zero and one has radius zero. The
+necessity argument uses the freedom to choose an environment
+from the entire class and to perturb participation locally. A failed
+test need not yield a profitable advance in a specified diffusion
+model or within a restricted menu of competitors.
+4.2. Why equal increments in the sharing ratio?
+For a linear response F(r) = r, P = 2r and L = r2. Substitut-
+ing in (5) gives the design principle of this paper.
+BF(r) = 2 ess inf
+r<1
+d
+dt
+(︄1 −r
+r
+)︄
+.
+The slowest increase in the reserve-to-claimant ratio
+determines the guarantee. Once the levy starts, a faster
+increase elsewhere cannot offset a weak interval. A rival can
+concentrate its advance inside that interval.
+Figure 2 holds the opening and closing shares fixed. A rule
+can spend most of its increase in the ratio near the beginning or
+near the end. In either case a rival can exploit the other end of
+the horizon.
+For a general response the same argument uses a transformed
+ratio. Define the decreasing function
+Φ(u) =
+∫︂1
+u
+ψ′′(v)
+vψ′(v) −ψ(v) dv,
+u > 0.
+(7)
+It maps (0, 1] onto [0, ∞). Indeed, the derivative of the denomi-
+nator with respect to v is vψ′′(v), so the integral dominates the
+log ratio of the denominator at one to its value at u, which tends
+to infinity as u ↓0. Writing w(t) = Φ(u(t)), the test is simply
+˙w ≥β almost everywhere where w > 0. For linear participation
+w = 2(1 −r)/r.
+Theorem 2 (Optimal sharing after grace). Require r(0) = 1 and
+r(t) < 1 for all t > 0. For a fixed final share r f ∈(0, 1) the
+unique maximum-radius reference satisfies
+w(t) = bt,
+b = Φ(F(rf ))/H.
+(8)
+The same family uniquely maximizes the radius for a fixed termi-
+nal settlement in a specified nominal environment M satisfying
+the regularity conditions above, with b chosen to hit the target.
+The target must be positive and below full-reward settlement.
+Proof. Since the schedule declines immediately from full pay-
+ment, the test covers the entire open interval. The essential
+infimum of ˙w cannot exceed its time average w(H)/H. Equality
+requires a constant derivative almost everywhere, proving the
+first claim. For the second, the path w(t) = bt gives terminal
+settlement continuous and strictly decreasing in b ≥0, from
+full-reward settlement to zero in the limit. This follows from
+scalar comparison and continuous dependence on the control,
+since Φ−1(bt) →0 for every t > 0 as b →∞. Any reference of
+radius at least b satisfies w(t) ≥bt. Its participation is therefore
+everywhere weakly lower, and strictly lower on an interval un-
+less the paths coincide. Strict comparison proves uniqueness at
+the matched target.
+For F(r) = rγ with γ > 0,
+w(t) = γ + 1
+γ
+(︁r(t)−γ −1)︁,
+r∗(t) =
+(︄
+1 +
+γb
+γ + 1t
+)︄−1/γ
+.
+Optimal participation is hyperbolic for every exponent. At γ = 1
+the reward itself is hyperbolic with T = 2/b. Along this path
+−˙P = bL. Thus b plays two roles. It is the constant slope of the
+opportunity rate in the state variable in the pricing condition of
+Section 2 and the largest feedback bound for which the schedule
+remains efficient across environments.
+For fixed reward endpoints the guarantee also admits response
+uncertainty. At each time, ˙w = (γ+1)(−˙r)/rγ+1 increases weakly
+with γ. On a known interval of exponents the smallest exponent
+therefore determines the worst radius. The hyperbolic reward
+maximizes this worst radius when the lower endpoint is one. If
+smaller exponents are possible, the maximizing shape changes.
+5
+
+
+0
+12
+24
+36
+48
+Months after grace
+0
+1
+2
+3
+4
+Reserve per unit retained
+A   Same initial and final shares
+Hyperbolic
+Inverse square root
+Exponential
+0
+12
+24
+36
+48
+Months after grace
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+Twice the slope (per month)
+0.167
+0.100
+0.067
+B   The minimum sets the threshold
+Figure 2: Why equal increments protect the whole path. Each claimant share starts at one and falls to 1/5 by month 48. A shows (1 −r)/r for r = 12/(12 + t),
+(1 + t/2)−1/2 and 5−t/48. B shows twice the instantaneous slope of each curve for a linear response. Each dot marks a minimum, including the limiting value at the
+start for the exponential. Only the hyperbola keeps this slope constant, giving a threshold of 1/6 per month. The endpoints match rewards. Final settlement need not
+be equal across these three rules.
+4.3. The funding frontier at a prescribed radius
+The fixed end of grace matters. If full payment can continue
+for another s units of time, the same final share can be reached
+with w(t) = w(H)(t −s)+/(H −s), where (x)+ = max{0, x}.
+Its radius grows without bound as s ↑H. A different design
+question remains well posed with this flexibility.
+Proposition 1 (Funding at a required robustness level). Fix
+β ≥0, a nominal M ∈Mβ and a positive terminal target
+below full-reward settlement. Allow a free initial share and an
+initial full-payment interval. Among references robust at level
+β meeting the nominal target, the unique maximizer of nominal
+deposits is given by
+w∗(t) = (c + βt)+,
+(9)
+with c chosen to meet the target.
+Proof. As c increases from −βH to infinity, terminal settlement
+decreases continuously from the full-payment outcome to zero
+in the limit. Strict comparison gives a unique c for the target.
+The fitted schedule passes (5).
+Let ˜︁w describe another feasible robust schedule. If ˜︁w > w∗at
+some time, monotonicity keeps ˜︁w positive from then on. Hence
+˙˜︁w ≥β ≥˙w∗almost everywhere thereafter, so the positive differ-
+ence cannot shrink. Since Φ−1 decreases, the rival’s participation
+is weakly higher up to this crossing and strictly lower afterwards.
+If there is no crossing, equal terminal settlement forces identical
+controls by strict comparison.
+Before the crossing, scalar comparison gives ˜︁X ≥X∗. On the
+remaining interval a strict deficit at any date would persist to H
+by the same comparison with ordered controls. This contradicts
+the common target. Distinct continuous controls give distinct
+paths, so every distinct rival is an acceleration. Theorem 1 proves
+strict funding optimality.
+For F(r) = r this gives r∗(t) = 1/ max{1, 1 + (c + βt)/2}.
+Zero required robustness yields constant sharing. At positive β,
+the intercept determines whether the schedule starts below full
+payment, starts falling immediately from one, or first pays in
+full for a time. The target calibrates one nominal environment.
+The efficiency guarantee applies separately in every admissible
+environment at the volume the schedule actually attains there.
+What the hyperbola optimizes. Set F(r) = r, β = 2/T and
+choose the terminal volume generated by rH(t) = T/(T + t) in
+the nominal environment. Equation (9) then has c = 0. Thus the
+same rule that maximizes feedback tolerance at fixed endpoints
+also maximizes nominal deposits at this matched target and
+bound, even if competitors may choose their opening reward.
+Changing the required bound can change the answer.
+5. The cost of using the rule on a time grid
+A protocol quotes a reward for a block or a time interval. The
+first interval can pay in full, leaving no room to speed up its
+claims. This boundary changes the exact robustness test. It also
+leads to a simple recursion for computing how much funding is
+attainable at a required pace.
+5.1. A sharp test on a grid
+If h is the period length, the Euler model Mi(x) = hM(ih, x)
+translates a continuous slope bound β into b = hβ. We analyze
+discrete maps directly, including those that do not come from a
+continuous process.
+Consider periods i = 0, . . . , n −1 with X0 = 0 and transition
+Ti(x, u) = x + Mi(x)u,
+Xi+1 = Ti(Xi, ui).
+For x < 1 assume 0 < Mi(x) < 1 −x, continuity, and strict
+increase of Ti in x for each u ∈[0, 1]. Write Mi(1) = 0. The
+uncertainty class contains all such environments with
+Mi(y) −Mi(x) ≤b(y −x)
+(0 ≤x < y ≤1)
+6
+
+
+for a common b ≥0 per period. For example, the class with
+b = 0 permits time variation and depletion at any rate consistent
+with the transition assumptions.
+A nonincreasing reference ri ∈[0, 1] is b-robust if in every
+such environment, every competitor that settles at least as much
+at each date, strictly more at some date and the same amount at
+n, deposits strictly less. The competitor need not offer declining
+rewards. As in Section 4, the two paths are compared within the
+same environment.
+Measuring acceleration. With Y = Xn > 0, let µ assign mass
+(Xi+1 −Xi)/Y to period i and define ˜︁µ analogously. At equal
+volume, a cumulative lead means that every nonincreasing time
+weight values the rival’s settlements at least as highly. This
+follows by summation by parts, with step weights giving the
+converse. Under this stochastic order, the one-dimensional trans-
+port identity [37] gives
+W1(µ,˜︁µ) = 1
+Y
+n−1
+∑︂
+i=1
+∆i = Eµ[t] −E˜︁µ[t].
+Here ∆i = ˜︁Xi −Xi ≥0. The distance is the mean number of
+periods gained per unit settled. If paths cross, the transport
+formula uses |∆i| and the mean difference alone cannot establish
+acceleration.
+Proposition 2 (Discrete feedback test). Write Pi = P(ui) and
+Li = L(ui). A reference is b-robust if and only if
+Pi−1 −Pi ≥bLi
+(1 ≤i < n, ui−1 < 1).
+(10)
+Moreover the smallest nonnegative cb such that every accelera-
+tion in the class satisfies (˜︁D −D)/Y ≤cbW1(µ,˜︁µ) is
+cb =
+max
+1≤i<n: ui−1<1[bLi −(Pi−1 −Pi)]+,
+where [z]+ = max{z, 0} and an empty maximum is zero.
+Proof. Let Ri = ψ(˜︁ui) −ψ(ui) −Pi(˜︁ui −ui).
+Since Q =
+∑︁
+i Mi(Xi)ψ(ui), subtracting payments and collecting adjacent
+differences gives, for ∆n = 0,
+˜︁Q −Q =
+n−1
+∑︂
+i=1
+(Pi−1 −Pi)∆i
++
+n−1
+∑︂
+i=0
+Li[Mi(Xi) −Mi(˜︁Xi)]
++
+n−1
+∑︂
+i=0
+Mi(˜︁Xi)Ri.
+(11)
+Indeed, the period payment at the reference equals Pi(Xi+1−Xi)−
+LiMi(Xi), with the tangent remainder added at the competitor.
+Convexity gives Li ≥0. For ∆i ≥0, the middle sum is bounded
+below by −b ∑︁
+i Li∆i. If ui−1 = 1, all earlier rewards were full
+and order preservation forces ∆i = 0. Thus (10) makes the first
+two sums jointly nonnegative. The last is strictly positive for
+distinct paths by strict convexity. Even when the test fails, the
+gain is bounded by cb
+∑︁
+i ∆i.
+For necessity, choose an environment with slope b along the
+reference. At a date attaining cb > 0, increase only Xi by ϵ. The
+resulting payment change is (Pi−1 −Pi −bLi)ϵ + o(ϵ) < 0. Since
+YW1 = ϵ, the ratio of gain to YW1 tends to cb. Supplement S2
+verifies feasibility and gives the continuous counterpart.
+For a restricted parametric family this test can be conservative.
+With linear participation it reduces to 2(ri−1 −ri) ≥br2
+i after the
+full-reward prefix. For ri = T/(T + i) and n ≥3, the largest
+admissible b is
+min
+2≤i<n
+2(ri−1 −ri)
+r2
+i
+= 2
+T
+T + n −1
+T + n −2,
+where T is measured in periods.
+5.2. The best robust schedule at a given target
+A grid changes both the test and the best schedule. To measure
+what a protocol gives up by sampling the hyperbola, we need a
+benchmark that can choose every reward separately. We allow
+interim progress requirements as well as a terminal target. The
+benchmark may fall behind the hyperbola whenever the targets
+permit it.
+Since P is strictly increasing and L is nondecreasing, define
+the continuous nondecreasing map
+G(v) = P−1(min{P(1), P(v) + bL(v)}) .
+(12)
+It satisfies G(v) ≥v. Proposition 2 says exactly that ui−1 ≥G(ui)
+at every step, including saturation. For F(r) = rγ, equality in the
+recursion translates to
+ri−1 = min
+{︄
+1, ri +
+b
+γ + 1rγ+1
+i
+}︄
+.
+(13)
+Define a family of profiles on the entire horizon by setting
+fn−1(v) = v and fi−1(v) = G(fi(v)). One scalar v ∈[0, 1] de-
+termines all participation levels in a profile. A block uses the
+restriction of a profile to its dates. Using the same time origin
+for every block makes their parameters comparable even if some
+early rewards saturate.
+Fix a nominal environment in the uncertainty class. Given
+0 = k0 < · · · < kK = n, impose Xk j ≥Yj for j < K and Xn = YK.
+Take 0 = Y0 ≤· · · ≤YK, replacing redundant interim bounds
+by their running maximum and rejecting any above YK. Full
+payment in period zero can be required by including the mark
+(1, M0(0)).
+For a block [ka, kj), start from Ya and propagate Ti with ui =
+fi(v). Its level va j is the least v reaching at least Yj at kj, or +∞
+if none exists. Continuity and monotonicity give exact endpoint
+equality at every finite level, including zero. Choosing the least
+level resolves ties on a flat part of the endpoint map.
+Block pooling. If the right block requires a higher level, simply
+joining the two profiles can violate the backward inequality. The
+two intervals can instead share a profile, allowing some settle-
+ment to occur ahead of the intermediate target. We implement
+this idea with a stack. Let Fit(a, j) return the block (a, j, va j) and
+write L, R for the last two blocks in left-to-right order.
+7
+
+
+Algorithm 1. Robust reward scheduling
+Input Nominal transitions, G and marks (kj, Yj)K
+j=0
+S ←empty stack
+for j = 1, . . . , K do
+push Fit( j −1, j) onto S
+while |S | ≥2 and vL ≤vR do
+pop R = (c, j, vR) and then L = (a, c, vL)
+push Fit(a, j) onto S
+if the top level is infinite then return infeasible
+for each (a, j, v) in S do
+set ri = F−1( fi(v)) for ka ≤i < k j
+return (r0, . . . , rn−1)
+In Fig. 3, the first year’s level .17426 is below the second’s
+.17524. A single level .17458 for the first two years reaches
+36% at month 24 and 23.093% at month 12. The level indexes a
+profile. Actual rewards decline within each block.
+Theorem 3 (Robust funding frontier). For feasible targets, block
+pooling gives the unique nominal deposit maximizer among b-
+robust schedules. Its cumulative settlement is pointwise least
+among these schedules. It uses at most 2K −1 scalar block
+solves.
+Proof. Block levels. For a < c < j the levels satisfy the averag-
+ing property used in generalized pooling [31],
+min(vac, vcj) ≤vaj ≤max(vac, vcj).
+Indeed, any level below both misses Yc and would miss Y j even
+starting the second block at Yc. State order gives the lower bound.
+The larger level, when finite, reaches at least Yc and hence at
+least Yj. An infinite upper bound is automatic. In particular,
+merging when vac ≤vcj never lowers the left level.
+Feasibility. Induct on the number of marks processed. Before
+inserting mark j, the stack has strictly decreasing finite levels,
+meets every earlier bound and hits every block endpoint exactly.
+This holds trivially for the empty stack. Insertion changes only
+a suffix. If the new suffix absorbs old blocks, its last merge gives
+it a level at least as high as that of the leftmost absorbed block,
+hence at least as high as every absorbed level. The common
+maps fi therefore give weakly higher participation at each old
+date in the suffix. From the unchanged starting state, all earlier
+bounds remain satisfied.
+For a finite suffix level the new endpoint is exact by continuity,
+also when no merge occurs. An infinite level forces another
+merge if any block remains to its left. If it reaches the origin,
+even v = 1 (full participation throughout) misses the new mark,
+proving infeasibility. Otherwise the stack again has strictly
+decreasing levels. Within each block the backward constraint
+holds with equality. Across blocks of levels vL > vR it follows
+from fi−1(vL) ≥fi−1(vR) = G( fi(vR)). This includes ties in actual
+participation caused by saturation.
+Least path. On a fitted block of level v, any feasible robust
+rival starts and ends at or above the fitted state. A first deficit
+˜︁Xi+1 < Xi+1 requires ˜︁ui < fi(v) by transition monotonicity. This
+strict control inequality persists by induction. Indeed, if the next
+date is in the block, ˜︁ui+1 ≥fi+1(v) would imply ˜︁ui ≥G(˜︁ui+1) ≥
+fi(v). Strict state order and persistently lower participation would
+carry the deficit to the endpoint, a contradiction.
+Distinct schedules give distinct paths because Mi > 0 along
+each path and F is strictly increasing. Every other feasible
+robust schedule thus accelerates settlement relative to the fit.
+Proposition 2 gives strict funding optimality in the nominal
+environment. Each of the K insertions and at most K −1 merges
+uses one block solve.
+The solve count excludes the cost of propagating states. For
+comparison, a direct method scans all later marks from each
+binding endpoint, taking the largest required level and the last
+maximizer. It uses up to K(K + 1)/2 solves (Supplement S2).
+With unit-cost transitions and evaluations of G, Algorithm 1 uses
+O(n + K) space and O(nK log(1/ε)) operations for bisection to
+level precision ε, excluding extra precision to resolve ties. The
+theorem assumes exact comparisons.
+At b = 0 the profiles are constant and the optimal participation
+path is independent of the shape of F. For Mi(x) = ai(1 −x) a
+block adds ∑︁
+i −log(1 −aiv) to negative log survival. This is the
+familiar ascending allocation structure [28, 29], with adjacent
+slope pooling for constant ai [38]. The proof above uses only
+order preservation for path minimality. In particular, at b = 0 the
+least-path construction still works when opportunities grow with
+settlement, although its funding guarantee then need not hold.
+5.3. How much funding does the hyperbola forgo?
+Use the sampled rule’s terminal settlement Yh as the target on
+each grid. This keeps the comparison fair within a grid while
+allowing Yh to vary with the step size. A bar denotes the sample
+and a star the optimizer. Write xi = Xi+1 −Xi.
+Proposition 3 (Funding gap at matched settlement). Let F(r) =
+r, nh = H, n ≥2, λ = h/T > 0 and b = 2λ. Sample ¯ri = 1/(1 +
+iλ). Either leave the opening reward free (j = 0) or require full
+payment in period zero (j = 1). For every admissible nominal
+environment, the maximum robust deposit at Xn = Yh = ¯Xn
+satisfies
+0 ≤D∗−¯D
+Yh
+≤[1 + (n −1)λ](n −1 −j)λ2.
+(14)
+The bound remains valid with any interim lower targets met by
+the sample.
+Proof. The sample passes Proposition 2. First omit interim
+targets. With a free opening, the fit starts from X0 = 0. With
+a fixed opening, both schedules start the remaining problem
+from X1 = M0(0). In either case Theorem 3 fits one block on
+j, . . . , n −1. Its rewards are positive because a zero terminal
+parameter would settle none of the required remaining volume.
+Put yi = 1/r∗
+i . By (13), for i > j,
+yi −yi−1 ≤
+λ
+1 + λr∗
+i
+< λ,
+with equality in the first inequality unless capped. If r∗
+j = 1, then
+y j = 1 ≤1 + jλ. For j = 0 the optimum would pay the same
+opening share and strictly more thereafter. For j = 1 it would
+already pay more at j. Both contradict equal terminal settlement
+by strict state comparison. Thus no cap binds on the fitted block.
+8
+
+
+Year 1
+0.17426
+Year 2
+0.17524
+Year 3
+0.16746
+Year 4
+0.17283
+v = 0.17458
+v = 0.16962
+refit
+Two blocks after six scalar solves
+A   Merge adjacent intervals
+12
+24
+36
+48
+Month
+−0.4
+−0.2
+0.0
+0.2
+Percentage points
+B   Settlement relative to targets
+Final target only
+Pooled
+Figure 3: Why four target dates require only two blocks. For Mi(x) = .05(1 −x), F(r) = r and b = 1/6, require settlement of at least 23, 36 and 44% at months
+12, 24 and 36 and exactly 50% at month 48. The opening reward is free. (A) Each upper box gives the profile level fitted between consecutive targets. Levels use
+a common horizon, so the two increases require merges. Refitting each pair yields decreasing levels. (B) Each point is cumulative settlement minus its target, in
+percentage points of opening value. The terminal-only optimum misses all three interim targets. Pooling meets the bounds at months 24 and 48 exactly and exceeds
+the other two.
+Set ei = yi −(1 + iλ). The uncapped recursion gives
+0 < ei−1 −ei =
+λ2r∗
+i
+1 + λr∗
+i
+≤λ2
+(i > j).
+The errors must straddle zero or vanish identically, since an or-
+dering of rewards with any strict difference would order terminal
+settlements strictly. Hence |ei| ≤ϵ = (n −1 −j)λ2.
+For this comparison the sample is the faster path. By path
+minimality ∆i = ¯Xi −X∗
+i ≥0, with ∆j = 0. Since 1 −r∗
+i /¯ri ≤ϵ,
+subtracting transitions gives
+∆i+1 ≤(1 + 2λr∗
+i )∆i + ϵ ¯xi.
+For i > j, 1+2λr∗
+i ≤(1+λr∗
+i )2 = (r∗
+i−1/r∗
+i )2. The ratios telescope,
+giving ∆i ≤ϵYh/(r∗
+i−1)2 for i > j. Summing by parts at equal
+endpoints yields
+D∗−¯D =
+∑︂
+i
+(¯ri −r∗
+i )¯xi
++
+∑︂
+i>j
+(r∗
+i−1 −r∗
+i )∆i.
+The first sum is at most ϵYh and each term of the second at
+most λϵYh by (13). Adding interim targets can only reduce the
+optimum while retaining the sample.
+For fixed H, T, the bound is O(h) uniformly over admissible
+environments. It can be loose on coarse grids. With n = 48,
+j = 1 and λ = 1/12 it is 1.571, exceeding even the trivial bound
+of one. We therefore compute the monthly optimum directly in
+Section 5.4.
+What determines the rate? With only the terminal target and
+the chosen opening convention, let si be the secant slope of Mi
+between X∗
+i and ¯Xi (set si = b at equality). Substitution in (11)
+gives the exact gap
+D∗−¯D =
+∑︂
+i>j
+(b −si)(r∗
+i )2∆i
++
+∑︂
+i≥j
+Mi( ¯Xi)(¯ri −r∗
+i )2.
+(15)
+The first sum prices the sample’s settlement lead at the un-
+used feedback allowance. The second measures the curvature
+cost of changing rewards. Both are nonnegative. At fixed
+H, T the second is O(Yhh2) because rewards differ by O(h) and
+∑︁
+i Mi( ¯Xi) ≤Yh(1 + H/T).
+With no interim targets after the opening, suppose Mi/h =
+M(ih, ·) + O(h) uniformly in C1, where M is twice continuously
+differentiable and positive along the limiting path. Write s(t) =
+Mx(t, X(t)) along the limiting path and β = 2/T. Supplement
+S1 derives a scaled lead Z(t), positive for 0 < t < H, such that
+∆i = hZ(ih) + O(h2). Thus
+D∗−¯D = h
+∫︂H
+0
+(β −s(t))¯r(t)2Z(t) dt + O(h2),
+where ¯r(t) = T/(T + t). S1 gives the precise hypotheses, proves
+the matching lower bounds and treats nonlinear responses and
+unequal steps.
+Under these smoothness and positivity conditions, the gap is
+first order if feedback falls below the bound anywhere along the
+limiting path. If it attains the bound throughout, the curvature
+cost makes the gap second order.
+5.4. The cost of robustness at a matched target
+We use a deterministic depletion model to separate the cost
+of protecting against feedback from the cost of implementing
+that protection with a simple formula. The parameters illustrate
+these effects. They are not estimates for Bitcoin.
+Take 48 monthly periods, Mi(x) = .05(1 −x) and F(r) = r.
+The hyperbola ri = 12/(12 + i) settles 63.1709% of the opening
+pool. Its continuous threshold is 1/6 per month. On the monthly
+grid its sharp threshold is slightly higher, 59/348. Match its full
+first reward and final volume. Algorithm 1 maximizes nominal
+deposits over robust schedules, yielding D∗(b). As b increases,
+the feasible sets shrink. Hence the ratio ¯D/D∗(b) can only in-
+crease weakly while the sample remains feasible and D∗(b) > 0.
+9
+
+
+Table 2: Funding frontier. Final, Qtr. and Annual report maximum deposits
+as percentages of opening value. The first group matches the hyperbola’s
+first reward and final volume, with Qtr. adding quarterly targets. Retained
+is 100 ¯D/D∗(b) using only the first group’s final target and opening reward. At
+.20 the hyperbola is infeasible. The external group uses a free opening and 50%
+final settlement. Annual adds the three interim targets in Fig. 3.
+Matched volume
+External target
+b
+Final
+Qtr.
+Retained
+Final
+Annual
+0
+34.9496
+26.5433
+75.73
+35.6632
+33.2149
+.08
+32.4802
+26.5193
+81.49
+34.8478
+33.1161
+.12
+30.3531
+26.5004
+87.20
+34.1588
+33.0361
+1/6
+27.0271
+26.4731
+97.93
+33.1014
+32.8706
+59/348
+26.7905
+26.4713
+98.79
+33.0270
+32.8428
+.20
+24.2232
+24.2232
+n/a
+32.1685
+32.1685
+A stricter requirement narrows the choice. At b = 1/6,
+the hyperbola deposits 26.4667% of opening value against
+an optimum of 27.0271%, retaining 97.93%. Retention rises
+to 98.79% at the sharp monthly threshold and falls to 75.73%
+at b = 0. Only the benchmark changes.
+An acceleration must keep pace at every date. A lower mean
+settlement time alone is insufficient. For example, another ro-
+bust schedule at b = 1/6 reduces mean settlement time from
+13.477 to 13.450 months and raises deposits from 26.467% to
+26.605%. It trails the hyperbola at month 12 but leads at month
+24 (Supplement S2).
+Adding the hyperbola’s own quarter-end progress as lower
+bounds raises retention at b = 1/6 to 99.98% (a 0.0065 point
+gap). These targets favor paths close to the sample. We therefore
+also test a calendar chosen independently of it.
+Independent progress targets. In the last two columns of Ta-
+ble 2, annual targets cost 2.45 points at b = 0. At 1/6, pooling
+reduces the four intervals to two blocks (Fig. 3) and the cost to
+0.23 points. At .20 the terminal-only solution already meets all
+interim bounds.
+Numerical verification. The stack agreed with direct block
+scans to 10−10 in rewards on 2,400 random and 780 grid in-
+stances. In a local numerical check, the best SLSQP solution
+over 48 rewards matched pooled deposits within 10−9 for all 24
+cases in Table 2 and six positive-feedback cases. Supplements
+S3 and S4 report tests of path ordering, solver tolerances and
+scaling.
+5.5. When the designer sets the volume first
+The 97.93% comparison uses the volume generated by T = 12.
+Now fix Y separately and refit T over 48 months at b = 1/6. We
+vary initial feedback q −.05 in Mi(x) = (.05 + qx)(1 −x).
+Increasing T raises volume but lowers the threshold 2(T +
+47)/[T(T + 46)]. Its value at Tmax = 12.206 months is 1/6. The
+resulting volume ceiling varies with q (Table 3).
+Under depletion (q = 0), settling half the pool requires
+T = 6.055. At month one the hyperbola pays 85.83% against
+the optimum’s 46.61%. The optimum shifts settlement to later
+Table 3: Share of optimal nominal deposits retained by the hyperbola at b = 1/6.
+Both schedules open at full payment with no further interim targets. Above Ymax
+the fitted hyperbola fails the feedback test (n/a). The robust optimum exists in
+all nine cases.
+Retained (%) at target Y
+q
+Ymax (%)
+25%
+50%
+75%
+0
+63.48
+85.61
+83.29
+n/a
+.10
+86.44
+88.62
+85.35
+86.96
+.15
+93.08
+89.68
+86.68
+85.72
+Table 4: Funding forgone by the sampled hyperbola, in percentage points of
+opening value. Each gap compares policies at the same final volume on that
+row. The scaled column multiplies the gap at b = 1/(6m) by m. The last
+column relaxes the requirement to zero. The limit row follows from integration
+in Supplement S1.
+m
+Yh (%)
+At 1/(6m)
+Scaled
+b = 0
+1
+63.1709
+0.560427
+0.560427
+8.4829
+12
+62.8902
+0.060924
+0.731083
+9.8442
+120
+62.8685
+0.006229
+0.747505
+9.9628
+480
+62.8667
+0.001560
+0.748893
+9.9727
+∞
+62.8661
+0
+0.749356
+9.9760
+months and collects more. To settle 75%, the hyperbola needs
+T = 25.414, beyond the limit. With nine or fewer full periods,
+robust settlement cannot exceed 74.90%. Full payment for the
+first ten periods is necessary, and the optimum uses exactly ten
+(Supplement S4.1). At q = .10 and .15 the hyperbola can settle
+75% within the limit.
+One parameter sets both volume and feedback
+tolerance. The hyperbola can offer excess protection at low
+targets and become infeasible at high ones. Pooling separates
+the two choices.
+Selecting the feedback bound. For (p + qx)(1 −x) the smallest
+nonnegative bound is max(0, q−p). Use the largest bound across
+plausible laws to compute the frontier. At b = .12 the T = 12
+rule forgoes 3.89 points (Table 2). At b = .20 it loses its class-
+wide guarantee but remains efficient under nominal depletion,
+where b = 0 suffices. Historical input totals alone cannot identify
+how past settlement changes future opportunities.
+5.6. Refining the reward interval
+Keep the four-year horizon and set m equal to the number of
+steps per month. Within each grid, match the first full reward
+and terminal volume of ¯ri = 1/(1 + i/(12m)). Use Mi(x) = (1 −
+.951/m)(1 −x) to preserve monthly survival at full participation.
+The requirement corresponding to the continuous threshold is
+b = 1/(6m) per step. This comparison changes the resolution
+while holding the continuous bound fixed.
+At monthly resolution, (15) assigns 0.547054 points to feed-
+back slack and 0.013373 to curvature. Slack accounts for 97.6%
+of the gap. As predicted, the scaled gap approaches a positive
+constant (Table 4). By contrast, if the designer requires only
+b = 0, the optimizer can offer a constant tail reward. The gap
+10
+
+
+then grows toward 9.976 points. A finer grid cannot compensate
+for choosing a rule calibrated to a stronger guarantee than the
+designer requires.
+6. When the feedback bound is too low
+The optimum in Section 5 can trail the hyperbola. How much
+more can a rival collect if it must keep pace throughout? Propo-
+sition 2 prices a small lead. Larger leads can require costly
+increases in participation.
+6.1. An exact bound for a faster rival
+Fix F and a nonincreasing reference r . 0 to ensure positive
+volume. For τ ≥0 let
+Rb(τ) = sup
+M,˜︁r
+⎧⎪⎨⎪⎩
+˜︁D −D
+Y
+−τW1(µ,˜︁µ)
+⎫⎪⎬⎪⎭,
+(16)
+where both paths face the same admissible maps, ˜︁Xi ≥Xi and
+˜︁Xn = Xn = Y > 0. A tie gives zero. The objective measures
+extra deposits per unit settled less τ per period of mean accel-
+eration. Fixing Y across environments preserves the supremum
+for small Y but can lower it at larger volumes (Supplement S2.3,
+Lemma S1).
+The rival must match the full-payment prefix and the zero tail.
+Keep only the intervening dates 0 < ui < 1 and renumber them
+from 0 to m −1. For m ≤1 the gain is zero. Define
+ψ∗(p) = max
+0≤z≤1{pz −ψ(z)},
+Ai(p) = ψ(ui) −pui + ψ∗(p)
+ui
+.
+The loss Ai vanishes only at Pi. The dual asks how little these
+marginal prices must change to satisfy the backward inequalities.
+Theorem 4 (Worst-case funding advantage). For m ≥2 the
+exact value of (16) is
+Rb(τ) =
+min
+p∈[0,∞)m max
+0≤i<m Ai(pi)
+subject to
+pi−1 ≥pi + bψ∗(pi) −τ,
+1 ≤i < m.
+(17)
+In particular, Rb(τ) = 0 precisely when τ ≥cb.
+Proof outline. Normalize the interior reference flows and the
+rival’s cumulative lead by the reference volume on these dates.
+Denote them by ai and di, with ∑︁
+i ai = 1, d0 = dm = 0. The
+rival’s flow and its upper bound on opportunities are
+yi = ai + di+1 −di,
+ti = ai/ui + bdi.
+At fixed positive flow, more opportunities reduce the required
+payment. Thus tiψ(yi/ti) bounds that payment from below. To
+realize both paths with a common law, let S be the interior
+volume. For ai > 0, set opportunity mass S ai/ui at the reference
+state and use slope b up to the rival state, giving mass S ti. For
+sufficiently small fixed Y, both masses fit below the stock cap.
+Supplement S2 extends the maps, takes limits for boundary flows
+and dualizes flow conservation to obtain (17). Finally Ai(Pi) = 0
+and ψ∗(Pi) = Li, recovering the slope test.
+Table 5: Monthly hyperbolic sharing. cb bounds extra funding per month of
+mean acceleration and Rb(0) bounds total gain, both in basis points of settled
+value (0.01% each). The supremum may require a sequence of environments.
+Response γ
+104cb per month
+104Rb(0)
+1.00
+0
+0
+.99
+0.272
+0.000049
+.98
+1.843
+0.041736
+.95
+10.809
+1.963345
+.90
+37.323
+14.437959
+.80
+121.788
+75.005507
+.50
+670.853
+529.248632
+Computing the bound. For tolerance e ≥0, each constraint
+Ai(pi) ≤e defines a compact interval [ℓi, hi] on the nonnegative
+axis. Start at pm−1 = ℓm−1 and set
+pi−1 = max{ℓi−1, pi + bψ∗(pi) −τ}.
+Monotonicity gives the smallest feasible prices if no upper end-
+point is exceeded. Any excess certifies infeasibility. Bisection on
+[0, maxi ri] needs O(m) interval evaluations per iteration. Prices
+above P(1) are allowed since ψ∗(p) = p −1 there.
+Corollary 1 (Local cost of crossing the threshold). Fix the
+grid, response and reference, with m ≥2. As b decreases to
+b∗= min1≤i<m(Pi−1 −Pi)/Li from above,
+Rb(0) = Θ(c2
+b) = Θ((b −b∗)2).
+The smallest required change in marginal payments is linear in
+the violation, whereas Ai grows quadratically near its minimum
+(Supplement S2). Thus a rule can lose its exact guarantee while
+leaving little room for a faster rival to improve funding. The
+constants depend on the grid and response.
+6.2. When the participation response differs
+Table 5 varies γ in F(r) = rγ at ri = 12/(12 + i) and b = 1/6.
+Corollary 1 varies b at fixed γ, so its rate does not describe
+movement down this table.
+Failure of the test has a measurable cost. At γ = .95 a
+faster rule can deposit at most 1.97 extra basis points of
+settled value. At γ = .50 the advantage can approach 5.29%.
+All seven bounds on Rb(0) remain sharp when both sched-
+ules must settle exactly 10% of the pool (Supplement S2.3,
+Lemma S1).
+7. Implications for legacy Bitcoin claims
+Which claims enter the pool? Bitcoin Treasure Hunt concerns
+a designated residual pool, for example eligible P2PK outputs
+left after stronger recovery procedures. Suppose owners have
+a grace period to migrate to a protected destination without a
+special levy. If owners move value S and other signers move J
+during grace, the residual value is U0 = V0−S −J from an initial
+cohort V0. Waiving the levy during grace does not guarantee
+that only prior owners settle.
+11
+
+
+After grace, t counts blocks since a common deadline. The
+activation block pays in full. At every later height the claimant
+allowance, including any ordinary transaction fee, is T/(T +t). A
+partial redemption leaves the residual claim on the original clock.
+The reserve receives value only on settlement. A competing
+signer, or finder in the salvage analogy [39], faces exactly the
+same terms as a returning owner. At 3T the allowance equals
+PWLR’s quarter ceiling. Before then the rule permits more,
+afterwards less.
+Who keeps the reward? Suppose owners win at least a fraction
+p of the value settled after grace. For a given history the smallest
+cumulative amount they could have won by date i is G−
+i
+=
+[Xi −(1 −p)Xn]+. For divisible claims, assigning owners the last
+pXn realizes all these minima at once. Since rewards decline,
+moving any owner win earlier can only increase receipts. Their
+sharp gross receipt floor is therefore
+Amin(p) =
+n−1
+∑︂
+i=0
+ri(G−
+i+1 −G−
+i ).
+Without evidence for a positive p, the floor is zero. Even a guar-
+anteed owner win at 4T returns only one fifth before ordinary
+fees. An early premium benefits only those owners who can
+claim in time.
+What reaches miners? Let Di = (1 −ri)xi enter the reserve after
+the payment mi = ηiBi from its opening balance, with B0 = 0,
+0 ≤ηi ≤1 and Bi+1 = Bi −mi +Di. Consider the constant reward
+q = ∑︁
+i rixi/ ∑︁
+i xi on the same nonzero history. It matches total
+deposits and collects at least as much by every date because
+each positive-volume prefix has mean reward at least q. It can
+therefore reproduce any feasible payment stream of the declining
+rule when release fractions are flexible (Supplement S2).
+Applying both rules to 96 monthly P2PK input totals from
+2018 through 2025 [40], we obtain about 33,142 BTC in total de-
+posits under each rule for T = 12 months. At ηi = 1/12, miners
+receive about 1,772 BTC under the hyperbola and 5,377 BTC
+under the fitted constant by month 24. The historical weights can
+count the same value repeatedly. This replay measures payout
+timing without estimating eligible supply or predicting behavior
+(Supplement S3).
+The case for changing the split rests on behavior. On a
+fixed history, delaying collection adds no payout flexibility at
+the same total budget. A declining reward needs a reason on
+the claimant side, such as earlier participation or a deliberate
+preference for earlier claims.
+8. Discussion
+The robustness threshold provides a way to choose T when
+participation is approximately linear. If a designer requires
+tolerance to feedback up to a positive β per unit time, then
+T = 2/β gives the slowest decline in the hyperbolic family
+that meets this continuous-time requirement. Alternatively, a
+community can first choose the time to equal division and inspect
+the implied guarantee. If the community also sets a volume
+target, the grid test in Section 5.5 determines whether the fitted
+rule still meets the required bound.
+Paying for protection and simplicity. In Table 2, increasing the
+required monthly bound from zero to 1/6 reduces maximum de-
+posits from 34.95% to 27.03% of opening value. Protection costs
+7.92 percentage points. Over the same range, the extra cost of us-
+ing the hyperbola falls from 8.48 to 0.56 points. Retention rises
+because the stricter requirement lowers the benchmark while
+the hyperbola’s deposits stay fixed. In the diffusion comparison,
+each of the three rules leads for some parameters (Supplement
+S3). All match final volume, but only the hyperbolic and ex-
+ponential rules start at full payment. A designer confident that
+opportunities only deplete may prefer a constant reward after
+the opening period.
+Scope of the guarantee. The necessity constructions exploit the
+full class of opportunity laws. Independent limits on contact
+rates or a fixed minimum volume can reduce the attainable ad-
+vantage. In applications, estimating feedback requires separating
+the effect of past settlements from changes in the cost of claim-
+ing. Two histories with the same cumulative volume can also
+leave different populations outstanding.
+For Bitcoin, even a positive share may be too small to cover
+fees. A wallet commits to amounts before confirmation, and
+a binding block limit can turn waiting into an additional de-
+duction. A consensus proposal would need rules for delayed
+transactions, rounding, eligibility and activation. Our immediate-
+service model measures deposits. A finite reserve cannot fund a
+positive payment floor forever, and the additional security bought
+by any given payout depends on mining incentives [41, 42].
+9. Conclusions
+Give the claimant one share and add one share for the reserve
+per period. When participation is proportional to the reward
+share, the weakest interval is the one in which the reserve-to-
+claimant ratio grows most slowly. Raising that ratio at a constant
+rate gives the strongest guarantee in continuous time for a fixed
+final share and an immediate decline from full payment.
+The same simplicity limits the designer’s choices. Setting the
+time to equal division determines both the feedback the rule can
+tolerate and, in a given environment, how much value settles.
+At the matching threshold and volume, the funding gap to the
+best robust schedule vanishes as the time grid is refined. A
+community that sets its recovery target and required protection
+independently can instead use pooling to find the best feasible
+schedule and measure what simplicity would cost.
+A designer can therefore compare policies without predicting
+participation exactly. The threshold tells the designer when ear-
+lier settlement must cost funding. Above it, the gain bound limits
+how much extra funding a faster rule could raise. Eligibility and
+payouts remain separate decisions.
+12
+
+
+CRediT authorship contribution statement
+Hung-Nghiep Tran. Conceptualization, Methodology, For-
+mal analysis, Investigation, Software, Data curation, Validation,
+Visualization, Resources, Project administration, Supervision,
+Writing (original draft), Writing (review and editing).
+Funding
+The author received no specific grant for this work.
+Computational methods and data availability
+The replication package includes code, tests, numerical re-
+sults, and the 96 monthly observations used in the replay [40].
+An optional script verifies the observations against the source.
+The author used ChatGPT and Codex (OpenAI, including GPT-
+6.3 Astra, GPT-6 Astra, and GPT-5.6 Sol) to help implement
+and test the optimization, simulation, and plotting code.
+Declaration of generative AI use
+The author developed the original ideas and directed the re-
+search. OpenAI’s ChatGPT and Codex assisted with literature
+searches, mathematical derivations, numerical analysis, figure
+preparation, and drafting and editing the English text. The au-
+thor reviewed and revised the work throughout its development
+and takes full responsibility for the article.
+References
+[1] A. Poinsot, Design for a Bitcoin cryptography upgrade,
+Delving Bitcoin, topic 3338, opening post, 2026. 7 Decem-
+ber, accessed 18 December 2026.
+[2] J. Lopp, C. Papathanasiou, I. Smith, J. Ross, S. Vaile,
+P.-L. Dallaire-Demers, BIP 361. post quantum migration
+and legacy signature sunset, Informational draft, commit
+01b72c1d9, 2026. Accessed 18 December 2026.
+[3] bitKingAE, A novel post-quantum approach: Proof-of-
+Decay (cryptographic half-life) for unmigrated dormant
+UTXOs, Delving Bitcoin, topic 2970, 2026. 23 October.
+[4] D. Ellsley, Proof-of-work restricted legacy redemption
+(PWLR), Draft v0.16.0, commit ab9fcf95b, 2026. 7 De-
+cember revision, accessed 18 December 2026.
+[5] H. Beast, M. Casey, Hourglass spending rules, Draft v2,
+commit 4587b5c5a. topic 2246, 2026. 10 February an-
+nouncement.
+[6] ArmchairCryptologist, Re: Addressing the diminishing
+block subsidy, Delving Bitcoin, topic 2640, post 29, 2026.
+7 September.
+[7] Bitcoin Optech, Proof-of-decay for unmigrated outputs,
+Newsletter #430 recap podcast, https://bitcoinops.org/en/
+podcast/2026/11/10/, 2026. 10 November, 1:18:41.
+[8] D. Ellsley, Re: [BIP draft] proof-of-work restricted legacy
+redemption (PWLR), Bitcoin development mailing list,
+2026. 7 December, 19:44 UTC.
+[9] Bitcoin Optech, Design for a Bitcoin cryptography up-
+grade, Newsletter #435, 2026. 11 December.
+[10] J. Bulkeley,
+Evidence-graded settlement:
+handling
+quantum-vulnerable coins without a freeze, Delving Bit-
+coin, topic 3615, 2026. 12 December, updated 13 Decem-
+ber.
+[11] Chainalysis Team, $30 billion in quantum-vulnerable Bit-
+coin moved to safer addresses since AI warning, https:
+//www.chainalysis.com/blog/quantum-vulnerable-bitcoin
+-addresses-december-2026/, 2026. December 11. Accessed
+December 18, 2026.
+[12] N. Ivgi, Re: Against allowing quantum recovery of Bitcoin,
+Bitcoin development mailing list, 2025. 6 April, 14:07
+UTC.
+[13] E. Balkanski, J. D. Hartline, Bayesian budget feasibility
+with posted pricing, in: Proceedings of the 25th Interna-
+tional Conference on World Wide Web, 2016, pp. 189–203.
+doi:10.1145/2872427.2883032.
+[14] Y. Gao, A. Parameswaran, Finish them!: Pricing algo-
+rithms for human computation, Proceedings of the VLDB
+Endowment 7 (2014) 1965–1976. doi:10.14778/27330
+85.2733101.
+[15] S. Kalish, G. L. Lilien, Optimal price subsidy policy for
+accelerating the diffusion of innovation, Marketing Science
+2 (1983) 407–420. doi:10.1287/mksc.2.4.407.
+[16] S. Agrawal, S. Yin, A. Zeevi, Dynamic pricing and learn-
+ing under the Bass model, in: Proceedings of the 22nd
+ACM Conference on Economics and Computation, 2021,
+pp. 2–3. doi:10.1145/3465456.3467546, full version,
+arXiv:2103.05199.
+[17] Z. Liu, Y. Ni, M. Yang, Optimal pricing in fuzzy social
+networks with reference price effect, Information Sciences
+718 (2025) 122424. doi:10.1016/j.ins.2025.122424.
+[18] S. Kalish, Monopolist pricing with dynamic demand and
+production cost, Marketing Science 2 (1983) 135–159.
+doi:10.1287/mksc.2.2.135.
+[19] E. Adida, G. Perakis, A robust optimization approach to
+dynamic pricing and inventory control with no backorders,
+Mathematical Programming 107 (2006) 97–129. doi:10.1
+007/s10107-005-0681-5.
+[20] A. E. B. Lim, J. G. Shanthikumar, Relative entropy, ex-
+ponential utility, and robust dynamic pricing, Operations
+Research 55 (2007) 198–214. doi:10.1287/opre.1070.
+0385.
+[21] X. Zhu, X. Sun, On dynamic pricing under model un-
+certainty, Naval Research Logistics 69 (2022) 856–868.
+doi:10.1002/nav.22054.
+[22] H.-S. Ahn, C. T. Ryan, J. Uichanco, M. Zhang, Certainty-
+equivalent pricing with dependent demand and limited
+price-changing opportunities, Mathematics of Operations
+Research 51 (2026) 498–541. doi:10.1287/moor.2022.
+0330.
+[23] M. M. Wiecek, G. M. Dranichak, Robust multiobjective
+optimization for decision making under uncertainty and
+conflict, in: Optimization Challenges in Complex, Net-
+13
+
+
+worked and Risky Systems, TutORials in Operations Re-
+search, INFORMS, 2016, pp. 84–114. doi:10.1287/educ
+.2016.0153.
+[24] G. M. Dranichak, M. M. Wiecek, On highly robust efficient
+solutions to uncertain multiobjective linear programs, Eu-
+ropean Journal of Operational Research 273 (2019) 20–30.
+doi:10.1016/j.ejor.2018.07.035.
+[25] M. A. Goberna, V. Jeyakumar, G. Li, J. Vicente-Pérez,
+Guaranteeing highly robust weakly efficient solutions
+for uncertain multi-objective convex programs,
+Euro-
+pean Journal of Operational Research 270 (2018) 40–50.
+doi:10.1016/j.ejor.2018.03.018.
+[26] M. Zamani, M. Soleimani-Damaneh, A. Kabgani, Robust-
+ness in nonsmooth nonlinear multi-objective programming,
+European Journal of Operational Research 247 (2015) 370–
+378. doi:10.1016/j.ejor.2015.06.031.
+[27] M. A. Zafer, E. Modiano, A calculus approach to mini-
+mum energy transmission policies with quality of service
+guarantees,
+in: IEEE INFOCOM, 2005, pp. 548–559.
+doi:10.1109/INFCOM.2005.1497922.
+[28] A. Padakandla, R. Sundaresan,
+Separable convex op-
+timization problems with linear ascending constraints,
+SIAM Journal on Optimization 20 (2009) 1185–1204.
+doi:10.1137/07069729X.
+[29] T. Vidal, D. Gribel, P. Jaillet, Separable convex optimiza-
+tion with nested lower and upper constraints, INFORMS
+Journal on Optimization 1 (2019) 71–90. doi:10.1287/ij
+oo.2018.0004.
+[30] M. J. Best, N. Chakravarti, V. A. Ubhaya, Minimizing
+separable convex functions subject to simple chain con-
+straints, SIAM Journal on Optimization 10 (2000) 658–
+672. doi:10.1137/S1052623497314970.
+[31] F. Balabdaoui, K. Rufibach, F. Santambrogio,
+Least-
+squares estimation of two-ordered monotone regression
+curves,
+Journal of Nonparametric Statistics 22 (2010)
+1019–1037. doi:10.1080/10485250903548729.
+[32] J. F. Bonnans, A. Festa, Error estimates for the Euler
+discretization of an optimal control problem with first-order
+state constraints, SIAM Journal on Numerical Analysis 55
+(2017) 445–471. doi:10.1137/140999621.
+[33] J. Karlsson, S. Larsson, M. Sandberg, A. Szepessy, R. Tem-
+pone, An error estimate for symplectic Euler approxima-
+tion of optimal control problems, SIAM Journal on Scien-
+tific Computing 37 (2015) A946–A969. doi:10.1137/14
+0959481.
+[34] A. B. Taylor, J. M. Hendrickx, F. Glineur, Smooth strongly
+convex interpolation and exact worst-case performance
+of first-order methods, Mathematical Programming 161
+(2017) 307–345. doi:10.1007/s10107-016-1009-3.
+[35] Q. F. Stout, Weighted L∞isotonic regression, Journal of
+Computer and System Sciences 91 (2018) 69–81. doi:10
+.1016/j.jcss.2017.09.001.
+[36] X. Su,
+Intertemporal pricing with strategic customer
+behavior,
+Management Science 53 (2007) 726–741.
+doi:10.1287/mnsc.1060.0667.
+[37] S. S. Vallender, Calculation of the Wasserstein distance
+between probability distributions on the line, Theory of
+Probability & Its Applications 18 (1974) 784–786. doi:10
+.1137/1118101.
+[38] F. M. T. A. Busing, Monotone regression: A simple and
+fast O(n) PAVA implementation,
+Journal of Statistical
+Software 102 (2022). doi:10.18637/jss.v102.c01.
+[39] R. Babbush, A. Zalcman, C. Gidney, M. Broughton,
+T. Khattar, H. Neven, T. Bergamaschi, J. Drake, D. Boneh,
+Securing elliptic curve cryptocurrencies against quantum
+vulnerabilities: Resource estimates and mitigations, PRX
+Quantum 7 (2026) 031001. doi:10.1103/j3xf-bw18.
+[40] shridlock, 2009. a 5 year exit for the early P2PK coins in-
+stead of a freeze, and P2PK spend stats 2018–2026, Delv-
+ing Bitcoin, https://delvingbitcoin.org/t/3199, 2026.
+December 5. Monthly input table and query, first post.
+[41] J. Ma, J. S. Gans, R. Tourky, Market Structure in Bitcoin
+Mining, Working Paper 24242, National Bureau of Eco-
+nomic Research, 2018. doi:10.3386/w24242.
+[42] E. Budish, Trust at scale: The economic limits of cryptocur-
+rencies and blockchains, The Quarterly Journal of Eco-
+nomics 140 (2025) 1–62. doi:10.1093/qje/qjae033.
+14
+
+
+SUPPLEMENTARY MATERIAL
+/
+DRAFT 24
+/
+21 DECEMBER 2026
+Robust Reward Scheduling under Endogenous Participation:
+Hyperbolic Sharing and an Application to Bitcoin
+Hung-Nghiep Tran1,2
+nghiepth@uit.edu.vn
+1University of Information Technology, Ho Chi Minh City, Vietnam
+2Vietnam National University, Ho Chi Minh City, Vietnam
+Reading guide. S1 gives the funding gap and sharp rates for a general response. S2 proves the grid test and the exact bound on a
+faster rival, including its local expansion. S3 specifies the experiments. S4 checks the pooling solution and convergence against
+independent calculations.
+S1. Funding gaps for general responses
+We prove a generalization of Proposition 3, followed by the
+asymptotic expansion used in the article. Use the assumptions
+of Sections 3 to 5 of the article. In periods 𝑖= 0, . . . , 𝑛−1
+write
+𝑋0 = 0,
+𝑋𝑖+1 = 𝑋𝑖+ 𝑀𝑖(𝑋𝑖)𝑢𝑖,
+𝑥𝑖= 𝑋𝑖+1 −𝑋𝑖,
+𝐷=
+∑︁
+𝑖
+(1 −𝑟𝑖)𝑥𝑖,
+𝑢𝑖= 𝐹(𝑟𝑖).
+For 𝑥< 1, 0 < 𝑀𝑖(𝑥) < 1 −𝑥. The transition is continuous
+and strictly increasing in the state. Assume 𝑀𝑖(1) = 0 and
+𝑀𝑖(𝑦) −𝑀𝑖(𝑥) ≤𝑏𝑖(𝑦−𝑥) for 𝑦> 𝑥. The constants 𝑏𝑖may
+depend on the date. Let 𝜓(𝑢) = 𝑢𝐹−1(𝑢) be strictly convex, 𝐶1
+on [0, 1], 𝐶2 with positive second derivative on (0, 1]. Define
+𝑃= 𝜓′,
+𝐿(𝑢) = 𝑢𝑃(𝑢) −𝜓(𝑢),
+𝑤= Φ(𝑢) =
+∫1
+𝑢
+𝜓′′(𝑣)
+𝐿(𝑣) d𝑣,
+𝑈= Φ−1,
+𝑅(𝑤) = 𝐹−1(𝑈(𝑤)).
+A bar denotes the sampled rule ¯𝑤0 = 0, ¯𝑤𝑖−¯𝑤𝑖−1 = 𝛼𝑖> 0,
+¯𝑢𝑖= 𝑈( ¯𝑤𝑖), ¯𝑟𝑖= 𝑅( ¯𝑤𝑖). Take 0 ≤𝑏𝑖≤𝛼𝑖for 𝑖≥1. On a
+uniform grid of step ℎthe matched case has 𝛼𝑖= 𝑏𝑖= 𝛽ℎ. For
+𝐹(𝑟) = 𝑟and 𝛽= 2/𝑇this gives ¯𝑟𝑖= 𝑇/(𝑇+ 𝑖ℎ).
+Benchmark. Let 𝑌= ¯𝑋𝑛. Maximize 𝐷over nonincreasing
+robust schedules with 𝑋𝑛= 𝑌in the same nominal environment.
+Either allow a free first payment (𝑗= 0) or fix 𝑟0 = 1 (𝑗= 1).
+Write a star for this optimum and set 𝑤∗
+𝑖= Φ(𝑢∗
+𝑖). The funding
+gap is G = 𝐷∗−¯𝐷= 𝑄bar −𝑄∗, with 𝑄= ∑︁𝑟𝑖𝑥𝑖. The
+continuous target need not equal 𝑌. Each grid matches its own
+terminal volume.
+Date-specific requirements. Proposition 2 gives 𝑃𝑖−1 ≥
+min{𝑃(1), 𝑃𝑖+ 𝑏𝑖𝐿𝑖}. Its proof works index by index. In
+the necessity example one chooses the positive slope at the
+violating date and small constant rates with a decreasing tail
+at other dates. Theorem 3 uses only monotonicity of these
+backward maps, so its single-block construction also applies
+to date-specific bounds. With a fixed first payment apply that
+construction to the tail starting from the common state 𝑋1. It
+gives the pointwise least cumulative path. Additional progress
+constraints that the sampled rule meets can only reduce its gap.
+The sharp lower rates below concern the comparison without
+extra checkpoints.
+S1.1 A finite-grid bound without smooth dynamics
+Put 𝐵= ¯𝑤𝑛−1, 𝑢𝐵= 𝑈(𝐵), ℓ(𝑤) = 𝐿(𝑈(𝑤)) and set
+𝐸=
+𝑛−1
+∑︁
+𝑖= 𝑗+1
+{𝛼𝑖−log(1 + 𝑏𝑖)}.
+𝐶𝑅= max
+[0,𝐵] |𝑅′|,
+𝐶𝑈= max
+[0,𝐵] |(log𝑈)′|.
+Theorem S1 (General funding gap). For 𝑛≥2, under either
+opening convention and any interim lower targets met by the
+sample, the gap satisfies
+0 ≤G ≤𝑌𝐸
+[︃
+𝐶𝑅+ 𝐶𝑈𝐿(1)
+(︃1
+𝑢𝐵
+−1
+)︃]︃
+.
+(A)
+For matched steps, 𝐸≤1
+2
+∑︁
+𝑖> 𝑗𝑏2
+𝑖≤𝐵max𝑖𝑏𝑖/2, where
+the maximum is over 𝑖≥1.
+For a linear response with
+matched uniform steps 𝑏𝑖= 2ℎ/𝑇, writing 𝜆= ℎ/𝑇gives
+G/𝑌≤(1 + (𝑛−1)𝜆)(𝑛−1 −𝑗)𝜆2. This conservative bound
+establishes the rate. The expansion below gives its leading
+coefficient under smooth refinement.
+Step 1. Recalibration. Differentiation gives (𝑃◦𝑈)′ = −ℓ
+and (log ℓ)′ = −𝑈. Hence
+𝑃( ¯𝑢𝑖−1) −𝑃( ¯𝑢𝑖) =
+∫
+¯𝑤𝑖
+¯𝑤𝑖−1
+ℓ(𝑠) d𝑠≥𝛼𝑖ℓ( ¯𝑤𝑖).
+Thus the sampled rule is robust. On the optimal block, an
+unclipped step 𝑑𝑖= 𝑤∗
+𝑖−𝑤∗
+𝑖−1 satisfies
+𝑏𝑖=
+∫𝑑𝑖
+0
+exp
+(︄∫𝑤∗
+𝑖
+𝑤∗
+𝑖−𝑣
+𝑈(𝑠) d𝑠
+)︄
+d𝑣,
+log(1 + 𝑏𝑖) ≤𝑑𝑖≤𝑏𝑖.
+(B)
+Clipping at full payment still gives 𝑑𝑖≤𝑏𝑖.
+If the free
+block starts at full payment it therefore weakly dominates the
+sampled rule in participation and strictly dominates somewhere,
+contradicting the matched target. Indeed, the integral in (B) is
+strictly larger than 𝑑𝑖whenever 𝑑𝑖> 0, and clipping makes it at
+most 𝑏𝑖. For 𝑗= 0 strictness follows at step 1 from 𝑑1 < 𝛼1 if
+𝑤∗
+0 = 0. For 𝑗= 1 it holds at 𝑖= 1. No clipping occurs within
+the optimized block. Its rewards are positive since the required
+tail volume is positive and a zero terminal parameter would
+make the whole block zero.
+1
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+The difference 𝑒𝑖= 𝑤∗
+𝑖−¯𝑤𝑖is nonincreasing for 𝑖≥𝑗. It
+straddles zero by strict state comparison at the common terminal
+volume. Hence 0 ≤𝑤∗
+𝑖≤𝐵and max |𝑒𝑖| ≤𝐸. The common
+opening, if fixed, has zero error.
+Step 2. Transfer to funding. Write Δ𝑖= ¯𝑋𝑖−𝑋∗
+𝑖≥0. The
+first optimized transition has Δ 𝑗= 0. Using 1 −𝑢∗
+𝑖/ ¯𝑢𝑖≤𝐶𝑈𝐸
+gives
+Δ𝑖+1 ≤(1 + 𝑏𝑖𝑢∗
+𝑖)Δ𝑖+ 𝐶𝑈𝐸¯𝑥𝑖.
+Since d𝐿/d𝑃= 𝑢, equality in the backward step implies
+1 + 𝑏𝑖𝑢∗
+𝑖≤𝐿(𝑢∗
+𝑖−1)/𝐿(𝑢∗
+𝑖) for 𝑖> 𝑗. Iteration yields Δ𝑖≤
+𝐶𝑈𝐸𝑌𝐿(1)/𝐿(𝑢∗
+𝑖−1) for 𝑖> 𝑗. Summation by parts gives
+G =
+∑︁
+𝑖
+(¯𝑟𝑖−𝑟∗
+𝑖) ¯𝑥𝑖+
+∑︁
+𝑖> 𝑗
+(𝑟∗
+𝑖−1 −𝑟∗
+𝑖)Δ𝑖.
+The first term is at most 𝐶𝑅𝐸𝑌. Using (𝐹−1)′(𝑣) = 𝐿(𝑣)/𝑣2,
+the sum of reward differences divided by 𝐿(𝑢∗
+𝑖−1) is at most
+∫1
+𝑢𝐵𝑣−2d𝑣. This proves (A).
+S1.2 The economic source of the gap
+Let 𝑠𝑖denote the secant slope of 𝑀𝑖between 𝑋∗
+𝑖and ¯𝑋𝑖, setting
+𝑠𝑖= 𝑏𝑖when Δ𝑖= 0. Define 𝐵𝜓(𝑣, 𝑢) = 𝜓(𝑣) −𝜓(𝑢) −
+𝑃(𝑢)(𝑣−𝑢). The payment identity in Proposition 2 applied at
+the optimum gives the exact decomposition
+G =
+∑︁
+𝑖> 𝑗
+(𝑏𝑖−𝑠𝑖)𝐿(𝑢∗
+𝑖)Δ𝑖
+⏞                    ⏟⏟                    ⏞
+feedback slack times lead
++
+∑︁
+𝑖≥𝑗
+𝑀𝑖( ¯𝑋𝑖)𝐵𝜓( ¯𝑢𝑖, 𝑢∗
+𝑖)
+⏞                      ⏟⏟                      ⏞
+curvature cost
+.
+(C)
+Both terms are nonnegative. Equality in the backward step
+eliminates the remaining coefficient. This identity uses the
+terminal-only optimizer. For extra binding checkpoints there
+are additional terms. The curvature term is 𝑂(𝑌𝐸2) at bounded
+𝐵, since ∑︁𝑀𝑖( ¯𝑋𝑖) ≤𝑌/𝑢𝐵and 𝜓′′ is bounded on [𝑢𝐵, 1].
+S1.3 A sharp expansion under regular refinement
+Theorem S2 (Terminal-only refinement). Under either opening
+convention, impose only the terminal target after the opening.
+Take 𝑛ℎ= 𝐻, 𝑡𝑖= 𝑖ℎ, 𝑏𝑖= 𝛽ℎwith fixed 𝛽> 0, and ¯𝑤𝑖= 𝛽𝑡𝑖.
+Assume 𝑀𝑖/ℎ= 𝑀(𝑡𝑖, ·) + 𝑂(ℎ) in 𝐶1 uniformly in 𝑖, with 𝑀
+twice continuously differentiable, 𝑀𝑥≤𝛽, and the discrete
+assumptions on every grid. Assume 𝜓is 𝐶3 on [𝑈(𝛽𝐻), 1].
+Let
+𝑢(𝑡) = 𝑈(𝛽𝑡),
+𝑋′ = 𝑚𝑢,
+𝑋(0) = 0,
+𝑚= 𝑀(𝑡, 𝑋(𝑡)) > 0, 𝑠= 𝑀𝑥(𝑡, 𝑋(𝑡)), 𝑘= −𝑈′(𝛽𝑡) > 0.
+Set 𝐴(𝑡) = 𝛽2
+2
+∫𝑡
+0 𝑢(𝑣)d𝑣and 𝑊(𝑡) = exp(−
+∫𝑡
+0 𝑠(𝑣)𝑢(𝑣)d𝑣).
+Define
+𝑐=
+∫𝐻
+0
+𝑊𝑚𝑘𝐴d𝑡
+∫𝐻
+0
+𝑊𝑚𝑘d𝑡
+,
+𝑍(𝑡) = 𝑊(𝑡)−1
+∫𝑡
+0
+𝑊𝑚𝑘(𝑐−𝐴) d𝑣,
+where the last integrand is evaluated at 𝑣. Then
+Gℎ= ℎ
+∫
+𝐻
+0
+(𝛽−𝑠(𝑡))𝐿(𝑢(𝑡))𝑍(𝑡) d𝑡+ 𝑂(ℎ2).
+(D)
+If 𝑠< 𝛽anywhere on the path, Gℎ= Θ(ℎ). If 𝑠= 𝛽throughout
+the path, Gℎ= Θ(ℎ2).
+Proof. Taylor expansion of (B) uniformly on [0, 𝐵] yields
+𝑑𝑖= 𝑏𝑖−1
+2𝑏2
+𝑖𝑈(𝑤∗
+𝑖) + 𝑂(ℎ3).
+Step 1 gives 𝑒𝑖= 𝑂(ℎ).
+Summing, 𝑒𝑖= ℎ[𝑐ℎ−𝐴(𝑡𝑖)] + 𝑂(ℎ2) for 𝑖≥𝑗, with
+bounded 𝑐ℎ= 𝑒𝑗/ℎsince 𝐴(𝑡𝑗) = 𝑂(ℎ). Thus ¯𝑢𝑖−𝑢∗
+𝑖=
+ℎ𝑘(𝑡𝑖)[𝑐ℎ−𝐴(𝑡𝑖)] + 𝑂(ℎ2). Each state approximates 𝑋(𝑡𝑖) to
+𝑂(ℎ) by the Euler estimate. The recursion for Δ𝑖/ℎis Euler’s
+method for 𝑍′ = 𝑠𝑢𝑍+ 𝑚𝑘(𝑐ℎ−𝐴), up to a uniform one-step
+error 𝑂(ℎ2), starting at zero at 𝑡𝑗. For 𝑗= 1 both policies pay
+in full at zero, so Δ1 = 0 exactly. Since 𝑍(ℎ) = 𝑂(ℎ), starting
+the scaled recursion there adds only 𝑂(ℎ) to its error. Thus the
+terminal condition implies 𝑐ℎ= 𝑐+ 𝑂(ℎ) as
+∫𝐻
+0
+𝑊𝑚𝑘d𝑡> 0,
+and Δ𝑖= ℎ𝑍(𝑡𝑖) + 𝑂(ℎ2).
+The integrand defining 𝑊𝑍changes sign once, from positive
+to negative, and has zero integral. Hence 𝑍> 0 in the interior.
+At nonzero leads, the uniform derivative estimate gives 𝑠𝑖=
+ℎ𝑠(𝑡𝑖) +𝑂(ℎ2). At zero leads the choice of secant is immaterial.
+Hence the first sum in (C) is the Riemann sum in (D) up to𝑂(ℎ2),
+and the second sum is 𝑂(ℎ2). If 𝑠< 𝛽somewhere, continuity
+gives a positive coefficient. If 𝑠= 𝛽throughout, the curvature
+term divided by ℎ2 tends to 1
+2
+∫𝐻
+0
+𝑚𝜓′′(𝑢)𝑘2(𝑐−𝐴)2d𝑡> 0.
+This proves the second-order lower bound as well.
+S1.4 Coefficients and a persistent gap
+The four-year experiment. Use time units of 𝑇= 12 months,
+𝐻= 4, 𝛽= 2, ℎ= 1/(12𝑚) for 𝑚steps per month. Take
+𝐹(𝑟) = 𝑟, 𝑎= −12 log(.95) and 𝑀𝑖(𝑥) = (1 −𝑒−𝑎ℎ)(1 −𝑥).
+The first payment is full. The limiting state is 𝑋= 1 −𝑧−𝑎with
+𝑧= 1 + 𝑡. Direct integration gives
+𝑍(𝑡) = 𝑎𝑧−𝑎−1
+(︃
+log 𝑧−𝑧−1
+4
+log 5
+)︃
+,
+𝐶= 𝑎(2 + 𝑎)
+∫5
+1
+𝑧−𝑎−3
+(︃
+log 𝑧−𝑧−1
+4
+log 5
+)︃
+d𝑧.
+Thus 𝐶= 0.08992271378 in Gℎ= 𝐶ℎ+ 𝑂(ℎ2). In percentage
+points of opening value the leading prediction is 0.74935595/𝑚.
+This is a limit calculation, independent of the discrete solver.
+Two additional checks. For 𝑀(𝑡, 𝑥) = .1 over the visited
+states, (D) gives 𝐶= .1[(1 −5−2)/2 −log(5)/5] = .01581124.
+At 𝑚= 480 the computed Gℎ/ℎis .01580331. For the binding
+model 𝑀(𝑡, 𝑥) = 1/24 + 2𝑥, the limiting terminal volume
+is 1/2. Here Gℎ/ℎ2 is .006336 at 𝑚= 120 and .006347 at
+𝑚= 480. Both laws can be multiplied beyond 𝑥= .6 by
+1 −[(𝑥−.6)/.4]3 to vanish at one with the required slope and
+smoothness. The discrete maps ℎ𝑀obey the assumptions for
+sufficiently small ℎ. For the coarsest binding grid 𝑚= 1 use
+2
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+min{ℎ(1/24 + 2𝑥), .8(1 −𝑥)} instead. The cap lies beyond all
+matched states. Continuing the affine law when bracketing the
+root gives the same comparisons because any trajectory above
+.6 has already exceeded the target.
+Why matching the bound matters. Keep the four-year hy-
+perbola while requiring only 𝑏𝑖= 0. After the first full period,
+the optimum is constant. Matching volume implies a limiting
+share log(5)/4. The initial period has vanishing weight, so
+lim
+ℎ↓0 Gℎ=
+𝑎
+1 + 𝑎(1 −5−1−𝑎) −(1 −5−𝑎) log 5
+4
+= .09975996.
+The gap remains almost ten percentage points. More generally
+(A) controls a smaller required bound if the accumulated
+mismatch ∑︁
+𝑖> 𝑗(𝛼𝑖−𝑏𝑖) vanishes. A stronger requirement
+can make the sampled rule infeasible. Rounding, queues and
+calendar-dependent responses need separate analysis.
+S1.5 A second-order correction for a linear response
+Purpose. This check shows where the first-order loss comes
+from. It changes the sharing convention. The original hyperbola
+remains the simple equal-increment rule.
+Write 𝜆= ℎ/𝑇, 𝑏= 2𝜆and 𝑦= 1/𝑟. Hold the first reward
+at one. For 𝑖≥1 define
+𝑧𝑖= 1 + 𝑐+ 𝑖𝜆,
+ˆ︁𝑦𝑖= 𝑧𝑖−𝜆log
+𝑧𝑖+ 2𝜆
+1 + 𝑐+ 2𝜆,
+ˆ︁𝑟𝑖= 1/ˆ︁𝑦𝑖.
+Choose 𝑐≥0 to match exactly the terminal volume of the
+sampled hyperbola, with no extra checkpoints.
+At 𝑐= 0
+each tail reward exceeds the sampled reward, and the rewards
+decrease continuously and strictly to zero as 𝑐increases. Strict
+state comparison gives a unique 𝑐.
+Feasibility and error. For a strictly declining tail below full
+payment, the discrete robust condition after the first period is
+𝑦𝑖−𝑦𝑖−1 ≥𝑔(𝑦𝑖), 𝑔(𝑦) = 𝜆𝑦/(𝑦+ 𝜆). The initial step from
+full payment is exempt. For 𝑖≥2 the residual is
+𝜌𝑖= ˆ︁𝑦𝑖−ˆ︁𝑦𝑖−1 −𝑔(ˆ︁𝑦𝑖)
+=
+𝜆2
+ˆ︁𝑦𝑖+ 𝜆−𝜆log
+(︃
+1 +
+𝜆
+𝑧𝑖+ 𝜆
+)︃
+.
+Because 𝑥/(1 + 𝑥) ≤log(1 + 𝑥) ≤𝑥, this lies between zero and
+𝜆2(𝑧𝑖−ˆ︁𝑦𝑖+ 𝜆)
+(ˆ︁𝑦𝑖+ 𝜆)(𝑧𝑖+ 2𝜆) ≤𝜆3[1 + log(1 + 𝐻/𝑇)].
+The same positive increment formula, applied with a virtual
+ˆ︁𝑦0 = 1+𝑐, gives ˆ︁𝑦1 > 1. Calibration forces 𝑐≤𝜆log(1+𝐻/𝑇)
+since otherwise all rewards would be below the sampled rule.
+The terminal-only optimum with common full first reward
+satisfies 𝑦∗
+𝑖−𝑦∗
+𝑖−1 = 𝑔(𝑦∗
+𝑖) for 𝑖≥2. Set 𝑑𝑖= ˆ︁𝑦𝑖−𝑦∗
+𝑖. The
+mean-value theorem gives
+𝑑𝑖−1 = (1 −𝜃𝑖)𝑑𝑖−𝜌𝑖,
+0 ≤𝜃𝑖≤𝜆2/(1 + 𝜆)2.
+Matched settlement forces both signs or equality throughout the
+tail. Iterating forward from a nonpositive value for the positive
+part, and backward from a nonnegative value for the negative
+part, bounds max |𝑑𝑖| by ∑︁
+𝑖𝜌𝑖
+∏︁
+𝑖(1 −𝜃𝑖)−1 = 𝑂(𝜆2) at fixed
+𝐻/𝑇. Both paths stay in a fixed positive reward interval at fixed
+𝐻/𝑇. Applying Step 2 to the corrected robust schedule with
+clock error 2 max |𝑑𝑖| gives 0 ≤𝐷∗−ˆ︁𝐷= 𝑂(𝑌𝜆2) uniformly
+over admissible dynamics. The result requires matching the
+target again.
+Numerical effect. In the monthly experiment, the gap falls
+from 0.56043 to 0.02211 percentage points. At 12 steps per
+month it falls from 0.06092 to 0.000238. The adjustment
+depends on a fitted intercept and a logarithm. Its main value
+here is to isolate the price of keeping equal increments. A
+continuous feedback certificate for the original rule should not
+be assigned to this modified discrete rule.
+S2. Additional proofs and implementation details
+S2.1 Necessity in Proposition 2
+Suppose 𝑃𝑖−1 −𝑃𝑖< 𝑏𝐿𝑖with 𝑢𝑖−1 < 1. Necessarily 0 < 𝑢𝑖≤
+𝑢𝑖−1 < 1. Set
+𝑀(𝑥) = min{𝑎+ 𝑏𝑥, (1 −𝑥)/2}
+at all dates. Both branches preserve strict state order under the
+transition and satisfy the upper slope bound. For sufficiently
+small 𝑎> 0, 𝑋𝑘≤𝑎∑︁
+𝑗<𝑘(1 + 𝑏) 𝑗keeps the whole reference
+on the affine branch. Raise just 𝑋𝑖by 𝜖> 0, recomputing the
+two affected controls as flow divided by opportunity mass. Both
+remain interior and change by 𝑂(𝜖). Their tangent remainders
+are 𝑜(𝜖). The payment identity in Proposition 2 gives
+˜︁
+𝑄−𝑄= (𝑃𝑖−1 −𝑃𝑖−𝑏𝐿𝑖)𝜖+ 𝑜(𝜖) < 0
+for sufficiently small 𝜖. Funding rises at the same terminal
+volume.
+S2.2 Continuous acceleration and the sharp slope
+Let 𝜇(𝑑𝑡) = 𝑑𝑋(𝑡)/𝑌and ˜︁𝜇(𝑑𝑡) = 𝑑˜︁𝑋(𝑡)/𝑌with 𝑌= 𝑋(𝐻) =
+˜︁𝑋(𝐻) > 0. For Δ = ˜︁𝑋−𝑋≥0, the one-dimensional transport
+formula [1] gives 𝑌𝑊1 =
+∫𝐻
+0
+Δ(𝑡) 𝑑𝑡. Under the assumptions
+of Theorem 1, the least nonnegative bound on ( ˜︁𝐷−𝐷)/(𝑌𝑊1)
+over strict accelerations is
+𝑐𝛽=
+[︃
+ess sup
+𝑢<1
+( ¤𝑃+ 𝛽𝐿)
+]︃
++
+,
+with zero for an empty set. The upper bound follows by discard-
+ing the nonnegative curvature cost in the payment identity. For
+0 < 𝑎< 𝑐𝛽, the set on which 𝑢< 1 and ¤𝑃+ 𝛽𝐿> 𝑎has positive
+measure. Remove the finitely many breakpoints. Continuity on
+each smooth piece gives a closed interior interval of positive
+length on which both strict inequalities persist. In the affine
+construction of Theorem 1 choose a smooth nonzero ℎ≥0 sup-
+ported there. The ratio for Δ = 𝜖ℎtends to
+∫
+( ¤𝑃+𝛽𝐿)ℎ/
+∫
+ℎ> 𝑎
+as 𝜖↓0. Letting 𝑎approach 𝑐𝛽proves sharpness.
+3
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+S2.3 Exact flow reduction for Theorem 4
+Fix a nonzero, nonincreasing reference. Each comparison
+uses common admissible maps 𝑀𝑖and a common 𝑌> 0. A
+rival with a weak lead must match the full-payment prefix
+by induction from the common initial state. Since flows are
+nonnegative and final volumes agree, it must also match the
+zero tail. With at most one remaining date the entire path
+coincides. Otherwise use the 𝑚≥2 interior dates numbered as
+in Theorem 4.
+Define 𝐶(𝑦, 𝑡) = 𝑡𝜓(𝑦/𝑡) for 0 ≤𝑦≤𝑡, 𝑡> 0, with
+𝐶(0, 0) = 0 and +∞elsewhere. This closed convex perspective
+[2, Sec. 3.2.6] is continuous on its feasible cone, including
+the origin since 0 ≤𝐶≤𝑡. For fixed 𝑦its derivative in 𝑡is
+−𝐿(𝑦/𝑡) ≤0 in the interior.
+Lemma S1 (Realizability at fixed volume). Let 𝑎range over
+the probability simplex, 𝑑𝑖≥0 with 𝑑0 = 𝑑𝑚= 0, 𝑦𝑖=
+𝑎𝑖+ 𝑑𝑖+1 −𝑑𝑖, and 𝑡𝑖= 𝑎𝑖/𝑢𝑖+ 𝑏𝑑𝑖. Then
+𝑅𝑏(𝜏) = max
+𝑎,𝑑
+{︄𝑚−1
+∑︁
+𝑖=0
+[︁
+𝑟𝑖𝑎𝑖−𝐶(𝑦𝑖, 𝑡𝑖)
+]︁
+−𝜏
+𝑚−1
+∑︁
+𝑖=1
+𝑑𝑖
+}︄
+.
+(S1)
+The same supremum holds at any prescribed volume
+0 < 𝑌<
+1
+1 + 1/𝑢min + 𝑏,
+𝑢min = min
+0≤𝑖<𝑚𝑢𝑖.
+Proof. Let 𝑆be the total reference flow over the interior dates.
+Set 𝑎𝑖= 𝑥𝑖/𝑆and 𝑑𝑖= Δ𝑖/𝑆. Conservation gives 𝑦𝑖= ˜︁𝑥𝑖/𝑆.
+The slope bound gives 𝑀𝑖( ˜︁𝑋𝑖)/𝑆≤𝑡𝑖. Thus 𝐶(𝑦𝑖, 𝑡𝑖) is a
+lower bound on the rival payment divided by 𝑆. The original
+penalized gain is at most 𝑆/𝑌times the objective at this point.
+Since 𝑆/𝑌≤1 and 𝑑= 0 yields zero, the maximum bounds
+all comparisons. It exists since 𝑦𝑖≥0, ∑︁
+𝑖𝑦𝑖= 1 and 𝑑𝑖=
+∑︁
+𝑗<𝑖(𝑦𝑗−𝑎𝑗) ≤1 give a compact feasible set.
+For the reverse bound, fix any such 𝑌and a feasible point
+with all 𝑎𝑖> 0. Choose 𝜅< 1 so that
+𝑌(1/𝑢min + 𝑏) < 𝜅(1 −𝑌).
+If the prefix has 𝑘> 0 dates, assign it total volume 0 < 𝑒< 𝑌
+using 𝑀(𝑥) = min{𝑒/𝑘, 𝜅(1 −𝑥)} at each date. Otherwise
+set 𝑒= 0. Put 𝑆= 𝑌−𝑒. Prescribe interior flows 𝑆𝑎𝑖and
+𝑆𝑦𝑖. Both paths stay at or below 𝑌since each flow vector is
+nonnegative and sums to 𝑆. Given the reference state 𝑋𝑖before
+period 𝑖, define
+𝑀𝑖(𝑥) = min{𝑆𝑎𝑖/𝑢𝑖+ 𝑏(𝑥−𝑋𝑖)+, 𝜅(1 −𝑥)}.
+Use 𝜅(1−𝑥) with zero controls on the tail. All maps are positive
+below one, obey the stock cap and have secant slopes in [−𝜅, 𝑏].
+Thus each transition has secant slopes at least 1 −𝜅> 0.
+The cap is slack on the prefix and interior dates along
+both paths. Indeed 𝑒/𝑘< 𝑌< 𝜅(1 −𝑌) when 𝑘> 0 and
+𝑆𝑡𝑖≤𝑌(1/𝑢min + 𝑏) since 𝑑𝑖≤1. At 𝑋𝑖and 𝑋𝑖+ 𝑆𝑑𝑖the
+opportunity masses are therefore 𝑆𝑎𝑖/𝑢𝑖and 𝑆𝑡𝑖. Controls 𝑢𝑖
+and 𝑦𝑖/𝑡𝑖realize the flows by induction. The normalized gain
+including the timing charge equals 𝑆/𝑌times the objective
+in (S1). Letting 𝑒tend to zero when 𝑘> 0 removes this factor
+while keeping 𝑌fixed.
+For zero coordinates in 𝑎, first mix the point with a strictly
+positive simplex vector and zero lead. The flow constraints are
+affine and the perspective is continuous on the feasible cone.
+Taking the mixing weight to zero proves the reverse bound.
+□
+Why volume matters. With a nonempty full-payment prefix,
+every comparison has 𝑆/𝑌< 1, so no pair attains a positive
+𝑅𝑏(𝜏). A tie attains zero. The volume condition is sufficient.
+At larger volumes the stock cap can lower the supremum.
+For two dates, 𝐹(𝑟) = 𝑟, 𝑟0 = 𝑟1 = 1/2 and 𝑏= 1, take
+𝑎0 = 𝑎1 = 1/2 and 𝑑1 = .04. Equation (S1) gives a gain of
+at least .5 −.542 −.462/1.04 > .0049 at 𝜏= 0. In contrast,
+at fixed 𝑌the reference satisfies 𝑋1 > 2𝑌−1 by the stock
+cap. The rival’s total opportunity mass is below 2 −˜︁𝑋1 ≤
+2 −𝑋1 < 3 −2𝑌. Cauchy–Schwarz bounds its payment below
+by 𝑌2/(3 −2𝑌). At 𝑌= .7499 the gain per unit is therefore
+below .5 −𝑌/(3 −2𝑌) < .000134.
+S2.4 Duality and local sensitivity
+Duality. In (S1) treat 𝑦𝑖as a separate variable and add 𝑝𝑖(𝑦𝑖−
+𝑎𝑖−𝑑𝑖+1 + 𝑑𝑖) to the objective.
+Maximizing in 𝑦𝑖gives
+𝑡𝑖𝜓∗(𝑝𝑖) including at 𝑡𝑖= 0. The coefficient of each internal
+𝑑𝑖is 𝑝𝑖−𝑝𝑖−1 + 𝑏𝜓∗(𝑝𝑖) −𝜏, which must be nonpositive
+for the supremum to be finite.
+The remaining supremum
+over 𝑎equals max𝑖𝐴𝑖(𝑝𝑖). Take 𝑎𝑖= 1/𝑚and all internal
+𝑑𝑖= 𝜖> 0. At zero lead 0 < 𝑎𝑖< 𝑎𝑖/𝑢𝑖, so for sufficiently
+small 𝜖the affine conservation equations give 0 < 𝑦𝑖< 𝑡𝑖
+simultaneously. Relative-interior Slater duality [2, Sec. 5.2.3]
+applies.
+Replacing each negative price by zero preserves
+feasibility and weakly improves the objective since 𝜓∗(𝑝) = 0
+for 𝑝≤0 and 𝜏≥0. At 𝑝≥𝑃(1), 𝐴𝑖(𝑝) = (1/𝑢𝑖−1)𝑝+𝑂(1)
+with positive slope. Thus finite sublevels are compact and the
+minimum is attained. Equality in the conjugate inequality
+requires 𝑝𝑖= 𝑃𝑖since 0 < 𝑢𝑖< 1. This proves Theorem 4.
+Proof of Corollary 1. Write 𝐻𝑏(𝑝) = 𝑝+ 𝑏𝜓∗(𝑝). Since the
+maximizer in 𝜓∗lies in [0, 1], 𝐻𝑏is (1 + 𝑏)-Lipschitz. Set
+𝑝𝑚−1 = 𝑃𝑚−1 and 𝑝𝑖−1 = max{𝑃𝑖−1, 𝐻𝑏(𝑝𝑖)}. Then
+0 ≤𝑝𝑖−1 −𝑃𝑖−1 ≤𝑐𝑏+ (1 + 𝑏)(𝑝𝑖−𝑃𝑖).
+For fixed 𝑚and bounded 𝑏the maximum error is 𝑂(𝑐𝑏).
+Conversely at a most violated constraint every feasible vector
+satisfies 𝑐𝑏≤(2 + 𝑏)∥𝑝−𝑃∥∞. Local inversion of 𝑃at each
+interior control gives
+𝐴𝑖(𝑃𝑖+ 𝑒) =
+𝑒2
+2𝑢𝑖𝜓′′(𝑢𝑖) + 𝑜(𝑒2).
+The constructed vector gives an upper bound of order 𝑐2
+𝑏.
+Compact sublevels and the unique zeros of 𝐴𝑖then force every
+optimum into the Taylor neighborhoods as 𝑏↓𝑏∗. The lower
+error bound gives the matching order. Since the finite set of
+binding indices has positive 𝐿𝑖, 𝑐𝑏= Θ(𝑏−𝑏∗).
+4
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+One binding date. If only index 𝑘binds at 𝑏∗, let 𝑤𝑖=
+√︁
+2𝑢𝑖𝜓′′(𝑢𝑖). Then
+𝑅𝑏(0) =
+𝑐2
+𝑏
+[𝑤𝑘−1 + (1 + 𝑏∗𝑢𝑘)𝑤𝑘]2 + 𝑜(𝑐2
+𝑏).
+Indeed at tolerance 𝑒↓0 the interval endpoints are 𝑃𝑖±𝑤𝑖
+√𝑒+
+𝑜(√𝑒). Other constraints have strict slack. The first feasible
+tolerance therefore has the upper endpoint at 𝑘−1 equal to 𝐻𝑏
+of the lower endpoint at 𝑘. Expand using 𝐻′
+𝑏∗(𝑃𝑘) = 1 + 𝑏∗𝑢𝑘.
+This gives the displayed coefficient. The result holds locally
+for a fixed schedule and response, independently of the grid
+refinement studied in S1.
+Changing the timing criterion. For nonincreasing policies,
+𝑐𝑏≤𝜏replaces 𝐺(𝑣) by 𝑃−1(min{𝑃(1), 𝑃(𝑣)+[𝑏𝐿(𝑣)−𝜏]+}).
+The map is nondecreasing. The least-path proof of Theorem 3
+still applies and the strict curvature remainder gives optimality
+for 𝐷−𝜏∑︁𝑛−1
+𝑖=1 𝑋𝑖. For 𝜏> 0 this changes the objective. All
+funding frontiers in the article use 𝜏= 0.
+S2.5 Checks for the acceleration experiment
+Response sensitivity. The program gain.py takes 𝑟𝑖=
+12/(12 + 𝑖), 𝑏= 1/6 and 𝜏= 0. Drop period zero, where
+𝑢0 = 1. For 𝐹(𝑟) = 𝑟𝛾and 𝐶= 1 + 1/𝛾we have 𝑃𝑖= 𝐶𝑟𝑖and,
+for nonnegative prices,
+𝜓∗(𝑝) =
+{︄
+(𝑝/𝐶)𝛾+1/𝛾,
+0 ≤𝑝≤𝐶,
+𝑝−1,
+𝑝> 𝐶.
+The indicator of a positive gain is max𝑖≥2{𝑏𝑟𝛾+1
+𝑖
+−(𝛾+1)(𝑟𝑖−1−
+𝑟𝑖)} > 0. The table varies the response while holding the reward
+rule fixed.
+Checking both sides. After 60 outer bisections in √𝑒, the
+backward test identifies an interval 𝑖, . . . , 𝑗where the lower
+endpoint at 𝑗forces the upper endpoint at 𝑖. At 55 decimal
+digits, solve 𝐴𝑖(𝐻𝑗−𝑖
+𝑏
+(𝑝)) = 𝐴𝑗(𝑝) for 𝑝≤𝑃𝑗on the branch
+with 𝐻𝑗−𝑖
+𝑏
+(𝑝) ≥𝑃𝑖, where the superscript denotes compo-
+sition. Use the resulting loss as a trial tolerance and check
+all dates again. The six positive cases in increasing order of
+𝛾use (2, 47), (1, 47), (1, 47), (4, 47), (18, 47), (39, 47) on the
+original calendar.
+On the binding interval choose rival controls maximizing
+𝑝𝑘𝑧−𝜓(𝑧), with 𝑝𝑗= 𝑝and 𝑝𝑘−1 = 𝐻𝑏(𝑝𝑘). Elsewhere
+match the reference. Set reference opportunities to 10−4 at
+𝑖and 10−32 at other dates except 𝑗. At 𝑗set the mass to
+(1 + 𝑏˜︁𝑢𝑗)Δ𝑗/(𝑢𝑗−˜︁𝑢𝑗) to close the lead. For all seven rows of
+Table 5, 𝑢min ≥12/59, so Lemma S1 applies for 0 < 𝑌< 12/73.
+Rescale the intercepts to give 𝑌= .10 and use 𝜅= .6. The
+code checks the cap, path order and terminal volumes. The gap
+between each computed dual value and the normalized gain
+is below 10−27. These are high-precision numerical checks
+without interval arithmetic.
+Independent optimization. With NumPy seed 7210, draw
+60 grids of 2 to 9 dates. Sort independent uniform rewards
+on [.1, .99] in descending order. Draw 𝛾on [.5, 2] and 𝑏on
+[.01, 1.5] uniformly. With equal probabilities set 𝜏= 0 or
+draw it uniformly on [0, .16]. SLSQP solves (S1) directly with
+𝑎𝑖≥10−8 for numerical stability, starting at equal flows and
+zero lead. All solves reported success and agreed with the
+dual within 10−6. The tests include the two-date case 𝑟𝑖= 1/2,
+𝑏= 𝛾= 1, 𝜏= 0, where balancing the two losses gives
+(5 −2
+√
+6)2/2.
+Local coefficient. For 𝛾= 1, only the last date binds at
+𝑏∗= 59/348.
+With 𝛿= 𝑏−𝑏∗> 0, the predicted limit
+of 𝑅𝑏(0)/𝛿2 is 0.0005039212363. At 𝛿= 10−4 the ratio is
+0.00115622. At 10−6 and 10−10 it is 0.0005039211364 and
+0.0005039212363. The code checks the entire chain at 65
+decimal digits with interval endpoints 2𝑢𝑖± 2√𝑢𝑖𝑒in this
+regime. The approximation is local.
+Crossing paths. For the monthly depletion example use 𝑟0 = 1
+and compute backward for 𝑖= 46, . . . , 1 by
+𝑟𝑖= 𝑟𝑖+1 + 𝑟2
+𝑖+1/12 + .025 1{𝑖=40}.
+Fit 𝑟47 ≃.187666389 to the hyperbola’s final volume. Both
+rules satisfy Proposition 2 at 𝑏= 1/6. The alternative settles
+35.2585% and 49.7727% by months 12 and 24, compared with
+35.3929% and 49.6899% for the hyperbola. A shorter mean
+time can therefore accompany slower early progress.
+S2.6 Direct comparison for Algorithm 1
+From each binding mark 𝑎, take the largest required level 𝑣𝑎𝑗
+over later marks and continue to the last maximizer 𝑗. On
+feasible instances this level is finite, meets all intervening marks
+and reaches 𝑌𝑗exactly. Propagating that same profile from
+𝑌𝑗still meets all subsequent marks. Hence successive chosen
+levels cannot increase. The crossing argument in Theorem 3
+establishes path minimality. At most 𝐾+ (𝐾−1) + · · · + 1
+scalar solves are needed. Both implementations use the same
+profile model. S4 gives a separate optimization in the rewards.
+A limitation of additive coordinates. For 𝑀(𝑥) = (𝑝+
+𝑞𝑥)(1 −𝑥), write 𝑇𝑣(𝑥) = 𝑥+ 𝑣𝑀(𝑥). Direct expansion gives
+𝑇𝑣(𝑇𝑢(𝑥)) −𝑇𝑢(𝑇𝑣(𝑥)) = 𝑞𝑢𝑣(𝑣−𝑢)𝑀(𝑥)2.
+For 𝑞> 0 and distinct positive controls these transitions fail
+to commute in the interior. Thus no common injective change
+of state converts every transition to a translation 𝑧(𝑇𝑢(𝑥)) =
+𝑧(𝑥) + 𝑔(𝑢). Pooling relies only on order preservation here.
+S2.7 Timing of payments on a fixed history
+Fix flows 𝑥𝑖, declining shares 𝑟𝑖and their value-weighted
+average 𝑞. Write 𝐵𝑖for opening balance, 𝐷𝑖for deposits, 𝜂𝑖for
+the release fraction and 𝑚𝑖for the payment out of that balance.
+Proof. The weighted mean claimant share in any positive-
+volume prefix is at least 𝑞.
+Thus the cumulative deposit
+advantage of the constant rule is ∑︁
+𝑖<𝑘𝑥𝑖(𝑟𝑖−𝑞) ≥0. For a
+constant release fraction 𝜂, cumulative credits through period
+𝑘−1 are
+𝑘−1
+∑︁
+𝑗=0
+𝑚𝑗=
+𝑘−2
+∑︁
+𝑖=0
+[1 −(1 −𝜂)𝑘−1−𝑖]𝐷𝑖.
+5
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+These weights decrease with 𝑖and the current deposit is un-
+available. Summation by parts preserves the ordering.
+With flexible release, a nonnegative payment stream is feasi-
+ble exactly when
+𝑘
+∑︁
+𝑖=0
+𝑚𝑖≤
+∑︁
+𝑖<𝑘
+𝐷𝑖
+for every 𝑘.
+(S2)
+The right side excludes the current deposit. The inequalities
+ensure 𝑚𝑘≤𝐵𝑘, so choose 𝜂𝑘= 𝑚𝑘/𝐵𝑘when 𝐵𝑘> 0 and zero
+otherwise. The prefix advantage transfers all these inequalities
+to the constant rule.
+□
+S3. Reproducing the feedback and funding com-
+parisons
+This section specifies the experiments with uncertain feedback
+in the main paper. All model amounts are fractions of initial
+face value. The code multiplies by 100 for percentage plots.
+The entries in the historical CSV files use BTC.
+S3.1 Testing the threshold
+Take 𝐹(𝑟) = 𝑟, 𝐻= 48 months and 𝑟𝐻(𝑡) = 12/(12 + 𝑡). Its
+radius is 1/6 per month. Write 𝐴(𝑡) = 12 log(1 + 𝑡/12) for
+integrated participation. In the affine environment of Theorem
+1, set 𝑌= .5 and vary the slope 𝛽, recalibrating its intercept
+each time. Generate a rival by differentiating
+˜︁𝐴(𝑡) = 𝐴(𝑡) + 𝜖sin2(𝜋𝑡/𝐻).
+For 𝜖= .15 months, the perturbation to the reward slope is
+bounded by 2𝜖𝜋2/𝐻2 < 12/(12 + 𝐻)2. Thus both schedules
+decrease, start and finish at identical shares, and settle half the
+pool. The rival leads at every interior time. Integrating the
+flows independently as an initial value problem reproduces the
+analytic state and quadrature results within 10−10.
+At the threshold, the hyperbola collects 33.3333% and the
+rival 33.3251%. With slope .20, the rival leads by 0.46 per-
+centage points at month 24 and collects 34.3605% against
+34.3289%. The benefit can be small. At .17 this particular
+advance still loses funding, but reducing 𝜖to .0001 months
+reverses the sign. The payment decomposition in Theorem 1
+explains this reversal. A first-order gain can be outweighed by
+the second-order payment cost of a larger advance.
+S3.2 Continuous calculation
+For 𝑇= 12, 𝐻= 48 and 𝑌= .5, put 𝐴0 = 𝑇log(1 + 𝐻/𝑇).
+For every slope 𝛽∈{.08, .12, 1/6, .17, .20, .30} set 𝑎=
+𝛽𝑌/(exp(𝛽𝐴0) −1). For 𝑒∈{0, .0001, .15} use
+𝐴𝑒(𝑡) = 𝑇log(1 + 𝑡/𝑇) + 𝑒sin2(𝜋𝑡/𝐻).
+Compute 𝑋(𝑡) = 𝑎(exp(𝛽𝐴𝑒(𝑡)) −1)/𝛽and integrate (1 −
+¤𝐴𝑒) ¤𝐴𝑒(𝑎+ 𝛽𝑋) by quadrature. Independently integrate the
+coupled state and deposit equations using adaptive Runge–
+Kutta integration with relative tolerance 2 × 10−13 and absolute
+tolerance 2 × 10−15. Compare the states at months 24 and 48
+and total deposits. See radius_witness.csv.
+For the nominal frontier set 𝑎= (log 2)/𝐴0 and 𝑀= 𝑎(1 −
+𝑋). We write 𝑑= 1 + 𝑐/2 in the linear-response form of the
+continuous optimum, so 𝑟= 1/max(1, 𝑑+ 𝛽𝑡/2). For 𝛽> 0,
+let 𝑠be 2(1 −𝑑)/𝛽truncated to [0, 𝑡]. The integral equals 𝑡if
+𝑠= 𝑡. Otherwise
+∫𝑡
+0
+𝑟(𝑣) 𝑑𝑣= 𝑠+ 2
+𝛽log 𝑑+ 𝛽𝑡/2
+𝑑+ 𝛽𝑠/2.
+Set the integral at 𝐻to 𝐴0 and solve for 𝑑by Brent’s
+method.
+For zero feedback use the constant 𝐴0/𝐻.
+The
+nominal state is one minus the exponential of −𝑎times
+this integral.
+Integrate deposits on either side of the full-
+payment cutoff.
+See radius_frontier.csv.
+The grid
+calculation in radius_grid.csv uses the stable update
+𝑟𝑖= 2𝑟𝑖−1/(1 +
+√︁
+1 + 4ℎ𝑟𝑖−1/𝑇).
+At a step of one month
+the maximum absolute reward discrepancy over four years
+is .01451. At 1/4320 month it is below 3.6 × 10−6. These
+comparisons keep the initial share and the slope parameter
+fixed.
+S3.3 Block pooling with a positive bound
+The implementation in robust_pool.py parametrizes a pro-
+file by its terminal reward. The participation parameter in the
+theorem is this reward raised to 𝛾. For each block, propagate
+the state from its left target. Solve for the terminal parameter
+of the profile by Brent’s method, checking whether the full
+profile can meet the right target. For a flat root interval at full
+payment the code bisects for the smallest saturating parameter.
+It treats shortfalls below 2 × 10−14 at full payment as numerical
+error. Both the stack and the all-endpoints method use this
+block solver. In the latter, from a binding date take the largest
+required level across all later marks, use the profile up to the
+last maximizer and repeat. We report the number of block
+solves, excluding internal root iterations.
+Checks against the direct scan. Of the 2,400 random in-
+stances, 1,863 contained a locally infeasible interval and 962
+reached full initial payment. Some instances required 2𝐾−1
+stack solves. We found no violation of path minimality or
+funding optimality above 10−10 in 2,136 feasible random com-
+parisons and 780 grid comparisons. The annual example uses
+pooling_figure.py. It exports the local levels, pooled levels
+and path comparisons in pooling_example.csv.
+Random paths. With Python random seed 334521, sample
+𝑛uniformly from 3 through 16, 𝛾uniformly from {.5, 1, 2}
+and 𝑏from the list (0, 0, .05, .2, .5, .85). Independently draw
+𝑝𝑖uniformly on [.005, .45] and 𝑞𝑖conditionally uniformly on
+[0, min(.88−𝑝𝑖, 𝑏+ 𝑝𝑖)]. Then 𝑀𝑖= (𝑝𝑖+𝑞𝑖𝑋)(1−𝑋) obeys
+the slope bound and strict state order. Include each interim check
+with probability .7. At each selected date including the horizon,
+multiply full-reward progress by a uniform [0, 1] variate with
+probability .75. Otherwise multiply by .85, replaced by one
+on every fifth instance starting with the first. Take the running
+maximum. This produces lower bounds and a feasible terminal
+target.
+Independently generate three sets of decreasing profile param-
+eters per instance by sorting uniform variates and multiplying
+6
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+by a common scale, clipping at one. Each date uses that date’s
+value of its selected profile. Solve for the scale matching
+terminal volume. Keep only competitors meeting the progress
+targets within 10−10. These challengers need not be optimal.
+The tests compare paths, payments, profile inequalities and the
+direct solution.
+Small grid. For 𝑛= 4, 5, 𝑏= 0, .2, .6 and 𝛾= .5, 1, 2, use
+𝑝𝑖= .10 + .02(𝑖mod 3) and 𝑞𝑖= .095 + 𝑏(𝑖mod 3)/2. Enu-
+merate nonincreasing rewards on {.2, .4, .6, .8, 1} satisfying
+the discrete robustness condition. For each sequence, retain
+its exact terminal amount and require 89% of its progress at
+dates 1, ⌊𝑛/2⌋, 𝑛−1. The optimum is free to use intermedi-
+ate reward values. The files robust_pool_checks.csv and
+robust_pool_frontier.csv give verification summaries
+and the monthly funding calculations.
+S3.4 Repeated offers
+Suppose in each period a remaining unit has an opportunity
+with probability 𝑎𝑖∈(0, 1), independent of cost. On first
+contact a candidate draws a fixed cost. On each subsequent
+contact a new independent candidate appears with probability 𝜌,
+otherwise the previously unsuccessful candidate returns. With
+a declining reward, a rejected offer cannot become profitable
+for the same candidate. A profitable opportunity is accepted
+at once if waiting cannot lower the cost, increase the reward
+or confer another advantage. Break indifference in favor of
+acting. The mass never contacted before 𝑖is ℎ𝑖= ∏︁
+𝑗<𝑖(1−𝑎𝑗).
+Consequently,
+𝑀𝑖(𝑋) = 𝑎𝑖{ℎ𝑖+ 𝜌(1 −𝑋−ℎ𝑖)}.
+(S3)
+This ranges from a single persistent candidate (𝜌= 0) to fresh
+draws (𝜌= 1). On reachable states 𝑋≤1 −ℎ𝑖, the slope is
+−𝑎𝑖𝜌. Extend the law by 𝑎𝑖(1 −𝑋) above that interval. This
+behavioral derivation applies to nonincreasing offers. A rising
+offer could reactivate past candidates. For a theorem allow-
+ing arbitrary competitors, the reduced-form opportunity law
+remains fixed across competitors. Its behavioral interpretation
+under persistent costs therefore supports the comparison within
+declining schedules only.
+S3.5 Three-rule comparison
+For 𝑀= (𝑝+ 𝑞𝑋)(1 −𝑋) and 𝐹(𝑟) = 𝑟𝛾in discrete time the
+counting grid uses
+𝑝∈{.0001, .0005, .001, .002, .005, .01, .02, .05},
+𝑞∈{0, .025, .05, .075, .10, .125, .15, .175,
+.20, .25, .30, .35, .40, .45, .50},
+𝛾∈{.5, 1, 2},
+𝑌∈{.25, .50, .75}.
+Use 𝑖= 0, . . . , 47. With 𝑣the reward at 𝑖= 1, the three
+schedules are 𝑣, 𝑣/[𝑣+ 𝑖(1 −𝑣)] and 𝑣𝑖, with both declining
+rules starting at one. The limit at 𝑣= 0 for either declining
+rule consists of one full payment followed by zeros. All targets
+exceed the first period’s maximum. Exclude targets above
+full-reward settlement. Fit each remaining target by bisection
+in 𝑣. The largest absolute terminal discrepancy is below 10−12.
+Table S1: Fixed-flow replay of P2PK inputs. Collected and paid are
+cumulative amounts by month 24 in BTC, rounded to whole units. The
+reserve pays 1/12 of its opening balance each month. Mean date is
+the deposit-weighted month over all 96 months. Each group matches
+total deposits.
+Rule
+Collected
+Paid
+Mean date
+𝑇= 12, 𝐿= 18.93 months, total 33,142 BTC
+Constant
+8,552
+5,377
+43.93
+Hyperbolic
+4,092
+1,772
+52.35
+Exponential
+3,074
+1,216
+54.71
+𝑇= 48, 𝐿= 48.87 months, total 20,489 BTC
+Constant
+5,287
+3,324
+43.93
+Hyperbolic
+1,738
+686
+56.10
+Exponential
+1,412
+539
+58.14
+We declare a tie if the two largest deposits differ by at most
+10−12 of opening value. No counting-grid comparison ties.
+For 𝛾= .5, 1, 2 in order, the counts of constant, hyper-
+bolic and exponential wins are (146, 86, 56), (142, 82, 64) and
+(132, 84, 72). The complete table is feedback_grid.csv.
+For the separate replacement experiment with 𝜌= 0, .5, 1, see
+feedback_persistent.csv. All three schedules satisfy the
+nonincreasing condition used to derive that opportunity model.
+Of 1,080 cases, 216 are infeasible at full payment. Across
+the other 864 cases the constant collects the most in 420, the
+hyperbola in 252 and the exponential in 192. In 430 cases the
+two highest deposits differ by at most one percentage point.
+Counts describe this grid and carry no probability interpretation.
+S3.6 Timing experiment
+We use monthly gross input values classified as pubkey in
+a published Bitcoin query [3], from January 2018 through
+December 2025. We checked the transcription against all 96
+published rows without rerunning the query. These amounts to-
+tal 48,550.20 BTC. The five largest months account for 39.60%.
+Inputs may include self-transfers and repeated movement. They
+supply irregular weights for a timing experiment and can-
+not identify abandoned value, eligible supply or behavioral
+responses to a new rule.
+At monthly midpoints we fit a constant 𝑞and an exponential
+2−𝑡/𝐿to each hyperbola’s total deposits.
+The log ratio of
+exponential to hyperbolic rewards is log(1 + 𝑡/𝑇) −𝑡(log 2)/𝐿.
+It starts at zero and is strictly concave. Matching total deposits
+forces both signs at positive flow dates. Hence the exponential
+crosses the hyperbola once from above, so the hyperbola collects
+at least as much cumulatively at each date.
+At 𝑇= 12 months, cumulative miner receipts under hyper-
+bolic sharing by month 24 exceed those under exponential
+sharing by 556.59 BTC and fall short of the constant split by
+3,605.20 BTC (Table S1). Removing the five largest months,
+preserving the calendar and rematching budgets reduces the
+mean collection delay relative to the constant split from 8.42
+to 5.16 months. Uniform monthly volume gives 6.17 months.
+See replay.csv at phase 0.5.
+7
+
+
+Robust Reward Scheduling
+Supplementary material
+/
+Research draft
+S4. Numerical checks of the frontier and gap
+S4.1 An independent constrained formulation
+For 𝐹(𝑟) = 𝑟, solver_audit.py optimizes 48 rewards in
+[0, 1] independently of pooling. For each full prefix of length
+𝑘within target, impose
+𝑟𝑖−1 −𝑟𝑖−𝑏
+2𝑟2
+𝑖≥0,
+𝑘< 𝑖< 48.
+The first tail reward is free (Proposition 2). Start at 𝑘= 1
+for a fixed opening or 0 otherwise. Constrain simulated states
+directly.
+SciPy SLSQP uses tolerance 10−12, a 150-iteration limit and
+analytic derivatives. For 𝑀(𝑥) = (𝑝+ 𝑞𝑥)(1 −𝑥) and 𝑙≤𝑖,
+𝜕𝑋𝑖+1
+𝜕𝑟𝑙
+= 𝑀(𝑋𝑙)
+𝑖∏︂
+𝑑=𝑙+1
+[1 + 𝑀′(𝑋𝑑)𝑟𝑑].
+Initialize the tail at the constant reward matching the target
+under depletion, or .25 for positive feedback. Keep the best
+successful solve with maximum violation below 10−9.
+Check Table 2 and both external calendars at 𝑏= 𝑞−𝑝
+for (𝑝, 𝑞) = (.02, .12), (.01, .20), (.025, .15).
+Of 486 pre-
+fix solves, 480 met both criteria.
+In all 30 cases the best
+local solution matched pooled deposits within 10−12. See
+audit_solver.csv.
+Prescribed volumes. For Table 3 take 𝑝= .05, 𝑞
+∈
+{0, .10, .15}, 𝑏= 1/6, 𝑌∈{.25, .50, .75} and 𝑟0 = 1. Solve
+𝑋48(𝑇) = 𝑌by Brent’s method. Check the threshold against
+min2≤𝑖≤47 2(𝑟𝑖−1 −𝑟𝑖)/𝑟2
+𝑖and evaluate 𝑌max at the positive root
+of 𝑇2 + 34𝑇−564 = 0. Of 97 additional prefix solves, 88 met
+both criteria. All nine cases matched pooling within 10−9. The
+nine unsuccessful runs had 𝑞= 0, 𝑌= .75 and 𝑘= 1, . . . , 9
+(see robust_pool_target_sensitivity.csv).
+Why exactly ten full periods? For 𝑞= 0, set ℎ(𝑥) = 𝑥+𝑥2/12
+on 𝑥≥0 and 𝑔= ℎ−1. With exactly 𝑘full periods (1 ≤𝑘< 48),
+𝑟𝑘< 1 is free. For 𝑖> 𝑘, Proposition 2 gives ℎ(𝑟𝑖) ≤𝑟𝑖−1.
+Thus 𝑟𝑖≤𝑤𝑖for
+𝑤0 = · · · = 𝑤𝑘= 1,
+𝑤𝑖= 𝑔(𝑤𝑖−1)
+(𝑖> 𝑘).
+Taking 𝑟𝑘↑1 and equality thereafter approaches this enve-
+lope. Since settlement increases in each reward, its supremum
+𝑉𝑘= 1−∏︁47
+𝑖=0(1−.05𝑤𝑖) increases with 𝑘by pointwise compar-
+ison. Outward rounding in test_target_sensitivity.py
+verifies 𝑉9 < 75% < 𝑉10 (74.8997% and 75.8568%, respec-
+tively). Thus at least ten full periods are necessary. Even
+allowing 𝑟𝑘= 1 in the numerical constraints leaves the same
+upper bound 𝑉𝑘, so all nine unsuccessful prefix problems were
+infeasible.
+Theorem 3 fits one optimal block after the fixed opening
+(dates 1 to 47). Its recursion 𝑟𝑖−1 = min{1, ℎ(𝑟𝑖)} implies
+𝑟𝑖≥𝑔(𝑟𝑖−1), even at saturation. If 𝑟10 = 1, induction gives
+𝑟𝑖≥𝑤𝑖for 𝑘= 10, forcing settlement of at least 𝑉10 > 75%.
+This excludes eleven or more full periods. The optimum pays
+in full exactly on dates 0 to 9.
+S4.2 Precision and work
+With monthly depletion, 𝑏= 1/6 and free opening re-
+ward, perturb the optimal month-24 state for 𝑌= .5 by
+0, ±10−14, ±10−11, ±10−7 and impose it as a lower bound. The
+stack used two blocks for positive perturbations and one oth-
+erwise. Repeating the perturbations at terminal full capacity
+instead, the solver rejected excesses of 10−11 and 10−7 but ac-
+cepted 10−14 under its 2 × 10−14 tolerance. Near this boundary,
+feasibility must be checked at higher precision if the distinction
+matters.
+For 𝑛= 48, 192, 480, 960, 1920, take 𝑝= 1−.9548/𝑛, 𝑞= 0,
+𝑏= 8/𝑛and the progress of 1/(1 + 4𝑖/𝑛) every 12 steps, in-
+cluding the terminal date. The stack used 4, 16, 40, 80, 160
+scalar solves. The direct scan used 10, 136, 820 on the first
+three grids.
+These instances retain every mark.
+They il-
+lustrate the solve counts without estimating wall time. See
+audit_precision.csv and audit_scaling.csv.
+S4.3 Funding gap checks
+The separate script funding_gap.py fits a terminal reward
+by Brent’s method using the backward equality on the free
+block. It checks robustness, ordering, terminal equality, (A)
+and (C). For 𝐹(𝑟) = 𝑟𝛾, the factor multiplying 𝑌𝐸in (A) is
+[1 + 𝛾𝐵/(1 + 𝛾)]/(1 + 𝛾).
+In time units of 𝑇, take ℎ
+=
+1/(12𝑚) and 𝑚
+=
+1, 2, 4, 12, 30, 60, 120, 240, 480. For each grid, use the three
+linear-response examples in S1, diffusion 𝑀𝑖= ℎ(.08 +
+.45𝑋)(1 −𝑋), and the depletion law with 𝛾= .5, 2. Eight ad-
+ditional depletion cases set 𝑏𝑖to zero or .72 times the matched
+requirement for 𝑚= 1, 12, 120, 480.
+For 500 random cases (Python seed 761), draw 𝑛uniformly
+from 4 to 84. Rescale independent uniform [.2, 1.8] steps to
+a total drawn uniformly on [.15, 3.5]. Use 𝛼𝑖= 𝑏𝑖= 2ℎ𝑖for
+𝑖≥1, 𝑝𝑖uniform on [.001, .2], 𝑞𝑖uniform on [0, min(.94 −
+𝑝𝑖, 𝑝𝑖+ 2ℎ𝑖)] and a common exponent drawn uniformly from
+{.5, 1, 2}. Alternate free and fixed openings. Across the 562
+cases the maximum terminal error was below 10−12. The
+results in funding_gap.csv are fractions of opening value.
+Very small differences of deposits are sensitive to cancellation.
+References
+[1] S. S. Vallender. Calculation of the Wasserstein distance between
+probability distributions on the line. Theory of Probability & Its
+Applications, 18(4):784–786, 1974. doi: 10.1137/1118101.
+[2] Stephen Boyd and Lieven Vandenberghe. Convex Optimization.
+Cambridge University Press, 2004.
+[3] shridlock. 2009. a 5 year exit for the early P2PK coins instead
+of a freeze, and P2PK spend stats 2018–2026. Delving Bitcoin,
+https://delvingbitcoin.org/t/3199, 2026. December 5. Monthly
+input table and query, first post.
+8

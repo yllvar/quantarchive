@@ -1,0 +1,7147 @@
+Realized Stochastic Volatility Models with Skew-t Distributions for Volatility and Tail Risk Forecasting
+Source: https://arxiv.org/abs/2401.13179
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Realized Stochastic Volatility Models with Skew-t Distributions for
+Volatility and Tail Risk Forecasting∗
+Makoto Takahashi†1, Yuta Yamauchi2, Toshiaki Watanabe3, and Yasuhiro Omori4
+1Faculty of Business Administration, Hosei University
+2Graduate School of Economics, Nagoya University
+3Graduate School of Social Data Science, Hitotsubashi University
+4Faculty of Economics, University of Tokyo
+Abstract
+Volatility forecasts underlie tail risk measures: value-at-risk (VaR) and expected shortfall (ES). This paper
+compares realized stochastic volatility (RSV) models, which add a realized measure to the stochastic volatility
+(SV) model, with their SV counterparts under normal, Student’s t, two skew-normal, and three skew-t return
+distributions, and against EGARCH and REGARCH benchmarks. Estimated by Markov chain Monte Carlo
+on the Dow Jones Industrial Average and the Nikkei 225, the models are compared by their one-day-ahead
+volatility, VaR, and ES forecasts (the predictive mean for volatility). Adding realized volatility improves volatility
+forecasts over the main sample for both indices under every proxy and return distribution; the gains are uniformly
+significant for the Nikkei 225 but, for the Dow Jones, only under the realized variance used in estimation. During
+the COVID-19 period the gains persist for the Nikkei 225 but vanish for the Dow Jones, where the REGARCH
+benchmark is best. For VaR and ES the gains are confined to the Nikkei 225 and to the 5% level for the Dow
+Jones, and few matched-pair differences are significant. Skewed innovations lower the 1% joint loss for the Dow
+Jones, but no specification dominates across indices, risk levels, and sample periods.
+Keywords: Bayesian estimation, Markov chain Monte Carlo, Realized volatility, Skew-t distribution, Stochastic
+volatility
+1
+Introduction
+Volatility forecasts are the main input for tail risk measures such as value-at-risk (VaR) and expected shortfall
+(ES). Two classes of models dominate the literature on time-varying volatility: the generalized autoregressive
+conditional heteroskedasticity (GARCH) family (Engle 1982, Bollerslev 1986), including the exponential GARCH
+(EGARCH) model of Nelson (1991), and the stochastic volatility (SV) model (Taylor 1986). Realized volatility
+∗The authors gratefully acknowledge the Ministry of Education, Culture, Sports, Science and Technology of the Japanese Government
+through Grant-in-Aid for Scientific Research (Nos. 22K13376, 23H00048, and 24H00142), the Hitotsubashi Institute for Advanced Study,
+and Hosei University’s Innovation Management Research Center.
+†Corresponding author. Email: m-takahashi@hosei.ac.jp
+1
+arXiv:2401.13179v7  [econ.EM]  9 Nov 2026
+
+
+(RV), computed from intraday returns, provides a more precise daily volatility measure (Andersen & Benzoni 2009,
+McAleer & Medeiros 2008), although it is affected by market microstructure noise and non-trading hours, which
+motivates robust estimators such as the realized kernel (RK) of Barndorff-Nielsen et al. (2008, 2009).
+Hybrid
+models that add a realized measure to a parametric volatility model combine the two approaches: the realized
+stochastic volatility (RSV) model (Takahashi et al. 2009, Dobrev & Szerszen 2010, Koopman & Scharth 2013)
+and the realized GARCH (RGARCH) and realized EGARCH (REGARCH) models (Hansen et al. 2012, Hansen
+& Huang 2016). Comprehensive comparisons across these classes remain limited; see Takahashi et al. (2023, 2024)
+for recent attempts. Tail risk forecasting also requires an adequate conditional return distribution, since returns
+remain skewed and leptokurtic after accounting for time-varying volatility. Skewed Student’s t-distributions have
+therefore been widely used in volatility models (Abanto-Valle et al. 2015, Kobayashi 2016), and the generalized
+hyperbolic (GH) skew-t distribution in particular has performed well in SV (Nakajima & Omori 2012, Le˜ao et al.
+2017) and RSV models (Trojan 2013, Nugroho & Morimoto 2014, 2016, Takahashi et al. 2016). Score-driven models
+(Creal et al. 2013, Harvey 2013) offer a related route to skewed and heavy-tailed volatility dynamics; Catania &
+Grassi (2022) apply the GH skew-t distribution in that framework.1 We focus on SV and RSV models and regard
+score-driven specifications as a complementary direction.
+This paper compares RSV models with three types of skew-t distributions, the Azzalini-type skew-t distribution
+(Azzalini 1985), the Fern´andez and Steel (FS) skew-t distribution (Fern´andez & Steel 1998), and the GH skew-t
+distribution (Aas & Haff 2006), against their SV counterparts and against EGARCH and REGARCH benchmarks.
+All models are estimated by Bayesian Markov chain Monte Carlo (MCMC) methods, so that the comparison
+incorporates parameter and state uncertainty for every model class, and are applied to daily returns of the Dow
+Jones Industrial Average (DJIA) and the Nikkei 225 (N225). Volatility forecasts are evaluated with the quasi-
+likelihood (QLIKE) loss against four realized proxies, using the predictive mean as the common point forecast for
+all models, and VaR and ES forecasts with the joint loss of Fissler & Ziegel (2016) as specified in Patton et al.
+(2019). Forecast comparisons rely on the model confidence set (MCS) of Hansen et al. (2011) and on the pairwise
+test of Giacomini & White (2006) for the seven pairs of RSV and SV models that share the same return distribution.
+The design separates two questions: what adding a realized measure contributes, holding the return distribution
+fixed, and what a more flexible return distribution contributes, holding the volatility model fixed.
+The empirical findings can be summarized as follows. (i) Adding realized volatility improves volatility forecasts
+over the main sample for both indices: every RSV model attains a lower QLIKE than its SV counterpart under
+all four proxies, and the pairwise test rejects equal accuracy at the 1% level for every pair for the N225, while for
+the DJIA it does so under RV, the measure used in estimation, with weaker evidence under the RK, bipower, and
+median RV proxies. During the COVID-19 period, the gains persist for the N225, with smaller margins, but vanish
+for the DJIA. (ii) The Bayesian REGARCH benchmarks are competitive: they attain the lowest QLIKE for both
+indices during the COVID-19 period and belong to the model confidence set for the DJIA under the RK, bipower,
+and median RV proxies, but they fall behind the RSV models under RV and for the N225 over the main sample.
+(iii) For VaR and ES, the evidence is mixed. Gains from realized volatility are most apparent for the N225 and at
+the 5% level for the DJIA, whereas at the 1% level for the DJIA every SV model attains a lower joint loss than
+its RSV counterpart and most models, RSV and SV alike, fail the coverage tests; in most pairs the pairwise test
+does not reject equal accuracy. During the COVID-19 period, the tail risk forecasts of the RSV models relative
+1An extensive and regularly updated list of score-driven models is available at https://www.gasmodel.com/.
+2
+
+
+to the SV models remain mixed. (iv) These tail risk results depend on a restriction that we maintain in the main
+specification, under which log realized volatility moves one for one with latent log volatility in the measurement
+equation of the RSV model. Relaxing it over the COVID-19 sample improves both the volatility and the tail risk
+forecasts of every RSV specification for the DJIA and reverses the comparison against the matched SV models at
+both risk levels, whereas for the N225 it improves neither the volatility nor the tail risk forecasts. (v) The return
+distribution matters less for volatility forecasting than for tail risk: skew-t specifications offer limited incremental
+gains in QLIKE, but skewed distributions lower the 1% joint loss for the DJIA within both the SV and the RSV
+class, and no single distribution dominates across indices, risk levels, and sample periods. Taken together, realized
+volatility delivers clear improvements in volatility forecasting over the main sample for both indices, most robustly
+for the N225, whereas under the stress of 2020 its advantage survives only for the N225, and its benefits for tail
+risk forecasting are conditional.
+The remainder of the paper is organized as follows. Section 2 presents the SV and RSV models with skewed
+innovations and the GARCH-type benchmarks. Section 3 outlines the Bayesian estimation and the forecasting
+procedure. Section 4 reports the empirical results. Section 5 concludes.
+2
+Model
+2.1
+Stochastic Volatility Model
+Let yt denote the daily log return of an asset:
+yt = log pt −log pt−1,
+where pt is the closing price on day t. In the SV model the log volatility ht is a latent process, and the return and
+its log volatility are specified as
+yt = ϵt exp
+ht
+2
+
+,
+ϵt ∼N(0, 1),
+t = 1, . . . , n,
+ht+1 = µ + ϕ(ht −µ) + ηt,
+ηt | ϵt ∼N
+ ρσηϵt, (1 −ρ2)σ2
+η
+
+,
+t = 1, . . . , n −1,
+|ϕ| < 1,
+h1 ∼N
+ 
+µ,
+σ2
+η
+1 −ϕ2
+!
+.
+Here, ϕ is the persistence parameter, and µ is the unconditional mean of log volatility. Stationarity is ensured by
+|ϕ| < 1. The initial state h1 is drawn from its unconditional distribution.
+The bivariate error term (ϵt, ηt)′ follows a jointly normal distribution with correlation ρ. This structure allows
+for a leverage effect: a negative return shock (ϵt < 0) tends to increase future volatility (ht+1), reflected by ρ < 0.
+This feature captures the empirically observed asymmetry in financial markets, where volatility tends to rise after
+negative returns.
+2.2
+Realized Volatility
+Realized volatility (RV), the sum of squared intraday returns, is a consistent estimator of the integrated variance
+of the day under ideal conditions, but two biases arise in practice (Andersen & Benzoni 2009, McAleer & Medeiros
+2008). First, intraday data do not cover non-trading hours, so that RV underestimates daily volatility; following
+3
+
+
+Hansen & Lunde (2005) we scale RV so that its average matches the sample variance of daily returns,
+RV HL
+t
+= cHLRVt,
+cHL =
+Pn
+t=1(yt −¯y)2
+Pn
+t=1 RVt
+,
+¯y = 1
+n
+n
+X
+t=1
+yt.
+(1)
+Second, market microstructure noise biases RV at high sampling frequencies, which motivates robust estimators
+such as the realized kernel (RK) of Barndorff-Nielsen et al. (2008, 2009) and, for evaluation, the use of several
+proxies. The RSV model of Takahashi et al. (2009), introduced next, treats the remaining bias of the realized
+measure as a parameter of the measurement equation.
+2.3
+Realized Stochastic Volatility Model
+Takahashi et al. (2009) proposed enhancing the SV model by incorporating additional information from RV. In
+their framework, the daily log-return yt and the logarithm of realized volatility xt = log RVt are jointly modeled,
+with the latent log volatility ht = log IVt serving as a common driver.
+The RSV model is specified as:
+xt = ξ + ht + ut,
+ut ∼N(0, σ2
+u),
+t = 1, . . . , n,
+(2)
+yt = ϵt exp
+ht
+2
+
+,
+ϵt ∼N(0, 1),
+t = 1, . . . , n,
+ht+1 = µ + ϕ(ht −µ) + ηt,
+ηt | ϵt ∼N
+ ρσηϵt, (1 −ρ2)σ2
+η
+
+,
+t = 1, . . . , n −1,
+|ϕ| < 1,
+(3)
+where h1 follows its unconditional distribution as in the SV model of Section 2.1. The error term ut is assumed to
+be independent of (ϵt, ηt).
+Equation (2) may be generalized as xt = ξ + ψht + ut. We fix ψ = 1 for parsimony and comparability across the
+RSV specifications, following Takahashi et al. (2009). When ψ is estimated freely on the full sample, its posterior
+95% credible interval excludes unity (Table S6 of the Supplementary Material). A sensitivity analysis reported in
+Sections S10.3 and S11.3 of the Supplementary Material, comparing free-ψ and ψ = 1 forecasts during the COVID-
+19 period, shows that every RSV specification attains better forecast accuracy under a free ψ for the DJIA and
+none does for the N225.
+The parameter ξ adjusts for systematic bias in xt = log RVt. When ξ = 0, xt is an unbiased estimate of ht . In
+practice, however, RVt may be biased downward due to non-trading hours and upward due to microstructure noise.
+Hansen & Lunde (2006) show that the net bias can be either positive or negative. Therefore, the sign of ξ reflects
+the relative magnitude of these two opposing effects.
+The distribution of ϵt captures residual return behavior after controlling for time-varying volatility. While the SV
+structure already accounts for volatility clustering and excess kurtosis, it is well documented that financial returns
+often exhibit additional heavy tails and asymmetry. To model these features more effectively, several studies have
+incorporated non-Gaussian innovations.
+For the SV model, Nakajima & Omori (2012) and Le˜ao et al. (2017) employed the GH skew-t distribution from
+Aas & Haff (2006). Other approaches include the skew-t distribution by Azzalini & Capitanio (2003) (used in
+Abanto-Valle et al. 2015), the skew exponential power distribution (Kobayashi 2016), and the flexible skew-t model
+by Fern´andez & Steel (1998), as adopted in Steel (1998). In the context of RSV models, Trojan (2013), Nugroho &
+Morimoto (2014, 2016), and Takahashi et al. (2016) applied the GH skew-t distribution.
+4
+
+
+Building on this literature, we extend the RSV model defined in equations (2)–(3), hereafter referred to as
+the RSV-N model, by incorporating skewed and heavy-tailed distributions for ϵt. This extension allows for more
+accurate modeling of return asymmetry and tail risk, which is essential for reliable risk-forecasting applications.
+2.4
+RSV Model with Student’s t Distribution
+We extend the RSV-N model by allowing the return innovation ϵt to follow a standardized Student’s t distribution.
+The resulting model, referred to as the RSV-T model, replaces the Gaussian specification of ϵt and ηt in the RSV-N
+model as follows:
+ϵt = zt
+s
+λt
+µλ
+,
+zt ∼N(0, 1),
+ηt | zt ∼N
+ ρσηzt, (1 −ρ2)σ2
+η
+
+,
+(4)
+where
+λt
+i.i.d.
+∼IG
+ν
+2, ν
+2
+
+,
+µλ = E[λt] =
+ν
+ν −2,
+ν > 2.
+Here, λt is an inverse-gamma mixing variable, and ν is the degrees of freedom parameter controlling tail thickness.
+As ν →∞, the model converges to the Gaussian RSV-N specification.
+The use of Student’s t distribution allows the model to accommodate excess kurtosis beyond what is captured
+by the stochastic volatility component ht. For finite ν, the distribution of ϵt exhibits heavier tails, improving the
+model’s ability to reflect extreme return events.
+Importantly, the contemporaneous correlation between ϵt and ηt becomes a function of both ρ and ν, given by:
+Corr[ϵt, ηt] = E
+√λt
+
+√µλ
+ρ,
+where
+E
+hp
+λt
+i
+=
+rν
+2 · Γ
+  ν−1
+2
+
+Γ
+  ν
+2
+ .
+Note that the variance of ϵt exists only when ν > 2, and its fourth moment exists when ν > 4. In empirical
+applications, ν is typically estimated from the data.
+2.5
+RSV Model with GH Skew-t Distribution
+Takahashi et al. (2016) extended the RSV-N model in equations (2)–(3) by incorporating the GH skew-t distribution,
+resulting in the RSV-GH-ST model. This is achieved by replacing ϵt with the following mixture representation:
+ϵt = β(λt −µλ) + √λtzt
+p
+β2σ2
+λ + µλ
+,
+(5)
+where zt, ηt | zt, λt, and µλ are as in the RSV-T model, and
+σ2
+λ = Var[λt] =
+2ν2
+(ν −2)2(ν −4),
+ν > 4.
+The denominator in (5) standardizes ϵt to have unit variance, so that the variance of yt given ht equals exp(ht).
+A distinctive feature of the GH skew-t distribution, originally emphasized by Aas & Haff (2006), is its asymmetric
+tail behavior: one tail exhibits polynomial (power-law) decay, while the opposite tail decays exponentially, depending
+5
+
+
+on the sign of the skewness parameter β. This feature makes the GH skew-t distribution particularly flexible in
+capturing return asymmetry and tail risk in financial applications.
+In the present formulation, the skewness and tail behavior of ϵt are jointly governed by β and ν. The parameter
+β introduces asymmetry and determines which tail becomes heavier, while ν controls the degree of polynomial tail
+thickness. When β = 0, the model reduces to the RSV-T specification in Section 2.4. As ν →∞, or if λt = 1 for
+all t, the distribution converges to the Gaussian case regardless of β. Panel (a) of Figure 1 shows the standardized
+density for ν = 10 and β = 0, −1, −2: a more negative β produces a heavier left tail, and β = 0 recovers the
+symmetric Student’s t distribution.
+2.6
+RSV Model with Azzalini Skew-t Distribution
+We extend the RSV-N model defined in equations (2)–(3) by adopting the skew-t distribution proposed by Azzalini
+(1985).2 The resulting model, referred to as RSV-AZ-ST, modifies the return innovation ϵt as follows:
+ϵt = δ(z0t −c) +
+√
+1 −δ2 zt
+√
+1 −c2δ2
+·
+s
+λt
+µλ
+,
+z0t
+i.i.d.
+∼T N (0,∞)(0, 1),
+|δ| < 1,
+(6)
+where zt, ηt | zt, λt, and µλ are as in the RSV-T and RSV-GH-ST models, and T N (0,∞) denotes a standard normal
+distribution truncated to the interval (0, ∞). The constants
+c = E[z0t] =
+r
+2
+π ,
+Var[z0t] = 1 −c2
+are used to ensure that ϵt has unit variance, so that the variance of yt given ht remains exp(ht).
+Setting δ = 0 recovers the RSV-T model. Moreover, as ν →∞or λt = 1, the model simplifies to the RSV-AZ-SN
+model with a skew-normal distribution. The shape of the distribution of ϵt is governed jointly by δ and ν, which
+respectively control skewness and tail thickness. Panel (b) of Figure 1 shows the standardized density for ν = 10
+and δ = 0, −0.8, −0.95: a more negative δ produces a heavier left tail, and δ = 0 recovers the symmetric Student’s
+t distribution.
+2.7
+RSV Model with Fern´andez–Steel Skew-t Distribution
+Following the approach of Fern´andez & Steel (1998), we define the Fern´andez–Steel (FS) skew-t density as
+pT (w | γ, ν) =
+2
+γ + γ−1
+
+fT
+w
+γ | ν
+
+1{w ≥0} + fT (γw | ν) 1{w < 0}
+
+,
+γ > 0,
+where fT (· | ν) denotes the probability density function of the standard Student’s t distribution:
+fT ( ˜w | ν) = cν
+
+1 + ˜w2
+ν
+−ν+1
+2
+,
+cν =
+Γ
+  ν+1
+2
+
+Γ
+  ν
+2
+
+Γ
+  1
+2
+ √ν ,
+ν > 2.
+Here, 1{·} denotes the indicator function.
+The mean and variance of w ∼pT (w | γ, ν) are:
+µ∗= E[w] = M1(γ −γ−1),
+σ2
+∗= Var[w] = M2 · γ3 + γ−3
+γ + γ−1 −
+
+M1(γ −γ−1)
+	2 ,
+2See also Azzalini & Capitanio (2003) and Sahu et al. (2003).
+6
+
+
+Figure 1: Standardized densities with ν = 10: GH skew-t in equation (5) with β = 0, −1, −2 (a), Azzalini skew-t in
+equation (6) with δ = 0, −0.8, −0.95 (b), and FS skew-t in equation (7) with γ = 1, 0.8, 0.5 (c).
+where
+M1 = 2
+Z ∞
+0
+˜wfT ( ˜w | ν)d ˜w = 2cνν
+ν −1,
+M2 = 2
+Z ∞
+0
+˜w2fT ( ˜w | ν)d ˜w =
+ν
+ν −2.
+To obtain a standardized version of the FS skew-t density, we define:
+w∗= w −µ∗
+σ∗
+,
+so that E[w∗] = 0 and Var[w∗] = 1. The corresponding standardized density becomes:
+qT (w∗| γ, ν) =
+2σ∗
+γ + γ−1
+
+fT
+σ∗w∗+ µ∗
+γ
+| ν
+
+1
+
+w∗≥−µ∗
+σ∗
+
++fT (γ(σ∗w∗+ µ∗) | ν) 1
+
+w∗< −µ∗
+σ∗
+
+.
+(7)
+Replacing fT with the standard normal density fN in the above expression yields the standardized FS skew-normal
+density qN(· | γ).
+We now define the RSV-FS-ST model by assuming:
+ϵt ∼qT (ϵt | γ, ν),
+ηt | ϵt ∼N(ρσηϵt, (1 −ρ2)σ2
+η),
+where qT (· | γ, ν) is the standardized FS skew-t density. Replacing qT with qN yields the RSV-FS-SN model.
+The skewness of the distribution is governed by the parameter γ, where γ = 1 corresponds to a symmetric
+t-distribution. If γ < 1, the distribution becomes left-skewed, while γ > 1 results in right-skewness. The parameter
+ν controls tail heaviness. Panel (c) of Figure 1 shows the standardized density for ν = 10 and γ = 1, 0.8, 0.5: a
+smaller γ produces a heavier left tail, and γ = 1 recovers the symmetric Student’s t distribution.
+2.8
+EGARCH Model
+GARCH models are widely used to describe time-varying volatility. Among numerous variants, we consider an
+EGARCH-type model.
+Following Hansen & Huang (2016), we replace the term γ(|ϵt| −E|ϵt|) in the original
+specification of Nelson (1991) with the quadratic term γ(ϵ2
+t −1), which is differentiable at ϵt = 0 and yields
+yt = ϵt exp
+ht
+2
+
+,
+ϵt ∼N(0, 1),
+t = 1, . . . , n,
+ht+1 = ω + φ(ht −ω) + τϵt + γ(ϵ2
+t −1),
+|φ| < 1,
+t = 1, . . . , n −1,
+(8)
+7
+
+
+with the initial condition h1 = ω. The parameter τ captures the asymmetric response of conditional volatility to
+return shocks, and when τ < 0, negative shocks increase volatility more than positive ones, reflecting the leverage
+effect. For expositional clarity, we present the model above under the Gaussian assumption for ϵt. In Section 4,
+we relax this assumption and consider a standardized Student-t distribution with degrees-of-freedom parameter ν,
+allowing for heavy-tailed return behavior.
+Remark.
+Nelson (1991) adopted the generalized error distribution (GED) rather than the Student-t distribution
+because, under Student-t innovations, the conditional variance exp(ht) and the return yt have no finite unconditional
+moments (Nelson 1991, p. 352 and Theorem A1.2). This also applies to the quadratic specification (8), but it does
+not affect the conditional likelihood or the one-day-ahead forecasts used in this paper. Since Bollerslev et al. (1994)
+and Watanabe (2000) find that the Student-t distribution fits daily U.S. and Japanese stock index returns better
+than the GED, we use the Student-t distribution for ϵt.
+2.9
+REGARCH Model
+Hansen et al. (2012) and Hansen & Huang (2016) extend the conventional GARCH and EGARCH models to
+the RGARCH and REGARCH frameworks, respectively, by incorporating realized measures into the volatility
+dynamics. Because the REGARCH model provides a more flexible characterization of the joint dynamics between
+returns and volatility than the RGARCH model, we adopt the REGARCH specification, which can be written as
+yt = ϵt exp
+ht
+2
+
+,
+ϵt ∼N(0, 1),
+t = 1, . . . , n,
+ht+1 = ω + φ(ht −ω) + τ1ϵt + τ2(ϵ2
+t −1) + γυt,
+|φ| < 1,
+t = 1, . . . , n −1,
+xt = ζ + ht + δ1ϵt + δ2(ϵ2
+t −1) + υt,
+υt ∼N(0, σ2
+υ),
+t = 1, . . . , n,
+with the initial condition h1 = ω. As in the EGARCH model, in Section 4 we also consider a standardized Student-t
+distribution for ϵt in the REGARCH model, with degrees-of-freedom parameter ν, allowing for heavy-tailed return
+behavior.
+The latent log-volatility process ht and the realized measure xt each include a quadratic form of the leverage
+function, given by τ1ϵt + τ2(ϵ2
+t −1) and δ1ϵt + δ2(ϵ2
+t −1), respectively. Following Hansen & Huang (2016), one can
+introduce an additional scaling parameter ψ as
+xt = ζ + ψht + δ1ϵt + δ2(ϵ2
+t −1) + υt,
+The parameter ζ captures the bias in log RVt; ζ = 0 implies an unbiased realized measure. As with the RSV
+specification, we fix ψ = 1 for parsimony and comparability, rather than treating it as an additional free parameter.
+See Sections S10.3 and S11.3 of the Supplementary Material for a sensitivity analysis in which ψ is estimated freely.
+3
+Bayesian Estimation Methodology
+Each RSV model introduced in Section 2 is a nonlinear state space model with a large number of latent variables,
+whose likelihood is intractable in closed form. We therefore estimate all models by Bayesian MCMC simulation.
+8
+
+
+The prior distributions of the common parameters are
+µ ∼N(mµ, s2
+µ),
+ϕ + 1
+2
+∼B(aϕ0, bϕ0),
+ρ + 1
+2
+∼B(aρ0, bρ0),
+σ2
+η ∼IG
+nη
+2 , Sη
+2
+
+,
+ξ ∼N(mξ, s2
+ξ),
+σ2
+u ∼IG
+nu
+2 , Su
+2
+
+,
+where B(·, ·) and IG(·, ·) denote the beta and inverse-gamma distributions; for the model-specific parameters we
+use (δ + 1)/2 ∼B(aδ0, bδ0), γ ∼G(nγ0, Sγ0), and ν ∼G(nν0, Sν0) truncated to the region in which the moment
+conditions of Section 2 hold, where G(·, ·) denotes the gamma distribution. The hyperparameter values are reported
+in Section 4.
+Let y = (y1, . . . , yn)′, x = (x1, . . . , xn)′, and h = (h1, . . . , hn)′, and let θ denote the parameter vector. The
+MCMC algorithm cycles through the full conditional distributions of the parameters, of the latent log-volatilities h,
+which are sampled with the multi-move sampler, and, where present, of the mixing variables λ and z0; parameters
+without a closed-form full conditional are updated by Metropolis–Hastings (MH) steps.
+The sampling schemes for the RSV-AZ-ST and RSV-FS-ST models, including all full conditional distributions,
+are given in Sections S2.1 and S2.2 of the Supplementary Material; those for the RSV-N and RSV-GH-ST models
+are in Takahashi et al. (2009) and Takahashi et al. (2016), and the SV counterparts omit the measurement equation.
+Section S5 of the Supplementary Material reports the convergence diagnostics and the checks applied to the rolling
+window estimates.
+3.1
+One-day-ahead Forecast
+To obtain one-day-ahead forecasts of returns and volatilities, we use the predictive distribution within each state-
+space model. Let θ(i) and h(i) denote the ith posterior draw of the parameters and latent log-volatilities in the
+MCMC simulation, respectively, together with the draws of the mixing variables λ(i)
+n
+(RSV-T, RSV-GH-ST, and
+RSV-AZ-ST) and z(i)
+0n (RSV-AZ-ST) for the last observation.
+The one-step-ahead predictive samples are then
+generated as follows:
+1. Generate h(i)
+n+1 | x, y, h(i), θ(i) ∼N(µ(i)
+n+1, (σ(i)
+n+1)2), where
+µ(i)
+n+1 = µ(i) + ϕ(i) 
+h(i)
+n −µ(i)
++ ρ(i)σ(i)
+η w(i)
+n ,
+(σ(i)
+n+1)2 = (1 −(ρ(i))2)(σ(i)
+η )2,
+and w(i)
+n is the innovation on which ηn is conditioned in the leverage specification of the model, recovered from
+the last return through ϵ(i)
+n = yn exp(−h(i)
+n /2). For the RSV-N and RSV-FS models, in which ηt is conditioned
+on ϵt, w(i)
+n
+= ϵ(i)
+n . For the RSV-T, RSV-GH-ST, and RSV-AZ-ST models, in which ηt is conditioned on the
+standard normal component zt, w(i)
+n = z(i)
+n
+is obtained by inverting equations (4), (5), and (6):
+z(i)
+n =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ϵ(i)
+n
+q
+µ(i)
+λ /λ(i)
+n ,
+RSV-T,
+q
+(β(i))2(σ(i)
+λ )2 + µ(i)
+λ ϵ(i)
+n −β(i) λ(i)
+n −µ(i)
+λ
+ .q
+λ(i)
+n ,
+RSV-GH-ST,
+p
+1 −c2(δ(i))2 ϵ(i)
+n
+q
+µ(i)
+λ /λ(i)
+n −δ(i) z(i)
+0n −c
+ .p
+1 −(δ(i))2,
+RSV-AZ-ST.
+The same construction applies to the SV counterparts, with x omitted.
+9
+
+
+2. Generate ϵ(i)
+n+1 from the return distribution of the model given θ(i), drawing the mixing variables for n + 1
+from their priors.
+3. Compute y(i)
+n+1 = ϵ(i)
+n+1 exp(h(i)
+n+1/2).
+Repeating the procedure for i = 1, . . . , M yields the predictive samples {h(i)
+n+1}M
+i=1 and {y(i)
+n+1}M
+i=1. The volatility
+forecast is the predictive mean M −1 PM
+i=1 exp(h(i)
+n+1), which is the point forecast used for every model in Section 4.
+The one-day-ahead VaR forecast at level α, VaRn+1(α), is defined by Pr(yn+1 < VaRn+1(α) | In) = α, where In
+denotes the information set available at time n, and the corresponding ES forecast is ESn+1(α) = E[yn+1 | yn+1 <
+VaRn+1(α), In]. They are obtained, respectively, as the αth quantile of {y(i)
+n+1}M
+i=1 and the average of the draws
+falling below this quantile.
+We evaluate the volatility forecasts with the Gaussian quasi-likelihood (QLIKE) loss
+LQLIKE(x, f) = x
+f −log x
+f −1,
+where x and f denote a volatility proxy and a volatility forecast. QLIKE is robust in the sense of Patton (2011), so
+that rankings are consistent whether based on the true volatility or on a conditionally unbiased proxy, and Patton
+& Sheppard (2009) document its greater power relative to the mean squared error in predictive accuracy tests. The
+VaR and ES forecasts are evaluated jointly with the FZ0 loss of Fissler & Ziegel (2016) in the form used by Patton
+et al. (2019),
+LF Z0(y, v, e; α) = −1
+αe1{y ≤v}(v −y) + v
+e + log(−e) −1,
+(9)
+where y, v, and e denote a return, VaR, and ES; its loss differences are homogeneous of degree zero. To assess
+whether differences in average losses are statistically significant, we use the unconditional predictive ability test
+of Giacomini & White (2006) (GW test) on the loss differences, which accommodates the rolling window scheme
+of Section 4 and applies to nested and non-nested models alike; its statistic is that of Diebold & Mariano (1995),
+computed with the Newey–West variance, and is asymptotically standard normal under the null. The conditional
+version of the test and the associated win proportions are described in Section S3 of the Supplementary Material.
+3.2
+EGARCH and REGARCH Models
+Following Mitsui & Watanabe (2003), we use the MH algorithm to sample the parameters of the EGARCH and
+REGARCH models from the posterior distribution.3 First, we obtain the mode of the posterior density, and then
+set the proposal density to a multivariate normal distribution centered at the posterior mode, with covariance
+matrix proportional to the inverse Hessian of the log posterior density evaluated at the mode, scaled by a factor of
+1.2. The scaling factor is introduced to ensure sufficient exploration of the tails of the posterior distribution. Asai
+(2006) shows that this method is efficient for sampling the parameters of GARCH-type models from the posterior
+distribution.
+The prior distributions for the EGARCH model are specified as follows:
+ω ∼N(0, 100),
+φ + 1
+2
+∼B(1, 1),
+−τ ∼G(0.1, 0.1),
+γ ∼G(0.1, 0.1),
+ν ∼G(5, 0.5)I(ν > 4),
+3For other Bayesian approaches to RGARCH-type models and their applications to volatility and tail risk forecasting, see Chen et al.
+(2023) and Wang & Gerlach (2024).
+10
+
+
+For the additional parameters of the REGARCH model, the prior distributions are given by
+−τ1 ∼G(0.1, 0.1),
+τ2 ∼G(0.1, 0.1),
+ζ ∼N(0, 10),
+−δ1 ∼G(0.1, 0.1),
+δ2 ∼G(0.1, 0.1),
+σ2
+υ ∼IG(2.5, 0.5).
+The parameters τ, τ1, τ2, γ, δ1, and δ2 are, in principle, unrestricted in sign. However, empirical evidence typically
+suggests τ < 0 for EGARCH, and τ1 < 0, τ2 > 0, γ > 0, δ1 < 0, and δ2 > 0 for REGARCH models. Accordingly,
+we employ Gamma priors with appropriate sign restrictions to confine these parameters to economically meaningful
+regions.
+Based on the posterior draws, one-day-ahead forecasts of volatility, VaR, and ES are obtained. This approach
+allows us to jointly sample both parameters and the implied conditional volatilities from the posterior distribution,
+thereby explicitly incorporating parameter uncertainty into volatility and return forecasts.
+Importantly, this feature addresses concerns raised in the literature that ignoring parameter uncertainty in
+GARCH-type models may lead to unfair comparisons with stochastic volatility models; see, for example, Ardia
+et al. (2018), who document that accounting for parameter uncertainty improves volatility and risk forecasts in
+GARCH frameworks. By adopting a fully Bayesian estimation strategy, our framework ensures that parameter un-
+certainty is treated consistently across models, providing a fair basis for comparison and yielding coherent predictive
+distributions for one-step-ahead volatility and return forecasts.
+4
+Empirical Study
+4.1
+Data and Descriptive Statistics
+We estimate the SV and RSV models described in Section 2 using daily (close-to-close) returns and RVs for two
+major stock indices: the DJIA and the N225. Following Liu et al. (2015), among the available realized measures
+we adopt the 5-minute RV estimator, computed during trading hours only. The DJIA data are obtained from
+the Oxford-Man Institute’s Realized Library,4 while the N225 data are constructed from the Nikkei NEEDS-TICK
+dataset.5
+The sample period spans from June 2009 to September 2019 for both indices. Specifically, the DJIA sample covers
+2,596 trading days from June 1, 2009, to September 27, 2019, and the N225 sample includes 2,532 trading days from
+June 1, 2009, to September 30, 2019. Table 1 reports descriptive statistics of the daily returns and of the logarithms
+of the 5-minute RVs; the time series plots and histograms are shown in Figures S4 and S5 of the Supplementary
+Material. The mean return is significantly different from zero for the DJIA but negligible in magnitude, so we do not
+demean the series, and the Ljung–Box statistic (Ljung & Box 1978), adjusted for heteroskedasticity as in Diebold
+(1988), does not reject the absence of autocorrelation up to 10 lags in either return series. Both return series are
+significantly negatively skewed and leptokurtic, and the Jarque–Bera (JB) test rejects normality, which motivates
+the skewed-t innovations of Section 2. The log-RVs are strongly autocorrelated, positively skewed, and leptokurtic,
+so that the normality of ut in equation (2), which we retain for tractability, is rejected; a skewed measurement error
+would be a natural extension that we leave for future work.
+4The website https://realized.oxford-man.ox.ac.uk/ is no longer accessible.
+5See Ubukata & Watanabe (2014) for details on the construction of the N225 dataset.
+11
+
+
+Table 1: Descriptive statistics of daily returns and log-RVs for the DJIA and N225.
+Mean
+SD
+Skew
+Kurt
+Min
+Max
+JB
+LB
+Return
+DJIA
+0.044
+0.895
+−0.448
+6.675
+−5.562
+4.857
+0.00
+0.52
+(0.018)
+(0.048)
+(0.096)
+N225
+0.033
+1.321
+−0.544
+8.101
+−11.153
+7.426
+0.00
+0.55
+(0.026)
+(0.049)
+(0.097)
+Log-RV
+DJIA
+−0.987
+1.048
+0.317
+3.177
+−3.953
+4.087
+0.00
+0.00
+(0.021)
+(0.048)
+(0.096)
+N225
+−0.858
+0.844
+0.589
+4.219
+−3.321
+3.258
+0.00
+0.00
+(0.017)
+(0.049)
+(0.097)
+Notes: Returns are in percentage points and RVs are 5-minute realized variances. Standard errors
+are shown in parentheses. JB refers to the p-value of the Jarque–Bera test. LB denotes the p-value
+of the Ljung & Box (1978) statistic up to 10 lags, adjusted as in Diebold (1988).
+4.2
+Competing Models
+We evaluate the forecasting performance of the following RSV models, which differ in the distributional assumption
+for ϵt:
+1. RSV-N: ϵt follows a normal distribution.
+2. RSV-T: ϵt follows a Student’s t distribution.
+3. RSV-GH-ST: ϵt follows the GH skew-t distribution.
+4. RSV-AZ-SN: ϵt follows the Azzalini skew normal distribution.
+5. RSV-AZ-ST: ϵt follows the Azzalini skew-t distribution.
+6. RSV-FS-SN: ϵt follows the Fern´andez–Steel skew normal distribution.
+7. RSV-FS-ST: ϵt follows the Fern´andez–Steel skew-t distribution.
+The prior distributions for the parameters common to the SV and RSV specifications are specified as follows:
+µ ∼N(0, 100),
+ϕ + 1
+2
+∼B(20, 1.5),
+ρ + 1
+2
+∼B(1, 2),
+σ2
+η ∼IG(2.5, 0.025),
+ξ ∼N(0, 1),
+σ2
+u ∼IG(2.5, 0.1).
+The prior for (ϕ + 1)/2 places most of its mass on strongly persistent volatility, with a prior mean of 0.86 for ϕ,
+and the prior for (ρ + 1)/2 favours a negative leverage effect, with a prior mean of −1/3 for ρ. Both are standard
+in the stochastic volatility literature. The remaining priors are weakly informative and allow the data to dominate
+posterior inference.
+For the additional distributional parameters, we set:
+ν ∼G(5, 0.5)1{ν > 4},
+β ∼N(0, 1),
+δ + 1
+2
+∼B(1, 2).
+12
+
+
+The truncation ν > 4 ensures the existence of the fourth moment, which is required for volatility forecasting and
+risk evaluation. Where ψ is estimated freely rather than fixed at unity, we use ψ ∼N(1, 1).
+The Fern´andez–Steel specifications are estimated with a separate sampler and use their own, more diffuse, priors:
+µ, ξ ∼N(0, 108),
+ϕ + 1
+2
+, ρ + 1
+2
+∼B(1, 1),
+σ2
+η, σ2
+u ∼IG(0.05, 0.05),
+γ ∼G(10−5, 10−5),
+ν ∼G(0.01, 0.2)1{ν > 2}.
+Here the truncation is the condition for the variance of the innovation to exist rather than the fourth moment.
+This is immaterial in practice: across all estimation windows and both indices the posterior of ν for these models
+concentrates between 7 and 31, so the fourth moment exists throughout.
+In addition, to isolate the contribution of RV, we estimate standard SV models with the same innovation
+distributions as in the RSV specifications. These include SV-N, SV-T, SV-GH-ST, SV-AZ-SN, SV-AZ-ST, SV-FS-
+SN, and SV-FS-ST, mirroring the distributional assumptions used in the RSV models. This setup allows us to
+directly assess the added value of incorporating RV in terms of predictive performance.
+To further benchmark the RSV models, we also consider the EGARCH and REGARCH models described in
+Sections 2.8 and 2.9, respectively. These models are estimated within a Bayesian framework using the MH algorithm
+under standard normal and Student’s t innovations. One-day-ahead forecasts of volatility, VaR, and ES are then
+obtained based on the posterior draws.
+4.3
+Out-of-sample Forecasting
+Following the approach of Takahashi et al. (2016), we implement a rolling window estimation procedure to evaluate
+the out-of-sample performance of each model. The window size is kept fixed throughout the forecasting period.
+For the DJIA, we use a window of 1,993 observations, generating forecasts from May 1, 2017, to September 27,
+2019. For the N225, the window consists of 1,942 observations, with forecast dates ranging from May 1, 2017, to
+September 30, 2019. After each estimation step, we produce one-day-ahead forecasts of volatility, VaR, and ES.
+At each forecast point, we draw 15,000 predictive samples from the posterior predictive distribution. For every
+model the volatility forecast is the mean of the predictive draws of exp(hn+1), so that all models are compared with
+the same point forecast; VaR and ES are obtained from the predictive quantiles of the return distribution. This
+procedure yields 603 forecasts for the DJIA and 590 for the N225, covering the period from early May 2017 to late
+September 2019.
+4.3.1
+Volatility Forecasts
+To evaluate the accuracy of volatility forecasts, we compute the average loss using the QLIKE loss function, as
+described in Section 3.1. The QLIKE loss is known for its robustness, yielding model rankings that align closely
+with those based on latent volatility, provided the proxy is conditionally unbiased. Simulation evidence from Patton
+& Sheppard (2009) and empirical findings by Hansen & Lunde (2005) and Patton (2011) suggest that QLIKE has
+greater statistical power than MSE to discriminate between models.
+To mitigate market microstructure noise, we employ multiple volatility proxies: realized kernel (RK) with a flat-
+top Tukey-Hanning2 kernel (Barndorff-Nielsen et al. 2008), bipower variation (BV) (Barndorff-Nielsen & Shephard
+2004), and median realized volatility (Med) (Andersen et al. 2012), in addition to the standard 5-minute realized
+volatility (RV5).
+13
+
+
+Table 2: QLIKE scores of volatility forecasts for the DJIA and N225.
+DJIA
+N225
+Average
+RV5
+RK
+BV
+Med
+RV5
+RK
+BV
+Med
+Score
+Rank
+SV-N
+0.287
+0.203∗
+0.252∗∗
+0.286∗∗
+0.233
+0.242
+0.226
+0.187
+0.240
+14.2
+SV-T
+0.281
+0.198∗
+0.251∗∗
+0.285∗
+0.243
+0.254
+0.235
+0.197
+0.243
+15.5
+SV-AZ-SN
+0.267
+0.189∗∗
+0.242∗∗
+0.278∗∗
+0.229
+0.237
+0.222
+0.184
+0.231
+10.5
+SV-AZ-ST
+0.278
+0.197∗
+0.252∗∗
+0.287∗
+0.238
+0.247
+0.231
+0.190
+0.240
+14.5
+SV-FS-SN
+0.268
+0.193∗∗
+0.245∗∗
+0.280∗∗
+0.227
+0.234
+0.220
+0.182
+0.231
+10.6
+SV-FS-ST
+0.278
+0.198∗
+0.252∗∗
+0.287∗
+0.232
+0.240
+0.225
+0.186
+0.237
+13.2
+SV-GH-ST
+0.275
+0.192∗∗
+0.247∗∗
+0.282∗∗
+0.241
+0.250
+0.235
+0.192
+0.239
+13.9
+RSV-N
+0.192∗∗
+0.166∗∗
+0.226∗∗
+0.257∗∗
+0.162∗
+0.166
+0.156
+0.111∗∗
+0.179
+4.0
+RSV-T
+0.190∗∗
+0.162∗∗
+0.222∗∗
+0.250∗∗
+0.163
+0.168
+0.158
+0.112∗∗
+0.178
+3.4
+RSV-AZ-SN
+0.190∗∗
+0.166∗∗
+0.227∗∗
+0.256∗∗
+0.162∗
+0.166
+0.156
+0.112∗∗
+0.179
+4.5
+RSV-AZ-ST
+0.193∗∗
+0.165∗∗
+0.225∗∗
+0.253∗∗
+0.163
+0.168
+0.158
+0.112∗∗
+0.180
+5.2
+RSV-FS-SN
+0.186∗∗
+0.165∗∗
+0.225∗∗
+0.256∗∗
+0.161∗∗
+0.164∗∗
+0.155∗∗
+0.112∗∗
+0.178
+2.9
+RSV-FS-ST
+0.189∗∗
+0.164∗∗
+0.224∗∗
+0.254∗∗
+0.162∗
+0.166
+0.156
+0.112∗∗
+0.178
+3.1
+RSV-GH-ST
+0.194∗
+0.163∗∗
+0.223∗∗
+0.251∗∗
+0.163
+0.168
+0.158
+0.112∗∗
+0.179
+5.1
+EGARCH-N
+0.300
+0.221
+0.279
+0.317
+0.236
+0.248
+0.231
+0.184
+0.252
+15.5
+EGARCH-T
+0.311
+0.229
+0.285
+0.319
+0.259
+0.272
+0.253
+0.207
+0.267
+18.0
+REGARCH-N 0.212∗
+0.181∗∗
+0.239∗∗
+0.260∗∗
+0.172
+0.179
+0.168
+0.118
+0.191
+8.4
+REGARCH-T
+0.218
+0.181∗∗
+0.237∗∗
+0.256∗∗
+0.175
+0.182
+0.171
+0.121
+0.193
+8.4
+Notes: A double asterisk (∗∗) and a single asterisk (∗) indicate that the model belongs to the 75% and the 90% model
+confidence set (MCS), respectively; the 75% MCS is nested within the 90% MCS. The average columns report the mean
+QLIKE scores and ranks across the two indices.
+To correct for biases due to non-trading hours, we apply the adjustment of Hansen & Lunde (2005) in equation (1)
+to each proxy with a rolling correction factor computed from the estimation window. For the forecast made at origin
+t for the target day t + 1, the factor uses the n days of the estimation window, s = t −n + 1, . . . , t, and is applied
+to the raw proxy of the target day:
+˜xt+1 = cHL,t xt+1,
+cHL,t =
+Pt
+s=t−n+1(ys −¯yt)2
+Pt
+s=t−n+1 xs
+,
+¯yt = 1
+n
+t
+X
+s=t−n+1
+ys,
+where xs denotes the raw volatility proxy on day s and ˜xt+1 is the adjusted proxy against which the forecast of
+exp(ht+1) is evaluated. The factor therefore uses only information available at the forecast origin, and the adjusted
+proxy and the forecast refer to the same day.
+Table 2 reports QLIKE scores across all models and volatility proxies. Following Hansen et al. (2011), throughout
+the empirical analysis we report both the 75% and the 90% MCS for every loss function: a double asterisk (∗∗)
+denotes inclusion in the 75% MCS and a single asterisk (∗) inclusion in the 90% MCS.6 For both indices, every
+6The rolling window scheme satisfies the stationarity assumption required by the MCS bootstrap; we use 1,000 bootstrap replications
+14
+
+
+Table 3: Giacomini–White tests for the seven matched pairs of RSV and SV models.
+QLIKE, DJIA
+QLIKE, N225
+FZ0, DJIA
+FZ0, N225
+Pair
+RV5
+RK
+BV
+Med
+RV5
+RK
+BV
+Med
+1%
+5%
+1%
+5%
+RSV-N vs SV-N
+<0.01
+0.01
+0.15
+0.10
+<0.01
+<0.01
+<0.01
+<0.01
+0.26†
+0.31
+0.34
+0.25
+RSV-T vs SV-T
+<0.01
+0.02
+0.07
+0.03
+<0.01
+<0.01
+<0.01
+<0.01
+0.28†
+0.35
+0.12
+0.61
+RSV-AZ-SN vs SV-AZ-SN
+<0.01
+0.14
+0.40
+0.17
+<0.01
+<0.01
+<0.01
+<0.01
+0.34†
+0.07
+0.36
+0.39
+RSV-AZ-ST vs SV-AZ-ST
+<0.01
+0.02
+0.11
+0.03
+<0.01
+<0.01
+<0.01
+<0.01
+0.76†
+0.01
+0.22
+0.31
+RSV-FS-SN vs SV-FS-SN
+<0.01
+0.04
+0.21
+0.12
+<0.01
+<0.01
+<0.01
+<0.01
+0.49†
+0.14
+0.45
+0.47
+RSV-FS-ST vs SV-FS-ST
+<0.01
+0.02
+0.08
+0.03
+<0.01
+<0.01
+<0.01
+<0.01
+0.40†
+0.11
+0.39
+0.47
+RSV-GH-ST vs SV-GH-ST
+<0.01
+0.02
+0.11
+0.03
+<0.01
+<0.01
+<0.01
+<0.01
+0.72†
+0.03
+0.05
+0.28
+Notes: Entries are p-values of the unconditional Giacomini–White test of equal predictive ability for the RSV model against
+the SV model with the same return distribution, computed with the Newey–West variance. A dagger (†) marks pairs in which
+the SV model attains the lower average loss; in all other pairs the RSV model does.
+RSV model attains a lower QLIKE score than its SV counterpart under all four proxies. For the N225, the RSV
+models attain scores of 0.155 to 0.168 under RV5, RK, and BV and of 0.111 to 0.112 under Med, against 0.18 to
+0.25 for the SV models, 0.12 to 0.18 for the REGARCH models, and 0.18 to 0.27 for the EGARCH models, so
+that the RSV models also dominate the REGARCH benchmarks under every proxy. For the DJIA, the margins
+over the SV models are of the same size under RV5, the measure used in estimation, where the RSV scores range
+from 0.186 (RSV-FS-SN) to 0.194 against 0.267 to 0.287 for the SV models and 0.212 and 0.218 for the REGARCH
+models, but they shrink to about a third under RK, BV, and Med (from 0.077–0.095 under RV5 to 0.015–0.037);
+the RSV models remain first under these proxies (RSV-T, with 0.162, 0.222, and 0.250), while the REGARCH
+models enter the 75% MCS under all three proxies, as do all seven SV models under BV, three under RK, and four
+under Med. On average across the two indices, the Fern´andez–Steel and Student’s t RSV specifications deliver the
+best performance, with small margins between the seven RSV specifications.
+Table 3 reports the unconditional test of Giacomini & White (2006) for the seven pairs of RSV and SV mod-
+els that share the same return distribution, with the Newey–West variance and a two-sided normal p-value; the
+conditional version of the test and the pairwise comparisons across all models are reported in Section S3 and Fig-
+ures S16–S23 of the Supplementary Material. For both indices, the RSV model attains the lower average loss in
+every pair and under every proxy. For the N225, equal predictive ability is rejected at the 1% level throughout. For
+the DJIA, it is rejected at the 1% level for every pair under RV5, at the 5% level for six pairs under RK and for four
+pairs under Med, and for no pair under BV, so that the evidence weakens as the proxy departs from the measure
+used in estimation. The cumulative loss differences reported in Figures S8–S15 of the Supplementary Material show
+that the advantage accrues steadily over the three years for both indices: under RV5 the RSV-N model has a lower
+QLIKE than the SV-N model on 69% of the forecast days for the DJIA and on 68% for the N225.
+In summary, every RSV model attains a lower average QLIKE than its SV counterpart for both indices under
+all four proxies, in line with Takahashi et al. (2023, 2024), but a lower average loss and a significant improvement
+must be distinguished: for the N225 the improvement is significant for every pair under every proxy, whereas for
+with a block size of 10. Since the MCS p-value of a model does not depend on the confidence level, a model belongs to the 75% (90%)
+MCS whenever its MCS p-value exceeds 0.25 (0.10). For the QLIKE loss the two sets are far smaller than the full set of models, whereas
+for the FZ0 loss, which is driven by infrequent tail events, they are much larger and can diverge substantially; reporting both levels
+makes this difference in resolution visible.
+15
+
+
+the DJIA it is significant for every pair only under RV5, the realized measure that also enters the measurement
+equation, and for fewer pairs or none under the other proxies. The DJIA evidence therefore depends on the realized
+measure used in estimation, which is a limitation of the comparison: a proxy that is also the model input is not
+an independent benchmark, and the gains measured against proxies that do not enter the model are smaller and
+mostly not significant. Within each class, the choice of return distribution matters less than the choice between SV
+and RSV: under RV5, the spread of QLIKE across the seven RSV specifications is 0.008 for the DJIA and 0.003
+for the N225, and the 90% MCS retains all seven of them for the DJIA and four for the N225. The next section
+examines whether these results carry over to tail risk measures.
+4.3.2
+VaR and ES forecasts
+Table 4 presents the empirical violation rates (ˆα), the p-values of the unconditional coverage (UC) test of Kupiec
+(1995) and of the dynamic quantile (DQ) test of Engle & Manganelli (2004),7 the average FZ0 loss values (as
+defined in Equation (9)), and the MCS p-values for the DJIA at the 1% and 5% levels. At the 1% level, all models
+underestimate tail risk: the violation rates, from 1.49% to 3.15%, exceed the nominal level, and the deviation
+is particularly pronounced for the RSV models, from 1.99% to 2.82%. The coverage tests confirm this: the UC
+test rejects correct coverage at the 5% significance level for 14 of the 18 models, including all seven RSV models,
+the exceptions being SV-FS-SN, SV-FS-ST, SV-GH-ST, and EGARCH-T with nine violations each (1.49%) over
+the 603 forecast days, and the DQ test rejects at the 1% significance level for every model except SV-FS-SN and
+EGARCH-T. For α = 5%, the violation rates are well aligned with the target and neither test rejects for any
+model. In terms of the FZ0 loss, the SV-AZ-SN and RSV-AZ-ST models achieve the lowest losses at α = 1% and
+5%, respectively. The matched pairs point in opposite directions at the two levels: at the 1% level every RSV
+specification has a higher FZ0 loss than its SV counterpart, whereas at the 5% level every RSV specification has a
+lower loss. The MCS does not separate the models sharply: every model belongs to the 90% MCS at both levels
+except SV-AZ-ST at α = 5%, and all models except EGARCH-N and SV-AZ-ST at α = 5% also belong to the 75%
+MCS.
+Table 5 summarizes the results for the N225. Across both levels, most models yield violation rates close to the
+nominal levels; the UC test does not reject for any model, and the DQ test rejects at the 5% significance level only
+for RSV-AZ-SN at α = 1% (p = 0.047, shown as 0.05 in the table). The lowest FZ0 loss is attained by RSV-GH-ST
+at the 1% level and by RSV-AZ-ST at the 5% level, and at both levels every RSV specification has a lower loss than
+its SV counterpart (by 0.045–0.098 at the 1% level and 0.014–0.031 at the 5% level), whereas for the DJIA this
+holds at the 5% level only. Only the EGARCH models fall outside the 75% MCS, and EGARCH-N falls outside
+the 90% MCS at the 5% level. The last four columns of Table 3 report the unconditional GW test for the matched
+pairs under the FZ0 loss. The test rejects equal predictive ability at the 5% level only for the Azzalini and GH
+skew-t pairs for the DJIA at α = 5%, so the differences between the RSV and SV specifications, although systematic
+in sign, are in general not statistically significant; the tail-risk losses are driven by infrequent violations and are
+estimated far less precisely than the QLIKE losses. The cumulative loss differences relative to SV-N, reported in
+Figures S25–S28 of the Supplementary Material together with the conditional tests and the pairwise comparisons
+7The UC test is the likelihood ratio test of the violation frequency against the nominal level α. The DQ test regresses the centred
+violation indicator, 1{yt ≤VaRt} −α, on a constant, its first four lags, and the VaR forecast for day t over the forecast days; its
+statistic, ˆb′X′Xˆb/(α(1 −α)) with ˆb the least squares coefficients and X the regressor matrix, is asymptotically χ2 with six degrees of
+freedom under the null of correct conditional coverage.
+16
+
+
+Table 4: Violation rates and FZ0 losses of VaR and ES forecasts for the DJIA.
+α = 1%
+α = 5%
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+SV-N
+2.32
+0.01
+0.00
+1.0714
+0.84∗∗
+4.64
+0.68
+0.79
+0.5965
+0.29∗∗
+SV-T
+1.99
+0.03
+0.00
+1.0483
+0.88∗∗
+4.31
+0.43
+0.59
+0.5809
+0.53∗∗
+SV-AZ-SN
+1.99
+0.03
+0.00
+0.9752
+1.00∗∗
+4.15
+0.32
+0.78
+0.5899
+0.38∗∗
+SV-AZ-ST
+2.16
+0.01
+0.00
+1.0109
+0.93∗∗
+4.31
+0.43
+0.59
+0.6030
+0.06
+SV-FS-SN
+1.49
+0.26
+0.07
+0.9786
+0.96∗∗
+4.15
+0.32
+0.78
+0.5947
+0.41∗∗
+SV-FS-ST
+1.49
+0.26
+0.00
+0.9899
+0.94∗∗
+4.15
+0.32
+0.78
+0.5954
+0.40∗∗
+SV-GH-ST
+1.49
+0.26
+0.00
+0.9870
+0.96∗∗
+4.31
+0.43
+0.56
+0.5916
+0.33∗∗
+RSV-N
+2.82
+0.00
+0.00
+1.2345
+0.30∗∗
+5.80
+0.38
+0.08
+0.5567
+0.75∗∗
+RSV-T
+2.65
+0.00
+0.00
+1.1709
+0.44∗∗
+5.80
+0.38
+0.09
+0.5480
+0.75∗∗
+RSV-AZ-SN
+2.49
+0.00
+0.00
+1.0957
+0.84∗∗
+5.31
+0.73
+0.24
+0.5301
+0.97∗∗
+RSV-AZ-ST
+2.16
+0.01
+0.00
+1.0388
+0.93∗∗
+5.31
+0.73
+0.26
+0.5291
+1.00∗∗
+RSV-FS-SN
+2.32
+0.01
+0.00
+1.0490
+0.93∗∗
+5.64
+0.48
+0.24
+0.5411
+0.77∗∗
+RSV-FS-ST
+2.49
+0.00
+0.00
+1.0958
+0.82∗∗
+5.31
+0.73
+0.25
+0.5365
+0.77∗∗
+RSV-GH-ST
+1.99
+0.03
+0.00
+1.0186
+0.94∗∗
+4.98
+0.98
+0.27
+0.5307
+0.97∗∗
+EGARCH-N
+2.49
+0.00
+0.00
+1.2822
+0.30∗∗
+4.64
+0.68
+0.68
+0.6206
+0.16∗
+EGARCH-T
+1.49
+0.26
+0.85
+1.0605
+0.93∗∗
+4.98
+0.98
+0.47
+0.5826
+0.75∗∗
+REGARCH-N
+3.15
+0.00
+0.00
+1.3048
+0.30∗∗
+5.31
+0.73
+0.53
+0.5580
+0.75∗∗
+REGARCH-T
+2.16
+0.01
+0.00
+1.0476
+0.93∗∗
+5.47
+0.60
+0.56
+0.5413
+0.77∗∗
+Notes: ˆα represents the empirical violation rate (%). pUC indicates the p-value of the unconditional coverage
+test of Kupiec (1995). pDQ indicates the p-value of the dynamic quantile test of Engle & Manganelli (2004),
+with four lags of the violation indicator and the VaR forecast as regressors. FZ0 denotes the average FZ0 loss.
+pMCS indicates the MCS p-value. A double asterisk (∗∗) and a single asterisk (∗) on pMCS indicate that the
+model belongs to the 75% and the 90% MCS, respectively (equivalently, pMCS > 0.25 and pMCS > 0.10); the
+75% MCS is nested within the 90% MCS.
+across all models (Figures S29–S32), show that the 5% advantage of the RSV and REGARCH specifications over
+SV-N is present on virtually every day of the forecast period for both indices, and that at the 1% level every RSV
+specification stays ahead of SV-N for the N225, whereas for the DJIA four of the seven RSV specifications fall
+behind SV-N, the shortfall being incurred in the volatility episodes of February 2018 and the second half of 2019,
+when their VaR forecasts are violated.
+In summary, the tail risk results are more nuanced than the volatility results. Incorporating realized volatility
+lowers the FZ0 loss for the N225 at both levels and for the DJIA at the 5% level, but raises it for the DJIA at the
+1% level, and only two of these differences, both for the DJIA at the 5% level, are significant in the pairwise test.
+At the 1% level for the DJIA, moreover, the coverage tests reject for most models of both classes, so the ranking by
+FZ0 loss at this level compares forecasts whose violation rates all exceed the nominal level. The return distribution
+matters more here than for volatility forecasting: at the 1% level for the DJIA, the skewed specifications reduce the
+17
+
+
+Table 5: Violation rates and FZ0 losses of VaR and ES forecasts for the N225.
+α = 1%
+α = 5%
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+SV-N
+1.02
+0.97
+1.00
+1.2034
+0.44∗∗
+3.90
+0.20
+0.53
+0.8163
+0.37∗∗
+SV-T
+0.85
+0.70
+1.00
+1.2158
+0.40∗∗
+3.39
+0.06
+0.55
+0.7973
+0.95∗∗
+SV-AZ-SN
+0.85
+0.70
+1.00
+1.1948
+0.69∗∗
+3.73
+0.14
+0.49
+0.8095
+0.66∗∗
+SV-AZ-ST
+0.85
+0.70
+1.00
+1.2026
+0.48∗∗
+3.39
+0.06
+0.59
+0.8097
+0.66∗∗
+SV-FS-SN
+0.85
+0.70
+0.99
+1.1979
+0.74∗∗
+3.39
+0.06
+0.58
+0.8105
+0.64∗∗
+SV-FS-ST
+0.85
+0.70
+0.99
+1.1870
+0.77∗∗
+3.39
+0.06
+0.56
+0.8093
+0.72∗∗
+SV-GH-ST
+0.68
+0.40
+0.98
+1.2267
+0.44∗∗
+3.39
+0.06
+0.59
+0.8181
+0.39∗∗
+RSV-N
+1.53
+0.23
+0.41
+1.1468
+0.92∗∗
+5.08
+0.92
+0.84
+0.7854
+0.95∗∗
+RSV-T
+1.36
+0.41
+0.62
+1.1357
+1.00∗∗
+4.92
+0.92
+0.85
+0.7833
+0.95∗∗
+RSV-AZ-SN
+1.53
+0.23
+0.05
+1.1343
+1.00∗∗
+4.92
+0.92
+0.86
+0.7846
+0.95∗∗
+RSV-AZ-ST
+1.19
+0.66
+0.60
+1.1355
+1.00∗∗
+5.25
+0.78
+0.85
+0.7816
+1.00∗∗
+RSV-FS-SN
+1.19
+0.66
+0.55
+1.1533
+0.77∗∗
+5.25
+0.78
+0.38
+0.7887
+0.95∗∗
+RSV-FS-ST
+1.19
+0.66
+0.58
+1.1301
+1.00∗∗
+5.25
+0.78
+0.87
+0.7865
+0.95∗∗
+RSV-GH-ST
+1.19
+0.66
+0.59
+1.1283
+1.00∗∗
+4.75
+0.78
+0.83
+0.7871
+0.95∗∗
+EGARCH-N
+1.02
+0.97
+0.89
+1.2944
+0.44∗∗
+3.56
+0.09
+0.42
+0.8480
+0.07
+EGARCH-T
+1.02
+0.97
+0.77
+1.2448
+0.15∗
+3.56
+0.09
+0.36
+0.8319
+0.19∗
+REGARCH-N
+1.69
+0.12
+0.08
+1.1744
+0.77∗∗
+4.41
+0.50
+0.79
+0.7988
+0.66∗∗
+REGARCH-T
+1.02
+0.97
+0.54
+1.1343
+1.00∗∗
+4.75
+0.78
+0.80
+0.7922
+0.72∗∗
+Notes: See Table 4 for additional details.
+loss within both classes, from 1.071 for SV-N to 0.975 for SV-AZ-SN and from 1.235 for RSV-N to 1.019 for RSV-
+GH-ST. Distributional characteristics of the one-day-ahead return forecasts under the RSV models are reported in
+Table S5 of the Supplementary Material.
+4.4
+Performance during the COVID-19 Stress Period
+A natural concern is whether the patterns documented above carry over to periods of extreme market stress. We
+use independent samples spanning January 2012 to December 2020, which cover the COVID-19 volatility spike, and
+re-run the full rolling forecast exercise over the 2020 calendar year for both indices. Table 6 summarizes the QLIKE
+loss under RV5 and the FZ0 losses for the matched pairs, for the RSV specifications with ψ estimated freely, and for
+the Student’s t benchmarks; the descriptive statistics, parameter estimates, full loss tables with all proxies, violation
+rates, coverage tests, MCS p-values, and pairwise tests are collected in Sections S10 and S11 of the Supplementary
+Material. RSV-GH-ST is excluded for the DJIA because its posterior degenerates over this sample, under a fixed
+and a free ψ and under a fresh seed, as documented in Section S10 of the Supplementary Material; SV-GH-ST is
+retained for both indices.
+For volatility forecasting, the two indices part company. For the N225, every RSV specification attains a lower
+18
+
+
+Table 6: QLIKE and FZ0 losses over the COVID-19 period (2020).
+QLIKE (RV5)
+FZ0, 1%
+FZ0, 5%
+Distribution
+SV
+RSV
+RSV, free ψ
+SV
+RSV
+RSV, free ψ
+SV
+RSV
+RSV, free ψ
+DJIA
+N
+0.258
+0.274
+0.243
+2.107
+2.407
+1.937
+1.395
+1.427
+1.326
+T
+0.264
+0.266
+0.240
+2.014
+2.243
+1.838
+1.408
+1.403
+1.308
+AZ-SN
+0.260
+0.272
+0.235
+2.018
+2.170
+1.813
+1.378
+1.387
+1.304
+AZ-ST
+0.264
+0.264
+0.234
+2.024
+2.039
+1.777
+1.392
+1.379
+1.302
+FS-SN
+0.274
+0.289
+0.253
+1.958
+2.060
+1.843
+1.360
+1.400
+1.330
+FS-ST
+0.276
+0.281
+0.246
+2.079
+2.135
+1.932
+1.393
+1.400
+1.330
+GH-ST
+0.259
+–
+–
+1.922
+–
+–
+1.394
+–
+–
+EGARCH-T
+0.362
+–
+2.264
+–
+1.466
+–
+REGARCH-T
+0.246
+0.248
+2.137
+2.097
+1.405
+1.403
+N225
+N
+0.345
+0.293
+0.312
+1.400
+1.531
+1.507
+1.065
+1.108
+1.137
+T
+0.350
+0.290
+0.314
+1.407
+1.424
+1.442
+1.066
+1.099
+1.133
+AZ-SN
+0.335
+0.293
+0.310
+1.398
+1.478
+1.495
+1.052
+1.102
+1.129
+AZ-ST
+0.341
+0.289
+0.311
+1.398
+1.402
+1.463
+1.060
+1.097
+1.129
+FS-SN
+0.343
+0.300
+0.303
+1.402
+1.443
+1.456
+1.048
+1.110
+1.119
+FS-ST
+0.336
+0.296
+0.301
+1.404
+1.443
+1.479
+1.051
+1.101
+1.108
+GH-ST
+0.326
+0.289
+–
+1.429
+1.415
+–
+1.060
+1.089
+–
+EGARCH-T
+0.340
+–
+1.387
+–
+1.082
+–
+REGARCH-T
+0.284
+0.282
+1.374
+1.386
+1.093
+1.097
+Notes: Average losses over the 253 (DJIA) and 242 (N225) forecast days of 2020. The RSV columns use ψ = 1
+(the SV models have no measurement equation); the free-ψ columns re-estimate the RSV (and REGARCH-T)
+specifications with ψ estimated freely. RSV-GH-ST is excluded for the DJIA, and its free-ψ variant for both
+indices, because the posterior degenerates (see text). Full tables with all proxies, violation rates, coverage tests,
+and MCS p-values are in Tables S8–S11 (DJIA) and S13–S16 (N225) of the Supplementary Material.
+19
+
+
+QLIKE than its SV counterpart under all four proxies, with scores of 0.289 to 0.300 against 0.326 to 0.350 under
+RV5, but the margins are smaller than over the main sample, the pairwise test rejects equal accuracy at the 5%
+level only for the Student’s t pair under RV5, RK, and Med and for four pairs under BV, and the REGARCH
+benchmarks attain the lowest scores (0.284). For the DJIA, the advantage of realized volatility disappears: the SV
+specifications attain scores of 0.258 to 0.276 against 0.264 to 0.289 for the RSV specifications under RV5, only for
+the Azzalini skew-t pair does the RSV model not fall behind, and there the two scores coincide to three decimals,
+no pairwise difference is significant, and REGARCH-T attains the lowest score (0.246), followed by REGARCH-N
+and SV-N.
+For VaR and ES, the evidence runs the other way, and more sharply than in the main sample. At the 1% level,
+every matched pair favours the SV specification for the DJIA and all but the GH skew-t pair for the N225, and
+the RSV violation rates, between 3.16% and 4.35% for the DJIA and between 1.65% and 2.48% for the N225, are
+far above the nominal level, against 1.98% to 3.16% and 0.41% to 0.83% for the SV models. The lowest 1% loss
+is attained by SV-GH-ST for the DJIA and by REGARCH-T for the N225. At the 5% level, four of the six DJIA
+pairs and all seven N225 pairs favour the SV specification, with SV-FS-SN attaining the lowest loss for both indices;
+for the DJIA, SV-AZ-SN and RSV-AZ-ST follow within 0.02. The pairwise test rejects equal accuracy only for
+the Student’s t pair at the 1% level for the DJIA and is borderline for the N225 at the 5% level, so most of these
+differences are not statistically significant.
+The two indices therefore qualify the message of the main sample in different ways: the volatility forecasting
+gains from incorporating realized volatility survive the stress of 2020 for the N225 but not for the DJIA, and the
+tail risk forecasts of the RSV models with ψ = 1 fall behind their SV counterparts for both indices, most clearly
+at the 1% level. A plausible interpretation is that under abrupt and persistent shocks, the conditional asymmetry
+captured by skew-t innovations matters less than the rapid revision of the volatility level itself, which is delivered
+by all RV-based specifications, including REGARCH-T.
+Because the measurement equations fix ψ = 1, we also re-run both COVID-19 exercises with ψ estimated freely;
+the free-ψ columns of Table 6 report the RV5 QLIKE and FZ0 losses, and the full results are in Sections S10.3
+and S11.3 of the Supplementary Material. For the DJIA, the free-ψ variants are the more accurate ones on both
+dimensions: all six RSV specifications attain a lower QLIKE under all four proxies, by between 14% and 17% on
+average, and a lower FZ0 loss at both risk levels, with the 1% violation rates falling from between 3.16% and 4.35%
+to between 1.98% and 3.56%. This is enough to overturn the matched-pair comparison reported above. Under a
+freely estimated ψ every RSV specification attains a lower FZ0 loss than its SV counterpart at both risk levels, and
+the best free-ψ specification reaches 1.78 at the 1% level and 1.30 at the 5% level, against 1.92 and 1.36 for the best
+SV specification. For the DJIA over this sample, therefore, the tail-risk shortfall of the RSV models disappears once
+ψ is estimated freely; this is evidence from one index and one year, and whether it generalizes is not established
+here.
+For the N225, a free ψ helps on neither dimension: it raises the average QLIKE of every RSV specification, by
+up to 8%, lowering it only for RSV-FS-SN under the BV and Med proxies, and raises the FZ0 loss for every RSV
+specification at the 5% level and for all but RSV-N at the 1% level. For REGARCH, a free ψ buys nothing on
+either index: it raises QLIKE under all four proxies for REGARCH-N on both indices and for REGARCH-T on the
+DJIA, and lowers it only marginally for REGARCH-T on the N225, where the average falls from 0.268 to 0.267.
+The FZ0 losses move only slightly for REGARCH and not systematically in either direction, for both the DJIA and
+20
+
+
+the N225.
+These departures from ψ = 1 are consistent in direction with the in-sample estimates over the main sample
+reported in Table S6 of the Supplementary Material: when ψ is estimated freely in a single full-sample estimation,
+its 95% credible interval lies entirely below unity for every RSV specification and at or above unity for REGARCH.
+Those estimates only indicate where ψ lies, however; they do not measure forecast accuracy, which we do not
+evaluate under a free ψ over the main sample. RSV-GH-ST with a free ψ diverges to a degenerate posterior mode,
+as it does over the main sample, and is excluded from this comparison.
+5
+Conclusion
+This study has compared RSV models with three types of skew-t innovations against their SV counterparts and
+against Bayesian EGARCH and REGARCH benchmarks for one-day-ahead volatility, VaR, and ES forecasting
+of the DJIA and the N225, with the volatility forecasts of all models evaluated under a common point forecast,
+the predictive mean. Incorporating realized volatility improves volatility forecasts over the main sample for both
+indices, under every proxy and for every return distribution, with uniformly significant gains for the N225 and,
+for the DJIA, gains that are significant only under the realized measure that also enters the model, a dependence
+that limits the DJIA evidence; under the stress of 2020 the advantage survives for the N225 but not for the DJIA,
+where the Bayesian REGARCH-T model attains the lowest loss, and REGARCH-T is a competitive benchmark
+throughout. For tail risk, the benefits are conditional: realized volatility lowers the FZ0 loss for the N225 and
+at the 5% level for the DJIA, but not at the 1% level for the DJIA, where most models, RSV and SV alike, fail
+the coverage tests, nor during the stress period with ψ = 1, and only two of the matched-pair differences over the
+main sample are statistically significant, while relaxing the restriction ψ = 1 restores the advantage of the RSV
+models for the DJIA over the COVID-19 sample. The return distribution matters little for volatility forecasting
+but skewed innovations reduce the 1% tail risk loss for the DJIA over the main sample within both classes, and
+no single distribution dominates across indices, risk levels, and periods. Practitioners interested in tail risk should
+therefore complement RSV-based forecasts with Bayesian REGARCH-type benchmarks and assess the sensitivity
+of conclusions to the realized proxy, the quantile level, and stress periods; extending the measurement equation to
+alternative or multiple realized measures, and comparing with score-driven specifications (Catania & Grassi 2022),
+are natural next steps.
+Declaration of generative AI and AI-assisted technologies
+in the manuscript preparation process
+During the preparation of this work, the authors used Claude (Anthropic) in order to draft and revise the wording of
+the manuscript, to cross-check the numbers reported in the text against the estimation and evaluation output, and
+to assist in writing the analysis and typesetting scripts. The authors also used ChatGPT (OpenAI) to assist with
+proofreading the manuscript. The authors reviewed and edited the output as needed and take full responsibility
+for the content of the published article.
+21
+
+
+References
+Aas, K. & Haff, I. H. (2006), ‘The generalized hyperbolic skew Student’s t-distribution’, Journal of Financial
+Econometrics 4(2), 275–309.
+Abanto-Valle, C. A., Lachos, V. H. & Dey, D. K. (2015), ‘Bayesian estimation of a skew-Student-t stochastic
+volatility model’, Methodology and Computing in Applied Probability 17(3), 721–738.
+Andersen, T. G. & Benzoni, L. (2009), Realized volatility, in T. G. Andersen, R. A. Davis, J.-P. Kreiß & T. Mikosch,
+eds, ‘Handbook of Financial Time Series’, Springer-Verlag, Berlin, pp. 555–575.
+Andersen, T. G., Dobrev, D. & Schaumburg, E. (2012), ‘Jump-robust volatility estimation using nearest neighbor
+truncation’, Journal of Econometrics 169(1), 75–93.
+Ardia, D., Bluteau, K., Boudt, K. & Catania, L. (2018), ‘Forecasting risk with Markov-switching GARCH models:
+a large-scale performance study’, International Journal of Forecasting 34(4), 733–747.
+Asai, M. (2006), ‘Comparison of MCMC methods for estimating GARCH models’, Journal of the Japan Statistical
+Society 36(2), 199–212.
+Azzalini, A. (1985), ‘A class of distributions which includes the normal ones’, Scandinavian Journal of Statistics
+12(2), 171–178.
+Azzalini, A. & Capitanio, A. (2003), ‘Distributions generated by perturbation of symmetry with emphasis on a
+multivariate skew t-distribution’, Journal of the Royal Statistical Society B 65(2), 367–389.
+Barndorff-Nielsen, O. E., Hansen, P. R., Lunde, A. & Shephard, N. (2008), ‘Designing realized kernels to measure
+the ex post variation of equity prices in the presence of noise’, Econometrica 76(6), 1481–1536.
+Barndorff-Nielsen, O. E., Hansen, P. R., Lunde, A. & Shephard, N. (2009), ‘Realized kernels in practice: Trades
+and quotes’, Econometrics Journal 12(3), C1–C32.
+Barndorff-Nielsen, O. E. & Shephard, N. (2004), ‘Power and bipower variation with stochastic volatility and jumps’,
+Journal of Financial Econometrics 2(1), 1–37.
+Bollerslev,
+T. (1986),
+‘Generalized autoregressive conditional heteroskedasticity’,
+Journal of Econometrics
+31(3), 307–327.
+Bollerslev, T., Engle, R. F. & Nelson, D. B. (1994), ARCH models, in R. F. Engle & D. L. McFadden, eds,
+‘Handbook of Econometrics’, Vol. 4, Elsevier, Amsterdam, pp. 2959–3038.
+Catania, L. & Grassi, S. (2022), ‘Forecasting cryptocurrency volatility’, International Journal of Forecasting
+38(3), 878–894.
+Chen, C. W., Watanabe, T. & Lin, E. M. (2023), ‘Bayesian estimation of realized GARCH-type models with
+application to financial tail risk management’, Econometrics and Statistics 28, 30–46.
+Creal, D., Koopman, S. J. & Lucas, A. (2013), ‘Generalized autoregressive score models with applications’, Journal
+of Applied Econometrics 28(5), 777–795.
+22
+
+
+Diebold, F. X. (1988), Empirical Modeling of Exchange Rate Dynamics, Springer-Verlag, Berlin.
+Diebold, F. X. & Mariano, R. S. (1995), ‘Comparing predictive accuracy’, Journal of Business & Economic Statistics
+13(3), 134–144.
+Dobrev, D. P. & Szerszen, P. J. (2010), The information content of high-frequency data for estimating equity return
+models and forecasting risk. FRB Working Paper 2010-45.
+Engle, R. F. (1982), ‘Autoregressive conditional heteroscedasticity with estimates of the variance of United Kingdom
+inflation’, Econometrica 50(4), 987–1008.
+Engle, R. F. & Manganelli, S. (2004), ‘CAViaR: Conditional autoregressive value at risk by regression quantiles’,
+Journal of Business & Economic Statistics 22(4), 367–381.
+Fern´andez, C. & Steel, M. F. (1998), ‘On Bayesian modeling of fat tails and skewness’, Journal of the American
+Statistical Association 93(441), 359–371.
+Fissler, T. & Ziegel, J. F. (2016), ‘Higher order elicitability and Osband’s principle’, The Annals of Statistics
+44(4), 1680–1707.
+Giacomini, R. & White, H. (2006), ‘Tests of conditional predictive ability’, Econometrica 74(6), 1545–1578.
+Hansen, P., Lunde, A. & Nason, J. (2011), ‘The model confidence set’, Econometrica 79(2), 453–497.
+Hansen, P. R. & Huang, Z. (2016), ‘Exponential GARCH modeling with realized measures of volatility’, Journal of
+Business & Economic Statistics 34(2), 269–287.
+Hansen, P. R., Huang, Z. & Shek, H. (2012), ‘Realized GARCH: A joint model of returns and realized measures of
+volatility’, Journal of Applied Econometrics 27(6), 877–906.
+Hansen, P. R. & Lunde, A. (2005), ‘A forecast comparison of volatility models: Does anything beat a GARCH(1,1)?’,
+Journal of Applied Econometrics 20(7), 873–889.
+Hansen, P. R. & Lunde, A. (2006), ‘Realized variance and market microstructure noise’, Journal of Business &
+Economic Statistics 24(2), 127–161.
+Harvey, A. C. (2013), Dynamic Models for Volatility and Heavy Tails: With Applications to Financial and Economic
+Time Series, Econometric Series Monographs, Cambridge University Press.
+Kobayashi, G. (2016), ‘Skew exponential power stochastic volatility model for analysis of skewness, non-normal
+tails, quantiles and expectiles’, Computational Statistics 31(1), 49–88.
+Koopman, S. J. & Scharth, M. (2013), ‘The analysis of stochastic volatility in the presence of daily realized measures’,
+Journal of Financial Econometrics 11(1), 76–115.
+Kupiec, P. H. (1995), ‘Techniques for verifying the accuracy of risk measurement models’, The Journal of Derivatives
+3(2), 73–84.
+Le˜ao, W. L., Abanto-Valle, C. A. & Chen, M.-H. (2017), ‘Bayesian analysis of stochastic volatility-in-mean model
+with leverage and asymmetrically heavy-tailed error using generalized hyperbolic skew Student’s t-distribution’,
+Statistics and Its Interface 10(4), 529–541.
+23
+
+
+Liu, L. Y., Patton, A. J. & Sheppard, K. (2015), ‘Does anything beat 5-minute RV? A comparison of realized
+measures across multiple asset classes’, Journal of Econometrics 187(1), 293–311.
+Ljung, G. M. & Box, G. E. P. (1978), ‘On a measure of lack of fit in time series analysis’, Biometrika 65(2), 297–303.
+McAleer, M. & Medeiros, M. C. (2008), ‘Realized volatility: A review’, Econometric Reviews 27(1–3), 10–45.
+Mitsui, H. & Watanabe, T. (2003), ‘Bayesian analysis of GARCH option pricing models’, Journal of the Japan
+Statistical Society (Japanese Issue) 33, 307–324.
+Nakajima, J. & Omori, Y. (2012), ‘Stochastic volatility model with leverage and asymmetrically heavy-tailed error
+using GH skew Student’s t-distribution’, Computational Statistics & Data Analysis 56(11), 3690–3704.
+Nelson, D. B. (1991), ‘Conditional heteroskedasticity in asset returns: A new approach’, Econometrica 59(2), 347–
+370.
+Nugroho, D. B. & Morimoto, T. (2014), ‘Realized non-linear stochastic volatility models with asymmetric effects
+and generalized Student’s t-distributions’, Journal of Japan Statistical Society 44(1), 83–118.
+Nugroho, D. B. & Morimoto, T. (2016), ‘Box-Cox realized asymmetric stochastic volatility models with generalized
+Student’s t-error distributions’, Journal of Applied Statistics 43(10), 1906–1927.
+Patton, A. J. (2011), ‘Volatility forecast comparison using imperfect volatility proxies’, Journal of Econometrics
+160(1), 246–256.
+Patton, A. J. & Sheppard, K. (2009), Evaluating volatility and correlation forecasts, in T. Mikosch, J.-P. Kreiß,
+R. A. Davis & T. G. Andersen, eds, ‘Handbook of Financial Time Series’, Springer, pp. 801–838.
+Patton, A. J., Ziegel, J. F. & Chen, R. (2019), ‘Dynamic semiparametric models for expected shortfall (and value-
+at-risk)’, Journal of Econometrics 211(2), 388–413.
+Sahu, S. K., Dey, D. K. & Branco, M. D. (2003), ‘A new class of multivariate skew distributions with applications
+to bayesian regression models’, Canadian Journal of Statistics 31(2), 129–150.
+Steel, M. F. J. (1998), ‘Bayesian analysis of stochastic volatility models with flexible tails’, Econometric Reviews
+17(2), 109–143.
+Takahashi, M., Omori, Y. & Watanabe, T. (2009), ‘Estimating stochastic volatility models using daily returns and
+realized volatility simultaneously’, Computational Statistics & Data Analysis 53(6), 2404–2426.
+Takahashi, M., Omori, Y. & Watanabe, T. (2023), Stochastic Volatility and Realized Stochastic Volatility Models,
+SpringerBriefs in Statistics, JSS Research Series in Statistics, Springer Singapore.
+Takahashi, M., Watanabe, T. & Omori, Y. (2016), ‘Volatility and quantile forecasts by realized stochastic volatility
+models with generalized hyperbolic distribution’, International Journal of Forecasting 32(2), 437–457.
+Takahashi, M., Watanabe, T. & Omori, Y. (2024), ‘Forecasting Daily Volatility of Stock Price Index Using Daily
+Returns and Realized Volatility’, Econometrics and Statistics 32, 34–56.
+Taylor, S. J. (1986), Modelling Financial Time Series, Wiley, New York.
+24
+
+
+Trojan, S. (2013), Regime switching stochastic volatility with skew, fat tails and leverage using returns and real-
+ized volatility contemporaneously. Discussion Paper Series No. 2013- 41, Department of Economics, School of
+Economics and Political Science, University of St. Gallen.
+Ubukata, M. & Watanabe, T. (2014), ‘Pricing Nikkei 225 options using realized volatility’, The Japanese Economic
+Review 65(4), 431–467.
+Wang, C. & Gerlach, R. (2024), ‘A Bayesian realized threshold measurement GARCH framework for financial tail
+risk forecasting’, Journal of Forecasting 43(1), 40–57.
+Watanabe, T. (2000), ‘Excess kurtosis of conditional distribution for daily stock returns: The case of Japan’, Applied
+Economics Letters 7(6), 353–355.
+25
+
+
+Realized Stochastic Volatility Models with Skew-t Distributions for
+Volatility and Tail Risk Forecasting
+Supplementary Material
+S1
+Additional Details of the Models
+This section collects the material on realized volatility and on the higher-order moments of the skewed distributions
+that Section 2 of the main text summarizes; the innovation of each model is restated at the start of its subsection
+so that the section is self-contained. Equation numbers in this section refer to this supplement; equations of the
+main text are referred to in words.
+S1.1
+Realized Volatility
+In the SV model, volatility exp(ht) is treated as a latent variable, since the log-volatility ht is unobserved. With
+the increasing availability of high-frequency data, RV has emerged as a prominent nonparametric estimator of true
+volatility.
+Let p(s) denote the logarithm of the asset price at time s, and suppose it follows the continuous-time diffusion
+process:
+dp(s) = µ(s)ds + σ(s)dW(s),
+where µ(s) and σ(s)2 are the drift and instantaneous variance, respectively, and W(s) is a standard Brownian
+motion. The integrated volatility (IV) over a single day is defined as
+IVt =
+Z t
+t−1
+σ2(s)ds.
+Assume that m intraday returns are observed on day t, denoted by {rt−1+1/m, rt−1+2/m, . . . , rt}. Then, the
+realized volatility is defined as
+RVt =
+m
+X
+i=1
+r2
+t−1+i/m.
+Under ideal conditions (e.g., no microstructure noise or missing observations), RVt converges to IVt as m →∞.
+However, these ideal conditions are often violated in practice. One source of bias arises from non-trading hours,
+which are not captured in intraday data. Ignoring these periods leads to an underestimation of daily volatility. To
+address this, Hansen & Lunde (2005) proposed a scaling adjustment:
+RV HL
+t
+= cHLRVt,
+cHL =
+Pn
+t=1(yt −¯y)2
+Pn
+t=1 RVt
+,
+¯y = 1
+n
+n
+X
+t=1
+yt.
+1
+
+
+This adjustment ensures that the average of the scaled RV matches the sample variance of daily returns.
+Another significant bias stems from microstructure noise. Observed prices deviate from the efficient price due
+to bid–ask bounce, price discreteness, and asynchronous trading, introducing autocorrelation and distortions in
+high-frequency returns. The bias tends to worsen as the sampling interval becomes shorter. Optimal sampling
+frequency and alternative estimators have been studied extensively (A¨ıt-Sahalia et al. 2005, Bandi & Russell 2006,
+2008, Liu et al. 2015).
+Among various alternatives, the RK estimator (Barndorff-Nielsen et al. 2008) has been widely adopted due to
+its robustness. It is defined as:
+RKt =
+H
+X
+h=−H
+k
+
+h
+H + 1
+
+γh,
+where H is the bandwidth, k(·) is a weight function, and
+γh =
+m
+X
+i=|h|+1
+rt−1+i/m · rt−1+(i−|h|)/m.
+Barndorff-Nielsen et al. (2009) provide guidelines for choosing the bandwidth H.
+To account for these biases in modeling, hybrid frameworks such as the RSV and RGARCH models have been
+developed. In particular, the RSV model of Takahashi et al. (2009) addresses RV bias by jointly estimating model
+parameters, as detailed in Section 2.3 of the main text.
+S1.2
+GH Skew-t Distribution
+In the RSV-GH-ST model of Section 2.5 of the main text, the return innovation is
+ϵt = β(λt −µλ) + √λt zt
+p
+β2σ2
+λ + µλ
+,
+zt ∼N(0, 1),
+λt
+i.i.d.
+∼IG
+ν
+2, ν
+2
+
+,
+(1)
+where µλ = E[λt] = ν/(ν −2), σ2
+λ = Var[λt] = 2ν2/{(ν −2)2(ν −4)} with ν > 4, and the log-volatility innovation is
+ηt | zt ∼N(ρσηzt, (1−ρ2)σ2
+η). By construction E[ϵt] = 0 and Var[ϵt] = 1; β < 0 produces a left-skewed distribution,
+and β = 0 gives the standardized Student’s t distribution of the RSV-T model.
+The correlation between ϵt and ηt depends on ρ, ν, and β, and is given by:
+Corr[ϵt, ηt] =
+E[√λt]
+p
+β2σ2
+λ + µλ
+ρ,
+where E[√λt] is obtained from equation (2) below with m = 1.
+To illustrate the influence of β and ν, Figure S1 plots the densities of ϵt under various parameter values. Panel
+(i) shows that increasing negative values of β yield more pronounced left-skewness and heavier polynomial tails.
+In contrast, Panel (ii) indicates that as ν increases, the distribution becomes more symmetric and approaches
+normality, exhibiting thinner tails.
+S1.3
+Azzalini Skew-t Distribution
+In the RSV-AZ-ST model of Section 2.6 of the main text, the return innovation is
+ϵt = δ(z0t −c) +
+√
+1 −δ2 zt
+√
+1 −c2δ2
+·
+s
+λt
+µλ
+,
+z0t
+i.i.d.
+∼T N (0,∞)(0, 1),
+|δ| < 1,
+2
+
+
+where zt, λt, µλ, and ηt | zt are as in equation (1), T N (0,∞)(0, 1) denotes the standard normal distribution truncated
+to (0, ∞), and c = E[z0t] =
+p
+2/π. The centering by c and the scaling by
+√
+1 −c2δ2 make E[ϵt] = 0 and Var[ϵt] = 1;
+δ = 0 gives the RSV-T model.
+The contemporaneous correlation between ϵt and ηt is now a function of ρ, ν, and δ, and is given by
+Corr[ϵt, ηt] =
+s
+1 −δ2
+(1 −c2δ2)µλ
+· E[
+p
+λt] · ρ,
+where E[√λt] is again given by equation (2) with m = 1.
+From the general moment expression
+E[λm/2
+t
+] =
+ν
+2
+m/2
+· Γ
+  ν−m
+2
+
+Γ
+  ν
+2
+ ,
+ν > m,
+(2)
+we derive the third and fourth moments of ϵt as:
+E[ϵ3
+t] = 4 −π
+2
+·
+c3δ3
+(1 −c2δ2)3/2 ·
+ν −2
+2
+3/2
+· Γ
+  ν−3
+2
+
+Γ
+  ν
+2
+ ,
+E[ϵ4
+t] =
+
+3 + 2(π −3) ·
+c4δ4
+(1 −c2δ2)2
+
+· ν −2
+ν −4.
+As with the GH skew-t distribution, the skewness and kurtosis of the return distribution are jointly influenced
+by the parameters. While ν governs tail behavior, δ introduces asymmetry. Figure S2 illustrates the impact of these
+parameters on the shape of ϵt. Panel (i) shows that more negative values of δ lead to stronger left skewness, with
+δ = 0 yielding a symmetric t-distribution. Panel (ii) demonstrates that larger values of ν reduce tail thickness and
+approximate the normal distribution. Notably, even when ν →∞, the distribution remains skewed unless δ = 0, in
+which case the skew-normal distribution is recovered.
+S1.4
+Fern´andez–Steel Skew-t Distribution
+In the RSV-FS-ST model of Section 2.7 of the main text, the return innovation is the standardized variable ϵt =
+w∗= (w −µ∗)/σ∗, where w follows the FS skew-t density
+pT (w | γ, ν) =
+2
+γ + γ−1
+
+fT
+w
+γ
+ ν
+
+1{w ≥0} + fT (γw | ν) 1{w < 0}
+
+,
+γ > 0,
+fT (· | ν) is the density of the standard Student’s t distribution with ν degrees of freedom, and µ∗= E[w] and
+σ2
+∗= Var[w] are given in Section 2.7 of the main text; the log-volatility innovation is ηt | ϵt ∼N(ρσηϵt, (1 −ρ2)σ2
+η).
+Values γ < 1 produce a left-skewed distribution, and γ = 1 recovers the symmetric Student’s t distribution.
+Following Trottier & Ardia (2016), higher-order moments for the FS skew-t distribution and their standardized
+forms are derived using the absolute moments of the underlying Student’s t distribution. For the absolute moments,
+we refer to the unified results provided by Kirkby et al. (2025). The k-th absolute moment, denoted by Mk =
+2
+R ∞
+0
+˜wkfT ( ˜w | ν)d ˜w, is generally given by:
+Mk = νk/2 Γ
+  k+1
+2
+
+Γ
+  ν−k
+2
+
+√π Γ
+  ν
+2
+
+,
+k < ν.
+Specifically, for k = 3 and k = 4, we obtain:
+M3 = ν3/2 Γ
+  ν−3
+2
+
+√π Γ
+  ν
+2
+
+(ν > 3),
+M4 =
+3ν2
+(ν −2)(ν −4)
+(ν > 4).
+3
+
+
+Using the general raw-moment formula provided in Trottier & Ardia (2016):
+µ′
+r = E[wr] = Mr
+γr+1 + (−1)rγ−(r+1)
+γ + γ−1
+,
+r = 1, 2, 3, 4,
+the centered third and fourth moments are defined as:
+µ3 = µ′
+3 −3µ∗µ′
+2 + 2µ3
+∗,
+µ4 = µ′
+4 −4µ∗µ′
+3 + 6µ2
+∗µ′
+2 −3µ4
+∗.
+Consequently, the skewness and excess kurtosis of the standardized variable w∗= (w −µ∗)/σ∗are given by:
+Skew(w∗) = µ3
+σ3∗
+,
+Kurt(w∗) = µ4
+σ4∗
+−3.
+These expressions depend on (γ, ν), with ν entering through the moments Mk: γ governs asymmetry, whereas ν
+determines tail thickness.
+Figure S3 illustrates how the shape of the distribution varies with γ and ν. Panel (i) shows that decreasing
+γ induces stronger negative skewness, with γ = 1 yielding symmetry. Panel (ii) demonstrates that increasing ν
+reduces tail thickness. Notably, as ν →∞, the distribution converges to a skew-normal form when γ ̸= 1, and to a
+standard normal when γ = 1.
+4
+
+
+S2
+MCMC Sampling Scheme
+This section gives the sampling schemes for the RSV-AZ-ST and RSV-FS-ST models outlined in Section 3 of the
+main text, with the prior distributions of Section 4.2 of the main text. The schemes for the RSV-N and RSV-
+GH-ST models are given in Takahashi et al. (2009) and Takahashi et al. (2016), and the SV counterparts omit the
+measurement equation.
+S2.1
+RSV-AZ-ST Model
+Let θ = (µ, ϕ, ρ, σ2
+η, δ, ξ, σ2
+u, ν)′ denote the full vector of model parameters, and define the latent variable vectors
+λ = (λ1, . . . , λn)′ and z0 = (z01, . . . , z0n)′. For the prior distributions of the model-specific parameters δ and ν, we
+assume:
+δ + 1
+2
+∼B(aδ0, bδ0),
+ν ∼G(nν0, Sν0)1{ν > 4},
+where G(·, ·) denotes the gamma distribution.
+The MCMC algorithm proceeds as follows:
+1. Initialize h, θ, z0, and λ.
+2. Sample µ | θ−µ, h, z0, λ, x, y.
+3. Sample ϕ | θ−ϕ, h, z0, λ, x, y.
+4. Jointly sample (ρ, σ2
+η) | θ−(ρ,σ2η), h, z0, λ, x, y.
+5. Sample δ | θ−δ, h, z0, λ, x, y.
+6. Sample ξ | θ−ξ, h, z0, λ, x, y.
+7. Sample σ2
+u | θ−σ2u, h, z0, λ, x, y.
+8. Sample ν | θ−ν, h, z0, λ, x, y.
+9. Sample z0 | θ, h, λ, x, y.
+10. Sample h | θ, z0, λ, x, y.
+11. Sample λ | θ, h, z0, x, y.
+12. Repeat steps 2–11 for a sufficiently large number of iterations.
+The full conditional distribution used in each step is given below.
+5
+
+
+The joint probability density of (yt, ht+1) conditional on z0t, ht, and parameters θ is given by
+f(yt, ht+1|z0t, ht, θ) =
+1
+2πk(δ)
+q
+(1 −ρ2)σ2η
+rµλ
+λt
+exp
+
+−1
+2ht
+
+× exp
+(
+−
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+ρ exp(ht/2)k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+#2
+
+
+× exp
+
+−1
+2σ2η
+(ht+1 −µ −ϕ(ht −µ))2
+
+,
+where
+k(δ) =
+r
+1 −δ2
+1 −c2δ2 .
+The full conditional posterior density is then given by
+π(h, θ, z0, λ|x, y) ∝k(δ)−T (1 −ρ2)−T −1
+2 σ−T
+η
+(1 −ϕ2)
+1
+2
+× exp
+
+
+−1
+2
+T
+X
+t=1
+ht −µλ exp(−hT )
+2λT k(δ)2
+"
+yT −
+s
+λT
+µλ
+exp(hT /2)δ(z0T −c)
+√
+1 −c2δ2
+#2
+
+
+× exp
+(
+−
+T −1
+X
+t=1
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+ρ exp(ht/2)k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+#2
+
+
+× exp
+(
+−1
+2σ2η
+T −1
+X
+t=1
+(ht+1 −µ −ϕ(ht −µ))2 −(1 −ϕ2)
+2σ2η
+(h1 −µ)2
+)
+× exp
+(
+−1
+2
+T
+X
+t=1
+z2
+0tI(z0t > 0)
+)
+×
+T
+Y
+t=1
+µ1/2
+λ (ν/2)ν/2
+Γ(ν/2)
+λ−(ν+1)/2−1
+t
+exp
+
+−ν
+2λt
+
+× σ−T
+u
+× exp
+(
+−1
+2σ2u
+T
+X
+t=1
+(xt −ξ −ht)2
+)
+× π(θ),
+where π(θ) denotes the prior distribution of the model parameters.
+S2.1.1
+Generation of µ
+The conditional posterior distribution of µ follows a normal distribution:
+µ | · ∼N(µ1, σ2
+µ1),
+where
+σ−2
+µ1 = σ−2
+µ0 + σ−2
+η
+
+1 −ϕ2 + (T −1)(1 −ϕ)2(1 −ρ2)−1
+,
+µ1 = σ2
+µ1
+(
+σ−2
+µ0 µ0 + σ−2
+η
+"
+(1 −ϕ2)h1 + 1 −ϕ
+1 −ρ2
+T −1
+X
+t=1
+(ht+1 −ϕht
+−
+rµλ
+λt
+· ρση exp(−ht/2)
+k(δ)
+·
+ 
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+!!#)
+.
+6
+
+
+S2.1.2
+Generation of ϕ
+The conditional posterior density of ϕ is given by
+π(ϕ | ·) ∝(1 + ϕ)aϕ0−1(1 −ϕ)bϕ0−1(1 −ϕ2)1/2
+× exp
+(
+−
+T −1
+X
+t=1
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+· ρ · exp(ht/2) · k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+#2
+
+
+× exp
+(
+−1
+2σ2η
+T −1
+X
+t=1
+(ht+1 −µ −ϕ(ht −µ))2 −1 −ϕ2
+2σ2η
+(h1 −µ)2
+)
+∝g(ϕ) · exp
+(
+−1
+2σ2
+ϕ
+(ϕ −µϕ)2
+)
+,
+where
+g(ϕ) = (1 + ϕ)aϕ0−1/2(1 −ϕ)bϕ0−1/2,
+σ2
+ϕ =
+σ2
+η(1 −ρ2)
+ρ2(h1 −µ)2 + PT −1
+t=2 (ht −µ)2 ,
+µϕ =
+σ2
+ϕ
+σ2η(1 −ρ2)
+T −1
+X
+t=1
+"
+(ht+1 −µ) −
+rµλ
+λt
+· ρση exp(−ht/2)
+k(δ)
+ 
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+!#
+(ht −µ).
+We then propose a candidate ϕ† ∼N(µϕ, σ2
+ϕ) and accept it with probability min
+n
+1, g(ϕ†)
+g(ϕ)
+o
+.
+Generation of σ2
+η and ρ
+Instead of sampling σ2
+η and ρ separately, we sample them jointly. Let ϑ = (ση, ρ)′. The conditional posterior density
+of ϑ is given by
+π(ϑ | ·) ∝(σ2
+η)−(n0+T )/2−1 exp
+
+−S0
+2σ2η
+
+(1 + ρ)aρ0−1(1 −ρ)bρ0−1(1 −ρ2)−(T −1)/2
+× exp
+(
+−
+T −1
+X
+t=1
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+· ρ · exp(ht/2) · k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+#2
+
+
+× exp
+(
+−1
+2σ2η
+T −1
+X
+t=1
+(ht+1 −µ −ϕ(ht −µ))2 −1 −ϕ2
+2σ2η
+(h1 −µ)2
+)
+.
+To handle the parameter constraints ση > 0 and |ρ| < 1, we perform a transformation:
+ω1 = log ση,
+ω2 = log(1 + ρ) −log(1 −ρ).
+This transformation allows unconstrained sampling of ω = (ω1, ω2). Let ˆϑ be the mode of the conditional posterior,
+and ˆω its corresponding transformed value. We approximate the conditional posterior of ω by a normal distribution
+7
+
+
+N(ω∗, Ση∗), where
+ω∗= ˆω + Ση∗· ∂log π(ω | ·)
+∂ω
+
+ω=ˆω
+,
+Σ−1
+η∗= −∂2 log π(ω | ·)
+∂ω∂ω′
+
+ω=ˆω
+.
+We then propose a candidate ω† ∼N(ω∗, Ση∗), and accept it with probability
+min
+
+1, π(ϑ† | ·) fN(ω | ω∗, Ση∗) |J(ϑ)|
+π(ϑ | ·) fN(ω† | ω∗, Ση∗) |J(ϑ†)|
+
+,
+where fN(· | µ, Σ) denotes the density of a multivariate normal distribution, J(·) is the Jacobian of the inverse
+transformation, and ϑ† is the back-transformed candidate.
+S2.1.3
+Generation of δ
+The conditional posterior density of δ is given by
+π(δ | ·) ∝(1 + δ)aδ0−1(1 −δ)bδ0−1 · k(δ)−T
+× exp
+
+
+−µλ exp(−hT )
+2λT k(δ)2
+"
+yT −
+s
+λT
+µλ
+· exp(hT /2)δ(z0T −c)
+√
+1 −c2δ2
+#2
+
+
+× exp
+(
+−
+T −1
+X
+t=1
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+· ρ · exp(ht/2) · k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+#2
+
+.
+We approximate the conditional posterior of δ by a normal distribution N(ˆδ, σ2
+ˆδ), where ˆδ is the mode of the
+conditional density and
+σ−2
+ˆδ
+= −∂2 log π(δ | ·)
+∂δ2
+
+δ=ˆδ
+.
+We then propose a candidate value δ† ∼T N (−1,1)(ˆδ, σ2
+ˆδ) and accept it with probability
+min
+(
+1,
+π(δ† | ·) fN(δ | ˆδ, σ2
+ˆδ)
+π(δ | ·) fN(δ† | ˆδ, σ2
+ˆδ)
+)
+,
+where T N (a,b)(µ, σ2) denotes a normal distribution truncated over the interval (a, b), and fN(· | µ, σ2) is the density
+function of a normal distribution with mean µ and variance σ2.
+S2.1.4
+Generation of ξ
+The conditional posterior distribution of ξ is normal:
+ξ | · ∼N(µξ, σ2
+ξ),
+where
+σ−2
+ξ
+= σ−2
+ξ0 + Tσ−2
+u ,
+µξ = σ2
+ξ
+"
+σ−2
+ξ0 µξ0 + σ−2
+u
+T
+X
+t=1
+(xt −ht)
+#
+.
+8
+
+
+S2.1.5
+Generation of σ2
+u
+The conditional posterior distribution of σ2
+u follows an inverse gamma distribution:
+σ2
+u | · ∼IG
+nu1
+2 , Su1
+2
+
+,
+where
+nu1 = nu0 + T,
+Su1 = Su0 +
+T
+X
+t=1
+(xt −ξ −ht)2.
+S2.1.6
+Generation of ν
+The conditional posterior density of ν is given by
+π(ν | ·) ∝exp
+(
+T
+2 log µλ + νT
+2 log
+ν
+2
+
+−T log Γ
+ν
+2
+
+−ν
+2
+T
+X
+t=1
+ λ−1
+t
++ log λt
+
++ (nν0 −1) log ν −Sν0ν
+)
+× exp
+(
+−
+T −1
+X
+t=1
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+· ρ · exp(ht/2) · k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+#2
+
+
+× exp
+
+
+−µλ exp(−hT )
+2λT k(δ)2
+"
+yT −
+s
+λT
+µλ
+· exp(hT /2)δ(z0T −c)
+√
+1 −c2δ2
+#2
+
+.
+We approximate the conditional posterior of ν by a normal distribution centered at its mode and apply a Metropolis-
+Hastings (MH) step, as done for the generation of δ.
+S2.1.7
+Generation of z0
+The conditional posterior distribution of z0t follows a truncated normal distribution:
+z0t | · ∼T N (0,∞)(µzt, σ2
+zt),
+where
+σ−2
+zt =
+
+
+
+
+
+1 +
+δ2
+(1 −δ2)(1 −ρ2),
+t = 1, . . . , T −1,
+1
+1 −δ2 ,
+t = T,
+and
+µzt =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+σ2
+zt ·
+rµλ
+λt
+·
+exp(−ht/2)δ
+k(δ)2(1 −ρ2)
+√
+1 −c2δ2 ·
+
+yt +
+r λt
+µλ
+· exp(ht/2)cδ
+√
+1 −c2δ2
+−
+r λt
+µλ
+· ρ · exp(ht/2) · k(δ)
+σ (ht+1 −µ −ϕ(ht −µ))
+
+,
+t = 1, . . . , T −1,
+σ2
+zT ·
+r µλ
+λT
+· exp(−hT /2)δ
+k(δ)2√
+1 −c2δ2 ·
+
+yT +
+rλT
+µλ
+· exp(hT /2)cδ
+√
+1 −c2δ2
+
+,
+t = T.
+9
+
+
+S2.1.8
+Generation of h
+We first rewrite the RSV-AZ-ST model, that is, the measurement, return, and log-volatility equations of Section 2.3
+of the main text together with the innovation equation of the RSV-AZ-ST model in Section 2.6 of the main text, as
+xt = µx + αt + ut,
+t = 1, . . . , n,
+yt = (δ¯z0t +
+p
+1 −δ2zt)
+p
+λt exp(αt/2)γ,
+t = 1, . . . , n,
+αt+1 = ϕαt + ηt,
+t = 0, . . . , n −1,
+where
+µx = ξ + µ,
+αt = ht −µ,
+¯z0t = z0t −c,
+γ =
+exp(µ/2)
+p
+(1 −c2δ2)µλ
+.
+The log-likelihood of (yt, xt) given αt, αt+1, and other parameters (excluding constants) is
+lt = −αt
+2 −(yt −µt)2
+2σ2
+t
+−(xt −µx −αt)2
+2σ2u
+,
+where
+µt =
+
+
+
+
+
+
+δ¯z0t +
+√
+1 −δ2 ρ
+ση
+(αt+1 −ϕαt)
+ √λt exp(αt/2)γ,
+t = 1, . . . , n −1,
+δ¯z0t
+√λt exp(αt/2)γ,
+t = n,
+σ2
+t =
+
+
+
+
+
+(1 −ρ2)(1 −δ2)λt exp(αt)γ2,
+t = 1, . . . , n −1,
+(1 −δ2)λt exp(αt)γ2,
+t = n.
+Using this log-likelihood, the latent states (α1, . . . , αn) can be efficiently sampled via a multi-move sampler based
+on Omori et al. (2007), Omori & Watanabe (2008, 2015). For further details, see also Takahashi et al. (2016, 2023).
+S2.1.9
+Generation of λ
+The conditional probability density function of λt is
+π(λt|·) ∝λ
+−( ν+1
+2
++1)
+t
+× exp
+(
+−ν
+2λt
+−
+µλ exp(−ht)
+2λtk(δ)2(1 −ρ2)
+"
+yt −
+s
+λt
+µλ
+· exp(ht/2)δ(z0t −c)
+√
+1 −c2δ2
+−
+s
+λt
+µλ
+· ρ · exp(ht/2) · k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ)) · I(t < T)
+#2
+
+.
+We rewrite this density as a product of an inverse gamma kernel and a correction term:
+π(λt|·) ∝λ
+−( a
+2 +1)
+t
+exp
+
+−bt
+2λt
+
+× g(λt),
+10
+
+
+where
+a = ν + 1,
+bt =
+
+
+
+
+
+
+
+
+
+ν + µλ exp(−ht)y2
+t
+k(δ)2(1 −ρ2) ,
+t = 1, . . . , n −1,
+ν + µλ exp(−ht)y2
+t
+k(δ)2
+,
+t = n,
+g(λt) =
+
+
+
+
+
+
+
+
+
+exp
+rµλ
+λt
+· exp(−ht/2)yt
+k(δ)2(1 −ρ2)
+ δ(z0t −c)
+√
+1 −c2δ2 + ρ · k(δ)
+ση
+(ht+1 −µ −ϕ(ht −µ))
+
+,
+t = 1, . . . , n −1,
+exp
+rµλ
+λt
+· exp(−ht/2)yt
+k(δ)2
+· δ(z0t −c)
+√
+1 −c2δ2
+
+,
+t = n.
+We propose a candidate draw from the inverse gamma distribution,
+λ†
+t ∼IG
+a
+2, bt
+2
+
+,
+and accept it with probability
+min
+(
+1, g(λ†
+t)
+g(λt)
+)
+.
+S2.2
+RSV-FS-ST Model
+Let θ = (µ, ϕ, ρ, σ2
+η, γ, ξ, σ2
+u, ν)′ denote the full set of model parameters. For the model-specific parameters γ and
+ν, we assign the following prior distributions:
+γ ∼G(nγ0, Sγ0),
+ν ∼G(nν0, Sν0)1{ν > 2}.
+The MCMC algorithm proceeds as follows:
+1. Initialize h and θ.
+2. Sample µ | θ−µ, h, x, y.
+3. Sample ϕ | θ−ϕ, h, x, y.
+4. Sample ρ | θ−ρ, h, x, y.
+5. Sample σ2
+η | θ−σ2η, h, x, y.
+6. Sample ξ | θ−ξ, h, x, y.
+7. Sample σ2
+u | θ−σ2u, h, x, y.
+8. Sample γ | θ−γ, h, x, y.
+9. Sample ν | θ−ν, h, x, y.
+10. Sample h | θ, x, y.
+11. Repeat steps 2–10 for a sufficiently large number of iterations.
+11
+
+
+The full conditional distribution used in each step is given below.
+The joint probability density of (yt, ht+1) is given by
+f(yt, ht+1 | θ, λt) = qT (yt exp(−ht/2) | γ, ν) exp
+
+−1
+2ht
+
+×
+1
+q
+2π(1 −ρ2)σ2η
+exp
+
+−
+1
+2(1 −ρ2)σ2η
+[ht+1 −µ −ϕ(ht −µ) −ρση exp(−ht/2)yt]2
+
+,
+where qT is defined in Section 2.7 of the main text. Then, the joint posterior density is expressed as
+π(h, θ | x, y) ∝(1 −ρ2)−T −1
+2 σ−T
+η
+(1 −ϕ2)−1
+2
+T
+Y
+t=1
+qT (yt exp(−ht/2) | γ, ν) exp
+ 
+−1
+2
+T
+X
+t=1
+ht
+!
+× exp
+(
+−
+1
+2(1 −ρ2)σ2η
+T −1
+X
+t=1
+[ht+1 −µ −ϕ(ht −µ) −ρση exp(−ht/2)yt]2
+)
+× exp
+
+−(1 −ϕ2)
+2σ2η
+(h1 −µ)2
+
+σ−T
+u
+exp
+(
+−1
+2σ2u
+T
+X
+t=1
+(xt −ξ −ht)2
+)
+π(θ).
+S2.2.1
+Generation of µ
+The conditional posterior distribution of µ follows a normal distribution:
+µ | · ∼N(µ1, σ2
+µ1),
+where
+σ−2
+µ1 = σ−2
+µ0 + σ−2
+η
+
+1 −ϕ2 + (T −1)(1 −ϕ)2(1 −ρ2)−1
+,
+µ1 = σ2
+µ1
+(
+σ−2
+µ0 µ0 + σ−2
+η
+"
+(1 −ϕ2)h1 + 1 −ϕ
+1 −ρ2
+T −1
+X
+t=1
+(ht+1 −ϕht −ρση exp(−ht/2)yt)
+#)
+.
+S2.2.2
+Generation of ϕ
+The conditional posterior density of ϕ is given by
+π(ϕ | ·) ∝(1 −ϕ)aϕ0−1(1 + ϕ)bϕ0−1(1 −ϕ2)1/2
+× exp
+(
+−
+1
+2(1 −ρ2)σ2η
+T −1
+X
+t=1
+[ht+1 −µ −ϕ(ht −µ) −ρση exp(−ht/2)yt]2
+)
+× exp
+
+−1 −ϕ2
+2σ2η
+(h1 −µ)2
+
+∝k(ϕ) × exp
+(
+−1
+2σ2
+ϕ
+(ϕ −µϕ)2
+)
+,
+where
+k(ϕ) = (1 −ϕ)aϕ0−1/2(1 + ϕ)bϕ0−1/2,
+σ2
+ϕ =
+σ2
+η(1 −ρ2)
+ρ2(h1 −µ)2 + PT −1
+t=2 (ht −µ)2 ,
+µϕ =
+σ2
+ϕ
+σ2η(1 −ρ2)
+T −1
+X
+t=1
+[ht+1 −µ −ρση exp(−ht/2)yt] (ht −µ).
+We then employ the MH algorithm, proposing a candidate ϕ† ∼N(µϕ, σ2
+ϕ), and accept the candidate with proba-
+bility min
+
+1, k(ϕ†)/k(ϕ)
+	
+.
+12
+
+
+S2.2.3
+Generation of ρ
+The conditional posterior density of ρ is given by
+π(ρ | ·) ∝(1 + ρ)aρ0−1(1 −ρ)bρ0−1(1 −ρ2)−T −1
+2
+× exp
+(
+−
+1
+2(1 −ρ2)σ2η
+T −1
+X
+t=1
+[ht+1 −µ −ϕ(ht −µ) −ρση exp(−ht/2)yt]2
+)
+.
+We approximate the conditional posterior distribution by N(ˆρ, σ2
+ˆρ), where ˆρ is the mode of the conditional density
+and
+σ−2
+ˆρ
+= −∂2 log π(ρ | ·)
+∂ρ2
+
+ρ=ˆρ
+.
+We then propose a candidate ρ† ∼T N (−1,1)(ˆρ, σ2
+ˆρ), and accept the candidate with probability
+min
+(
+1,
+π(ρ† | ·)fN(ρ | ˆρ, σ2
+ˆρ)
+π(ρ | ·)fN(ρ† | ˆρ, σ2
+ˆρ)
+)
+.
+S2.2.4
+Generation of σ2
+η
+The conditional posterior density of σ2
+η is given by
+π(σ2
+η | ·) ∝(σ2
+η)−n0+T
+2
+−1 exp
+
+−S0
+2σ2η
+
+× exp
+
+−1 −ϕ2
+2σ2η
+(h1 −µ)2
+
+× exp
+(
+−
+1
+2(1 −ρ2)σ2η
+T −1
+X
+t=1
+[ht+1 −µ −ϕ(ht −µ) −ρση exp(−ht/2)yt]2
+)
+∝k(σ2
+η) × (σ2
+η)−n1
+2 −1 exp
+
+−S1
+2σ2η
+
+,
+where
+n1 = n0 + T,
+S1 = S0 + (1 −ϕ2)(h1 −µ)2 +
+1
+1 −ρ2
+T −1
+X
+t=1
+[ht+1 −µ −ϕ(ht −µ)]2 ,
+k(σ2
+η) = exp
+(
+ρ
+(1 −ρ2)ση
+T −1
+X
+t=1
+yt exp(−ht/2) [ht+1 −µ −ϕ(ht −µ)]
+)
+.
+We then propose a candidate σ2†
+η ∼IG(n1/2, S1/2), and accept the candidate with probability min{1, k(σ2†
+η )/k(σ2
+η)}.
+S2.2.5
+Generation of ξ
+The conditional posterior distribution of ξ follows a normal distribution:
+ξ | · ∼N(µξ, σ2
+ξ),
+where
+σ−2
+ξ
+= σ−2
+ξ0 + Tσ−2
+u ,
+µξ = σ2
+ξ
+"
+σ−2
+ξ0 µξ0 + σ−2
+u
+T
+X
+t=1
+(xt −ht)
+#
+.
+13
+
+
+S2.2.6
+Generation of σ2
+u
+The conditional posterior distribution of σ2
+u follows an inverse-gamma distribution:
+σ2
+u | · ∼IG
+nu1
+2 , Su1
+2
+
+,
+where
+nu1 = nu0 + T,
+Su1 = Su0 +
+T
+X
+t=1
+(xt −ξ −ht)2.
+S2.2.7
+Generation of γ
+The conditional posterior density of γ is given by
+π(γ | ·) ∝exp
+(
+(nγ0 −1) log γ −Sγ0γ +
+T
+X
+t=1
+log qT (yt exp(−ht/2) | γ, ν)
+)
+.
+We consider the transformation ˜γ = log γ, and employ a random walk MH algorithm for ˜γ, where we include a
+Jacobian adjustment term ˜γ in the log conditional posterior density.
+S2.2.8
+Generation of ν
+The conditional posterior density of ν is given by
+π(ν | ·) ∝exp
+(
+(nν0 −1) log ν −Sν0ν +
+T
+X
+t=1
+log qT (yt exp(−ht/2) | γ, ν)
+)
+.
+We consider the transformation ˜ν = log(ν −2), and employ a random walk MH algorithm for ˜ν, where we include
+a Jacobian adjustment term ˜ν in the log conditional posterior density.
+S2.2.9
+Generation of h
+First, we define
+g(ht | γ, ν) = −ν + 1
+2
+log
+(
+1 + (σ∗yt exp(−ht/2) + µ∗)2
+ν
+
+γ−2I
+
+yt exp(−ht/2) ≥−µ∗
+σ∗
+
++γ2I
+
+yt exp(−ht/2) < −µ∗
+σ∗
+
+.
+(1) For t = 1, the conditional posterior density of h1 is given by
+π(h1 | ·) ∝exp
+
+g(h1 | γ, ν) −
+1
+2(1 −ρ2)σ2η
+[h2 −µ −ϕ(h1 −µ) −ρση exp(−h1/2)y1]2
+
+× exp
+
+−1
+2h1 −1 −ϕ2
+2σ2η
+(h1 −µ)2 −
+1
+2σ2u
+(x1 −ξ −h1)2
+
+.
+Define
+σ−2
+h1 = σ−2
+η
+
+1 −ϕ2 +
+ϕ2
+1 −ρ2
+
++ σ−2
+u ,
+µh1 = σ2
+h1
+
+−1
+2 + ϕ [h2 −(1 −ϕ)µ]
+σ2η(1 −ρ2)
++ (1 −ϕ2)µ
+σ2η
++ x1 −ξ
+σ2u
+
+,
+k(h1) = exp
+
+g(h1 | γ, ν) + ρy1 exp(−h1/2)
+(1 −ρ2)ση
+[h2 −µ −ϕ(h1 −µ)] −ρ2y2
+1 exp(−h1)
+2(1 −ρ2)
+
+.
+14
+
+
+We then propose a candidate h†
+1 ∼N(µh1, σ2
+h1), and accept it with probability min{1, k(h†
+1)/k(h1)}.
+(2) For t = 2, . . . , T −1, the conditional posterior density of ht is given by
+π(ht | ·) ∝exp
+
+g(ht | γ, ν) −
+1
+2(1 −ρ2)σ2η
+[ht+1 −µ −ϕ(ht −µ) −ρση exp(−ht/2)yt]2
+
+× exp
+
+−
+1
+2(1 −ρ2)σ2η
+[ht −µ −ϕ(ht−1 −µ) −ρση exp(−ht−1/2)yt−1]2
+
+× exp
+
+−1
+2ht −
+1
+2σ2u
+(xt −ξ −ht)2
+
+.
+Define
+σ−2
+ht = σ−2
+η
+1 + ϕ2
+1 −ρ2
+
++ σ−2
+u ,
+µht = σ2
+ht
+
+−1
+2 + ϕ [ht+1 −(1 −ϕ)µ]
+σ2η(1 −ρ2)
++ (1 −ϕ)µ + ϕht−1
+σ2η(1 −ρ2)
++ ρyt−1 exp(−ht−1/2)
+(1 −ρ2)ση
++ xt −ξ
+σ2u
+
+,
+k(ht) = exp
+
+g(ht | γ, ν) −ρ2y2
+t exp(−ht)
+2(1 −ρ2)
++ ρyt exp(−ht/2)
+(1 −ρ2)ση
+[ht+1 −µ −ϕ(ht −µ)]
+
+.
+We then propose a candidate h†
+t ∼N(µht, σ2
+ht), and accept it with probability min{1, k(h†
+t)/k(ht)}.
+(3) For t = T, the conditional posterior density of hT is given by
+π(hT | ·) ∝exp
+
+g(hT | γ, ν) −
+1
+2(1 −ρ2)σ2η
+[hT −µ −ϕ(hT −1 −µ) −ρση exp(−hT −1/2)yT −1]2
+
+× exp
+
+−1
+2hT −
+1
+2σ2u
+(xT −ξ −hT )2
+
+.
+Define
+σ−2
+hT = σ−2
+η
+
+1
+1 −ρ2
+
++ σ−2
+u ,
+µhT = σ2
+hT
+
+−1
+2 + (1 −ϕ)µ + ϕhT −1
+σ2η(1 −ρ2)
++ ρyT −1 exp(−hT −1/2)
+(1 −ρ2)ση
++ xT −ξ
+σ2u
+
+,
+k(hT ) = exp {g(hT | γ, ν)} .
+We then propose a candidate h†
+T ∼N(µhT , σ2
+hT ), and accept it with probability min{1, k(h†
+T )/k(hT )}.
+15
+
+
+S3
+Conditional Giacomini–White Test
+The main text reports the unconditional test of Giacomini & White (2006) for the seven matched pairs of RSV and
+SV models. The pairwise heatmaps in this supplement report, in addition, the conditional version of the test and
+the associated win proportions defined here.
+For the conditional predictive ability, the GW test defines the null hypothesis as
+H0,h : E[∆Lt+1 | It] = 0,
+t = n, n + 1, . . . , n + nf −1,
+where ∆Lt is the loss difference between two models at forecast date t, and It is the information set at time t.
+Given a test function ht, a q × 1 vector measurable with respect to It (Stinchcombe & White 1998), the null
+hypothesis translates to
+H0,h : E[ht∆Lt+1] = 0,
+t = n, n + 1, . . . , n + nf −1.
+Defining Zt+1 = ht∆Lt+1 and ¯Znf = n−1
+f
+Pn+nf −1
+t=n
+Zt+1, the alternative hypothesis becomes
+HA,h : E[ ¯Z′
+nf ]E[ ¯Znf ] ≥d > 0,
+for sufficiently large nf.
+We employ the Wald-type test statistic
+Tnf = nf ¯Z′
+nf ˆΩ−1
+nf ¯Znf ,
+where ˆΩnf = n−1
+f
+Pn+nf −1
+t=n
+Zt+1Z′
+t+1 consistently estimates the variance of Zt+1. Under the null, Tnf follows a
+chi-square distribution with q degrees of freedom, χ2
+q. At the significance level p, the null hypothesis is rejected if
+Tnf > χ2
+q,1−p, where χ2
+q,1−p is the (1 −p) quantile of χ2
+q.
+In practice, the selection of ht should distinguish the forecasting performance of the models.
+Focusing on
+one-day-ahead forecasts, we follow the specifications of Takahashi et al. (2023) and define ht = (1, ∆Lt)′ for
+t = n, n + 1, . . . , n + nf −1. If the null is rejected, it implies that the lagged loss differences, ∆Lt, can help predict
+the subsequent loss differences, ∆Lt+1. Using ˆb to represent the regression coefficient of ∆Lt+1 on ht, the predicted
+loss differences {ˆb′ht}n+nf −1
+t=n
+serve as indicators for assessing model performances across different time points.
+In the pairwise heatmaps of Sections S7, S8, S10, and S11, we measure relative performance by the frequency
+with which one model forecasts larger losses than the other, as expressed by
+Inf ,0 = 1
+nf
+n+nf −1
+X
+t=n
+I(ˆb′ht > 0).
+In the heatmaps, the lower triangular part reports the unconditional test statistics and the upper triangular part
+the win proportions Inf ,0; lower values (green) favour the row model and larger values (orange) favour the column
+model, and double and single asterisks denote significance at the 1% and 5% levels of the unconditional (lower) and
+conditional (upper) tests.
+16
+
+
+S4
+Simulation Study
+This section reports a simulation study designed to assess the performance of the Bayesian MCMC estimation
+procedure for the proposed RSV models. The simulation focuses on parameter recovery and convergence properties
+under controlled settings.
+The sample size in the simulation study is set to T = 2,000. For each model, data are generated from the
+corresponding data-generating process, and the parameters are estimated using the same MCMC specification as in
+the empirical analysis. The estimation is based on 50,000 MCMC draws after discarding the first 10,000 as burn-in.
+Tables S1 and S2 report the true parameter values, posterior means, posterior standard deviations, and 95%
+credible intervals. The table also reports the p-values of the Geweke (1992)’s convergence diagnostic test and the
+inefficiency factors to assess MCMC convergence and sampling efficiency.
+Overall, the results indicate that the proposed estimation procedure accurately recovers the true parameters
+across all models, with credible intervals covering the true values and no evidence of convergence problems. These
+findings support the reliability of the Bayesian MCMC approach employed in the empirical analysis.
+17
+
+
+S5
+MCMC Diagnostics
+This section reports convergence diagnostics and prior–posterior comparisons for the Bayesian estimation of the
+RSV-AZ-ST model in the empirical analysis. To assess the stability of the Markov chain Monte Carlo (MCMC)
+procedure, Table S3 presents results for three representative rolling estimation windows applied to the DJIA.
+For each window, the table reports posterior means, standard deviations, and 95% credible intervals, together
+with the p-values of the convergence diagnostic proposed by Geweke (1992) (CD) and inefficiency factors (IF). The
+Geweke statistic does not reject convergence at the 5% level for most parameters; the exceptions are ν in the first
+two windows, ξ in the second, and ρ and δ in the first, and the inefficiency factors of ν, ρ, and δ lie between 77
+and 218 against at most 76 for the other parameters. These are the single-chain diagnostics of the runs reported in
+the article, with 15,000 retained draws: the mixing of ν, ρ, and δ is slow, while the posterior summaries are stable
+across the three windows, and Section S5.2 reports the multi-chain checks applied to the windows in which such
+diagnostics are worst.
+The table also facilitates a comparison between prior moments and posterior summaries. While relatively diffuse
+priors are imposed on the common parameters, the posterior distributions are substantially more concentrated and
+often shifted away from the prior means, suggesting that posterior inference is driven primarily by the information
+contained in the data rather than by prior assumptions. For variance-related parameters, priors are specified on σ2
+η
+and σ2
+u, and the reported prior moments for ση and σu are computed from the implied distributions.
+Overall, the posterior of the RSV-AZ-ST model is well identified across estimation windows and prior dominance
+is not a concern in the empirical analysis; the slow mixing of the shape and leverage parameters is the reason for the
+window-by-window checks of Sections S5.1 and S5.2. Similar convergence diagnostics and prior–posterior patterns
+were observed for other model specifications and estimation windows considered in the empirical analysis.
+S5.1
+Checks applied to the rolling-window estimates
+Three checks were applied to the rolling-window estimates before their forecasts entered the evaluation. First,
+completeness: one estimate for every forecast date. Second, for the Student’s t and skew-t specifications, whether
+the posterior mean of ν sits at the lower bound of its support (ν < 4.01), where the standardization of the
+distribution breaks down. Third, whether the log of the one-day-ahead variance forecast deviates by more than 1.0
+from the median of the forecasts of the other specifications of the same class (SV or RSV) on the same date. A
+window flagged by the second or the third check was re-estimated from a different random seed under the same
+prior and the same initial values, and the re-estimate was accepted if it passed all three checks. A window flagged
+only by the third check, whose parameters also jumped relative to the adjacent windows, was re-estimated from
+two further seeds and replaced only if both re-estimates agreed with the adjacent windows; agreement of this kind
+is what we take as an indication that the original chain had failed to mix, although it does not prove it.
+These rules were applied mechanically to every window of the COVID-19 samples of both indices and to every
+window of the SV-GH-ST model in all four samples, which were re-estimated for this revision; in the final set no
+window fails any of the three checks. The second check was binding for the SV-GH-ST model, whose chain fell into
+a degenerate mode with ν at the bound and µ far above the data in nine of roughly forty cold starts and, on three
+occasions, from the middle of a rolling sequence; in every such case a different seed produced a chain that passed.
+Three windows, one in each of the DJIA main sample, the N225 main sample, and the N225 COVID-19 sample,
+showed a one-window jump in the parameters and in the predicted variance, were re-estimated from two seeds, and
+18
+
+
+were replaced on that basis because both re-estimates agreed with the adjacent windows.
+S5.2
+Multi-chain confirmation of flagged windows
+The forecasts of the four Azzalini models (SV-AZ-SN, SV-AZ-ST, RSV-AZ-SN, and RSV-AZ-ST) in the 20 series
+of the article (the four models for the two indices over the main sample and over the 2012–2020 sample, and the
+free-ψ variants of the two RSV models over the 2012–2020 sample), 7,742 rolling windows in all, were generated
+from single chains with 15,000 retained draws per window and recorded seeds. Because the shape and leverage
+parameters of these models mix slowly (Table S3), every window was checked with pre-specified diagnostics and
+the flagged windows were re-estimated with several chains, as follows.
+Diagnostics and acceptance criteria.
+Two diagnostics were applied to every window with the same thresholds
+for every series: an inefficiency factor of the last log-volatility hn above 300, or a ratio of the mean of exp(hn+1)
+over the first 3,000 retained draws to the mean over the remaining 12,000 outside [0.5, 2]. The 20 windows meeting
+either criterion, in nine series, together with the 10 windows of SV-AZ-ST over the DJIA main sample that had
+been flagged by the same diagnostics in a preliminary run, were re-estimated with three independent chains started
+from the original initial values, from the posterior means of the preceding window, and from dispersed values, each
+with a burn-in of 15,000 and 15,000 retained draws and with seeds fixed in advance. A window was accepted when
+every chain met the single-chain criteria (inefficiency factor of hn below 300, Geweke p-value above 0.01, block ratio
+within [0.5, 2]), the posterior means of hn across chains differed by less than half a posterior standard deviation,
+the rank-normalized split- ˆR of hn, of the parameters, and of the one-step-ahead draws of exp(hn+1) and yn+1 was
+below 1.01 with bulk and tail effective sample sizes of at least 400 (Vehtari et al. 2021), and the Monte Carlo
+standard errors (batch means, ten batches per chain) of the predictive mean of volatility and of the VaR and ES
+forecasts were below 0.5% and 1% of their values. Windows that did not meet the criteria after this first stage
+were re-run from the same seeds and initial values with the number of retained draws extended, by extrapolation
+from the shortfall, to between 45,000 and 406,000 per chain, and were judged on the extended chains alone. These
+criteria were fixed before the confirmation runs were examined; no window was selected, re-seeded, or discarded on
+the basis of its loss or of its proximity to other models.
+Results.
+Table S4 lists the 30 windows with the stage, the number of retained draws per chain, the outcome,
+and the worst diagnostic values. Seven windows meet all criteria, among them the two free-ψ RSV windows of the
+DJIA 2012–2020 sample; for them the draws of the three chains were pooled and the forecasts recomputed from
+the pooled draws, which replace the single-chain values in every table. Eighteen windows do not meet the criteria
+after the extension. In seven of them, all SV-AZ-ST, the degrees-of-freedom parameter ν still mixes slowly, with ˆR
+between 1.010 and 1.026 or a bulk effective sample size between 137 and 344 after up to 194,000 draws per chain
+(in one of them the Monte Carlo standard error of the predictive mean is 9.1%). In the other eleven, ˆR and the
+effective sample sizes pass but the Monte Carlo standard error of the predictive mean of volatility remains between
+0.5% and 3.2% of its value, because the mean of exp(hn+1) is dominated by the right tail of the draws; reaching
+0.5% would require up to about forty times as many draws. For five further windows, all SV specifications over
+the DJIA main sample, the third chain, started from dispersed values, had not completed its extended run after
+four days and was stopped; these windows are treated like the ones that do not meet the criteria. For the windows
+that are not accepted we keep the single-chain values: they are 23 of the 7,742 windows (0.3%), all of them SV
+19
+
+
+specifications, and the Monte Carlo error they carry is confined to the SV-AZ rows of the tables. As a sensitivity
+check, the forecast dates of these windows (11 for the DJIA and 8 for the N225 over the main samples and 3 for the
+N225 over the 2012–2020 sample) were removed for all models and every table was recomputed. The best model of
+every table and the sign of every matched-pair comparison are unchanged; the 75% MCS of the N225 main sample
+under RV5 then contains four RSV specifications instead of one, because three further specifications come within
+0.003 of RSV-FS-SN.
+20
+
+
+S6
+Data: Main Sample
+Figures S4 and S5 plot the daily returns and the 5-minute RVs of the DJIA and the N225 over the main sample (June
+2009 to September 2019), together with their histograms; the descriptive statistics are reported in Table 1 of the
+main text. Both return series show the volatility clustering and the negative skewness that the return distributions
+of Section 2 of the main text are designed to capture, and the log-RV series are strongly persistent and closer to
+normality than the RVs themselves.
+S7
+Volatility Forecasts: Main Sample
+This section collects the figures on the volatility forecasts of the main sample that complement Tables 2 and 3
+of the main text. Figures S6 and S7 display the log-scale volatility forecasts alongside the adjusted RV5 series.
+Forecast patterns are more homogeneous within model classes (SV, RSV, EGARCH, REGARCH) than across return
+distributions, and the RSV and REGARCH forecasts follow the level of the realized measure more closely than the
+SV and EGARCH forecasts.
+Figures S8 and S9 depict the cumulative QLIKE loss differences (CLDs) relative to the SV-N model under RV5,
+and Figures S10 to S15 under the RK, BV, and Med proxies; positive values favour the model over the benchmark,
+and the end point of each trajectory is the average loss difference of Table 2 of the main text up to scaling. For both
+indices every RSV and REGARCH specification stays above the benchmark under every proxy, and the advantage
+accrues over the whole forecast period rather than in a few episodes: for the DJIA the RSV trajectories rise most
+steeply in the second half of 2017 and keep rising thereafter, while the REGARCH trajectories give back part of
+their advantage at the beginning of December 2017 and again in the volatility episode of February 2018 before
+recovering; for the N225 the RSV and REGARCH trajectories rise steadily, most strongly in the second half of
+2019. The EGARCH specifications end below the benchmark for both indices, except EGARCH-N for the N225
+under Med. The other SV specifications end close to the benchmark: for the DJIA all of them end above it under
+RV5 and RK, all but SV-AZ-ST under BV, and all but SV-AZ-ST and SV-FS-ST under Med; for the N225 only
+SV-AZ-SN, SV-FS-SN, and SV-FS-ST end above it, under every proxy, and SV-T, SV-AZ-ST, and SV-GH-ST end
+below it.
+Figures S16 and S17 report the pairwise Giacomini–White tests on the QLIKE loss under RV5, and Figures S18
+to S23 under the other three proxies, in the heatmap format described in Section S3. The entries for the seven
+matched pairs of RSV and SV models are the unconditional statistics whose p-values Table 3 of the main text
+reports; the remaining entries compare models across classes and across distributions. For the seven matched pairs
+the RSV model attains the lower loss in every pair and under every proxy; the test rejects equal accuracy at the
+1% level for every pair for the N225 under every proxy and for the DJIA under RV5, and, for the DJIA, at the 5%
+level for six pairs under RK, for four pairs under Med, and for no pair under BV (Table 3 of the main text).
+S8
+VaR and ES Forecasts: Main Sample
+This section collects the figures and the additional table on the VaR and ES forecasts of the main sample that
+complement Tables 3 to 5 of the main text. Figure S24 illustrates the 1% VaR and ES forecasts of the RSV-AZ-ST
+and REGARCH-T models for both indices. VaR violations, that is, days on which the realized return falls below
+21
+
+
+the forecast VaR, occur under both models during the volatility episodes of early 2018 and late 2019 as well as in
+calmer phases; the forecasts of the other models follow similar patterns with differences in scale and are omitted.
+Figures S25 to S28 show the cumulative FZ0 loss differences relative to the SV-N model at the 1% and 5%
+levels, for the DJIA and then for the N225; the end points correspond to the average loss differences implied
+by Tables 4 and 5 of the main text.
+For the DJIA at the 1% level every other SV specification ends above
+the benchmark, whereas among the RSV specifications only RSV-AZ-ST, RSV-FS-SN, and RSV-GH-ST do; the
+shortfall of the RSV specifications is incurred in the volatility episodes of February 2018 and the second half of 2019,
+when their 1% VaR forecasts are violated, and the largest shortfalls are those of EGARCH-N and REGARCH-N,
+whose Student’s t counterparts end above the benchmark. At the 5% level the ordering reverses: every RSV and
+REGARCH specification stays above the benchmark on all but a few days around February 2018, and the gap
+widens steadily, whereas EGARCH-N ends below it. For the N225 every RSV and REGARCH specification ends
+above the benchmark at both levels, together with the two Azzalini and the two Fern´andez–Steel SV specifications
+at the 1% level and with the same four SV specifications and SV-T at the 5% level.
+Figures S29 to S32 report the pairwise Giacomini–White tests on the FZ0 loss in the heatmap format of Sec-
+tion S3. For the seven matched pairs the unconditional test rejects equal predictive ability at the 5% level only for
+the Azzalini skew-t and GH skew-t pairs for the DJIA at α = 5%, in favour of the RSV model (Table 3 of the main
+text); the remaining entries compare models across classes and across distributions.
+Table S5 reports the mean and standard deviation of the skewness, the kurtosis, and several lower percentiles
+(0.1%, 1%, 5%, and 10%) of the one-day-ahead predictive return distributions of the RSV models across the
+forecast days. For both indices the RSV-FS-SN and RSV-GH-ST models generate the most negatively skewed
+and heavy-tailed predictive distributions, RSV-GH-ST with the most negative skewness and RSV-FS-SN with the
+highest kurtosis; for the N225 the RSV-FS-SN model produces the most conservative forecasts of the 0.1% and 1%
+percentiles while its 10% percentile is higher than those of the other models. These differences are what distinguishes
+the RSV specifications in the VaR and ES comparisons of Tables 4 and 5 of the main text.
+22
+
+
+S9
+Sensitivity Analysis: Freely Estimated ψ
+As discussed in the main text, both the RSV and REGARCH measurement equations fix the slope coefficient ψ
+at unity for parsimony and comparability. This section reports the posterior distribution of ψ when it is instead
+estimated freely, using a single in-sample MCMC estimation over the main (full) sample for each index. The prior
+is ψ ∼N(1, 1) for both the RSV and the REGARCH specifications.
+Table S6 reports the posterior mean, standard deviation, and 95% credible interval of ψ for each RSV distribution
+and for REGARCH, separately for the DJIA and the N225. RSV-GH-ST is excluded from this table: the free-ψ
+MCMC chain for this specification repeatedly diverges to a degenerate posterior mode (an issue documented further
+in the COVID-19 sensitivity analysis below), so its ψ estimate is not reliable.
+For every RSV specification and both indices, the 95% credible interval for ψ excludes unity and lies entirely be-
+low it, with posterior means ranging from 0.83 to 0.93. For REGARCH, by contrast, the posterior mean of ψ exceeds
+unity for both indices; the credible interval excludes unity for the DJIA (both REGARCH-N and REGARCH-T)
+but includes it for the N225 (both specifications, with REGARCH-N bordering on exclusion). Fixing ψ = 1 is there-
+fore not uniformly supported as “data-consistent” across model classes: RSV estimates place ψ below unity, while
+REGARCH estimates place it at or above unity. Sections S10.3 and S11.3 below report complementary sensitivity
+analyses based on out-of-sample forecast accuracy during the COVID-19 period. They show that the forecasting
+consequences of this departure from unity depend on both the index and the model class: for the DJIA a freely
+estimated ψ improves the RSV forecasts of volatility and of tail risk alike, for the N225 the RSV comparison is
+mixed, and for REGARCH a free ψ is no better than ψ = 1 on either index.
+S10
+COVID-19 Period Analysis: DJIA
+To assess the robustness of our empirical findings during periods of extreme market stress, we conduct an indepen-
+dent analysis using data spanning from January 2012 to December 2020. This sample includes the COVID-19 crisis
+and is analyzed separately from the main sample to avoid overlap and contamination of inference across subsamples.
+The forecasts are evaluated over the 2020 calendar year against the same four volatility proxies used for the main
+sample. Section S11 repeats the exercise for the N225. The RSV-GH-ST specification is excluded from this sample,
+for a reason specific to how that distribution is standardized; the SV-GH-ST specification is retained.1
+Table S7 reports descriptive statistics of daily returns and the logarithm of 5-minute RV for the DJIA over
+this sample. Daily returns display pronounced negative skewness and excess kurtosis, and the Jarque–Bera test
+strongly rejects normality. The Ljung–Box test also rejects the absence of linear autocorrelation in DJIA returns
+1The GH skew-t innovation is standardized by
+q
+β2σ2
+λ + µλ with σ2
+λ = Var[λt] = 2ν2/((ν −2)2(ν −4)), which exists only for
+ν > 4. On this sample the posterior of ν of the RSV-GH-ST model concentrates at that bound in most estimation windows, so Var[λt]
+diverges and the predictive mean of volatility ceases to be a usable point forecast. Reseeding every window three times under a prior
+that vanishes at the bound raises the number of windows with a well-identified ν from 90 to 169 of 253, but the remaining failures
+concentrate after the March 2020 crash enters the estimation sample: 70 of the first 75 windows converge, against 99 of the remaining
+178. The Azzalini specifications are unaffected on the same data, because their standardization never invokes σ2
+λ. We therefore treat
+this as an estimation problem of the RSV-GH-ST specification on this sample, under the standardization and the prior used here, and
+not as evidence about the RSV framework; whether it reflects a more general limit of the GH skew-t distribution under extreme sample
+kurtosis is not something this sample can establish. The SV-GH-ST model, whose estimates pass the checks of Section S5.1 in every
+window of this sample, is retained.
+23
+
+
+at conventional levels, which is not the case for the N225 (Section S11). The log-RV series again exhibits strong
+serial dependence, together with positive skewness and leptokurtosis.
+Figure S33 plots the two series together with their histograms. The COVID-19 episode stands out clearly. The
+average log-RV rises from −1.31 over the first three weeks of February 2020 to 2.72 over 9–31 March, an increase of
+roughly four log points, and the largest daily move of the entire sample in absolute value, −13.85%, occurs on 16
+March. The elevation is also persistent: 72 of the 253 trading days in 2020 lie above the 95th percentile of the 2012–
+2019 log-RV distribution, and every month from March to December has an average above the 2012–2019 mean of
+−1.23. This combination of an abrupt level shift and a sustained aftermath provides a stringent environment for
+evaluating volatility and risk forecasting models.
+S10.1
+Volatility forecasts
+Table S8 reports the QLIKE scores across the four volatility proxies for the seventeen models. The advantage
+of realized volatility observed over the main sample disappears on this sample: under RV5 the SV specifications
+attain scores of 0.258 (SV-N) to 0.276 (SV-FS-ST) against 0.264 (RSV-AZ-ST) to 0.289 (RSV-FS-SN) for the
+RSV specifications, and the same ordering holds under RK, BV, and Med. REGARCH-T attains the lowest score
+under every proxy (0.246 under RV5) and the best average rank (1.2), followed by REGARCH-N (0.257) and
+SV-N (0.258); the EGARCH specifications are last (0.362 and 0.375). Within the RSV class the Azzalini skew-t
+and Student’s t variants (0.264 and 0.266) are ahead of the normal, Azzalini skew-normal, and Fern´andez–Steel
+variants (0.272 to 0.289); within the SV class the normal, GH skew-t, and Azzalini variants (0.258 to 0.264) are
+ahead of the Fern´andez–Steel variants (0.274 and 0.276).
+Under RV5 the 75% MCS contains thirteen models,
+every SV specification, both REGARCH specifications, and the RSV-N, RSV-T, RSV-AZ-SN, and RSV-AZ-ST
+specifications; the two Fern´andez–Steel RSV specifications and EGARCH-T belong only to the 90% MCS, and
+EGARCH-N to neither. For the N225 the RSV specifications remain ahead of the SV specifications on the same
+period (Section S11), so the loss of the RSV advantage is specific to the DJIA sample.
+S10.2
+VaR and ES forecasts
+Figure S35 illustrates the VaR and ES forecasts generated by the RSV-AZ-ST and REGARCH-T models. The two
+models violate the VaR on exactly the same dates, eight at the 1% level and twenty at the 5% level, three of the
+1% violations falling in March 2020. For clarity, the forecasts from other models are omitted.
+Table S9 reports violation rates, the p-values of the unconditional coverage (UC) test of Kupiec (1995) and of
+the dynamic quantile (DQ) test of Engle & Manganelli (2004), as defined in Section 4.3.2 of the main text, FZ0
+losses, and MCS p-values. At the 1% level the FZ0 losses range from 1.92 (SV-GH-ST) to 2.81 (EGARCH-N), and
+the comparison of matched pairs is uniformly unfavourable to the RSV models: all six RSV specifications have
+a higher loss than their SV counterparts. The violation rates tell the same story, with the RSV models between
+3.16% and 4.35% against 1.98% to 3.16% for the SV models at a nominal 1%, so incorporating realized volatility
+makes the models react more strongly than the data warrant at this quantile. All seventeen models belong to the
+90% MCS, and all but EGARCH-N and REGARCH-N to the 75% MCS, so the procedure does not separate them
+sharply. The coverage tests, by contrast, reject for almost every model: at the 1% level the UC test rejects at the
+5% significance level for 14 of the 17 models, the exceptions being SV-N, SV-FS-SN, and SV-FS-ST, and the DQ
+test rejects at the 1% significance level for all but SV-FS-SN, SV-FS-ST, and EGARCH-T; at the 5% level, where
+24
+
+
+the violation rates lie between 6.72% and 9.09%, the DQ test rejects for every model and the UC test for all but
+SV-FS-SN, SV-FS-ST, and SV-GH-ST. At the 5% level the evidence is more balanced: SV-FS-SN attains the lowest
+loss (1.36) with full MCS support, SV-AZ-SN and RSV-AZ-ST follow within 0.02, four of the six matched pairs
+still favour the SV specification, and every model belongs to the 75% MCS.
+Figure S34 reports the pairwise GW tests on the QLIKE loss under RV5 for this period, and Figures S36 and
+S37 report them on the FZ0 loss. For the six matched pairs the unconditional test on the QLIKE loss does not
+reject equal accuracy under any proxy, and on the FZ0 loss it rejects only for the Student’s t pair at the 1% level,
+in favour of the SV model (Section 4.4 of the main text); the remaining entries compare models across classes and
+across distributions.
+S10.3
+Sensitivity analysis: freely estimated ψ
+As discussed in the main text, the RSV and REGARCH measurement equations fix ψ = 1 for parsimony and
+comparability. This subsection repeats the volatility and tail-risk evaluation with ψ estimated freely instead, for
+the six RSV distributions and for REGARCH; Section S11.3 does the same for the N225. RSV-GH-ST is excluded
+for the same reason as in the main comparison above: the posterior of ν concentrates at the lower bound required
+by the standardization of that distribution, so the predictive mean is not a usable point forecast.
+Table S10 reports QLIKE scores under ψ = 1 and a freely estimated ψ. For every RSV distribution, a freely
+estimated ψ lowers the QLIKE score under all four proxies, by between 14% and 17% on average. RSV-AZ-SN
+improves the most in relative terms, its average QLIKE falling from 0.281 to 0.233, RSV-AZ-ST attains the lowest
+free-ψ score (0.230), and RSV-FS-SN falls from 0.300 to 0.257. Under RV5 and RK the free-ψ variants of all six
+distributions enter the 75% MCS and none of the ψ = 1 variants does; under BV and Med the free-ψ variants of
+the Fern´andez–Steel distributions receive weaker support. For REGARCH, the effect goes the other way and is
+an order of magnitude smaller: a free ψ raises the average QLIKE of REGARCH-N from 0.261 to 0.267 and of
+REGARCH-T from 0.249 to 0.250, and both variants of REGARCH-T remain in the 75% MCS under every proxy.
+Table S11 reports the corresponding violation rates, UC and DQ test p-values, and FZ0 losses for VaR and ES
+forecasts. The RSV results point the same way as for volatility: at both the 1% and 5% levels a freely estimated ψ
+lowers the FZ0 loss for all six distributions, and the violation rates move markedly closer to the nominal level, falling
+from between 3.16% and 4.35% to between 1.98% and 3.56% at the 1% level. Under ψ = 1 both coverage tests reject
+for every RSV specification at both levels; under a free ψ neither test rejects at the 5% significance level for the
+normal, Student’s t, and Azzalini specifications at either risk level, whereas for the Fern´andez–Steel specifications
+the UC test still rejects at α = 1% and the DQ test at both levels. RSV-AZ-ST with a freely estimated ψ attains
+the lowest FZ0 loss at both levels and retains full MCS support. For REGARCH, the differences are again small:
+a free ψ raises the FZ0 loss for REGARCH-N at both levels, lowers it slightly for REGARCH-T, and leaves the
+violation rates unchanged at the 1% level.
+Comparing these figures with the SV and EGARCH results of Table S9 sharpens the point, because ψ is what
+decides the matched-pair comparison reported in the main text. Under ψ = 1 every RSV specification carries a
+higher FZ0 loss than its SV counterpart at the 1% level, which is the finding on which that comparison rests. Under
+a freely estimated ψ every RSV specification carries a lower FZ0 loss than its SV counterpart, at both the 1% and
+the 5% level, and the best free-ψ RSV specification attains an FZ0 loss of 1.78 at the 1% level and 1.30 at the 5%
+level, against 1.92 and 1.36 for the best SV specification and 2.26 and 1.47 for the best EGARCH specification.
+25
+
+
+The apparent tail-risk disadvantage of the RSV models on this sample is therefore an artefact of fixing ψ at unity
+rather than a property of the RSV framework.
+For the DJIA, then, estimating ψ freely improves the RSV forecasts on both dimensions and for every distri-
+bution, while for REGARCH it delivers no gain. Fixing ψ = 1 remains defensible as a device for keeping the RSV
+and REGARCH measurement equations comparable, but it is not what a free estimate would select for the RSV
+models on this sample. Section S11.3 shows that the N225 does not reproduce this pattern.
+Overall, the DJIA COVID-19 evidence departs from the main-sample findings on both dimensions under ψ = 1:
+incorporating realized volatility does not lower the QLIKE score under any of the four proxies, and the tail-risk
+forecasts of the RSV models fall behind their SV counterparts. Once the free-ψ RSV models are included in the
+comparison, however, the RSV specifications improve on both dimensions. They attain a lower QLIKE than any
+ψ = 1 model under all four proxies, and a lower FZ0 loss than their SV counterparts in all six matched pairs at
+both risk levels, so that neither shortfall recorded under ψ = 1 survives relaxing that restriction. RSV-AZ-ST is
+the best RSV specification for volatility under ψ = 1 and, once ψ is estimated freely, the best specification for both
+volatility and tail risk. Section S11 reports the corresponding N225 results, for which the RSV specifications remain
+ahead of the SV specifications in volatility forecasting but a free ψ brings no improvement.
+S11
+COVID-19 Period Analysis: N225
+We repeat the exercise of Section S10 for the N225, using the same January 2012–December 2020 sample and the
+same four volatility proxies. The model set differs in one respect: here we exclude only the SV-GH-ST model,
+whose volatility forecasts become highly unstable and exhibit extreme spikes during this period, whereas for the
+DJIA both GH skew-t specifications had to be dropped for the reason set out above.
+The analysis focuses on daily close-to-close returns and the logarithms of 5-minute RVs for the N225. Table S12
+reports the corresponding descriptive statistics.
+As in the full sample, daily returns exhibit pronounced non-
+normality, with negative skewness and excess kurtosis. The Jarque–Bera test strongly rejects normality, while the
+Ljung–Box statistic does not indicate significant linear autocorrelation in returns. The log-RV series displays strong
+serial dependence, as evidenced by the Ljung–Box test, together with positive skewness and leptokurtosis.
+The time series plots in Figure S38 show an abrupt increase in RV from late February 2020 onward, coinciding
+with the global spread of COVID-19. The average log-RV rises from −1.10 over the first three weeks of February to
+1.94 over 9–31 March, and the highest value of the sample, 3.56, is reached on 13 March. The episode is nonetheless
+short-lived, and in level terms it is less exceptional than for the DJIA. Only 27 of the 242 trading days in 2020
+lie above the 95th percentile of the 2012–2019 log-RV distribution, against 72 of 253 for the DJIA. The monthly
+average falls from 1.52 in March to 0.31 in April, already below the 0.71 and 0.75 recorded in January and February
+2016, and the mean for 2020 as a whole, −0.74, is close to the 2012–2019 mean of −0.94. The elevated level of
+March 2020 is thus comparable in magnitude with earlier episodes such as mid-2013 and early 2016, the monthly
+averages for June 2013 and February 2016 being 1.14 and 0.75 against 1.52 for March 2020. What distinguishes
+the period is therefore the speed of the transition rather than a persistently higher level of volatility, which still
+provides a demanding environment for evaluating volatility and risk forecasting models.
+26
+
+
+S11.1
+Volatility forecasts
+Figure S39 displays the log-scale volatility forecasts alongside the adjusted RV5 series. Forecast patterns are similar
+across models, while the RSV and REGARCH models follow the volatility spikes more closely. These observations
+are consistent with the QLIKE scores in Table S13 for the eighteen models: under RV5 the RSV specifications range
+from 0.289 (RSV-AZ-ST and RSV-GH-ST) to 0.300 (RSV-FS-SN) and the SV specifications from 0.326 (SV-GH-
+ST) to 0.350 (SV-T), with REGARCH at 0.284 and EGARCH at 0.340. Every RSV specification attains a lower
+score than its SV counterpart under all four proxies, but the margins are smaller than over the main sample, and
+the two REGARCH specifications attain the lowest scores under every proxy and the best average ranks (1.2 and
+1.8), followed by RSV-AZ-ST (3.2) and RSV-GH-ST (3.8). Every RSV and REGARCH specification, SV-GH-ST,
+and EGARCH-N belong to the 75% MCS under all four proxies, SV-FS-ST and EGARCH-T under all but BV, and
+the two Azzalini SV specifications to the 90% MCS under all but BV; SV-N, SV-T, and SV-FS-SN enter neither
+confidence set, except SV-T under Med. Within the SV class the average scores range from 0.316 (SV-GH-ST) to
+0.339 (SV-T).
+The CLDs relative to the SV-N model under RV5 in Figure S40 show every specification except SV-T above the
+benchmark, and Figure S41 reports the pairwise GW tests; for the seven matched pairs the unconditional test rejects
+equal accuracy at the 5% level only for the Student’s t pair under RV5, RK, and Med and for four pairs under BV
+(Section 4.4 of the main text). Within the RSV class the Azzalini skew-t, GH skew-t, and Student’s t distributions
+attain the lowest scores and the Fern´andez–Steel distributions the highest, the reverse of the ordering over the main
+sample. In summary, incorporating RV improves volatility forecast accuracy under extreme market stress for the
+N225, in line with the main-sample findings, with smaller margins and with the REGARCH benchmarks marginally
+ahead.
+S11.2
+VaR and ES forecasts
+Figure S42 illustrates the VaR and ES forecasts generated by the RSV-AZ-ST and REGARCH-T models. VaR
+violations are observed around similar dates over the forecasting period. For clarity, the forecasts from other models
+are omitted.
+Table S14 presents the empirical violation rates (ˆα), the average FZ0 losses, and the corresponding p-values of
+the UC and DQ tests and of the MCS procedure. At the 1% level the violation rates of the SV models, between
+0.41% and 0.83%, lie below the nominal level, whereas those of the RSV models, between 1.65% and 2.48%, lie
+above it. At the 5% level all models except SV-AZ-ST and SV-GH-ST have violation rates above the nominal level,
+the RSV models between 7.44% and 7.85%. In terms of the FZ0 loss, REGARCH-T attains the lowest loss at the
+1% level (1.374) and SV-FS-SN at the 5% level (1.048). The matched pairs favour the SV specification in six of
+the seven pairs at the 1% level, the exception being the GH skew-t pair, and in all seven pairs at the 5% level. All
+models are included in both the 75% and the 90% MCS at both levels, indicating broadly comparable performance;
+the UC test does not reject for any model at either level, and the DQ test rejects only for EGARCH-N at the 1%
+level.
+Figures S43 and S44 show the CLDs relative to the SV-N benchmark. At the 1% level only SV-AZ-SN, SV-AZ-
+ST, EGARCH-T, and REGARCH-T end above the benchmark, and at the 5% level only the SV specifications with
+skewed innovations do. Contrary to the results for the main sample, incorporating RV does not improve the VaR
+and ES forecasts in terms of the FZ0 loss during this period.
+27
+
+
+Figures S45 and S46 visualize the GW test results based on the FZ0 loss. For the seven matched pairs the
+unconditional test does not reject equal predictive ability at the 1% level and is borderline at the 5% level (Section 4.4
+of the main text); the remaining entries compare models across classes and across distributions.
+S11.3
+Sensitivity analysis: freely estimated ψ
+This subsection is the N225 counterpart of Section S10.3, reporting a sensitivity analysis in which ψ is estimated
+freely rather than fixed at unity, for the RSV and REGARCH models, over the N225 COVID-19 sample. RSV-GH-
+ST with a free ψ diverges to a degenerate posterior mode, as it does over the full sample, and is therefore excluded
+from this comparison.
+Table S15 reports QLIKE scores under ψ = 1 and under a freely estimated ψ. A free ψ raises the average
+QLIKE of every RSV specification, by between 0.5% (RSV-FS-SN) and 8% (RSV-T), and under every proxy except
+BV and Med for RSV-FS-SN. For REGARCH-N it raises the score under all four proxies, and for REGARCH-T
+it lowers it marginally, from 0.268 to 0.267 on average. The MCS does not separate the variants: every row of the
+table belongs to the 75% MCS under every proxy.
+Table S16 reports the corresponding violation rates, UC and DQ test p-values, and FZ0 losses for VaR and ES
+forecasts. The pattern runs the same way: a freely estimated ψ lowers the FZ0 loss for only one RSV specification,
+RSV-N at the 1% level, and raises it for every RSV specification at the 5% level and for the other five at the 1%
+level, although it brings the violation rates closer to the nominal levels, from between 7.44% and 7.85% to between
+6.20% and 7.02% at the 5% level. Neither coverage test rejects at the 5% significance level for any row of the
+table; the smallest UC p-values are 0.05, for RSV-N and RSV-AZ-SN under ψ = 1 at α = 1%. For REGARCH,
+the differences between ψ = 1 and a freely estimated ψ are small at both risk levels, the only reduction being
+REGARCH-N at the 5% level, from 1.0997 to 1.0982.
+Set against the SV and EGARCH results of Table S14, this leaves the N225 conclusion unchanged. Under ψ = 1
+every RSV specification carries a higher FZ0 loss than its SV counterpart at the 5% level, and all but RSV-GH-ST
+do at the 1% level, and a freely estimated ψ does not reverse a single one of those comparisons. The best free-ψ
+RSV specification attains an FZ0 loss of 1.44 at the 1% level and 1.11 at the 5% level, against 1.40 and 1.05 for
+the best SV specification and 1.39 and 1.08 for EGARCH-T. The contrast with the DJIA of Section S10.3, where
+freeing ψ reversed every matched-pair comparison at both levels, is therefore sharp: relaxing ψ recovers the RSV
+tail-risk performance on one index but not on the other.
+28
+
+
+Table S1: Simulation results for the RSV-N, -T-, and GH-ST models. Main sample (2009–2019).
+Model
+Parameter
+True
+Mean
+SD
+95%L
+95%U
+CD
+IF
+RSV-N
+µ
+0.00
+0.0391
+0.0855
+−0.1298
+0.2073
+0.184
+9.76
+ϕ
+0.95
+0.9452
+0.0084
+0.9282
+0.9609
+0.164
+10.14
+ση
+0.20
+0.1934
+0.0096
+0.1754
+0.2131
+0.088
+29.36
+ρ
+−0.30
+−0.2729
+0.0375
+−0.3458
+−0.1983
+0.537
+6.31
+ξ
+−0.80
+−0.8480
+0.0364
+−0.9198
+−0.7781
+0.255
+47.38
+σu
+0.30
+0.3058
+0.0078
+0.2908
+0.3213
+0.144
+12.72
+RSV-T
+µ
+0.00
+0.0796
+0.0995
+−0.1176
+0.2763
+0.726
+21.65
+ϕ
+0.95
+0.9529
+0.0077
+0.9376
+0.9676
+0.984
+7.73
+ση
+0.20
+0.1918
+0.0087
+0.1754
+0.2095
+0.730
+23.13
+ρ
+−0.30
+−0.3524
+0.0374
+−0.4254
+−0.2791
+0.870
+8.17
+ν
+10.00
+9.0892
+1.7902
+6.2375
+13.3261
+0.404
+113.82
+ξ
+−0.80
+−0.8844
+0.0465
+−0.9800
+−0.7985
+0.765
+98.70
+σu
+0.30
+0.2949
+0.0075
+0.2804
+0.3098
+0.912
+8.91
+RSV-GH-ST
+µ
+0.00
+0.0484
+0.0918
+−0.1310
+0.2290
+0.294
+58.56
+ϕ
+0.95
+0.9460
+0.0084
+0.9289
+0.9619
+0.204
+8.08
+ση
+0.20
+0.1925
+0.0095
+0.1744
+0.2118
+0.327
+22.75
+ρ
+−0.30
+−0.2675
+0.0426
+−0.3500
+−0.1833
+0.888
+12.28
+β
+−0.70
+−0.7808
+0.2373
+−1.3339
+−0.4186
+0.063
+356.67
+ν
+10.00
+10.6874
+2.6314
+6.8163
+16.8797
+0.060
+447.17
+ξ
+−0.80
+−0.8647
+0.0537
+−0.9773
+−0.7642
+0.457
+197.59
+σu
+0.30
+0.3066
+0.0079
+0.2913
+0.3223
+0.619
+10.69
+Notes: The true parameter values correspond to the data-generating process used in the simulation study
+with sample size T = 2,000. The estimation is based on 50,000 MCMC draws after discarding the first 10,000
+as burn-in. 95%L and 95%U denote the lower and upper limits of the 95% credible interval. CD denotes the
+p-value of the convergence diagnostic of Geweke (1992), and IF denotes the inefficiency factor.
+29
+
+
+Table S2: Simulation results for the RSV-AZ-SN, AZ-ST-, FS-SN, and FS-ST models. Main
+sample (2009–2019).
+Model
+Parameter
+True
+Mean
+SD
+95%L
+95%U
+CD
+IF
+RSV-AZ-SN
+µ
+−0.50
+−0.3960
+0.0744
+−0.5425
+−0.2498
+0.865
+21.37
+ϕ
+0.90
+0.9003
+0.0108
+0.8787
+0.9213
+0.889
+9.63
+ση
+0.30
+0.3096
+0.0102
+0.2899
+0.3299
+0.943
+23.90
+ρ
+−0.40
+−0.3829
+0.0431
+−0.4680
+−0.2995
+0.447
+27.49
+δ
+−0.90
+−0.8814
+0.0206
+−0.9157
+−0.8350
+0.716
+46.90
+ξ
+−0.50
+−0.5284
+0.0374
+−0.6015
+−0.4573
+0.740
+123.31
+σu
+0.20
+0.1958
+0.0108
+0.1743
+0.2167
+0.868
+30.28
+RSV-AZ-ST
+µ
+−0.50
+−0.3462
+0.0800
+−0.5038
+−0.1888
+0.877
+43.18
+ϕ
+0.90
+0.9063
+0.0105
+0.8851
+0.9264
+0.691
+4.69
+ση
+0.30
+0.2967
+0.0100
+0.2775
+0.3167
+0.617
+14.32
+ρ
+−0.40
+−0.4031
+0.0501
+−0.5027
+−0.3076
+0.218
+48.62
+δ
+−0.90
+−0.9006
+0.0195
+−0.9341
+−0.8570
+0.309
+103.90
+ν
+10.00
+9.6449
+1.9002
+6.7854
+14.1460
+0.018
+265.25
+ξ
+−0.50
+−0.5888
+0.0447
+−0.6781
+−0.5000
+0.977
+175.57
+σu
+0.20
+0.2133
+0.0100
+0.1933
+0.2327
+0.238
+18.48
+RSV-FS-SN
+µ
+−0.50
+−0.5628
+0.0693
+−0.6991
+−0.4258
+0.035
+23.20
+ϕ
+0.90
+0.9015
+0.0102
+0.8813
+0.9211
+0.371
+1.94
+ση
+0.30
+0.3029
+0.0092
+0.2852
+0.3212
+0.207
+7.83
+ρ
+−0.40
+−0.4024
+0.0248
+−0.4506
+−0.3534
+0.014
+6.92
+γ
+0.50
+0.4942
+0.0226
+0.4513
+0.5393
+0.030
+36.54
+ξ
+−0.50
+−0.5316
+0.0279
+−0.5855
+−0.4774
+0.025
+149.58
+σu
+0.20
+0.1932
+0.0089
+0.1754
+0.2103
+0.142
+12.59
+RSV-FS-ST
+µ
+−0.50
+−0.5665
+0.0729
+−0.7100
+−0.4240
+0.540
+81.70
+ϕ
+0.90
+0.9023
+0.0096
+0.8830
+0.9209
+0.445
+4.79
+ση
+0.30
+0.3025
+0.0088
+0.2857
+0.3202
+0.779
+22.58
+ρ
+−0.40
+−0.4098
+0.0247
+−0.4579
+−0.3612
+0.508
+27.46
+γ
+0.50
+0.5059
+0.0224
+0.4629
+0.5506
+0.638
+33.37
+ξ
+−0.50
+−0.4946
+0.0362
+−0.5663
+−0.4235
+0.545
+333.69
+σu
+0.20
+0.1890
+0.0086
+0.1717
+0.2054
+0.713
+23.84
+ν
+10.00
+11.8080
+2.8157
+7.7866
+18.7360
+0.547
+86.69
+Notes: The true parameter values correspond to the data-generating process used in the simulation study
+with sample size T = 2,000. The estimation is based on 50,000 MCMC draws after discarding the first 10,000
+as burn-in. 95%L and 95%U denote the lower and upper limits of the 95% credible interval. CD denotes the
+p-value of the convergence diagnostic of Geweke (1992), and IF denotes the inefficiency factor.
+30
+
+
+Table S3: MCMC diagnostics for the RSV-AZ-ST model applied to the DJIA over representative estimation
+windows. Main sample (2009–2019).
+Window
+Parameter
+Prior
+Posterior
+Mean
+SD
+Mean
+SD
+95%L
+95%U
+CD
+IF
+20090609–20170503
+µ
+0.00
+10.00
+−0.4819
+0.0884
+−0.6503
+−0.3038
+0.404
+10.58
+ϕ
+0.86
+0.11
+0.9316
+0.0092
+0.9122
+0.9483
+0.119
+49.57
+ση
+0.119
+0.049
+0.3056
+0.0165
+0.2759
+0.3407
+0.178
+75.66
+ρ
+−0.33
+0.47
+−0.7512
+0.0556
+−0.8558
+−0.6342
+0.013
+128.41
+δ
+−0.33
+0.47
+−0.8122
+0.0361
+−0.8658
+−0.7237
+0.024
+106.60
+ν
+10.00
+4.47
+21.9987
+5.0949
+13.9802
+33.7558
+0.003
+217.51
+ξ
+0.00
+1.00
+−0.2237
+0.0403
+−0.3041
+−0.1469
+0.700
+37.56
+σu
+0.238
+0.104
+0.5328
+0.0121
+0.5094
+0.5569
+0.178
+24.42
+20100414–20180314
+µ
+0.00
+10.00
+−0.5561
+0.0979
+−0.7417
+−0.3607
+0.054
+6.74
+ϕ
+0.86
+0.11
+0.9273
+0.0090
+0.9089
+0.9440
+0.250
+28.58
+ση
+0.119
+0.049
+0.3308
+0.0175
+0.2978
+0.3651
+0.580
+57.13
+ρ
+−0.33
+0.47
+−0.6631
+0.0530
+−0.7651
+−0.5544
+0.303
+76.82
+δ
+−0.33
+0.47
+−0.7881
+0.0478
+−0.8563
+−0.6703
+0.446
+90.48
+ν
+10.00
+4.47
+20.2736
+4.8926
+11.9686
+31.4003
+0.004
+149.34
+ξ
+0.00
+1.00
+−0.2883
+0.0451
+−0.3811
+−0.2039
+0.000
+30.45
+σu
+0.238
+0.104
+0.5257
+0.0128
+0.5003
+0.5510
+0.331
+24.51
+20110328–20190301
+µ
+0.00
+10.00
+−0.5699
+0.0984
+−0.7601
+−0.3722
+0.141
+7.87
+ϕ
+0.86
+0.11
+0.9280
+0.0087
+0.9101
+0.9443
+0.759
+23.00
+ση
+0.119
+0.049
+0.3249
+0.0159
+0.2941
+0.3571
+0.891
+42.96
+ρ
+−0.33
+0.47
+−0.6179
+0.0534
+−0.7204
+−0.5093
+0.675
+96.39
+δ
+−0.33
+0.47
+−0.7484
+0.0682
+−0.8413
+−0.5667
+0.216
+141.42
+ν
+10.00
+4.47
+20.7675
+5.0344
+12.7083
+32.2019
+0.148
+169.91
+ξ
+0.00
+1.00
+−0.3233
+0.0434
+−0.4098
+−0.2375
+0.937
+38.82
+σu
+0.238
+0.104
+0.5058
+0.0126
+0.4815
+0.5307
+0.292
+16.91
+Notes: The table reports prior moments, posterior summaries, and MCMC diagnostics for representative rolling estimation
+windows of the RSV-AZ-ST model. For variance parameters, priors are specified on σ2
+η and σ2
+u; reported prior moments for ση
+and σu are computed from the implied distributions. CD denotes the p-value of the convergence diagnostic of Geweke (1992),
+and IF denotes the inefficiency factor.
+31
+
+
+Table S4: Windows of the Azzalini series re-estimated with three independent chains (confirmation pass).
+Sample
+Model
+Forecast date Stage × draws Outcome
+max ˆ
+R
+min ESSb
+MCSE (%) Criteria not met
+DJIA, main RSV-AZ-SN
+2017-08-08
+2 × 45,000
+accepted
+1.006 (ρ)
+835 (ρ)
+0.17
+RSV-AZ-ST
+2017-08-15
+2 × 74,000
+accepted
+1.004 (ρ)
+472 (ν)
+0.17
+SV-AZ-SN
+2017-08-04
+2 × 60,000
+not accepted
+1.010 (ρ)
+496 (ρ)
+0.51 MCSEexp h
+SV-AZ-SN
+2017-08-08
+2 × 90,000
+not completed third chain of stage 2 not completed
+SV-AZ-SN
+2017-10-12
+2 × 150,000
+accepted
+1.003 (ρ)
+1321 (ρ)
+0.42
+SV-AZ-SN
+2017-11-08
+2 × 90,000
+not completed third chain of stage 2 not completed
+SV-AZ-ST
+2017-06-13
+2 × 150,000
+not completed third chain of stage 2 not completed
+SV-AZ-ST
+2017-06-16
+2 × 147,000
+not accepted
+1.010 (ν)
+281 (ν)
+0.32
+ˆ
+R(ν), ESSb(ν)
+SV-AZ-ST
+2017-06-20
+2 × 120,000
+not accepted
+1.019 (ν)
+149 (ν)
+0.36
+ˆ
+R(ν), ESSb(ν)
+SV-AZ-ST
+2017-08-14
+2 × 406,000
+not accepted
+1.004 (ν)
+580 (ν)
+0.54 MCSEexp h
+SV-AZ-ST
+2017-10-03
+2 × 178,000
+not accepted
+1.020 (ν)
+264 (ν)
+0.27 Geweke, ˆ
+R(ν), ESSb(ν)
+SV-AZ-ST
+2017-10-13
+2 × 150,000
+not completed third chain of stage 2 not completed
+SV-AZ-ST
+2017-10-16
+2 × 194,000
+not accepted
+1.010 (ν)
+178 (ν)
+9.13 ESSb(ν),
+ESSt(ν),
+MCSEexp h,
+MCSEVaR1,
+MCSEVaR5,
+MCSEES1, MCSEES5
+SV-AZ-ST
+2017-10-17
+2 × 143,000
+not accepted
+1.026 (ν)
+137 (ν)
+0.51
+ˆ
+R(δ,ν), ESSb(ν), MCSEexp h
+SV-AZ-ST
+2017-11-08
+2 × 150,000
+not completed third chain of stage 2 not completed
+SV-AZ-ST
+2019-02-14
+2 × 397,000
+accepted
+1.002 (ν)
+1024 (ν)
+0.27
+N225, main SV-AZ-SN
+2017-05-31
+2 × 45,000
+accepted
+1.006 (ση) 526 (ση)
+0.41
+SV-AZ-SN
+2017-10-04
+2 × 45,000
+not accepted
+1.003 (ρ)
+520 (ρ)
+1.96 MCSEexp h,
+MCSEVaR1,
+MCSEES1, MCSEES5
+SV-AZ-SN
+2017-10-19
+2 × 93,000
+not accepted
+1.002 (δ)
+862 (ρ)
+2.03 MCSEexp h,
+MCSEVaR1,
+MCSEES1, MCSEES5
+SV-AZ-SN
+2017-10-30
+2 × 45,000
+not accepted
+1.004 (ση) 534 (ρ)
+0.77 MCSEexp h
+SV-AZ-SN
+2018-01-25
+2 × 45,000
+not accepted
+1.006 (ρ)
+576 (ση)
+0.50 MCSEexp h
+SV-AZ-SN
+2018-04-13
+2 × 45,000
+not accepted
+1.008 (ρ)
+430 (ρ)
+3.16 MCSEexp h,
+MCSEVaR1,
+MCSEES1, MCSEES5
+SV-AZ-SN
+2018-05-18
+2 × 59,000
+not accepted
+1.005 (ρ)
+778 (ση)
+0.73 MCSEexp h
+SV-AZ-ST
+2017-11-06
+2 × 86,000
+not accepted
+1.004 (ν)
+423 (ν)
+2.10 MCSEexp h,
+MCSEVaR1,
+MCSEES1, MCSEES5
+SV-AZ-ST
+2019-03-26
+2 × 64,000
+not accepted
+1.007 (ση) 310 (ν)
+0.37 ESSb(ν)
+DJIA, 2020
+RSV-AZ-SN (free ψ) 2020-04-07
+2 × 45,000
+accepted
+1.003 (δ)
+903 (δ)
+0.26
+RSV-AZ-ST (free ψ) 2020-03-30
+2 × 45,000
+accepted
+1.006 (δ)
+684 (ν)
+0.30
+N225, 2020
+SV-AZ-SN
+2020-12-10
+2 × 45,000
+not accepted
+1.006 (ρ)
+601 (ρ)
+0.56 MCSEexp h, MCSEES1
+SV-AZ-ST
+2020-04-15
+2 × 145,000
+not accepted
+1.007 (ν)
+344 (ν)
+0.38 ESSb(ν)
+SV-AZ-ST
+2020-11-24
+2 × 110,000
+not accepted
+1.007 (ν)
+454 (ν)
+0.87 MCSEexp h, MCSEES1
+Notes: Stage 1: three chains with 15,000 retained draws each; stage 2: the same chains re-run with the number of
+retained draws per chain shown. max ˆR and min ESSb are the largest rank-normalized split- ˆR and the smallest bulk
+effective sample size over hn, the parameters, exp(hn+1), and yn+1, with the quantity attaining them in parentheses.
+MCSE is the Monte Carlo standard error of the predictive mean of volatility in percent of its value. ESSt denotes the
+tail effective sample size and MCSEVaR, MCSEES the Monte Carlo standard errors of the VaR and ES forecasts at the
+indicated level. For accepted windows the pooled chains replace the single-chain values; the other windows keep the
+single-chain values (Section S5.2).
+32
+
+
+Table S5: Mean characteristics of one-day-ahead return forecasts under RSV models
+DJIA
+Skewness
+Kurtosis
+0.1%
+1%
+5%
+10%
+RSV-N
+0.000 (0.03)
+3.588 (0.36)
+−3.473 (0.18)
+−2.436 (0.05)
+−1.633 (0.02)
+−1.245 (0.02)
+RSV-T
+0.002 (0.04)
+4.050 (0.20)
+−3.716 (0.15)
+−2.496 (0.03)
+−1.624 (0.01)
+−1.222 (0.01)
+RSV-AZ-SN
+−0.240 (0.05)
+3.684 (0.11)
+−3.780 (0.13)
+−2.597 (0.04)
+−1.696 (0.02)
+−1.265 (0.01)
+RSV-AZ-ST
+−0.258 (0.06)
+4.176 (0.19)
+−4.022 (0.15)
+−2.657 (0.04)
+−1.684 (0.02)
+−1.242 (0.01)
+RSV-FS-SN
+−0.244 (0.07)
+4.764 (0.35)
+−4.225 (0.19)
+−2.690 (0.05)
+−1.659 (0.02)
+−1.219 (0.01)
+RSV-FS-ST
+−0.216 (0.05)
+4.004 (0.22)
+−3.894 (0.17)
+−2.613 (0.04)
+−1.679 (0.02)
+−1.249 (0.01)
+RSV-GH-ST
+−0.388 (0.07)
+4.390 (0.32)
+−4.250 (0.20)
+−2.716 (0.05)
+−1.694 (0.02)
+−1.241 (0.01)
+N225
+Skewness
+Kurtosis
+0.1%
+1%
+5%
+10%
+RSV-N
+−0.001 (0.03)
+3.487 (0.08)
+−3.420 (0.10)
+−2.425 (0.03)
+−1.636 (0.01)
+−1.249 (0.01)
+RSV-T
+0.001 (0.04)
+3.892 (0.14)
+−3.639 (0.12)
+−2.475 (0.03)
+−1.627 (0.01)
+−1.229 (0.01)
+RSV-AZ-SN
+−0.017 (0.03)
+3.491 (0.08)
+−3.447 (0.10)
+−2.435 (0.03)
+−1.639 (0.01)
+−1.252 (0.01)
+RSV-AZ-ST
+−0.017 (0.04)
+3.895 (0.12)
+−3.670 (0.12)
+−2.488 (0.04)
+−1.632 (0.01)
+−1.231 (0.01)
+RSV-FS-SN
+−0.064 (0.07)
+4.661 (0.28)
+−4.041 (0.20)
+−2.577 (0.05)
+−1.624 (0.02)
+−1.204 (0.01)
+RSV-FS-ST
+−0.066 (0.05)
+3.850 (0.17)
+−3.670 (0.16)
+−2.510 (0.04)
+−1.645 (0.02)
+−1.238 (0.01)
+RSV-GH-ST
+−0.081 (0.04)
+3.903 (0.15)
+−3.749 (0.14)
+−2.524 (0.04)
+−1.644 (0.01)
+−1.235 (0.01)
+Notes: The table reports the means of skewness, kurtosis, and lower percentiles (0.1%, 1%, 5%, and 10%) computed from
+the posterior predictive distributions of one-day-ahead return forecasts. Standard deviations are shown in parentheses.
+These statistics are calculated across 603 and 590 forecast days for the DJIA and N225, respectively.
+Table S6: Posterior mean, standard deviation, and 95% credible interval of the
+freely estimated slope coefficient ψ, main sample.
+DJIA
+N225
+Mean
+SD
+95% CI
+Mean
+SD
+95% CI
+RSV-N
+0.862
+0.035
+[0.793, 0.932]
+0.836
+0.041
+[0.758, 0.915]
+RSV-T
+0.859
+0.037
+[0.787, 0.931]
+0.830
+0.043
+[0.747, 0.913]
+RSV-AZ-SN
+0.888
+0.032
+[0.826, 0.952]
+0.840
+0.040
+[0.758, 0.918]
+RSV-AZ-ST
+0.882
+0.033
+[0.818, 0.947]
+0.833
+0.043
+[0.746, 0.916]
+RSV-FS-SN
+0.925
+0.030
+[0.869, 0.986]
+0.899
+0.035
+[0.834, 0.970]
+RSV-FS-ST
+0.926
+0.031
+[0.869, 0.989]
+0.898
+0.037
+[0.829, 0.972]
+REGARCH-N
+1.117
+0.033
+[1.056, 1.184]
+1.080
+0.045
+[0.997, 1.172]
+REGARCH-T
+1.102
+0.035
+[1.036, 1.173]
+1.048
+0.047
+[0.960, 1.146]
+Notes: Estimates are based on a single MCMC run over the main sample (2009–2019) for each
+index, with ψ estimated freely rather than fixed at unity. RSV-GH-ST is excluded because
+its posterior for ψ is unstable (see text). The prior is ψ ∼N (1, 1) for all specifications.
+33
+
+
+Table S7: Descriptive statistics of daily returns and the logarithms of 5-minute
+RVs for the DJIA (2012–2020).
+Mean
+SD
+Skew
+Kurt
+Min
+Max
+JB
+LB
+Return
+0.041
+1.078
+−1.121
+31.049
+−13.850
+10.741
+0.00
+0.00
+(0.023)
+(0.051)
+(0.103)
+Log-RV
+−1.101
+1.079
+0.646
+4.123
+−3.938
+4.080
+0.00
+0.00
+(0.023)
+(0.051)
+(0.103)
+Notes: Standard errors are shown in parentheses. JB refers to the p-value of the Jarque–Bera
+test. LB denotes the p-value of the Ljung & Box (1978) statistic, adjusted as in Diebold
+(1988).
+Table S8: QLIKE scores of volatility forecasts for the DJIA over the COVID-
+19 period (2020).
+Proxy
+Average
+RV5
+RK
+BV
+Med
+Score
+Rank
+SV-N
+0.258∗∗
+0.253∗∗
+0.260∗∗
+0.231∗∗
+0.250
+2.5
+SV-T
+0.264∗∗
+0.255∗∗
+0.288∗∗
+0.242∗∗
+0.262
+6.5
+SV-AZ-SN
+0.260∗∗
+0.250∗∗
+0.285∗∗
+0.239∗∗
+0.259
+3.5
+SV-AZ-ST
+0.264∗∗
+0.253∗∗
+0.291∗∗
+0.244∗∗
+0.263
+6.2
+SV-FS-SN
+0.274∗∗
+0.265∗∗
+0.301∗∗
+0.253∗∗
+0.273
+9.5
+SV-FS-ST
+0.276∗∗
+0.267∗∗
+0.305∗∗
+0.259∗∗
+0.277
+11.2
+SV-GH-ST
+0.259∗∗
+0.251∗∗
+0.287∗∗
+0.242∗∗
+0.260
+4.0
+RSV-N
+0.274∗∗
+0.274∗∗
+0.323∗
+0.260∗∗
+0.283
+12.8
+RSV-T
+0.266∗∗
+0.266∗∗
+0.312∗
+0.251∗∗
+0.274
+9.8
+RSV-AZ-SN
+0.272∗∗
+0.272∗∗
+0.321∗
+0.258∗∗
+0.281
+11.2
+RSV-AZ-ST
+0.264∗∗
+0.264∗∗
+0.309∗
+0.249∗∗
+0.272
+8.0
+RSV-FS-SN
+0.289∗
+0.290∗
+0.343
+0.278∗
+0.300
+15.0
+RSV-FS-ST
+0.281∗
+0.282∗∗
+0.333
+0.269∗∗
+0.291
+14.0
+EGARCH-N
+0.375
+0.361
+0.404
+0.355
+0.374
+17.0
+EGARCH-T
+0.362∗
+0.348∗∗
+0.384∗
+0.337∗∗
+0.358
+16.0
+REGARCH-N
+0.257∗∗
+0.255∗∗
+0.295∗∗
+0.238∗∗
+0.261
+4.5
+REGARCH-T
+0.246∗∗
+0.244∗∗
+0.279∗∗
+0.225∗∗
+0.249
+1.2
+Notes: A double asterisk (∗∗) and a single asterisk (∗) indicate that the model belongs
+to the 75% and the 90% model confidence set (MCS), respectively; the 75% MCS is
+nested within the 90% MCS. The average columns report the mean QLIKE scores and
+ranks across the four volatility proxies. RSV-GH-ST is excluded (see text).
+34
+
+
+Table S9: Violation rates and FZ0 losses of VaR and ES forecasts for the DJIA over the COVID-19
+period (2020).
+α = 1%
+α = 5%
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+SV-N
+2.37
+0.06
+0.00
+2.1068
+0.95∗∗
+8.70
+0.01
+0.00
+1.3950
+0.99∗∗
+SV-T
+2.77
+0.02
+0.00
+2.0141
+0.95∗∗
+8.70
+0.01
+0.00
+1.4082
+0.88∗∗
+SV-AZ-SN
+3.16
+0.01
+0.00
+2.0181
+0.95∗∗
+7.91
+0.05
+0.00
+1.3783
+0.99∗∗
+SV-AZ-ST
+2.77
+0.02
+0.00
+2.0239
+0.95∗∗
+7.91
+0.05
+0.00
+1.3924
+0.99∗∗
+SV-FS-SN
+1.98
+0.17
+0.15
+1.9575
+0.95∗∗
+7.51
+0.09
+0.00
+1.3595
+1.00∗∗
+SV-FS-ST
+1.98
+0.17
+0.26
+2.0788
+0.84∗∗
+6.72
+0.23
+0.00
+1.3929
+0.99∗∗
+SV-GH-ST
+2.77
+0.02
+0.00
+1.9222
+1.00∗∗
+7.11
+0.15
+0.00
+1.3943
+0.99∗∗
+RSV-N
+4.35
+0.00
+0.00
+2.4074
+0.26∗∗
+8.30
+0.03
+0.00
+1.4272
+0.87∗∗
+RSV-T
+3.95
+0.00
+0.00
+2.2427
+0.39∗∗
+8.30
+0.03
+0.00
+1.4031
+0.98∗∗
+RSV-AZ-SN
+3.56
+0.00
+0.00
+2.1697
+0.75∗∗
+8.30
+0.03
+0.00
+1.3869
+0.99∗∗
+RSV-AZ-ST
+3.16
+0.01
+0.00
+2.0386
+0.95∗∗
+7.91
+0.05
+0.00
+1.3788
+0.99∗∗
+RSV-FS-SN
+3.56
+0.00
+0.00
+2.0603
+0.95∗∗
+8.30
+0.03
+0.00
+1.4004
+0.99∗∗
+RSV-FS-ST
+3.95
+0.00
+0.00
+2.1353
+0.75∗∗
+8.30
+0.03
+0.00
+1.4001
+0.99∗∗
+EGARCH-N
+3.95
+0.00
+0.00
+2.8115
+0.19∗
+8.30
+0.03
+0.01
+1.5021
+0.64∗∗
+EGARCH-T
+2.77
+0.02
+0.05
+2.2640
+0.75∗∗
+9.09
+0.01
+0.00
+1.4661
+0.87∗∗
+REGARCH-N
+3.95
+0.00
+0.00
+2.5639
+0.15∗
+7.91
+0.05
+0.00
+1.4301
+0.73∗∗
+REGARCH-T
+3.16
+0.01
+0.00
+2.1367
+0.75∗∗
+7.91
+0.05
+0.00
+1.4050
+0.97∗∗
+Notes: ˆα represents the empirical violation rate (%). pUC indicates the p-value of the unconditional coverage
+test of Kupiec (1995). pDQ indicates the p-value of the dynamic quantile test of Engle & Manganelli (2004),
+with four lags of the violation indicator and the VaR forecast as regressors. FZ0 denotes the average FZ0 loss.
+pMCS indicates the MCS p-value. A double asterisk (∗∗) and a single asterisk (∗) on pMCS indicate that the
+model belongs to the 75% and the 90% MCS, respectively (equivalently, pMCS > 0.25 and pMCS > 0.10); the
+75% MCS is nested within the 90% MCS. RSV-GH-ST is excluded (see text).
+35
+
+
+Table S10: QLIKE scores of volatility forecasts under ψ = 1 and freely esti-
+mated ψ, for the DJIA over the COVID-19 period (2020).
+Proxy
+ψ
+RV5
+RK
+BV
+Med
+Average
+RSV-N
+1
+0.2741
+0.2739
+0.3225
+0.2595
+0.2825
+free
+0.2431∗∗
+0.2411∗∗
+0.2607∗∗
+0.2102∗∗
+0.2388
+RSV-T
+1
+0.2659
+0.2657
+0.3119
+0.2506
+0.2735
+free
+0.2395∗∗
+0.2399∗∗
+0.2544∗∗
+0.2055∗∗
+0.2349
+RSV-AZ-SN
+1
+0.2715
+0.2721
+0.3206
+0.2584
+0.2807
+free
+0.2349∗∗
+0.2355∗∗
+0.2577∗∗
+0.2053∗∗
+0.2333
+RSV-AZ-ST
+1
+0.2635
+0.2642∗
+0.3094
+0.2491
+0.2715
+free
+0.2336∗∗
+0.2341∗∗
+0.2522∗∗
+0.2019∗∗
+0.2304
+RSV-FS-SN
+1
+0.2885
+0.2897
+0.3433
+0.2781
+0.2999
+free
+0.2525∗∗
+0.2533∗∗
+0.2908
+0.2305
+0.2568
+RSV-FS-ST
+1
+0.2811
+0.2822
+0.3331
+0.2695
+0.2915
+free
+0.2464∗∗
+0.2468∗∗
+0.2814
+0.2230∗
+0.2494
+REGARCH-N
+1
+0.2568∗∗
+0.2549∗∗
+0.2951
+0.2383∗
+0.2613
+free
+0.2630∗∗
+0.2605∗∗
+0.3017
+0.2445∗
+0.2674
+REGARCH-T
+1
+0.2461∗∗
+0.2439∗∗
+0.2793∗∗
+0.2250∗∗
+0.2486
+free
+0.2485∗∗
+0.2460∗∗
+0.2806∗∗
+0.2266∗∗
+0.2504
+Notes: A double asterisk (∗∗) and a single asterisk (∗) indicate that the model belongs to
+the 75% and the 90% model confidence set (MCS), respectively, among the models shown,
+computed separately for each proxy; the 75% MCS is nested within the 90% MCS. The
+ψ column indicates whether the slope coefficient of the measurement equation is fixed
+at unity (1) or estimated freely (free). RSV-GH-ST is excluded (see text). The average
+column reports the mean QLIKE score across the four proxies.
+36
+
+
+Table S11: Violation rates and FZ0 losses of VaR and ES forecasts under ψ = 1 and freely
+estimated ψ, for the DJIA over the COVID-19 period (2020).
+α = 1%
+α = 5%
+ψ
+ˆα
+pUC
+pDQ
+FZ0
+ˆα
+pUC
+pDQ
+FZ0
+RSV-N
+1
+4.35
+0.00
+0.00
+2.4074∗
+8.30
+0.03
+0.00
+1.4272∗∗
+free
+2.37
+0.06
+0.32
+1.9372∗∗
+5.93
+0.51
+0.12
+1.3260∗∗
+RSV-T
+1
+3.95
+0.00
+0.00
+2.2427∗
+8.30
+0.03
+0.00
+1.4031∗∗
+free
+1.98
+0.17
+0.73
+1.8382∗∗
+5.93
+0.51
+0.13
+1.3079∗∗
+RSV-AZ-SN
+1
+3.56
+0.00
+0.00
+2.1697∗
+8.30
+0.03
+0.00
+1.3869∗∗
+free
+1.98
+0.17
+0.74
+1.8126∗∗
+5.93
+0.51
+0.13
+1.3043∗∗
+RSV-AZ-ST
+1
+3.16
+0.01
+0.00
+2.0386∗∗
+7.91
+0.05
+0.00
+1.3788∗∗
+free
+1.98
+0.17
+0.74
+1.7770∗∗
+5.93
+0.51
+0.13
+1.3017∗∗
+RSV-FS-SN
+1
+3.56
+0.00
+0.00
+2.0603∗∗
+8.30
+0.03
+0.00
+1.4004∗∗
+free
+2.77
+0.02
+0.00
+1.8431∗∗
+7.51
+0.09
+0.00
+1.3295∗∗
+RSV-FS-ST
+1
+3.95
+0.00
+0.00
+2.1353∗∗
+8.30
+0.03
+0.00
+1.4001∗∗
+free
+3.56
+0.00
+0.00
+1.9316∗∗
+7.11
+0.15
+0.03
+1.3300∗∗
+REGARCH-N
+1
+3.95
+0.00
+0.00
+2.5639∗
+7.91
+0.05
+0.00
+1.4301∗
+free
+3.95
+0.00
+0.00
+2.6763∗
+8.30
+0.03
+0.00
+1.4620∗
+REGARCH-T
+1
+3.16
+0.01
+0.00
+2.1367∗
+7.91
+0.05
+0.00
+1.4050∗∗
+free
+3.16
+0.01
+0.00
+2.0969∗∗
+8.30
+0.03
+0.00
+1.4034∗∗
+Notes: ˆα represents the empirical violation rate (%). pUC indicates the p-value of the unconditional
+coverage test of Kupiec (1995). pDQ indicates the p-value of the dynamic quantile test of Engle &
+Manganelli (2004), with four lags of the violation indicator and the VaR forecast as regressors. FZ0
+denotes the average FZ0 loss. A double asterisk (∗∗) and a single asterisk (∗) on FZ0 indicate that the
+model belongs to the 75% and the 90% MCS, respectively, among the models shown; the 75% MCS is
+nested within the 90% MCS. The ψ column indicates whether the slope coefficient of the measurement
+equation is fixed at unity (1) or estimated freely (free). RSV-GH-ST is excluded (see text).
+Table S12: Descriptive statistics of daily returns and the logarithms of 5-minute
+RVs for the N225 (2012–2020).
+Mean
+SD
+Skew
+Kurt
+Min
+Max
+JB
+LB
+Return
+0.053
+1.323
+−0.274
+7.617
+−8.253
+7.731
+0.00
+0.64
+(0.028)
+(0.052)
+(0.104)
+Log-RV
+−0.921
+0.925
+0.735
+4.230
+−3.894
+3.562
+0.00
+0.00
+(0.020)
+(0.052)
+(0.104)
+Notes: Standard errors are shown in parentheses. JB refers to the p-value of the Jar-
+que–Bera test. LB denotes the p-value of the Ljung & Box (1978) statistic, adjusted as
+in Diebold (1988).
+37
+
+
+Table S13: QLIKE scores of volatility forecasts for the N225 over the COVID-
+19 period (2020).
+Proxy
+Average
+RV5
+RK
+BV
+Med
+Score
+Rank
+SV-N
+0.345
+0.365
+0.328
+0.296
+0.333
+16.0
+SV-T
+0.350
+0.370
+0.335
+0.299∗
+0.339
+17.8
+SV-AZ-SN
+0.335∗
+0.355∗
+0.321
+0.290∗
+0.325
+11.0
+SV-AZ-ST
+0.341∗
+0.361∗
+0.326
+0.292∗
+0.330
+13.8
+SV-FS-SN
+0.343
+0.363
+0.326
+0.301
+0.333
+15.8
+SV-FS-ST
+0.336∗∗
+0.357∗∗
+0.323∗
+0.290∗∗
+0.326
+12.0
+SV-GH-ST
+0.326∗∗
+0.343∗∗
+0.318∗∗
+0.275∗∗
+0.316
+10.0
+RSV-N
+0.293∗∗
+0.311∗∗
+0.267∗∗
+0.245∗∗
+0.279
+7.0
+RSV-T
+0.290∗∗
+0.308∗∗
+0.264∗∗
+0.238∗∗
+0.275
+5.0
+RSV-AZ-SN
+0.293∗∗
+0.311∗∗
+0.267∗∗
+0.244∗∗
+0.279
+6.0
+RSV-AZ-ST
+0.289∗∗
+0.307∗∗
+0.264∗∗
+0.238∗∗
+0.274
+3.2
+RSV-FS-SN
+0.300∗∗
+0.317∗∗
+0.273∗∗
+0.255∗∗
+0.286
+9.0
+RSV-FS-ST
+0.296∗∗
+0.313∗∗
+0.270∗∗
+0.250∗∗
+0.282
+8.0
+RSV-GH-ST
+0.289∗∗
+0.308∗∗
+0.264∗∗
+0.238∗∗
+0.275
+3.8
+EGARCH-N
+0.340∗∗
+0.362∗∗
+0.327∗∗
+0.297∗∗
+0.332
+14.5
+EGARCH-T
+0.340∗∗
+0.361∗∗
+0.329∗
+0.297∗∗
+0.332
+15.2
+REGARCH-N
+0.284∗∗
+0.305∗∗
+0.259∗∗
+0.227∗∗
+0.268
+1.2
+REGARCH-T
+0.284∗∗
+0.305∗∗
+0.260∗∗
+0.224∗∗
+0.268
+1.8
+Notes: A double asterisk (∗∗) and a single asterisk (∗) indicate that the model belongs
+to the 75% and the 90% model confidence set (MCS), respectively; the 75% MCS is
+nested within the 90% MCS. The average columns report the mean QLIKE scores and
+ranks across the four volatility proxies.
+38
+
+
+Table S14: Violation rates and FZ0 losses of VaR and ES forecasts for the N225 over the COVID-
+19 period (2020).
+α = 1%
+α = 5%
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+ˆα
+pUC
+pDQ
+FZ0
+pMCS
+SV-N
+0.83
+0.78
+0.99
+1.3999
+1.00∗∗
+6.20
+0.41
+0.23
+1.0655
+0.98∗∗
+SV-T
+0.83
+0.78
+0.99
+1.4068
+1.00∗∗
+6.20
+0.41
+0.31
+1.0660
+0.98∗∗
+SV-AZ-SN
+0.83
+0.78
+0.99
+1.3980
+1.00∗∗
+5.79
+0.58
+0.79
+1.0523
+0.98∗∗
+SV-AZ-ST
+0.83
+0.78
+0.99
+1.3977
+1.00∗∗
+4.96
+0.98
+0.89
+1.0600
+0.98∗∗
+SV-FS-SN
+0.83
+0.78
+0.99
+1.4024
+1.00∗∗
+5.79
+0.58
+0.75
+1.0483
+1.00∗∗
+SV-FS-ST
+0.83
+0.78
+0.99
+1.4038
+1.00∗∗
+5.79
+0.58
+0.76
+1.0509
+0.98∗∗
+SV-GH-ST
+0.41
+0.30
+0.98
+1.4291
+0.98∗∗
+4.55
+0.74
+0.80
+1.0603
+0.98∗∗
+RSV-N
+2.48
+0.05
+0.58
+1.5306
+0.75∗∗
+7.44
+0.10
+0.73
+1.1085
+0.83∗∗
+RSV-T
+2.07
+0.14
+0.90
+1.4240
+0.99∗∗
+7.85
+0.06
+0.72
+1.0990
+0.92∗∗
+RSV-AZ-SN
+2.48
+0.05
+0.59
+1.4777
+0.91∗∗
+7.44
+0.10
+0.55
+1.1015
+0.92∗∗
+RSV-AZ-ST
+1.65
+0.35
+0.91
+1.4021
+1.00∗∗
+7.44
+0.10
+0.73
+1.0966
+0.93∗∗
+RSV-FS-SN
+1.65
+0.35
+0.90
+1.4428
+0.98∗∗
+7.85
+0.06
+0.72
+1.1097
+0.80∗∗
+RSV-FS-ST
+1.65
+0.35
+0.90
+1.4426
+0.98∗∗
+7.85
+0.06
+0.72
+1.1011
+0.90∗∗
+RSV-GH-ST
+1.65
+0.35
+0.90
+1.4152
+1.00∗∗
+7.44
+0.10
+0.73
+1.0892
+0.98∗∗
+EGARCH-N
+2.07
+0.14
+0.00
+1.4420
+0.98∗∗
+5.79
+0.58
+0.63
+1.0922
+0.92∗∗
+EGARCH-T
+0.83
+0.78
+0.99
+1.3870
+1.00∗∗
+6.61
+0.27
+0.19
+1.0821
+0.95∗∗
+REGARCH-N
+2.07
+0.14
+0.91
+1.4989
+0.84∗∗
+6.20
+0.41
+0.71
+1.0997
+0.91∗∗
+REGARCH-T
+1.65
+0.35
+0.91
+1.3740
+1.00∗∗
+6.61
+0.27
+0.75
+1.0932
+0.95∗∗
+Notes: ˆα represents the empirical violation rate (%). pUC indicates the p-value of the unconditional coverage
+test of Kupiec (1995). pDQ indicates the p-value of the dynamic quantile test of Engle & Manganelli (2004),
+with four lags of the violation indicator and the VaR forecast as regressors. FZ0 denotes the average FZ0 loss.
+pMCS indicates the MCS p-value. A double asterisk (∗∗) and a single asterisk (∗) on pMCS indicate that the
+model belongs to the 75% and the 90% MCS, respectively (equivalently, pMCS > 0.25 and pMCS > 0.10); the
+75% MCS is nested within the 90% MCS.
+39
+
+
+Table S15: QLIKE scores of volatility forecasts under ψ = 1 and freely esti-
+mated ψ, for the N225 over the COVID-19 period (2020).
+Proxy
+ψ
+RV5
+RK
+BV
+Med
+Average
+RSV-N
+1
+0.2933∗∗
+0.3109∗∗
+0.2671∗∗
+0.2447∗∗
+0.2790
+free
+0.3119∗∗
+0.3311∗∗
+0.2815∗∗
+0.2549∗∗
+0.2949
+RSV-T
+1
+0.2895∗∗
+0.3080∗∗
+0.2642∗∗
+0.2384∗∗
+0.2750
+free
+0.3142∗∗
+0.3343∗∗
+0.2846∗∗
+0.2535∗∗
+0.2967
+RSV-AZ-SN
+1
+0.2928∗∗
+0.3107∗∗
+0.2668∗∗
+0.2440∗∗
+0.2786
+free
+0.3099∗∗
+0.3290∗∗
+0.2799∗∗
+0.2530∗∗
+0.2930
+RSV-AZ-ST
+1
+0.2888∗∗
+0.3072∗∗
+0.2639∗∗
+0.2378∗∗
+0.2744
+free
+0.3109∗∗
+0.3310∗∗
+0.2819∗∗
+0.2507∗∗
+0.2936
+RSV-FS-SN
+1
+0.2998∗∗
+0.3165∗∗
+0.2730∗∗
+0.2550∗∗
+0.2861
+free
+0.3027∗∗
+0.3196∗∗
+0.2729∗∗
+0.2547∗∗
+0.2875
+RSV-FS-ST
+1
+0.2961∗∗
+0.3134∗∗
+0.2698∗∗
+0.2495∗∗
+0.2822
+free
+0.3007∗∗
+0.3184∗∗
+0.2715∗∗
+0.2507∗∗
+0.2854
+RSV-GH-ST
+1
+0.2890∗∗
+0.3077∗∗
+0.2640∗∗
+0.2375∗∗
+0.2746
+REGARCH-N
+1
+0.2836∗∗
+0.3046∗∗
+0.2590∗∗
+0.2266∗∗
+0.2685
+free
+0.2859∗∗
+0.3064∗∗
+0.2639∗∗
+0.2309∗∗
+0.2718
+REGARCH-T
+1
+0.2840∗∗
+0.3055∗∗
+0.2598∗∗
+0.2240∗∗
+0.2683
+free
+0.2822∗∗
+0.3034∗∗
+0.2593∗∗
+0.2231∗∗
+0.2670
+Notes: A double asterisk (∗∗) and a single asterisk (∗) indicate that the model belongs to
+the 75% and the 90% model confidence set (MCS), respectively, among the models shown,
+computed separately for each proxy; the 75% MCS is nested within the 90% MCS. The
+ψ column indicates whether the slope coefficient of the measurement equation is fixed at
+unity (1) or estimated freely (free). RSV-GH-ST with a freely estimated ψ is excluded
+(see text). The average column reports the mean QLIKE score across the four proxies.
+40
+
+
+Table S16: Violation rates and FZ0 losses of VaR and ES forecasts under ψ = 1 and freely
+estimated ψ, for the N225 over the COVID-19 period (2020).
+α = 1%
+α = 5%
+ψ
+ˆα
+pUC
+pDQ
+FZ0
+ˆα
+pUC
+pDQ
+FZ0
+RSV-N
+1
+2.48
+0.05
+0.58
+1.5306∗∗
+7.44
+0.10
+0.73
+1.1085∗∗
+free
+2.07
+0.14
+0.90
+1.5071∗∗
+6.20
+0.41
+0.43
+1.1371∗∗
+RSV-T
+1
+2.07
+0.14
+0.90
+1.4240∗∗
+7.85
+0.06
+0.72
+1.0990∗∗
+free
+2.07
+0.14
+0.91
+1.4423∗∗
+6.20
+0.41
+0.43
+1.1325∗∗
+RSV-AZ-SN
+1
+2.48
+0.05
+0.59
+1.4777∗∗
+7.44
+0.10
+0.55
+1.1015∗∗
+free
+2.07
+0.14
+0.91
+1.4954∗∗
+6.20
+0.41
+0.43
+1.1286∗∗
+RSV-AZ-ST
+1
+1.65
+0.35
+0.91
+1.4021∗∗
+7.44
+0.10
+0.73
+1.0966∗∗
+free
+1.65
+0.35
+0.96
+1.4635∗∗
+6.20
+0.41
+0.43
+1.1291∗∗
+RSV-FS-SN
+1
+1.65
+0.35
+0.90
+1.4428∗∗
+7.85
+0.06
+0.72
+1.1097∗∗
+free
+1.65
+0.35
+0.90
+1.4562∗∗
+7.02
+0.17
+0.51
+1.1188∗∗
+RSV-FS-ST
+1
+1.65
+0.35
+0.90
+1.4426∗∗
+7.85
+0.06
+0.72
+1.1011∗∗
+free
+2.07
+0.14
+0.90
+1.4789∗∗
+6.61
+0.27
+0.53
+1.1079∗∗
+RSV-GH-ST
+1
+1.65
+0.35
+0.90
+1.4152∗∗
+7.44
+0.10
+0.73
+1.0892∗∗
+REGARCH-N
+1
+2.07
+0.14
+0.91
+1.4989∗∗
+6.20
+0.41
+0.71
+1.0997∗∗
+free
+2.07
+0.14
+0.90
+1.5024∗∗
+6.61
+0.27
+0.70
+1.0982∗∗
+REGARCH-T
+1
+1.65
+0.35
+0.91
+1.3740∗∗
+6.61
+0.27
+0.75
+1.0932∗∗
+free
+1.65
+0.35
+1.00
+1.3855∗∗
+7.02
+0.17
+0.70
+1.0975∗∗
+Notes: ˆα represents the empirical violation rate (%). pUC indicates the p-value of the unconditional
+coverage test of Kupiec (1995). pDQ indicates the p-value of the dynamic quantile test of Engle &
+Manganelli (2004), with four lags of the violation indicator and the VaR forecast as regressors. FZ0
+denotes the average FZ0 loss. A double asterisk (∗∗) and a single asterisk (∗) on FZ0 indicate that the
+model belongs to the 75% and the 90% MCS, respectively, among the models shown; the 75% MCS is
+nested within the 90% MCS. The ψ column indicates whether the slope coefficient of the measurement
+equation is fixed at unity (1) or estimated freely (free). RSV-GH-ST with a freely estimated ψ is
+excluded (see text).
+41
+
+
+Figure S1: Density of the standardized GH skew-t distribution in Section 2.5 of the main text. (i) Varying β =
+0, −1, −2 with fixed ν = 10. (ii) Varying ν = 24, 16, 8 with fixed β = −1.
+42
+
+
+Figure S2: Density of the standardized Azzalini skew-t distribution in the innovation equation of the RSV-AZ-ST
+model in Section 2.6 of the main text. (i) δ = 0, −0.8, −0.95 with ν = 10 fixed. (ii) ν = 15, 10, 5 with δ = −0.9
+fixed.
+43
+
+
+Figure S3: Density of the standardized FS skew-t distribution in Section 2.7 of the main text. (i) γ = 1, 0.8, 0.5
+with ν = 10. (ii) ν = 20, 15, 10 with γ = 0.5.
+44
+
+
+DJIA
+N225
+Figure S4: Time series plots (top) and histograms (bottom) of daily returns (in percentage points) for the DJIA
+and N225.
+45
+
+
+DJIA
+N225
+Figure S5: Time series plots of 5-minute RVs (top), their logarithms (middle), and corresponding histograms
+(bottom) for the DJIA and N225.
+46
+
+
+Figure S6: Log-scale volatility forecasts together with the adjusted RV5 for the DJIA.
+Figure S7: Log-scale volatility forecasts together with the adjusted RV5 for the N225.
+47
+
+
+Figure S8: Cumulative QLIKE loss differences relative to the SV-N model, based on RV5 as the volatility proxy,
+for the DJIA. Positive values favour the model over the benchmark.
+Figure S9: Cumulative QLIKE loss differences relative to the SV-N model, based on RV5 as the volatility proxy,
+for the N225. Positive values favour the model over the benchmark.
+48
+
+
+Figure S10: Cumulative QLIKE loss differences relative to the SV-N model, based on RK as the volatility proxy,
+for the DJIA. Main sample (2009–2019).
+Figure S11: Cumulative QLIKE loss differences relative to the SV-N model, based on BV as the volatility proxy,
+for the DJIA. Main sample (2009–2019).
+49
+
+
+Figure S12: Cumulative QLIKE loss differences relative to the SV-N model, based on Med as the volatility proxy,
+for the DJIA. Main sample (2009–2019).
+Figure S13: Cumulative QLIKE loss differences relative to the SV-N model, based on RK as the volatility proxy,
+for the N225. Main sample (2009–2019).
+50
+
+
+Figure S14: Cumulative QLIKE loss differences relative to the SV-N model, based on BV as the volatility proxy,
+for the N225. Main sample (2009–2019).
+Figure S15: Cumulative QLIKE loss differences relative to the SV-N model, based on Med as the volatility proxy,
+for the N225. Main sample (2009–2019).
+51
+
+
+Figure S16: Pairwise comparison of GW tests on the QLIKE loss of volatility forecasts, based on RV5 as the
+volatility proxy, for the DJIA. The lower triangular part reports the unconditional test statistics and the upper
+triangular part the win proportions of Section S3; lower values (green) favour the row model and larger values
+(orange) the column model, and double and single asterisks denote significance at the 1% and 5% levels.
+52
+
+
+Figure S17: Pairwise comparison of GW tests on the QLIKE loss of volatility forecasts, based on RV5 as the
+volatility proxy, for the N225. The lower triangular part reports the unconditional test statistics and the upper
+triangular part the win proportions of Section S3; lower values (green) favour the row model and larger values
+(orange) the column model, and double and single asterisks denote significance at the 1% and 5% levels.
+53
+
+
+Figure S18: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on RK as the volatility proxy,
+for the DJIA. The lower triangular part reports unconditional GW test statistics, while the upper triangular part
+shows win proportions. Lower values (green) indicate superior performance of the row model, whereas higher values
+(orange) favor the column model. Double and single asterisks (∗∗and ∗) denote statistical significance at the 1%
+and 5% levels, respectively, based on unconditional GW test p-values for the lower triangular part and conditional
+GW test p-values for the upper triangular part. Main sample (2009–2019).
+54
+
+
+Figure S19: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on BV as the volatility proxy,
+for the DJIA. See Figure S18 for additional details. Main sample (2009–2019).
+55
+
+
+Figure S20: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on Med as the volatility
+proxy, for the DJIA. See Figure S18 for additional details. Main sample (2009–2019).
+56
+
+
+Figure S21: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on RK as the volatility proxy,
+for the N225. See Figure S18 for additional details. Main sample (2009–2019).
+57
+
+
+Figure S22: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on BV as the volatility proxy,
+for the N225. See Figure S18 for additional details. Main sample (2009–2019).
+58
+
+
+Figure S23: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on Med as the volatility
+proxy, for the N225. See Figure S18 for additional details. Main sample (2009–2019).
+59
+
+
+RSV-AZ-ST for DJIA
+RSV-AZ-ST for N225
+REGARCH-T for DJIA
+REGARCH-T for N225
+Figure S24: 1% VaR and ES forecasts of the RSV-AZ-ST and REGARCH-T models for the DJIA and N225.
+60
+
+
+Figure S25: Cumulative FZ0 loss differences relative to the SV-N model (α = 1%) for the DJIA. Positive values
+favour the model over the benchmark.
+Figure S26: Cumulative FZ0 loss differences relative to the SV-N model (α = 5%) for the DJIA. Positive values
+favour the model over the benchmark.
+61
+
+
+Figure S27: Cumulative loss differences (FZ0) relative to the SV-N model (α = 1%) for the N225. Main sample
+(2009–2019).
+Figure S28: Cumulative loss differences (FZ0) relative to the SV-N model (α = 5%) for the N225. Main sample
+(2009–2019).
+62
+
+
+Figure S29: Pairwise comparison of GW tests on the FZ0 loss of VaR and ES forecasts (α = 1%) for the DJIA. See
+Figure S16 for the reading of the heatmap.
+63
+
+
+Figure S30: Pairwise comparison of GW tests on the FZ0 loss of VaR and ES forecasts (α = 5%) for the DJIA. See
+Figure S16 for the reading of the heatmap.
+64
+
+
+Figure S31: Pairwise comparison of GW tests on FZ0 loss of VaR and ES forecasts (α = 1%) for the N225. See
+Figure S18 for additional details. Main sample (2009–2019).
+65
+
+
+Figure S32: Pairwise comparison of GW tests on FZ0 loss of VaR and ES forecasts (α = 5%) for the N225. See
+Figure S18 for additional details. Main sample (2009–2019).
+66
+
+
+Return
+Log-RV
+Figure S33: Time series plots (top) and histograms (bottom) of daily returns (in percentage points) and the
+logarithms of 5-minute RVs for the DJIA (2012–2020).
+67
+
+
+Figure S34: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on RV5 as the volatility
+proxy, for the DJIA over the COVID-19 period (2020). See Figure S18 for additional details.
+68
+
+
+RSV-AZ-ST (1%)
+RSV-AZ-ST (5%)
+REGARCH-T (1%)
+REGARCH-T (5%)
+Figure S35: VaR and ES forecasts of the RSV-AZ-ST and REGARCH-T models for the DJIA over the COVID-19
+period (2020).
+69
+
+
+Figure S36: Pairwise comparison of GW tests on FZ0 loss of VaR and ES forecasts (α = 1%) for the DJIA over the
+COVID-19 period (2020). See Figure S18 for additional details.
+70
+
+
+Figure S37: Pairwise comparison of GW tests on FZ0 loss of VaR and ES forecasts (α = 5%) for the DJIA over the
+COVID-19 period (2020). See Figure S18 for additional details.
+71
+
+
+Return
+Log-RV
+Figure S38: Time series plots (top) and histograms (bottom) of daily returns (in percentage points) and the
+logarithms of 5-minute RVs for the N225 (2012–2020).
+72
+
+
+Figure S39: Log-scale volatility forecasts together with the adjusted RV5 for the N225 over the COVID-19 period
+(2020).
+73
+
+
+Figure S40: Cumulative QLIKE loss differences relative to the SV-N model, based on RV5 as the volatility proxy,
+for the N225 over the COVID-19 period (2020).
+74
+
+
+Figure S41: Pairwise comparison of GW tests on QLIKE of volatility forecasts, based on RV5 as the volatility
+proxy, for the N225 over the COVID-19 period (2020). See Figure S18 for additional details.
+75
+
+
+RSV-AZ-ST (1%)
+RSV-AZ-ST (5%)
+REGARCH-T (1%)
+REGARCH-T (5%)
+Figure S42: VaR and ES forecasts of the RSV-AZ-ST and REGARCH-T models for the N225 over the COVID-19
+period (2020).
+76
+
+
+Figure S43: Cumulative loss differences (FZ0) relative to the SV-N model (α = 1%) for the N225 over the COVID-
+19 period (2020).
+Figure S44: Cumulative loss differences (FZ0) relative to the SV-N model (α = 5%) for the N225 over the COVID-
+19 period (2020).
+77
+
+
+Figure S45: Pairwise comparison of GW tests on FZ0 loss of VaR and ES forecasts (α = 1%) for the N225 over the
+COVID-19 period (2020). See Figure S18 for additional details.
+78
+
+
+Figure S46: Pairwise comparison of GW tests on FZ0 loss of VaR and ES forecasts (α = 5%) for the N225 over the
+COVID-19 period (2020). See Figure S18 for additional details.
+79
+
+
+References
+A¨ıt-Sahalia, Y., Mykland, P. A. & Zhang, L. (2005), ‘How often to sample a continuous-time process in the presence
+of market microstructure noise’, Review of Financial Studies 18(2), 351–416.
+Bandi, F. M. & Russell, J. R. (2006), ‘Separating microstructure noise from volatility’, Journal of Financial Eco-
+nomics 79(3), 655–692.
+Bandi, F. M. & Russell, J. R. (2008), ‘Microstructure noise, realized variance, and optimal sampling’, Review of
+Economic Studies 75(2), 339–369.
+Barndorff-Nielsen, O. E., Hansen, P. R., Lunde, A. & Shephard, N. (2008), ‘Designing realized kernels to measure
+the ex post variation of equity prices in the presence of noise’, Econometrica 76(6), 1481–1536.
+Barndorff-Nielsen, O. E., Hansen, P. R., Lunde, A. & Shephard, N. (2009), ‘Realized kernels in practice: Trades
+and quotes’, Econometrics Journal 12(3), C1–C32.
+Diebold, F. X. (1988), Empirical Modeling of Exchange Rate Dynamics, Springer-Verlag, Berlin.
+Engle, R. F. & Manganelli, S. (2004), ‘CAViaR: Conditional autoregressive value at risk by regression quantiles’,
+Journal of Business & Economic Statistics 22(4), 367–381.
+Geweke, J. (1992), Evaluating the accuracy of sampling-based approaches to the calculation of posterior moments,
+in J. M. Bernardo, J. O. Berger, A. Dawid & A. Smith, eds, ‘Bayesian Statistics 4’, Oxford, pp. 169–193.
+Giacomini, R. & White, H. (2006), ‘Tests of conditional predictive ability’, Econometrica 74(6), 1545–1578.
+Hansen, P. R. & Lunde, A. (2005), ‘A forecast comparison of volatility models: Does anything beat a GARCH(1,1)?’,
+Journal of Applied Econometrics 20(7), 873–889.
+Kirkby, J. L., Nguyen, D. H. & Nguyen, D. (2025), ‘Moments of Student’s t-distribution: a unified approach’,
+Modern Stochastics: Theory and Applications 12(4), 393–405.
+Kupiec, P. H. (1995), ‘Techniques for verifying the accuracy of risk measurement models’, The Journal of Derivatives
+3(2), 73–84.
+Liu, L. Y., Patton, A. J. & Sheppard, K. (2015), ‘Does anything beat 5-minute RV? A comparison of realized
+measures across multiple asset classes’, Journal of Econometrics 187(1), 293–311.
+Ljung, G. M. & Box, G. E. P. (1978), ‘On a measure of lack of fit in time series analysis’, Biometrika 65(2), 297–303.
+Omori, Y., Chib, S., Shephard, N. & Nakajima, J. (2007), ‘Stochastic volatility with leverage: Fast and efficient
+likelihood inference’, Journal of Econometrics 140(2), 425–449.
+Omori, Y. & Watanabe, T. (2008), ‘Block sampler and posterior mode estimation for asymmetric stochastic volatility
+models’, Computational Statistics & Data Analysis 52(6), 2892–2910.
+Omori, Y. & Watanabe, T. (2015), Stochastic volatility and realized stochastic volatility models, in S. K. Upadhyay,
+U. Singh, D. K. Dey & A. Loganathan, eds, ‘Current Trends in Bayesian Methodology with Applications’, 1st
+edn, Chapman and Hall/CRC, New York.
+80
+
+
+Stinchcombe, M. B. & White, H. (1998), ‘Consistent specification testing with nuisance parameters present only
+under the Alternative’, Econometric Theory 14(3), 295–325.
+Takahashi, M., Omori, Y. & Watanabe, T. (2009), ‘Estimating stochastic volatility models using daily returns and
+realized volatility simultaneously’, Computational Statistics & Data Analysis 53(6), 2404–2426.
+Takahashi, M., Omori, Y. & Watanabe, T. (2023), Stochastic Volatility and Realized Stochastic Volatility Models,
+SpringerBriefs in Statistics, JSS Research Series in Statistics, Springer Singapore.
+Takahashi, M., Watanabe, T. & Omori, Y. (2016), ‘Volatility and quantile forecasts by realized stochastic volatility
+models with generalized hyperbolic distribution’, International Journal of Forecasting 32(2), 437–457.
+Trottier, D.-A. & Ardia, D. (2016), ‘Moments of standardized Fern´andez–Steel skewed distributions: Applications
+to the estimation of GARCH-type models’, Finance Research Letters 18(C), 311–316.
+Vehtari, A., Gelman, A., Simpson, D., Carpenter, B. & B¨urkner, P.-C. (2021), ‘Rank-normalization, folding, and
+localization: An improved bR for assessing convergence of MCMC (with discussion)’, Bayesian Analysis 16(2), 667–
+718.
+81

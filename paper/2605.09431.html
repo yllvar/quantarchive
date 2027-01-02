@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PumpSense: Real-Time Detection and Target Extraction of Crypto Pump-and-Dumps on Telegram - The Quant Archive</title>
+<link rel="stylesheet" href="../assets/style.css">
+<meta name="description" content="Cryptocurrency pump-and-dump schemes coordinated via Telegram threaten market integrity. However, existing research addressing this specific threat has not...">
+<link rel="canonical" href="https://yllvar.github.io/quantarchive/paper/2605.09431.html">
+<meta property="og:url" content="https://yllvar.github.io/quantarchive/paper/2605.09431.html">
+<meta property="og:title" content="PumpSense: Real-Time Detection and Target Extraction of Crypto Pump-and-Dumps on Telegram - The Quant Archive">
+<meta property="og:description" content="Cryptocurrency pump-and-dump schemes coordinated via Telegram threaten market integrity. However, existing research addressing this specific threat has not...">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="page">
+<div class="colorbar" role="separator" aria-hidden="true"></div><h1><span class="brand">PumpSense: Real-Time Detection and Target Extraction of Crypto Pump-and-Dumps on Telegram</span></h1>
+<p class="center small"><i>Ahmed Mahrous, Roberto Di Pietro</i></p>
+<table class="meta"><tr><th>arXiv ID</th><td>2605.09431</td></tr><tr><th>Subject</th><td><a href="../subject/crypto.html">Crypto, DEX &amp; MEV</a></td></tr><tr><th>Search Topic</th><td>Cryptocurrency Arbitrage Cross Exchange</td></tr><tr><th>Posted</th><td>2026-12-21</td></tr><tr><th>Published</th><td>2026-05-10</td></tr><tr><th>Categories</th><td>cs.CL</td></tr></table>
+<h2>Abstract</h2>
+<p class="abstract justify">Cryptocurrency pump-and-dump schemes coordinated via Telegram threaten market integrity. However, existing research addressing this specific threat has not yet produced solutions that combine reliable results with fast response. This is in part due to the absence of publicly available, message-level labeled data, as well as design choices. In this paper, we address both issues. In particular, we introduce a corpus of over 280,000 Telegram posts from 39 pump-organizing groups, all manually reviewed to identify 2,246 pump announcements and their targeted cryptocurrency and exchange. Leveraging this dataset, we define two tasks: real-time pump-announcement detection and target cryptocurrency/exchange extraction. For detection, we compare two machine-learning models: a lightweight tree-based LightGBM classifier (F1=0.79, latency=9.4 s/sample) and a transformer-based BGE-M3 (F1=0.83, latency=50 ms/sample). With our proposed approach, we show that message analysis can achieve near-instant pump detection at the level of individual Telegram message windows. Unlike prior work that relies purely on market data and typically detects pumps tens of seconds after abnormal trading activity is observed, our method operates directly on the coordination messages themselves and can be evaluated in microseconds per window on commodity hardware. To our knowledge, we also establish the first benchmark for manipulated coin and exchange extraction. We demonstrate that traditional rule-based extraction methods, widely relied upon in prior literature, are ineffective due to ticker ambiguity. In contrast, LLMs achieve the highest accuracy with a score of 0.91.</p>
+<p class="center"><a class="btn" id="read-btn" href="https://arxiv.org/pdf/2605.09431">[ Read in browser ]</a> <a class="btn" href="https://arxiv.org/abs/2605.09431">[ arXiv Abstract ]</a> <a class="btn" href="https://arxiv.org/pdf/2605.09431">[ Download PDF ]</a> <a class="btn" href="../text/2605.09431.txt">[ Plain Text ]</a> <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7540584168381132801">[ LinkedIn Announcement ]</a></p>
+<div id="reader" hidden>
+<div class="reader-controls"><button class="btn" id="rc-first" type="button">[ &laquo; First ]</button><button class="btn" id="rc-prev" type="button">[ &lsaquo; Prev ]</button><span class="rc-counter" id="rc-counter">Page -- of --</span><button class="btn" id="rc-next" type="button">[ Next &rsaquo; ]</button><button class="btn" id="rc-last" type="button">[ Last &raquo; ]</button><button class="btn" id="rc-zout" type="button">[ Zoom - ]</button><button class="btn" id="rc-zin" type="button">[ Zoom + ]</button><button class="btn" id="rc-close" type="button">[ Close ]</button></div>
+<p class="reader-status small" id="reader-status" hidden></p>
+<div class="reader-frame" id="reader-frame" role="region" aria-label="Paper pages"></div>
+</div>
+<script type="module" src="../assets/reader.js"></script>
+<p class="center small"><a href="1710.05204.html">&laquo; Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement</a> | <a href="../index.html">Contents</a> | <a href="2208.00940.html">Maximal Extractable Value (MEV) Protection on a DAG &raquo;</a></p>
+<hr class="colorbar">
+<p class="footer small"><i>The Quant Archive is an international research archive. Papers remain the property of their authors; abstracts are reproduced courtesy of arXiv.org.</i><br>Best viewed at 800x600 with Netscape Navigator. 28.8k modem friendly.<br>&copy; 2026 The Quant Archive</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ScholarlyArticle", "name": "PumpSense: Real-Time Detection and Target Extraction of Crypto Pump-and-Dumps on Telegram", "headline": "PumpSense: Real-Time Detection and Target Extraction of Crypto Pump-and-Dumps on Telegram", "url": "https://arxiv.org/abs/2605.09431", "identifier": "2605.09431", "mainEntityOfPage": "https://yllvar.github.io/quantarchive/paper/2605.09431.html", "author": [{"@type": "Person", "name": "Ahmed Mahrous"}, {"@type": "Person", "name": "Roberto Di Pietro"}], "datePublished": "2026-05-10", "description": "Cryptocurrency pump-and-dump schemes coordinated via Telegram threaten market integrity. However, existing research addressing this specific threat has not yet produced solutions that combine reliable results with fast response. This is in part due to the absence of publicly available, message-level labeled data, as well as design choices. In this paper, we address both issues. In particular, we introduce a corpus of over 280,000 Telegram posts from 39 pump-organizing groups, all manually review"}</script>
+
+</div>
+</body>
+</html>

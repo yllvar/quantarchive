@@ -1,0 +1,904 @@
+A Finite Bid--Ask Spread from Replenishment Displaced from the Quote
+Source: https://arxiv.org/abs/2610.07985
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+A Finite Bid–Ask Spread from Replenishment Displaced from the Quote
+Christopher Angstmann,1, ∗Derick Diana,2, † and Tim Gebbie2, ‡
+1School of Mathematics and Statistics, University of New South Wales, Sydney, NSW 2052, Australia
+2Department of Statistical Sciences, University of Cape Town, Rondebosch 7701, Western Cape, South Africa
+(Dated: October 15, 2026)
+We give a unified analytic account of a finite bid–ask spread in a two-field reaction–diffusion
+order book. The model retains separate bid and ask densities in operational time, with diffusion,
+cancellation, reaction and external order creation. On the symmetric equal-coefficient branch, the
+imbalance field determines the reaction price, while the total standing density carries the spread
+geometry.
+A market-making source is introduced by withholding order placement over a finite
+interval around the reaction boundary, representing round-trip replenishment displaced from the
+quote. Under a separated, quasistationary and weak-overlap approximation, transport penetrates
+inward from the placement edges over the cancellation length, giving the quoted spread as the
+sub-threshold core of the placement-source-free interval. Market orders remove standing density
+at the observed quote, whereas replenishment is delivered outside it and must diffuse back across
+the penetration depth.
+We derive the resulting delayed and attenuated quote-level response in
+operational time.
+On that branch, finite spread and price impact arise from distinct response
+sectors, while their calendar-time appearance requires a separate observation clock.
+I.
+INTRODUCTION
+In a single-front reaction–diffusion order book, the im-
+balance field ϕ = ρB −ρA defines one reaction price
+through its moving zero [1–5]. Here ρB(x, u) and ρA(x, u)
+are the standing bid and ask densities at log-price x and
+operational time u.
+A local bid–ask width can be as-
+signed by introducing a positive imbalance threshold ϵϕ.
+Let pb and pa denote the implied bid and ask log-prices
+satisfying ϕ(pb, u) = +ϵϕ and ϕ(pa, u) = −ϵϕ. Linearisa-
+tion about the reaction price gives, for s = pa −pb,
+s = 2ϵϕ
+|∂xϕ|,
+so that
+s |∂xϕ| = 2ϵϕ.
+(1)
+This width is fixed by the same local imbalance gradi-
+ent that sets the linear response to signed flow [2, 3].
+An imbalance-only model therefore provides an implied
+threshold spread but no independently varying placement
+scale.
+Agents act on public information, private assessments
+and the order flow they observe. The bid and ask den-
+sity fields retain the aggregate effects of their order place-
+ment, revision, cancellation and execution [5]. Diffusion
+represents aggregate order revision, carrying standing
+density into a depleted interval and tending to narrow
+the spread. In the construction below, pending opposite-
+side replenishment widens the interval over which the
+market-making sector withholds new supply.
+The ob-
+served spread is the sub-threshold part of that interval
+remaining after inward transport and cancellation.
+The symmetric reaction term cancels when the bid and
+ask equations are subtracted. With equal diffusion and
+cancellation coefficients, the resulting imbalance equa-
+tion is linear for prescribed sources. Donier et al. [3] use
+this reduction and neglect the intrinsic bid–ask width in
+their coarse-grained description. Here we retain both side
+densities and their total ρ = ρA + ρB. This preserves the
+standing-density geometry needed to distinguish source
+placement from the observed quotes. On the symmet-
+ric equal-coefficient branch, source placement introduces
+an additional geometric scale while the imbalance field
+carries the reaction-price and impact response [6, 7].
+The model evolves in operational time u. Calendar-
+time observations are obtained through u = U(t), where t
+denotes calendar time and U is non-decreasing and right-
+continuous. Completion laws, response kernels and lags
+are defined in u; operational lags have no universal cal-
+endar duration without specifying U and its associated
+subordination [6].
+On a uniform log-price lattice xj with spacing ∆x, let
+ρn
+i,j denote the standing density on side i ∈{A, B} at
+operational time un. With ∆un = un+1 −un and ∆x the
+discrete Laplacian, the update is
+ρn+1
+i,j
+−ρn
+i,j = ∆un
+
+Di∆xρn
+i,j −νiρn
+i,j −κρn
+A,jρn
+B,j
+
++ ∆unsn
+i,j + M n
+i,j,
+(2)
+Here Di is the diffusivity, νi the cancellation rate and κ
+the symmetric reaction coefficient, which removes equal
+bid and ask volume. The source rate sn
+i,j combines ex-
+ternal supply with paired replenishment on the opposite
+side, delayed by a causal completion law. The impulses
+M n
+i,j are density increments due to market-order flow,
+already integrated over the update interval.
+The lattice spacing ∆x sets the numerical resolution
+and vanishes in the continuum limit.
+On the sepa-
+rated branch considered below, the market-making sector
+maintains a finite placement standoff by withholding new
+supply from an interval. Let qb and qa denote the bid
+and ask placement edges in log-price, so that the with-
+held interval is (qb, qa) and its width is Σ = qa −qb. This
+standoff is selected by the supply-placement law.
+The
+arXiv:2610.07985v2  [q-fin.TR]  14 Oct 2026
+
+
+2
+source terms are where that sector enters.1
+The external supply has two complementary compo-
+nents, sext
+i
+= slit
+i + slat
+i , referenced to the placement edge
+qi, with qB = qb and qA = qa. The latent source van-
+ishes at that edge and approaches a finite reservoir rate
+in the far field; the lit source is non-zero at the edge
+and vanishes in the far field. Both sources are supported
+outside (qb, qa); standing density at the inward observed
+quotes pb and pa is supplied by diffusion from the place-
+ment edges. For given placement, the stationary source
+problem determines the side density at its own edge,
+ρq
+i = ρi(qi, u).
+The external source profiles are given
+in Appendix A.
+In Sec. II, we give the continuum equations and the
+paired replenishment law linking round-trip completion
+to source placement. In Sec. III we derive the spread and
+quote response, then examine execution thresholds and
+the relation between spread and price impact. Appen-
+dices A–C give the external source profiles, distinguish
+density response from first passage, and derive finite-
+window quote capacity.
+II.
+CONTINUUM LIMIT.
+In the continuum limit,
+∂uρi = Di∂xxρi −νiρi −κρAρB + si,
+(3)
+with event impulses retained as measures when the forc-
+ing is not smooth. On the equal-coefficient branch DA =
+DB = D and νA = νB = ν, define ρ = ρA + ρB and
+ϕ = ρB −ρA. Then the decomposition is exact:
+∂uϕ = D∂xxϕ −νϕ + (sB −sA),
+(4)
+∂uρ = D∂xxρ −νρ −κ
+2 (ρ2 −ϕ2) + (sA + sB).
+(5)
+The symmetric reaction cancels from the imbalance equa-
+tion and remains in the total-density equation. Equal dif-
+fusion and cancellation coefficients give the closed linear
+imbalance equation (4) for prescribed sources. Its zero
+xϕ, where ρA(xϕ, u) = ρB(xϕ, u), defines the reaction or
+latent log-price. The quoted midpoint m = (pa + pb)/2
+is obtained from the observed quotes and coincides with
+xϕ on the symmetric branch.2
+1 This statement is branch-specific. Other source and boundary
+conditions can produce a finite spread without a placement-
+source-free interval [8]; the claim here is only that those mecha-
+nisms do not select the standoff Σ = qa −qb maintained by the
+market-making source on the branch studied below.
+2 With DA ̸= DB or νA ̸= νB, the imbalance equation couples to
+total density and Eq. (4) no longer applies. The symmetric reac-
+tion still cancels on subtraction, and the two-field construction
+remains valid.
+The placement profile of the paired source (6) is sup-
+ported outside (qb, qa). Let ϵB, ϵA > 0 be the bid and ask
+standing-density thresholds used to resolve executable
+quotes. These constitutive scales are supplied by the ex-
+ecution or observation rule and held fixed under numer-
+ical grid refinement. The observed bid pb is the highest
+log-price satisfying ρB(pb, u) = ϵB, and the observed ask
+pa the lowest satisfying ρA(pa, u) = ϵA.
+On the sepa-
+rated branch, these are inward level sets of the density
+solution. The event-integrated impulses and causal com-
+pletion law, together with replenishment initiated before
+the response-window origin, specify the forcing.
+An execution at the ask opens a market-maker round
+trip whose closing leg is a purchase at the bid; an exe-
+cution at the bid opens the reverse cycle. We represent
+completion by paired opposite-side replenishment, with
+survival and execution probabilities included in the com-
+pletion law and placement profile.
+The replenishment
+current to side i is J+
+i (u), with placement profile gi(x, u).
+Its paired source is
+smm
+i
+(x, u) = gi(x, u)J+
+i (u).
+(6)
+The profile is non-negative and normalised to unit in-
+tegral over log-price, with bid support x ≤qb and ask
+support x ≥qa. For the displaced-kernel calculation be-
+low, gi(x, u) ≃δ(x −qi(u)) represents narrow placement
+at the corresponding edge.3
+Depletion J−
+i ≥0 removes standing volume at the ob-
+served quote pi; replenishment J+
+i
+≥0 supplies volume
+through gi, concentrated at the placement edge qi un-
+der the narrow-placement approximation. The response
+window begins at u0, and J+
+i = J+
+i,<u0 +J+
+i,[u0,u) includes
+replenishment initiated before u0 and within the window.
+Let Qi denote the volume still awaiting paired replenish-
+ment on side i, including prehistory.
+The total pend-
+ing volume QΣ = QA + QB sets the placement standoff
+through Σ = Σ0 + χsQΣ, where Σ0 ≥0 is the baseline
+standoff and χs ≥0 measures its sensitivity to pending
+volume. The signed difference Q∆= QA −QB shifts the
+placement centre. The total can remain positive when
+the signed difference vanishes. Figure 1 illustrates the
+placement and observed quote geometry.
+Retaining both ρ and ϕ preserves the standing-density
+geometry.
+On the separated branch considered here,
+the market-making supply rule sets the finite placement
+standoff.
+Diffusion carries standing volume into a de-
+pleted interval over an operational time of order s2/ ¯D,
+where ¯D = (DA + DB)/2. Reaction removes overlapping
+bid and ask volume, while cancellation removes standing
+3 For a distributed placement profile the quote response is the
+corresponding convolution, Ki(τ) =
+R
+gi(y)G|pi−y|
+i
+(τ) dy; the
+single-distance formula is recovered when gi is narrow about qi.
+
+
+3
+x
+ρi
+ϵi
+ρB
+ρA
+xϕ = m
+lit source
+latent density
+ρq
+B
+ρq
+A
+qb
+pb
+pa
+qa
+d∗
+B
+d∗
+A
+Σ
+(withheld)
+s
+(quoted)
+J−
+A
+J−
+B
+J+
+A
+τ ⋆
+A(d∗
+A)
+ϵA/ρq
+A
+J+
+B
+τ ⋆
+B(d∗
+B)
+ϵB/ρq
+B
+no placement source
+FIG. 1. Schematic of displaced replenishment on the sym-
+metric separated branch. The solid curves are the standing
+bid and ask densities ρB and ρA. Placement sources are with-
+held from (qb, qa) (shaded), while standing density diffuses in-
+ward from the placement edges. The dotted profiles indicate
+a latent-book reference geometry and vanish at the reaction
+price xϕ = m on the symmetric branch; they are not additive
+components of the standing densities and are not the latent
+external source slat
+i . The dashed profiles show the lit exter-
+nal source slit
+i
+outside the placement edges on an independent
+schematic scale. Under the quasistationary weak-overlap ap-
+proximation, each standing density reaches its execution scale
+ϵi at pi after a penetration depth d∗
+i = ℓν,i ln(ρq
+i /ϵi), giving
+s ≃Σ −d∗
+A −d∗
+B. Depletion J−
+i
+acts at pi, whereas replen-
+ishment J+
+i
+is delivered at qi; the lag-integrated quote-level
+density response is attenuated by ϵi/ρq
+i , while the displaced
+response kernel peaks at τ ⋆
+i (d∗
+i ) in operational time.
+volume wherever it is present. These mechanisms deter-
+mine the density response within the withheld interval
+(qb, qa); its inward level sets define the observed quotes.
+Changes in execution rates, completion laws and pre-
+history alter the pending volumes and move the place-
+ment edges. The profiles gi translate with those edges, so
+their contribution to the paired source (6) follows from
+the placement law. The pending modes are computed
+from executed volumes and completion weights before
+the density update; the observed quotes are then read
+from the resulting fields. With immediate completion,
+QΣ = Q∆= 0 and Σ = Σ0.
+A standoff above that
+floor requires completion memory. The pending round
+trips provide an inventory interpretation of the placement
+standoff [9–14]. Adverse selection can also contribute to
+the spread [15, 16]; the present source closure retains the
+inventory channel.
+III.
+DISCUSSION
+The fields ρi(x, u) represent standing volume per unit
+log-price; their integrals over a price interval give volume.
+An interpretation in terms of the probability of individ-
+ual order arrivals requires a further microscopic model.
+The prescribed lit, latent and market-making sources
+vanish inside (qb, qa), while standing volume can enter
+through aggregate order revision represented by diffu-
+sion. In the stationary weak-overlap approximation, this
+inward transport balances cancellation; transient density
+also depends on the preceding state. A displayed limit
+order submitted inside the spread raises the bid or low-
+ers the ask in a discrete book. Such a submission would
+enter this construction as an additional source event.
+We consider bid and ask profiles whose overlap near
+each quote is small enough for cancellation to domi-
+nate reaction.
+If diffusion and cancellation adjust the
+profiles faster than the placement edges and edge den-
+sities change, the leading balance inside the placement
+interval is Di∂xxρi = νiρi.
+The resulting profile de-
+cays inward from each edge over the cancellation length
+ℓν,i =
+p
+Di/νi. For an edge density ρq
+i > ϵi, it reaches
+the execution threshold at depth d∗
+i = ℓν,i ln(ρq
+i /ϵi). The
+observed quotes lie at pb ≃qb + d∗
+B and pa ≃qa −d∗
+A,
+giving the leading quoted spread
+s ≃Σ −d∗
+A −d∗
+B.
+(7)
+The quoted spread is the sub-threshold core remaining
+between the penetration layers (Fig. 1), with a positive
+separated spread requiring Σ > d∗
+A + d∗
+B.4
+The execution thresholds ϵi must be calibrated to the
+execution or observation rule; the density equations do
+not select them. A possible calibration starts from the
+minimum standing volume that can be executed or re-
+solved as a quote within a specified interval in log-price.
+If the density varies little across that interval, dividing
+the volume by its width gives a density scale; the in-
+terval is held fixed under grid refinement. For a fixed
+placement interval and exponential profile, increasing ϵi
+reduces penetration and widens the quoted spread, with
+∂s/∂ln ϵi = ℓν,i. At fixed Σ, Di, νi and ϵi, lower edge den-
+sity ρq
+i also reduces penetration and widens the spread.
+This relates a shallower book to a wider spread under the
+stated assumptions; changes in liquidity may also affect
+placement, diffusion and cancellation.
+The exponential profile gives |∂xρi(pi)| = ϵi/ℓν,i at
+the quote.
+With ϵi fixed, a small density change δρi
+at the reference quote produces a displacement δpi ≃
+−δρi(pi)/∂xρi(pi).
+More bid density raises the bid;
+more ask density lowers the ask.
+Where the den-
+sity evolves smoothly and the quote slope is non-zero,
+differentiating the level-set condition gives dpi/du =
+4 Equation (7) is an outer, separated-branch approximation. As
+Σ ↓d∗
+A + d∗
+B the two penetration layers overlap and the approx-
+imation must be replaced by the coupled two-field problem; the
+formula should not be continued to negative s.
+
+
+4
+−∂uρi(pi, u)/∂xρi(pi, u). Quote motion follows the net
+density change after diffusion, cancellation and reaction.
+In the stationary profile, transport balances the losses
+and the quotes do not move. The factor ℓν,i/ϵi sets the
+magnitude of the local quote response to a given density
+perturbation; the perturbation itself depends on quote lo-
+cation and applied flow. The stationary source problem
+determines ρq
+i for the prescribed supply and placement;
+the external profiles are given in Appendix A. The ex-
+ponential approximation requires ℓν,i/s ≪1 and weak
+reaction losses at the quote; a sufficient local condition
+is κρopposite(pi) ≪νi, where ρopposite is the other side’s
+density.
+The source-free placement interval restricts the supply
+represented in this construction. Other participants may
+submit orders within it. At fixed placement, the station-
+ary weak-overlap response to a bounded additional source
+sother
+i
+satisfies ∥δρi∥∞≤∥sother
+i
+∥∞/νi. Its effect on the
+observed quote is governed by the local density slope.
+Additional supply can therefore be treated as a pertur-
+bation when the induced density and quote displacement
+are small on the execution and spread scales.
+Depletion removes standing volume at the observed
+quote pi, while the supply rule places replenishment at
+qi. For the linear diffusion–cancellation response, we hold
+these locations fixed and write d = |qi −pi| > 0. With
+τ > 0 denoting elapsed operational time since placement,
+the density response per unit supplied volume is
+Gd
+i (τ) =
+e−νiτ
+√4πDiτ exp
+
+−d2
+4Diτ
+
+,
+(8)
+Its maximum occurs at
+τ ⋆
+i (d) =
+p
+1 + 4νid2/Di −1
+4νi
+,
+τ ⋆
+i (d) −→d2
+2Di
+(νi ↓0).
+(9)
+On the reference exponential profile d = d∗
+i , so lower-
+ing ϵi at fixed ρq
+i , Di, νi increases the propagation dis-
+tance and moves this maximum to a later operational
+lag. This lag follows placement; the completion delay is
+already contained in J+
+i . Determining the peak of the
+quoted-midpoint response requires the depletion and re-
+plenishment histories on both sides. Calendar-time lags
+require the observation clock U.
+Cancellation attenuates the density response as re-
+plenishment spreads from qi to pi. Holding these loca-
+tions fixed and integrating over operational lag gives, at
+d = d∗
+i ,
+R ∞
+0
+Gd∗
+i
+i (τ) dτ
+R ∞
+0
+G0
+i (τ) dτ = e−d∗
+i /ℓν,i = ϵi
+ρq
+i
+.
+(10)
+For equal volumes on side i, the lag-integrated density
+response to displaced replenishment is smaller in magni-
+tude than the response to local depletion, by the factor
+ϵi/ρq
+i < 1.5 This statement concerns the perturbation re-
+sponse about the stationary book. The kernel measures
+density at the quote; its relation to first-passage arrival
+is given in Appendix B. For the exponential reference
+profile, dividing the integrated replenishment kernel by
+the quote slope magnitude gives (ℓν,i/ϵi)
+R ∞
+0
+Gd∗
+i
+i (τ) dτ =
+1/(2νiρq
+i ).
+This coefficient measures the magnitude of
+quote displacement integrated over operational time per
+unit replenishment volume.
+With ρq
+i , Di, νi fixed, the
+explicit ϵi dependence cancels in this coefficient, while
+the quote location, propagation lag and response shape
+change. Midpoint impact per executed volume requires
+both quote responses and their depletion and replenish-
+ment currents.
+Quote motion depends on the preceding depletion and
+replenishment currents. With the quote and placement
+locations fixed, the linear density contribution from these
+currents is
+δρi(pi, u) = −
+Z u
+0
+G0
+i (u −v)J−
+i (v) dv
++
+Z u
+0
+Gd∗
+i
+i (u −v)J+
+i (v) dv,
+(11)
+Here u = 0 denotes the response-window origin, and J+
+i
+includes replenishment initiated before it. The depletion
+and replenishment kernels differ because the currents act
+at different locations. For a small perturbation, the quote
+displacement is δpi ≃−δρi(pi, u)/∂xρi(pi).
+The mid-
+point and spread responses are δm = (δpa + δpb)/2 and
+δs = δpa −δpb. For slowly moving quotes and placement
+edges, the kernel distances depend on the past source lo-
+cations and the current quote. The placement law and
+level-set conditions then give coupled Volterra equations
+for midpoint and spread.
+We define the quote capacity over an operational-time
+window ∆u using a constant depletion current at the ref-
+erence quote. The capacity Li(∆u) = J−
+i ∆u/|δpi(∆u)|
+is the volume removed per unit linearised quote displace-
+ment. With the reference slope ℓ0
+i = |∂xρi(pi)| = ϵi/ℓν,i,
+the short-window approximation for νi∆u ≪1 is
+Li(∆u) = ℓ0
+i
+p
+πDi∆u [1 + O(νi∆u)]
+= ϵi
+p
+πνi∆u [1 + O(νi∆u)] .
+(12)
+The exact finite-window expression is given in Ap-
+pendix C. The capacity varies as
+√
+∆u for short windows
+and tends to zero as the window shrinks, so it does not
+define a non-zero instantaneous coefficient. The full re-
+sponse retains the separate depletion and replenishment
+5 The stationary exponential profile and the lag-integrated kernel
+have the same attenuation over d∗
+i ; its reciprocal is the ratio
+whose logarithm sets the penetration depth in Eq. (7).
+
+
+5
+kernels in Eq. (11); their different locations prevent an
+exact reduction to the local net current J−
+i −J+
+i .
+The quoted midpoint m is obtained from the bid and
+ask level sets, whereas xϕ is the zero of the imbalance
+field. They coincide when the side profiles are reflections
+of one another about xϕ and the execution thresholds are
+equal. A signed-flow perturbation can break this sym-
+metry even with equal diffusion and cancellation coeffi-
+cients. For a fixed density solution, changing ϵi changes
+the quote level sets and can move m; xϕ is unchanged.
+When depletion is applied at the observed quotes, chang-
+ing the thresholds can also alter the subsequent density
+evolution. The placement law introduces the additional
+scale Σ, while the midpoint and spread responses share
+the evolving density fields and flow histories.
+The side densities and execution thresholds define the
+observed quotes; total density must be accompanied by
+the imbalance to distinguish bids from asks.
+For pre-
+scribed sources, these level sets can define a spread with-
+out a separate market-making state. The additional state
+used here is the volume awaiting opposite-side replen-
+ishment.
+It sets the placement standoff through Σ =
+Σ0 + χsQΣ, while the completion law determines when
+replenishment enters the book. The supply geometry can
+therefore change with completion history while the execu-
+tion thresholds remain fixed. The market-making sector
+represents this aggregate replenishment dynamics.
+Al-
+ternative source and placement laws can give different
+mechanisms for a finite spread.
+Wyart et al. [17] constrain the spread–impact rela-
+tion through a marginal-profitability condition on in-
+finitesimal market-making and market-taking strategies.
+We close the supply dynamics by linking the place-
+ment standoff to pending opposite-side replenishment,
+Σ = Σ0 + χsQΣ. The completion law determines when
+replenishment enters at the placement edges; diffusion
+and cancellation determine its inward density response.
+The spread is read from the resulting penetration depths
+through Eq. (7), while quote motion follows the density
+changes at the execution thresholds. The pending stock
+supplies the additional state linking execution and com-
+pletion history to source placement and the subsequent
+quote response.
+IV.
+CONCLUSION
+We retain the side densities to distinguish source place-
+ment from the observed spread. When reaction losses are
+small and the profiles adjust faster than source place-
+ment, diffusion and cancellation give s ≃Σ−d∗
+A −d∗
+B for
+separated quotes (Sec. III, Eq. (7), and Fig. 1). At fixed
+placement and with reaction neglected, the stationary
+density response acts as a spatial low-pass filter of order
+supply, with smoothing length ℓν,i in log-price. Depletion
+acts at the observed quotes, whereas replenishment is de-
+livered at the placement edges. The displaced replenish-
+ment kernel peaks at a finite operational lag after place-
+ment, and cancellation attenuates its lag-integrated den-
+sity response at the quote (Eqs. (8)–(10); Appendix B).
+Neither mechanism follows from the other. A maker
+who sells at the ask completes the round trip by buying
+the same volume back at the bid.
+We represent com-
+pletion by paired opposite-side replenishment (Sec. II).
+This closes the cycle’s inventory exposure, but need not
+balance the density response at the quotes: execution de-
+pletes volume at one quote, while replenishment is placed
+beyond the opposite quote and must diffuse inward, sub-
+ject to cancellation (Sec. III, Eqs. (8)–(10)).
+The to-
+tal volume awaiting completion, QΣ, sets the placement
+standoff and can remain positive even when signed in-
+ventory vanishes. The spread follows from that standoff
+and the penetration depths in Eq. (7). This introduces
+a dynamical link between round-trip completion, source
+placement and the spread beyond the single gradient that
+sets threshold width and linear impact in Eq. (1) (Sec. I).
+REPRODUCIBILITY
+Code, saved numerical outputs and the computational
+supplement, with instructions for reproducing the numer-
+ical experiments, are available at https://github.com/
+timgebbie/two-field-spread-reproducibility.
+AI DISCLAIMER
+Claude (Opus 5) assisted with the initial draft iter-
+ation and bibliography checking from the concept pa-
+per.
+OpenAI ChatGPT (GPT-5.6 Sol) assisted with
+mathematical audit and revision suggestions, and helped
+with LaTeX/TikZ presentation.
+The authors reviewed
+all changes and are responsible for the results and final
+text.
+∗c.angstmann@unsw.edu.au
+† derick.diana@alumni.uct.ac.za
+‡ tim.gebbie@uct.ac.za
+[1] P. Bak, M. Paczuski, and M. Shubik, Physica A: Statis-
+tical Mechanics and its Applications 246, 430 (1997).
+[2] B. T´oth, Y. Lemp´eri`ere, C. Deremble, J. de Lataillade,
+J. Kockelkoren, and J.-P. Bouchaud, Physical Review X
+1, 021006 (2011).
+[3] J.
+Donier,
+J.
+Bonart,
+I.
+Mastromatteo,
+and
+J.-P.
+Bouchaud, Quantitative Finance 15, 1109 (2015).
+[4] M. Benzaquen and J.-P. Bouchaud, Quantitative Finance
+18, 1781 (2018).
+[5] J.-P. Bouchaud, J. Bonart, J. Donier, and M. D. Gould,
+Trades, Quotes and Prices:
+Financial Markets Under
+
+
+6
+the Microscope (Cambridge University Press, Cambridge,
+2018).
+[6] C.
+Angstmann
+and
+T.
+Gebbie,
+Journal
+of
+Sta-
+tistical
+Mechanics:
+Theory
+and
+Experiment
+10.48550/arXiv.2609.13715
+(2026),
+accepted,
+arXiv:2609.13715 [q-fin.TR].
+[7] C. Angstmann and T. Gebbie, Revisiting trade-sign long-
+memory and square-root law price impact (2026), ex-
+tended version of arXiv:2609.13715, arXiv:2606.16269 [q-
+fin.TR].
+[8] E. Smith, J. D. Farmer, L. Gillemot, and S. Krishna-
+murthy, Quantitative Finance 3, 481 (2003).
+[9] H. R. Stoll, The Journal of Finance 33, 1133 (1978).
+[10] Y. Amihud and H. Mendelson, Journal of Financial Eco-
+nomics 8, 31 (1980).
+[11] T. Ho and H. R. Stoll, Journal of Financial Economics
+9, 47 (1981).
+[12] S. J. Grossman and M. H. Miller, The Journal of Finance
+43, 617 (1988).
+[13] M. Avellaneda and S. Stoikov, Quantitative Finance 8,
+217 (2008).
+[14] O. Gu´eant, C.-A. Lehalle, and J. Fernandez-Tapia, Math-
+ematics and Financial Economics 7, 477 (2013).
+[15] L. R. Glosten and P. R. Milgrom, Journal of Financial
+Economics 14, 71 (1985).
+[16] R. D. Huang and H. R. Stoll, The Review of Financial
+Studies 10, 995 (1997).
+[17] M. Wyart, J.-P. Bouchaud, J. Kockelkoren, M. Potters,
+and M. Vettorazzo, Quantitative Finance 8, 41 (2008).
+Appendix A: Lit and latent source matching
+Let d ≥0 denote distance outward from the placement
+edge on either side. The continuum source profiles may
+be written as
+slit
+i (d) = Λlit
+i e−d/ℓlit
+i ,
+(A1)
+slat
+i (d) = Λlat
+i
+
+1 −e−d/ℓlat
+i
+
+.
+(A2)
+They have complementary limits at the placement edge,
+slit
+i (0) = Λlit
+i ,
+slat
+i (0) = 0,
+(A3)
+and in the far field,
+slit
+i (d) −→0,
+slat
+i (d) −→Λlat
+i
+(d →∞).
+(A4)
+Thus the combined external supply sext
+i
+= slit
+i + slat
+i
+con-
+tains both a finite far-field reservoir and a non-zero near-
+edge supply. The distinction is one of source support and
+limiting behaviour, not of density support. Both exter-
+nal source profiles terminate at the placement edge qi;
+because qb < pb ≤pa < qa, neither source is active at
+the observed level sets. Standing density at pi is gener-
+ated by transport inward from the placement edge. The
+edge density ρq
+i used in Eq. (7) is therefore an output of
+the stationary problem with the prescribed supply and
+placement, not an independent source amplitude.
+Appendix B: Density response and first passage
+Equation (8) is the killed-diffusion point-density Green
+function. It gives the density response observed at the
+quote after a perturbation is placed a distance d away;
+it is not itself a first-passage density. If the question is
+instead the distribution of first arrival at the quote, the
+killed first-passage density is
+hd
+i (τ) =
+d
+√4πDiτ 3 exp
+
+−νiτ −
+d2
+4Diτ
+
+.
+(B1)
+Its integrated survival-to-arrival probability is
+Z ∞
+0
+hd
+i (τ) dτ = e−d/ℓν,i,
+(B2)
+so at d = d∗
+i it gives the same exponential attenuation
+ϵi/ρq
+i as the lag-integrated density response. The lag of
+the maximum is different:
+τ ⋆
+i,FP(d) =
+p
+9 + 4νid2/Di −3
+4νi
+−→d2
+6Di
+(νi ↓0).
+(B3)
+The Letter uses the density kernel because the moving
+level set responds to standing density. Equations (B1)–
+(B3) show that the same integrated attenuation may also
+be read as a survival-to-arrival probability when a literal
+first-passage interpretation is required, but the two lag
+distributions should not be identified.
+Appendix C: Finite-window capacity
+For a constant same-location perturbation over a win-
+dow T = ∆u, the killed heat kernel gives
+Ii(T) =
+Z T
+0
+G0
+i (τ) dτ =
+1
+2√Diνi
+erf
+p
+νiT.
+(C1)
+If the level-set displacement is locally linearised using the
+slope magnitude ℓ0
+i = |∂xρi|, the corresponding finite-
+window capacity is
+Li(T) = ℓ0
+i T
+Ii(T) = 2ℓ0
+i
+√Diνi T
+erf√νiT
+.
+(C2)
+For νiT ≪1,
+Li(T) = ℓ0
+i
+p
+πDiT
+
+1 + νiT
+3
++ O((νiT)2)
+
+.
+(C3)
+Thus Eq. (12) is the short-window asymptotic, not an ex-
+act finite-window identity. More generally, when deple-
+tion acts at pi and replenishment is placed at qi, Eq. (11)
+is the primitive linear response; a single local forcing
+Fi = J−
+i
+−J+
+i
+is not exact because the two currents
+are filtered by different kernels.

@@ -1,0 +1,6386 @@
+Dark Matter in (Volatility and) Equity Option Risk Premiums
+Source: https://arxiv.org/abs/2303.16371
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+arXiv:2303.16371v1  [q-fin.MF]  29 Mar 2023
+Dark Matter in (Volatility and) Equity Option Risk Premiums
+(Operations Research December 2022)
+Gurdip Bakshi1, John Crosby2, and Xiaohui Gao3
+1Fox School of Business, Temple University,
+gurdip.bakshi@temple.edu
+2Strome College of Business, Old Dominion University, johnc2205@yahoo.com
+3Fox School of Business, Temple University,
+xiaohui.gao.bakshi@temple.edu
+Abstract
+Emphasizing the statistics of jumps crossing the strike and local time, we develop a decomposi-
+tion of equity option risk premiums. Operationalizing this theoretical treatment, we equip the
+pricing kernel process with unspanned risks, embed (unspanned) jump risks, and allow equity
+return volatility to contain unspanned risks. Unspanned risks are consistent with negative risk
+premiums for jumps crossing the strike and local time and imply negative risk premiums for
+out-of-the-money call options and straddles. The empirical evidence from weekly and farther-
+dated index options is supportive of our theory of economically relevant unspanned risks and
+reveals “dark matter” in option risk premiums.
+Keywords: Unspanned equity volatility and jump risks, unspanned risks in the pricing kernel,
+dark matter, option risk premiums
+We are extremely grateful for the feedback of Steven Kou (the editor), the associate editor, and the
+two referees. First posted on SSRN: November 23, 2020. Participants at the Canadian Derivatives
+Institute Conference (September 2020), Midwest Finance Association (March 2021), EFA (April
+2021), ITAM conference (May 2021), Soﬁe conference, the Econometrics Society meeting (Mel-
+bourne, Australia), the University of Maryland, Temple, Case Western University, and University
+of Manitoba (Asper School) provided many insightful comments that we incorporated in the pa-
+per. The paper has improved from the feedback of Winston Dou (discussant), Jeroen Dalderop
+(discussant), Olivier Scaillet (discussant), and Dmitry Makarov (discussant). We are indebted to
+Francis Longstaﬀfor urging us to explore the connection of local time risk premiums to gamma risk
+premiums. Peter Carr suggested that we make precise how the variance/dispersion risk premium
+is related to the local time risk premium. Liuren Wu alerted us to a result that implied variance
+equates to the expected time integral of instantaneous variance weighted by dollar gamma. Zhen-
+zhen Fan, Bjorn Eraker, Steve Heston, Pete Kyle, Bingxin Li, Mark Loewenstein, Dilip Madan,
+Peter Ritchken, Oleg Rytchkov, Ivan Shaliastovich, Tobias Sichert, Jinming Xue, Justin Vitanza,
+Li Wang, Liuren Wu, and Wei Zhou provided comments that improved our paper. The authors are
+grateful to colleagues at Temple University and the University of Maryland for discussions. An ear-
+lier version was circulated under the title “The Dark Matter in Equity Index Volatility Dynamics:
+Assessing the Economic Rationales for Unspanned Risks.”
+
+
+1
+Introduction
+Is there dark matter embedded in volatility and equity options?
+We present a semimartingale
+theoretical approach that allows us to introduce the constructs of risk premiums on jumps crossing
+the strike (from above and below (details later)) and on local time. A semimartingale is the most
+general type of process suitable for modeling equity prices.
+The treatment of jumps crossing the strike and local time is integral to our theory, because their
+absence would be counterfactual from an empirical standpoint. We label such abstract uncertainties
+— driven by unspanned risk components — “dark matter,” as they can be hard to identify, but
+their presence is implied in options data, and the workings of dark matter can be economically
+inﬂuential.
+Through our theoretical characterizations, we reveal the manner in which call option risk pre-
+miums can be decomposed into dark matter risk premiums and upside equity risk premiums. Our
+empirical exercises are based on weekly equity index options (the “weeklys”), in addition to the
+farther-dated (index and futures) options up to 88 days maturity.
+Elements of our approach. We propose a theory with three tenets. First, equity volatility
+is impacted by both spanned and unspanned risks.
+Unspanned risks refer to uncertainties not
+spanned by equity futures but possibly spanned by options.
+Second, the jump structure is unspeciﬁed, and no stance is taken about the exact nature of
+discontinuities (e.g., A¨ıt-Sahalia and Jacod (2012, Figure 7)). Akin to Merton (1976) and Kou
+(2002), the jumps constitute unspanned risks that are unhedgeable.
+Third, we highlight pricing kernel evolution that incorporates both unspanned and spanned
+risks. Essential to our decompositions is Tanaka’s formula for semimartingales, which gives rise to
+the analytical forms of (i) jumps crossing the strike and (ii) local time.
+Rooted in our theory is the notion that unspanned risks diﬀerentially impact the physical and
+risk-neutral expectations of (i) jumps crossing the strike and (ii) local time. To reproduce data
+traits, the properties of unspanned risks in the pricing kernel, price jumps, and volatility dynamics
+must be such that the risk premiums for jumps crossing the strike and local time are negative. We
+formalize how the concept of local time risk premium is distinct from volatility risk premium.
+1
+
+
+Implications of a theory with unspanned risks and dark matter. The implications of
+dark matter permeate the spectrum of claims on equity and volatility, on both the downside and
+the upside. For instance, risk premiums of out-of-the-money (OTM) calls can only be negative, as
+supported by our empirical work from weeklys, if the dark matter risk premiums — the sum of risk
+premiums for jumps crossing the strike and local time — are negative. Negative dark matter risk
+premiums stem from unspanned risks impacting the pricing kernel, volatility dynamics, and price
+jumps.1
+Relation to the dark matter literature. The work of Chen, Dou, and Kogan (2021) for-
+malizes a theory for measuring dark matter in asset pricing models. Their approach is founded in
+the observation that some models rely on a form of dark matter, by which they mean economic
+components or parameters that are diﬃcult to measure directly. Complementing, we depict dark
+matter as variables whose dominant source is unspanned risks in volatility and (price) jumps cross-
+ing the strike, and we use it to summarize the properties of option returns. We additionally show
+that dark matter risk premiums take center stage in the construction of the volatility risk premium.
+Paving the way for a better appreciation of dark matter uncertainties, Cheng, Dou, and Liao
+(2022) develop model evaluation procedures for testing asset pricing models. Their proposed econo-
+metric methodology, while not implemented in this paper, can be adapted to probe the dark matter
+restrictions of option pricing models with unspanned volatility and jump risks.
+The subject of our paper invites connections with Chen, Dou, and Kogan (2021) and Cheng, Dou, and Liao
+(2022). Like them, we utilize the dark matter link, consistent with the notion from cosmology: The
+dynamics of the local time, the jumps crossing the strike, and the properties of the pricing kernel
+may be hard to identify directly using equity index returns. Instead, their relevance can be inferred
+only from option returns through the standpoint of the model-implied restrictions.
+Our contributions complement, yet diﬀer from, Chen, Dou, and Kogan (2021) and Cheng, Dou, and Liao
+(2022). First, they consider dark matter as the degree of fragility for potentially misspeciﬁed mod-
+els formulated under the data-generating measure P, whereas our usage pertains to local time and
+jumps crossing the strike under both P and an equivalent martingale measure Q. Second, we de-
+velop the notion of risk premiums for dark matter and economically isolate their sign by taking
+1Our investigation favors return volatility dynamics that cohabit with unspanned risks. To our knowledge, the
+scope of this feature has not been appreciated in the theoretical and empirical equity pricing literature.
+2
+
+
+cues from option excess returns diﬀerentiated by strikes and maturities. Third, we employ option
+data to analyze the presence of dark matter — speciﬁcally, to unravel the workings of unspanned
+risks in the pricing kernel.
+Empirical takeaways informed by option excess returns. Although we do not observe
+dark matter, we can infer the eﬀect of negative dark matter risk premiums from call risk premiums
+getting more negative deeper OTM. The empirical setting of weeklys aids in decoupling the eﬀect of
+jumps crossing the strike from that of local time. Our bootstrap exercises show that risk premiums
+for jumps crossing the strike are equally pronounced on the upside as they are on the downside.
+With weeklys, the dark matter and its risk premium are shaped by jumps crossing the strike. This
+is gauged by the size of the risk premiums for puts, and calls, deeper OTM.
+Our evidence from negative straddle risk premiums undermines the “no unspanned risks” hy-
+pothesis. We infer negative risk premiums for local time from farther-dated options. Our ﬁndings
+are consistent with a dislike for jumps crossing the strike (as inferred from weeklys) and a dislike
+for unspanned volatility risks (as inferred from farther-dated options). A rationale is that jump
+movements across actively traded strike thresholds are pertinent to traders and to the exposures
+of option writers. Our conclusions stem from the behavior of option returns and do not hinge on
+parametric assumptions about the evolution of the pricing kernel, returns, and volatility.
+Theoretical and empirical context for why our approach is relevant. We present an
+explanation that conforms with data features from the equity options market. If there were no
+unspanned jump risks in the pricing kernel, then no risk premium would be elicited for jumps
+crossing the strike, refuting empirical evidence. Imparting direct theoretical and empirical content,
+our predictions are devised using Tanaka’s formula for semimartingales.
+This framework gives
+economic footings to the concepts of jumps crossing the strike terms and local time and yields the
+context for the salient data features of option returns.
+Eﬀorts to understand options data are ongoing. Andersen, Bollerslev, Diebold, and Labys (2003)
+present a theory in which the price process can be decomposed into a continuous-sample path part
+and a jump part. Essential to Carr and Wu (2003) is the question of what type of risk-neutral
+processes underlie options, and they discern the relevance of both continuous and jump compo-
+nents. The treatment of Bollerslev and Todorov (2011) shows that the compensation for rare events
+3
+
+
+accounts for a large fraction of the equity and variance risk premiums.
+Todorov and Tauchen
+(2011) favor a volatility process with jumps of inﬁnite variation.
+Using high-frequency data,
+A¨ıt-Sahalia and Jacod (2012) show that models are amiss if they fail to simultaneously incorpo-
+rate the continuous, small, and large jump components of returns. Andersen, Fusari, and Todorov
+(2015) identify a factor driving the left jump tail of the risk-neutral distribution. They show that
+option markets embody critical information about the risk premium and its dynamics.
+Our approach is about distilling the eﬀects of unspanned risks relevant to trading options. Our
+interest is not modeling the volatility or price jump distributions but rather, it is on uncovering
+the properties that unspanned risks — in the pricing kernel, price jumps, and volatility — must
+possess to be compatible with option returns. While dissecting the channel of unspanned risks, we
+propose model-free characterizations. All in all, we oﬀer diﬀerentiation by framing theoretical and
+empirical questions using the constructs of local time and jumps crossing the strike and synthesizing
+economic mechanisms by combining short- and farther-dated option prices.
+2
+Dark matter, unspanned risks, and option risk premiums
+Consider a theoretical framework in which an equity index is tradeable and written upon it is a
+futures contract. Essential for interpretations in the market for equities, we consider the setting of
+a general semimartingale (that encompasses diverse forms of discontinuities (jumps)).
+There are certain risks that are spanned by equity index futures and risks that are, by deﬁnition,
+unspanned. The sources of risks are allied to movements in volatility as well as jump discontinuities.
+In what follows, let (Ω, F, (Ft)0≤t≤T, P) be a ﬁltered probability space, with T being a ﬁxed ﬁnite
+time. The ﬁltration (Ft)0≤t≤T satisﬁes the usual conditions. Stochastic processes are assumed to
+be right continuous with left limits.
+Let P denote the physical probability measure. Since markets are not complete, there is neither
+a unique equivalent martingale measure nor a unique pricing kernel. We consider an equivalent
+martingale measure Q and a pricing kernel Mt consistent with the absence of arbitrage.
+Additionally, we assume that Mt is a semimartingale.
+Fixing notation, EP
+t (•) ≡EP(•|Ft)
+(respectively, EQ
+t (•) ≡EQ(•|Ft)) is the expectation under P (respectively, Q), conditional on Ft.
+Furthermore, r is the spot interest-rate, assumed constant.
+4
+
+
+Equity premium. The (cum dividend) equity index price, at time t, is denoted by St, and is
+a semimartingale. We maintain that the time t conditional equity premium is positive over any
+holding period TO −t; that is, EP
+t (
+STO
+St ) −er(TO−t) > 0.
+Gross equity futures return. We denote the time t equity futures price by F TF
+t
+, where TF
+denotes the expiration date of the futures contract. It holds that
+F TF
+t
+= EP
+t (
+Mℓ
+Mte−r(ℓ−t) F TF
+ℓ
+) = EQ
+t (F TF
+ℓ
+),
+for all t and ℓsatisfying t ≤ℓ≤TF ,
+(1)
+= St er(TF −t),
+(i.e., cost of carry with STF = F TF
+TF ),
+(2)
+where
+Mℓ
+Mte−r(ℓ−t) represents the Radon-Nikodym derivative. Hence, the process (Gℓ) deﬁned by
+Gℓ≡F TF
+ℓ
+F TF
+t
+,
+represents the gross futures return, from t to ℓ, for ℓsatisfying t ≤ℓ≤TF .
+(3)
+Futures risk premium on the downside and upside. The futures risk premium, with Gt = 1,
+is given by EP
+t (
+F
+TF
+TO
+F
+TF
+t
+) −EQ
+t (
+F
+TF
+TO
+F
+TF
+t
+) = EP
+t (
+F
+TF
+TO
+F
+TF
+t
+) −1 = EP
+t (GTO) −Gt = EP
+t (
+R TO
+t
+dGℓ). Deﬁne k as
+k ≡
+K
+F TF
+t
+∈(0, ∞), which is the option moneyness for strike price K.
+(4)
+In light of their connection to option risk premiums, we deﬁne the following futures risk premiums:
+EP
+t (
+Z TO
+t+
+1{Gℓ−<k} dGℓ)
+(downside risk premium, k < 1)
+and
+(5)
+EP
+t (
+Z TO
+t+
+1{Gℓ−>k} dGℓ)
+(upside risk premium, k > 1).
+(6)
+Additionally,
+1{Gℓ−>k} = 1 if Gℓ−> k and is zero otherwise. In equations (5)–(6), Gℓ−can be
+thought of as the value “just an instant before time ℓ.”
+Both of the terms in equations (5)–(6) reﬂect risk premiums since EQ
+t (
+R TO
+t+
+1{Gℓ−<k} dGℓ) = 0
+and EQ
+t (
+R TO
+t+
+1{Gℓ−>k} dGℓ) = 0. This is because (F TF
+ℓ
+) and (Gℓ) are martingales under Q.
+5
+
+
+Options on the equity futures price with moneyness k. Consider an option written on the
+equity futures price over t to TO with strike price K (or moneyness k). Therefore,
+for OTM (at-the-money) calls k > 1 (k = 1) and for OTM puts, k < 1.
+(7)
+It is understood that t ≤TO ≤TF , where TO is the maturity of the option. The expected return of
+holding a call option on equity futures over t to TO with moneyness k, denoted µTO
+t,call[k], satisﬁes
+1 + µTO
+t,call[k]
+≡
+EP
+t (max(F TF
+TO −K, 0))
+e−r(TO−t) EQ
+t (max(F TF
+TO −K, 0))
+=
+EP
+t (max(GTO −k, 0))
+e−r(TO−t) EQ
+t (max(GTO −k, 0))
+.
+(8)
+Tanaka’s formula for semimartingales.
+Our Theorem 1 will rely on Tanaka’s formula for
+(general) semimartingales. Speciﬁcally (and relevant for call option payoﬀs), Tanaka’s formula for
+semimartingales — as in Protter (2013, Theorem 68, page 216) — implies (mapping his notation
+of x+ = max(x, 0) and x−= −min(x, 0) = max(−x, 0))
+max(GTO −k, 0) −
+intrinsic value
+z
+}|
+{
+max(Gt −k, 0)
+|
+{z
+}
+=0, for OTM calls
+=
+Z TO
+t+
+1{Gℓ−>k}dGℓ+
+local time
+z }| {
+LTO
+t [k]
++
+X
+t<ℓ≤TO
+1{Gℓ−≤k} max(Gℓ−k, 0)
+|
+{z
+}
+≡a
+TO
+t
+[k]
+(jumps crossing the strike from below)
++
+X
+t<ℓ≤TO
+1{Gℓ−>k} max(k −Gℓ, 0).
+|
+{z
+}
+≡bTO
+t
+[k]
+(jumps crossing the strike from above)
+(9)
+The summand terms on the second and third lines characterize large deviations or signiﬁcant
+events and do not appear in the absence of jumps. We interpret them as follows (presuming k > 1):
+1{Gℓ−≤k} max(Gℓ−k, 0) is only nonzero when Gℓ−≤k and Gℓ> k — loosely speaking, when a
+jump at time ℓresults in G jumping from below k to above k (i.e., the equity futures price
+jumps upward and crosses the level of the strike).
+1{Gℓ−>k} max(k −Gℓ, 0) is only nonzero when Gℓ−> k and Gℓ< k — loosely speaking, when a
+jump at time ℓresults in G jumping from above k to below k.
+6
+
+
+In a continuous semimartingale setting, aTO
+t [k] and bTO
+t [k] vanish. Finally, the term
+R TO
+t+
+1{Gℓ−>k} dGℓ
+is a stochastic integral representing the gains/losses to a dynamic trading strategy that takes a long
+position of magnitude
+1
+F
+TF
+t
+at time ℓ, in the futures, if, and only if, Gℓ−> k (i.e., F TF
+ℓ−> K).
+Likewise, and relevant for put option payoﬀs, Tanaka’s formula for semimartingales implies
+max(k −GTO, 0) −
+intrinsic value
+z
+}|
+{
+max(k −Gt, 0)
+|
+{z
+}
+=0, for OTM puts
+=
+−
+Z TO
+t+
+1{Gℓ−<k}dGℓ+
+local time
+z }| {
+LTO
+t [k]
++
+X
+t<ℓ≤TO
+1{Gℓ−≥k} max(k −Gℓ, 0)
+|
+{z
+}
+≡c
+TO
+t
+[k]
+(jumps crossing the strike from above)
++
+X
+t<ℓ≤TO
+1{Gℓ−<k} max(Gℓ−k, 0).
+|
+{z
+}
+≡d
+TO
+t
+[k]
+(jumps crossing the strike from below)
+(10)
+We interpret the terms in our context as follows (presuming k < 1):
+1{Gℓ−≥k} max(k −Gℓ, 0) is only nonzero when Gℓ−≥k and Gℓ< k — loosely speaking, when a
+jump at time ℓresults in G jumping from above k to below k.
+1{Gℓ−<k} max(Gℓ−k, 0) is only nonzero when Gℓ−< k and Gℓ> k — loosely speaking, when a
+jump at time ℓresults in G jumping from below k to above k.
+In a continuous semimartingale setting, cTO
+t [k] and dTO
+t [k] are identically zero. The term −
+R TO
+t+
+1{Gℓ−<k} dGℓ
+reﬂects the gains/losses to a dynamic trading strategy that takes a short futures position of mag-
+nitude
+1
+F
+TF
+t
+at time ℓ, if and only if, Gℓ−< k (i.e., F TF
+ℓ−< K).
+Local time and risk premiums on local time. In equations (9) and (10), the term
+LTO
+t [k] = 1
+2
+Z TO
+t
+δ{Gℓ−k} d[Gc, Gc]ℓis the local time.
+(Protter (2013, Theorem 71, page 221)) (11)
+In (11), δ{•} is the Dirac delta function, and [Gc, Gc]ℓdenotes the path-by-path continuous part of
+the quadratic variation, deﬁned (see Protter (2013, page 70)) as
+[Gc, Gc]ℓ
+≡
+[G, G]ℓ
+|
+{z
+}
+quadratic variation
+−
+X
+t≤h≤ℓ
+(Gh −Gh−)2.
+|
+{z
+}
+sum of squares of the jumps
+(12)
+7
+
+
+Intuitively, LTO
+t [k] captures the slice of uncertainty associated with the time that Gℓspends at
+the level k. In economic terms, one may contemplate LTO
+t [k] as a form of volatility uncertainty.
+Continuous semimartingales imply P
+t≤h≤ℓ(Gh −Gh−)2 = 0, for all h, so, in this case, one may
+view local time as a measure of integrated variance over TO −t computed when (Gℓ) is exactly k.
+The local time reﬂects sample path properties that do not vary according to the measures P or
+Q. At the same time, the expectations of LTO
+t [k] under P and Q may diﬀer. We deﬁne
+EP
+t (LTO
+t [k]) −EQ
+t (LTO
+t [k])
+as the local time risk premium for moneyness k.
+(13)
+We interpret the local time risk premium, between t and TO, as conveying the risk premium for
+the strip of volatility uncertainty associated with k.
+Local time risk premiums corresponding to the downside (k < 1) can be distinct from those
+to the upside (k > 1). We will show the manner in which the local time risk premium at k = 1
+associates with the risk premium on straddles (under some mild assumptions). This analytical
+association is concrete for continuous semimartingales.
+Dark matter, unspanned risks, and dark matter risk premiums. Before we present our
+theoretical results and explore their empirical implications, we emphasize that the dynamics of the
+pricing kernel and futures return volatility may contain both spanned and unspanned diﬀusive risks
+as well as jump risks. In other words, they may contain risks that are spanned by equity futures
+as well as risks that are not spanned by equity futures but may be spanned by options.
+The complexity of local time and of the “jumps crossing the strike” terms (i.e., aTO
+t [k], bTO
+t [k],
+cTO
+t [k], and dTO
+t [k]) gives rise to the following deﬁnition of dark matter:
+Dark Matter
+|
+{z
+}
+(over t to TO)
+=
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Dd,TO
+t
+[k] ≡LTO
+t [k]
+| {z }
+local time
++
+cTO
+t [k] + dTO
+t [k],
+|
+{z
+}
+jumps crossing the strike terms (eq. (10))
+for k < 1,
+D
+atm,TO
+t
+[1] ≡LTO
+t [1]
++
+aTO
+t [1] + bTO
+t [1]
+for k = 1,
+Du,TO
+t
+[k] ≡
+LTO
+t [k]
+| {z }
+local time
++
+aTO
+t [k] + bTO
+t [k],
+|
+{z
+}
+jumps crossing the strike terms (eq. (9))
+for k > 1.
+(14)
+8
+
+
+Then, we can deﬁne as follows:
+Dark Matter Risk Premium
+|
+{z
+}
+(over t to TO)
+≡
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+EP
+t (Dd,TO
+t
+[k]) −EQ
+t (Dd,TO
+t
+[k]),
+for k < 1,
+EP
+t (D
+atm,TO
+t
+[1]) −EQ
+t (D
+atm,TO
+t
+[1]),
+for k = 1,
+and
+EP
+t (Du,TO
+t
+[k]) −EQ
+t (Du,TO
+t
+[k]),
+for k > 1.
+(15)
+We note that, due to the convexity of aTO
+t [k], bTO
+t [k], cTO
+t [k], and dTO
+t [k] in Gℓ, we have
+EQ
+t (aTO
+t [k]) > 0, EQ
+t (bTO
+t [k]) > 0, EQ
+t (cTO
+t [k]) > 0, and EQ
+t (dTO
+t
+[k]) > 0.
+The source of risk premiums on aTO
+t [k], bTO
+t [k], cTO
+t [k], and dTO
+t [k] is, by deﬁnition, unspanned
+jump risks (one may not be able to trade during a jump). In other words, the risk associated with
+jumps crossing the strike cannot be eliminated. Now we state:
+Theorem 1 (Negative risk premiums for dark matter) The call risk premium at k > 1 can
+be negative only if the dark matter risk premium at k > 1, as deﬁned in (15), is negative. The
+straddle risk premium is negative only if the dark matter risk premium at k = 1 is negative.
+Proof: See Appendix A. ■
+Using Tanaka’s formula for semimartingales (details in Appendix A), we derive the following
+expression for the call risk premium (for k > 1) as follows:
+1 + µTO
+t,call[k] −er(TO−t)
+|
+{z
+}
+expected excess return of calls
+=
+er(TO−t)
+EQ
+t (Du,TO
+t
+[k])
+|
+{z
+}
+>0
+{EP
+t (Du,TO
+t
+[k]) −EQ
+t (Du,TO
+t
+[k])
+|
+{z
+}
+risk premium for dark matter (k>1)
++ EP
+t (
+Z TO
+t+
+1{Gℓ−>k} dGℓ)
+|
+{z
+}
+upside risk premium
+}.
+(16)
+Theorem 1 establishes when call risk premiums can be negative. Negative call (or straddle) risk
+premiums imply the relevance of unspanned risks.
+The put risk premium (for k < 1) can be determined (details in Appendix A) as follows:
+1 + µTO
+t,put[k] −er(TO−t)
+|
+{z
+}
+expected excess return of puts
+=
+er(TO−t)
+EQ
+t (Dd,TO
+t
+[k])
+|
+{z
+}
+>0
+{EP
+t (Dd,TO
+t
+[k]) −EQ
+t (Dd,TO
+t
+[k])
+|
+{z
+}
+risk premium for dark matter (k<1)
+−EP
+t (
+Z TO
+t+
+1{Gℓ−<k} dGℓ)
+|
+{z
+}
+downside risk premium
+}.
+(17)
+If EP
+t (Dd,TO
+t
+[k]) −EQ
+t (Dd,TO
+t
+[k]) < 0, then the put risk premium is negative. This implication is
+empirically supported in return data of OTM puts.
+9
+
+
+Dark matter risk premium (k = 1) and straddle risk premium. In Appendix A (equation
+(A10)), we develop the link of the local time risk premium (when k = 1) and risk premium for jumps
+crossing the strike (from below and above k = 1) to the straddle risk premium. The latter risk
+premium eﬀect can be traced to the quantity aTO
+t [1]+bTO
+t
+[1] = P
+t<ℓ≤TO{1{Gℓ−<1} max(Gℓ−1, 0)+
+1{Gℓ−>1} max(1−Gℓ, 0)}, which represents jumps that cross k = 1 in either direction. Importantly,
+the existence and relevance of dark matter can be detected from straddle risk premiums.
+Linking dark matter risk premiums to the risk premium on volatility uncertainty. To
+formalize this notion, suppose {log
+F
+TF
+TO
+F TF
+t
+}2 represents uncertainty related to the volatility of futures
+returns over t to TO. Then the risk premium on dark matter is a building block for constructing
+the risk premium on volatility uncertainty. It is seen that (Internet Appendix (Section I))
+EP
+t (
+
+log F TF
+TO
+F TF
+t
+	2) −EQ
+t (
+
+log F TF
+TO
+F TF
+t
+	2)
+|
+{z
+}
+risk premium on squared log contract
+=
+−eP
+t +
+∞
+Z
+0
+ω[k] {EP
+t (LTO
+t
+[k]) −EQ
+t (LTO
+t
+[k])}
+|
+{z
+}
+risk premium for local time
+dk
++
+1
+Z
+0
+ω[k] {EP
+t (cTO
+t
+[k] + dTO
+t
+[k]) −EQ
+t (cTO
+t
+[k] + dTO
+t
+[k])}
+|
+{z
+}
+risk premium for jumps crossing the strike (k<1)
+dk
++
+∞
+Z
+1
+ω[k] {EP
+t (aTO
+t
+[k] + bTO
+t
+[k]) −EQ
+t (aTO
+t
+[k] + bTO
+t
+[k])}
+|
+{z
+}
+risk premium for jumps crossing the strike (k>1)
+dk,
+with ω[k] ≡
+2
+k2 (1 −log k),
+(18)
+where eP
+t has the economic interpretation of the expected total gain/loss, over t to TO, from a
+dynamic equity futures trading strategy (details in Internet Appendix I (equation (I9))).
+Absence of unspanned risks in the pricing kernel and a continuous semimartingale
+model setting with stochastic return volatility. The ﬁnal question is: Is it possible to obtain
+negative risk premiums for OTM calls if there are unspanned diﬀusive risks in volatility dynamics
+but not in the pricing kernel? This continuous semimartingale environment is revealing for two
+reasons. First, the jumps crossing the strike terms — aTO
+t [k], bTO
+t [k], cTO
+t [k], and dTO
+t [k] — vanish.
+Second, one can delineate the distinction between spanned and unspanned diﬀusive risks.
+Reconciling intuition, we establish the takeaway that OTM call option risk premiums will be
+positive if there are no unspanned risks in the pricing kernel.2 The model studied in Section 4
+2This analysis is presented in Internet Appendix (Section III.6) to save on space.
+10
+
+
+ascribes clear-cut roles for spanned and unspanned risks, and we show that unspanned risks can
+generate negative local time risk premiums and negative risk premiums of calls and straddles.
+3
+Supportive empirical evidence on dark matter
+Suppose there is potential for jumps crossing the strike and the pricing kernel contains risks that
+are not spanned by equity futures but do correlate with risks that intersect local time, then this
+attribute may give rise to negative call option risk premiums. Such a feature speaks to the relevance
+of dark matter.
+The risk premium on dark matter is implied to be negative if the straddle risk premium is
+negative or if the call option risk premiums are negative at some k > 1. Our goal is to detect dark
+matter and probe its workings.
+A. Implication-rich weeklys (short-dated options). Notably, weeklys are considered gamma
+plays, whereas long-dated options are vega plays. With no more than eight days to maturity, the
+delta of such options can move quickly along directional movement.
+In conjunction with shrinking time value for weeklys, the insight to exploit is that the source of
+dark matter risk premiums is predominantly risk premiums for jumps crossing the strike, pertinently
+so for deep OTM options. Complementing this channel, straddle risk premiums are linked to risk
+premiums on price jumps without regard to their direction.
+B. Framing the theoretical predictions.
+Our theory allows us to formulate the following
+predictions about equity option risk premiums:
+H1. No unspanned risks hypothesis. If there are no unspanned risks in the pricing kernel,
+the risk premium of OTM calls is positive and the risk premium of straddles is zero.
+H2. Negative risk premiums for jumps crossing the strike hypothesis for short-dated
+options. Deep OTM weekly options exhibit negative risk premiums, in line with negative
+risk premiums for jumps crossing the strike.
+H3. Negative risk premiums on dark matter hypothesis. If there are unspanned risks, the
+risk premium on dark matter (for moneyness k) can be negative. Then, the risk premiums of
+straddles and OTM calls can be negative.
+11
+
+
+We examine these predictions using option returns computed over expiration cycles. Our focus is
+on option maturities that are actively traded: weeklys (eight days), 28 days, and 88 days.
+C. Excess returns of weeklys. Weekly options are instrumental in identifying and isolating
+the jumps crossing the strike component of dark matter. Motivated by questions concerning our
+hypotheses, we ﬁrst construct the time-series of excess returns of options on the S&P 500 index
+over the weekly expiration cycles.
+Speciﬁcally, for TO −t = 8 days (on average), and setting k = K
+St ,
+qTO
+t,call[k] = max(STO −k St, 0)
+callt[k St]
+−er(TO−t),
+where log(k) is 1%, 2%, and 3% OTM,
+(19)
+and callt[k St] is the ask price of an OTM call with strike K = k St. Anchoring our discussions, the
+selected log(k) are allied to a delta of 27, 12, and 6 (in %, likewise for puts). The straddle excess
+return is
+qTO
+t,straddle = max(St −STO, 0) + max(STO −St, 0)
+putt[St] + callt[St]
+−er(TO−t),
+(20)
+where putt[St] is the ask price of an at-the-money (ATM) put with strike K = St.
+Weekly options initiate on a Thursday and expire on the Friday of the following week. The
+ﬁrst (ﬁnal) expiration cycle is 1/13/2011 (12/20/2018).
+Hence, our analysis covers 415 weekly
+expiration cycles. These weekly options are associated with sizable open interest and volume.
+D. Drawing inferences from empirical measures of option risk premiums. Our theoretical
+results pertain to the expectation of option returns conditional on the ﬁltration Ft; that is, EP
+t (•) =
+EP(•|Ft). To measure this object empirically, we construct average excess option returns (over
+expiration cycles) conditional on {Ft ∈s}, for some variable s.
+12
+
+
+We are guided by the implication that historically generated excess returns conform with ex-
+ante expected excess returns. Our criteria for s are that they connect to time t information tracked
+by market participants. Each s is arranged so as to be in one of the following three categories:
+Ft ∈s =
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+sbad
+(when the equity premium is presumably high),
+snormal
+(when the equity premium is presumably normal),
+and
+sgood
+(when the equity premium is presumably low).
+(21)
+Thus, we draw inferences based on partitioned average excess option returns. Pertinent to our
+exercise for weekly option returns, we consider the following variables to surrogate s:
+1. Change in the Weekly Economic Indext. Reﬂects the weekly innovation in the WEI
+index (source: New York Fed). A decline indicates a weakening economy.
+2. Quadratic Variationt. Sum of daily squared (log) returns over the prior expiration cycle
+(eight days). A high QVt corresponds to unfavorable economic states.
+3. Risk Reversalt. The negative skew, reﬂected in log( IVput
+t
+[k]
+IVcall
+t
+[k]), mirrors downside protection
+concerns. The implied volatility (IVt) for puts (calls) uses log(k) equal to −2% (2%).
+4. Change in Volatilityt (log(IVatm
+t
+IVatm
+t−1 )). A positive change in ATM implied volatility, over the
+prior expiration cycle, coincides with rising market uncertainty (and wary investors). The
+implied volatility is the average across ATM puts and calls of weekly options.
+5. Recent Markett: Log relative of the S&P 500 index over the prior expiration cycle.
+Our rationale for considering these variables is that they may be correlated with subsequent
+variation in equity premiums and may inﬂuence dark matter risk premiums.
+E. Support for our predictions about dark matter from weeklys. We consider a regression
+framework, where excess returns of calls is the dependent variable (likewise for straddles and puts),
+as follows:
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood}
+|
+{z
+}
+Dichotomizing expected excess returns across economic states
++
+ǫTO.
+|{z}
+error term
+(22)
+13
+
+
+Table 1 reports the estimates of partitioned average excess returns of puts, straddles, and calls,
+without making distributional assumptions about ǫTO. For instance, µ{Ft∈sbad} reﬂects the call
+risk premium in bad economic states, which, in turn, tends to be associated with higher equity
+premiums. The presence of ǫTO recognizes the departures between observed option excess returns
+and ex-ante expected option excess returns.
+The superscripts ***, **, and * on estimates indicate statistical signiﬁcance at 1%, 5%, and
+10%, respectively. We rely on the HAC estimator of Newey and West (1987) with the lag selected
+automatically. The reported partitioned average weekly option returns are not annualized.
+Having laid the groundwork, we have hypothesized that the local time component of the dark
+matter risk premium for k < 1 and k > 1 will be negligible in the case of weeklys. This is because,
+for small TO −t, concerns about jump risks outweigh concerns about volatility risks.3
+Mindful of these considerations, for small TO −t, we, hence, posit
+Dark Matter
+|
+{z
+}
+for weeklys
+≈
+X
+t<ℓ≤TO
+
+
+
+
+
+
+
+1{Gℓ−≥k} max(k −Gℓ, 0) +
+1{Gℓ−<k} max(Gℓ−k, 0)
+puts, k < 1
+1{Gℓ−≤k} max(Gℓ−k, 0) +
+1{Gℓ−>k} max(k −Gℓ, 0)
+calls, k > 1.
+Viewed through the prism of our theory, what do the weekly options data tell us? The empirical
+pattern that emerges from Table 1 is fourfold. First, the partitioned average excess returns of
+straddles are negative (14 out of 15 estimates). The weekly straddle return is −10% unconditionally.
+Second, the partitioned average excess returns of 3% OTM calls are negative. Consistent with
+our predictions, the negative eﬀect of the risk premium for P
+t<ℓ≤TO{1{Gℓ−≤k} max(Gℓ−k, 0) +
+1{Gℓ−>k} max(k −Gℓ, 0)} dominates the eﬀect of EP
+t (
+R TO
+t+
+1{Gℓ−>k} dGℓ) at high k > 1. The OTM
+call excess return is −59% unconditionally. The upshot from the model-derived restrictions is that
+the risk premiums for jumps crossing the strike are implied to be negative at high k > 1.
+Third, the diﬀerence in the partitioned average excess returns of 3% and 1% OTM calls are
+signiﬁcantly negative. Our bootstrap-based exercise (Table 2 (Panel A)) furnishes a ﬁnding that
+the associated 95% lower and upper conﬁdence intervals do not tend to bracket zero.
+3The size of the local time risk premiums for very short horizon options can also be understood from the standpoint
+of Andersen, Fusari, and Todorov (2017). They suggest the possibility that the variance of the continuous component
+of equity returns is eﬀectively almost constant over small TO −t.
+14
+
+
+Fourth, all estimates of partitioned average excess returns of OTM puts are negative.
+The
+unconditional return of −59% for 3% OTM call, as opposed to −61% for 3% OTM put, with
+the same absolute delta, is revealing. Based on the 95% bootstrap conﬁdence intervals shown in
+Table 2 (Panel B), the risk premium for jumps crossing the strike for k > 1 (i.e., on the upside) is
+statistically at par with that for k < 1 (i.e., on the downside). This ﬁnding stands out across three
+bootstrap procedures (IID, stationary, and circular block) that we employ to safeguard inference.
+Our Theorem 1, in conjunction with the analytical link in equation (A10), for small TO −t, can
+be considered as a form of speciﬁcation test for the absence of unspanned risks. This is because of
+the correspondence between the straddle risk premium and the risk premium for jumps crossing the
+strike and local time. Stated diﬀerently, the negative partitioned average weekly excess straddle
+returns mimic the sign and magnitude of the dark matter risk premium at k = 1.4
+Reinforcing the view that jumps crossing the strike are a pertinent component of dark matter,
+we report the returns of crash-neutral straddles in Table 1 (ﬁnal column). Our treatment of the
+short put position accounts for the posting of required collateral as per CBOE (2000, page 22).
+The salient ﬁnding is that average returns of crash-neutral straddles are small (and close to zero).
+This outcome supports a view that the risk premium for the jumps crossing the strike component
+of shorting puts balances out the negative risk premium component for long straddle positions.
+The negative average option excess returns for ultra-short maturities further corroborate the
+relevance of jumps crossing the strike (as noted in Internet Appendix (Table IA-1)). These matu-
+rities of two- and three-day manifest option prices that are higher than the minimum tick size and
+reﬂect positive likelihood of expiring in-the-money (i.e.,
+1{qt,TO >0}). In sum, our evidence highlights
+hurdles facing option models looking to match the behavior of ultra-short maturity option payoﬀs
+under both P and Q.
+In what ways could liquidity considerations, margin requirements, and heterogeneous trading
+contribute to outcomes of negative returns of deep OTM calls? We address this issue from three
+angles. First, alleviating concerns that lack of liquidity may overly inﬂuence option returns, we
+report (i) open interest and (ii) trading volume in Table 1 (and also Tables 3, 4, and 5). In line
+4The dichotomy observed between partitioned average excess call returns for sbad and sgood can be understood in
+the context of our theory. To be speciﬁc, sbad may reﬂect high prevailing EP
+t (
+R TO
+t+
+1{Gℓ−>k} dGℓ), which translates
+into positive partitioned average excess returns for 1% OTM calls. This dimension may further help to explain the
+outcome that partitioned average excess call returns for sbad are typically higher compared to those in sgood.
+15
+
+
+with Muravyev and Pearson (2020), deep OTM options do not appear to come with sharply lower
+open interest or thin trading volume.
+Second, we consider OTM calls with as small as 1 delta and these strikes maintain positive open
+interest and trading volume.5 Our evidence indicates that call option risk premiums are negative
+at progressively higher strikes.
+Third, it is plausible that bid-ask spreads widen when market participants are adversely exposed
+to large price jumps. Taking cues from Christoﬀersen, Goyenko, Jacobs, and Karoui (2018), we
+recompute option returns using the midpoint of bid and ask prices. The pattern of negative returns
+to buying deep OTM call options remains qualitatively unchanged.6
+F. Composition of dark matter from farther-dated options. To study the nature of dark
+matter risk premiums, we examine evidence from farther-dated options, with TO −t equal to 28 and
+88 days (on average). Farther-dated options can highlight the relevance of local time risk premiums
+because concerns associated with jumps crossing the strike may be, relatively speaking, lessened.
+Tables 3, 4, and 5 uncover negative partitioned average excess returns of straddles. The uni-
+formly negative estimates, in particular, for 88-day options, attests to the notion of negative local
+time risk premiums. Essentially, this exercise identiﬁes the dark matter risk premium (for k = 1)
+as being negative and signiﬁcant. Our ﬁndings are an acknowledgment of a viewpoint that aversion
+to unspanned risks is implied within farther-dated options.
+Consistent with our theoretical predictions, the negative eﬀect of EP
+t (Du,TO
+t
+[k]) −EQ
+t (Du,TO
+t
+[k])
+overcomes the eﬀect of EP
+t (
+R TO
+t+
+1{Gℓ−>k} dGℓ) at high k > 1. Speciﬁcally, based on Tables 3 and 4 —
+which cover 28-day options — we garner that risk premiums for 5% OTM calls exhibit partitioned
+average excess returns that are negative in 21 out of 30 entries.
+Complementary evidence comes from Table 5, which covers 88-day options, and shows that
+partitioned average excess returns of 12% (i.e., 6 delta) OTM calls are negative. These estimates
+are statistically signiﬁcant in 10 out of 15 entries. Additionally, the unconditional call risk premiums
+get more negative deeper OTM (i.e., going from 32 to 6 delta). This outcome reﬂects the interaction
+5This feature is noted in Internet Appendix (Table IA-2).
+6We display this evidence in Internet Appendix (Table IA-3).
+16
+
+
+between dark matter risk premiums — which may get more negative with higher k > 1 — and
+upside equity risk premiums.
+Our theoretical results were designed in terms of equity futures, and the expected returns of
+their options, to exploit the analytical convenience of the property that the futures price is a
+martingale under the Q-measure. This aspect is not essential, as noted in the context of Tables 3
+and 4 and because F TO
+TO = STO. First, there is agreement on negative straddle risk premiums and
+negative risk premiums for calls 5% OTM. Second, the evidence for negative put risk premiums is
+mutually consistent. Taken together, our evidence favors dark matter risk premiums that tend to
+be more pronounced at both low k < 1 and high k > 1.
+G. Reconciling the various pieces of evidence and our hypotheses. The implication from
+straddle risk premiums across the three maturities is that one can reject the “No unspanned risks”
+hypothesis. Also, essential is the data outcome that the partitioned average excess returns of calls,
+which depict call risk premiums, are negative at high k > 1, which is indicative of dark matter.
+What is the foundation of these ﬁndings? Connecting to equation (16), EP
+t (
+R TO
+t+
+1{Gℓ−>k} dGℓ)
+is likely to be small at higher k and is conceivably dominated by the magnitude of the dark matter
+risk premium. Accompanying these eﬀects across option maturities, the straddle risk premiums
+being negative is a further indication that dark matter is relevant. The negative dark matter risk
+premiums — imputed from traded options — support our theory that there are unspanned risks
+and that they are economically pertinent.
+Our theoretical predictions are free of parametric assumptions about the evolution of the pricing
+kernel, price jumps, and return volatility. Dark matter is needed to explain the behavior of call
+option risk premiums. Although we do not observe dark matter directly, we are able to detect
+the workings of dark matter, and its risk premium, in the turning point of the call risk premiums
+computed at rising k, as reﬂected in partitioned average excess return of calls switching sign from
+positive to negative.
+The consequences of our approach are compatible with unspanned volatility risks being disliked
+and jumps crossing the strike being disliked. The latter ﬁnding is informed by our evidence from
+the weeklys. It is with the OTM weeklys that we can decouple the eﬀects of jumps crossing the
+strike from local time. These eﬀects would otherwise be blended within dark matter.
+17
+
+
+4
+Dark matter in option pricing models
+The distinguishing feature of our theory is that it maps option risk premiums to the risk premiums
+for dark matter while emphasizing the statistics of jumps crossing the strike and local time. What
+are the consequences of dark matter embedded in an option pricing model? We explore the dark
+matter property, as elaborated in Chen, Dou, and Kogan (2021), by parameterizing uncertainties
+related to unspanned diﬀusive risks and price and volatility jump risks in option pricing models.
+Consider a parametric option pricing model that arises from the following setup under P:
+dMt
+Mt−
+| {z }
+pricing
+kernel
+=
+−r dt + η[t, vt] dzP
+t
+|{z}
+spanned
+risks
++ θ[t, vt]
+duP
+t
+|{z}
+unspanned
+risks
++ (e
+xm −1) dNP
+t
+|
+{z
+}
+unspanned jump
+risks
+−λP
+jump EP(e
+xm −1) dt,
+(23)
+η[t, vt] = −1
+√vt
+(αvol + λvol vt),
+θ[t, vt] = −θLT
+√vt,
+(24)
+dF TF
+t
+F TF
+t−
+=
+futures risk premium
+z
+}|
+{
+(αvol + λvol vt + µjump) dt + √vtdzP
+t
++ (e
+xs −1) dNP
+t
+|
+{z
+}
+unspanned price
+jump risks
+−λP
+jump EP(e
+xs −1) dt,
+(25)
+dvt
+|{z}
+variance
+=
+(φP
+vol −κP
+vol vt) dt + σvol
+√vt ρvol dzP
+t
+|{z}
+spanned
+risks
++ σvol
+√vt
+p
+1 −ρ2
+vol
+duP
+t
+|{z}
+unspanned
+risks
++
+xv dNP
+t
+| {z }
+jumps in vt
+(additive)
+,
+(26)
+dNP
+t
+|{z}
+Poisson jump
+=
+
+
+
+
+
+1
+with probability λP
+jump dt
+0
+with probability 1 −λP
+jump dt
+(27)
+xv
+variance jumps follow spectrally positive i.i.d. distribution under P
+(28)
+(xm,
+xs)
+jumps in Mt and F TF
+t
+have i.i.d. distributions under P.
+(29)
+In this model, vt denotes the variance of the diﬀusive component of the equity (futures) return,
+and zP
+t and uP
+t are each independent standard Brownian motions. Unspanned risks are commingled
+with spanned risks in both the Mt and vt dynamics.
+How does this model — which traverses the dimension of unspanned diﬀusive volatility risks
+and unspanned price and volatility jump risks — fare in summarizing option risk premiums? First,
+the risk premiums associated with jumps crossing the strike vary across alternative jump speci-
+ﬁcations under P and Q. Our model analysis, pursued in Internet Appendix (Section II), shows
+that the risk premiums for jumps crossing the strike can rationalize negative risk premiums of
+18
+
+
+OTM calls.
+We establish this attribute for jump speciﬁcations of Merton (1976), Kou (2002),
+and Duﬃe, Pan, and Singleton (2000). However, akin to the dark matter property, reconciliation
+between option models and data requires a stand on the properties of jumps under P and Q.7
+Three sources contribute to local time risk premiums in this model: (i) unspanned diﬀusive
+risks, (ii) unspanned volatility jump risks, and (iii) spanned diﬀusive risks. This analysis is rather
+lengthy and is presented in Internet Appendix (Section III).
+Notably, we show that the parameter θLT — introduced in (24) — controls the contribution of
+priced unspanned diﬀusive volatility risks over TO −t to local time risk premiums.8 The overall
+consequence is that the local time risk premiums for unspanned diﬀusive risks can be negative
+(provided θLT < 0), which contributes to negative call option risk premiums.
+Additionally, the local time risk premiums due to unspanned jump volatility risks can be neg-
+ative.9 The takeaway is that any potential misspeciﬁcation of models with θLT ≡0, or absent of
+unspanned volatility jump risks, may be hard to disentangle without data on option returns.
+Finally, if spanned risks were the only source of uncertainty in the pricing kernel (i.e., if
+xm ≡0
+and θLT ≡0), then local time risk premiums are such that the risk premiums for OTM calls would
+be positive.
+The implication is that unspanned risks, and hence, dark matter, are relevant to
+capturing realities of option risk premiums.
+Our decomposition of option risk premiums provides additional perspectives.
+First, option
+models rely upon variables and parameters that may be hard to reliably extract from equity and
+volatility dynamics. Second, some parameter restrictions required for empirical consistency may
+not be directly veriﬁable. For example, to align negative local time risk premiums for volatility
+jumps, we deduce that option model parameterizations must be such that large positive jumps in
+volatility associate with large positive jumps in the pricing kernel. However, the pricing kernel is
+not a directly inferable quantity.
+7Our approach aims to understand the diﬀerences in option risk premiums across strikes. Additionally, we em-
+phasize weekly options, which allow us to draw the distinctions between risk premiums for jumps crossing the
+strike on the downside versus on the upside. While Merton (1976) emphasizes downward jumps in equities, Kou
+(2002) presents a model with both upward and downward jumps. See also A¨ıt-Sahalia (2004). We refer the reader
+to works that consider models with jumps (in price and volatility) and/or stochastic volatility. See, among oth-
+ers, Bakshi, Cao, and Chen (1997), Bates (2000), Pan (2002), Eraker, Johannes, and Polson (2003), Eraker (2004),
+Kou and Wang (2004), Broadie, Chernov, and Johannes (2007), and Cai and Kou (2011).
+8We show this in Internet Appendix (Section III.4).
+9These restrictions are identiﬁed in Internet Appendix (Section III.5).
+19
+
+
+Connections with other option modeling frameworks. Through Tanaka’s formula, we em-
+phasize the analyticity of local time and jumps crossing the strike and this angle deviates from
+others.
+Coval and Shumway (2001) feature a theory in which the call option risk premium is pos-
+itive and increasing in the strike price.
+Our prediction, with unspanned risks, with or with-
+out jumps, is for the opposite, when the dark matter risk premium is suﬃciently negative, and
+we pose this as a testable implication at high k > 1 (i.e., farther OTM calls).
+The work of
+Christoﬀersen, Heston, and Jacobs (2013) considers a log stochastic discount factor (SDF), aﬃne
+in the return of the equity and its variance, but the SDF’s projection onto returns is nonmonotonic.
+Their framework does not formalize a theory of option risk premiums across strikes.
+On the other hand, Bakshi, Madan, and Panayotov (2010) consider a model with heterogeneity
+in beliefs with personalized change of measure for investors, long and short equity. In this setting,
+it is shown that the risk premium of OTM calls can be negative when the SDF admits an increasing
+region to the upside. The approach in our paper relies on a dynamic model with unspanned risks,
+and it does not take a stand on whether the SDF is nonmonotonic.
+Andersen, Fusari, and Todorov (2017) explore the merits of using weekly options. They for-
+malize the argument that the jump intensity rate of the discontinuous component and the return
+variance of the continuous component will vary little for short-dated options. In particular, the
+variance of the continuous component can be regarded as a constant over very short horizons.
+Complementing their approach, we uncouple, using weeklys (analogous to small TO −t), the eﬀects
+of risk premiums on local time from risk premiums on jumps crossing the strike.
+Our perspective about local time risk premiums — gleaned from option returns — intersects
+with work on volatility. Carr and Wu (2016) model implied volatility dynamics and then derive
+implications for the shape of the volatility surface. Eraker and Wu (2017) show negative average re-
+turns to holding volatility products. What emerges from the analysis of A¨ıt-Sahalia, Karaman, and Mancini
+(2020) is that variance swap rates incorporate a signiﬁcant price jump component.
+The driving mechanism of our theory of option risk premiums is dark matter. Jones (2006) con-
+siders factor models of index option returns but does not emphasize jumps, and the setup does not
+oﬀer diﬀerentiation between diﬀusive and discontinuous return components. Broadie, Chernov, and Johannes
+20
+
+
+(2009) explore option mispricing and examine unconditional returns to writing puts on the S&P
+500 index futures. Essential to Bollerslev, Todorov, and Xu (2015) is that the variance risk pre-
+mium helps predict market returns and that much of this predictability arises from the part of the
+variance risk premium associated with tail risk.
+5
+Conclusion
+Is there dark matter embedded in volatility and in equity options? That is, are there unspanned
+risks that are hard to observe but elicit risk premiums on equity options? Building on this question,
+our answer is “yes,” and we provide supportive empirical evidence.
+We present a semimartingale theoretical approach that allows us to study the constructs of
+jumps crossing the strike (from below and above) and of local time.
+Our treatment of jumps
+crossing the strike and of local time is essential to our theory, because their absence would go
+against our empirical evidence. We label such abstract uncertainties dark matter, as they can be
+hard to identify, but their presence is inferred in options data. Dark matter generates statistically
+signiﬁcant risk premiums, and the workings of dark matter can be economically inﬂuential.
+Developing this line of inquiry, we reveal the manner in which call option risk premiums can
+be decomposed into dark matter risk premiums and upside equity risk premiums. Our theoretical
+treatment predicts negative call option risk premiums and a negative straddle risk premium only
+if there are unspanned risks in the pricing kernel. Our empirical ﬁndings are consistent with the
+relevance of unspanned risks and dark matter in option risk premiums.
+We develop theoretical results with testable implications.
+The key to attaining consistency
+with data attributes lies in equipping the pricing kernel dynamics, and the volatility dynamics with
+unspanned risks (the jump risks are intrinsically unspanned), which ends up inducing negative dark
+matter risk premiums. What stands out from our analysis is the compatibility between negative
+dark matter risk premiums and negative risk premiums of straddles and deep out-of-the-money
+call options. Our empirical investigation substantiates these implications, thus, aligning with our
+theory of unspanned risks and dark matter in equity markets.
+21
+
+
+References
+Y. A¨ıt-Sahalia. Disentangling diﬀusion from jumps. Journal of Financial Economics, 74(3):487–
+528, 2004.
+Y. A¨ıt-Sahalia and J. Jacod. Analyzing the spectrum of asset returns: Jump and volatility com-
+ponents in high frequency data. Journal of Econometrics, 50(4):1007–1050, 2012.
+Y. A¨ıt-Sahalia, M. Karaman, and L. Mancini.
+The term structure of variance swaps and risk
+premia. Journal of Econometrics, 219:204–230, 2020.
+T. Andersen, T. Bollerslev, F. Diebold, and P. Labys. Modeling and forecasting realized volatility.
+Econometrica, 71(2):579–625, 2003.
+T. Andersen, N. Fusari, and V. Todorov. The risk premia embedded in index options. Journal of
+Financial Economics, 117:558–584, 2015.
+T. Andersen, N. Fusari, and V. Todorov.
+Short-term market risks implied by weekly options.
+Journal of Finance, 72(3):1336–1386, 2017.
+G. Bakshi, C. Cao, and Z. Chen. Empirical performance of alternative option pricing models.
+Journal of Finance, 52(5):2003–2049, 1997.
+G. Bakshi, D. Madan, and G. Panayotov. Returns of claims on the upside and the viability of
+U-shaped pricing kernels. Journal of Financial Economics, 97:130–154, 2010.
+D. Bates. Post-’87 crash fears in the S&P 500 futures option market. Journal of Econometrics, 94
+(1/2):181–238, 2000.
+T. Bollerslev and V. Todorov. Tails, fears and risk premia. Journal of Finance, 66:2165–2211, 2011.
+T. Bollerslev, V. Todorov, and L. Xu.
+Tail risk premia and return predictability.
+Journal of
+Financial Economics, 118(1):113–134, 2015.
+M. Broadie, M. Chernov, and M. Johannes. Speciﬁcation and risk premiums: The information in
+S&P 500 futures options. Journal of Finance, 62(3):1453–1490, 2007.
+22
+
+
+M. Broadie, M. Chernov, and M. Johannes. Understanding index option returns. Review of Finan-
+cial Studies, 22(11):4493–4529, 2009.
+N. Cai and S. Kou. Option pricing under a mixed-exponential jump diﬀusion model. Management
+Science, 57(11):2067–2081, 2011.
+P. Carr and L. Wu. What type of process underlies options? A simple robust test. Journal of
+Finance, 58(6):2581–2610, 2003.
+P. Carr and L. Wu. Analyzing volatility risk and risk premium in option contracts: A new theory.
+Journal of Financial Economics, 120(1):1–20, 2016.
+CBOE. Margin Manual. Mimeo, Chicago Board Options Exchange, 2000.
+H. Chen, W. Dou, and L. Kogan. Measuring “dark matter” in asset pricing models. Journal of
+Finance, (forthcoming), 2021.
+X. Cheng, W. Dou, and Z. Liao. Macro-ﬁnance decoupling: Robust evaluations of macro asset
+pricing models. Econometrica, 90(2):685–713, 2022.
+P. Christoﬀersen, S. Heston, and K. Jacobs. Capturing option anomalies with a variance-dependent
+pricing kernel. Review of Financial Studies, 26:1963–2006, 2013.
+P. Christoﬀersen, R. Goyenko, K. Jacobs, and M. Karoui. Illiquidity premia in the equity options
+market. Review of Financial Studies, 31(3):811–851, 2018.
+R. Cont and P. Tankov. Financial Modeling with Jump Processes. Chapman, London, 2004.
+J. Coval and T. Shumway. Expected option returns. Journal of Finance, 56(3):983–1009, 2001.
+D. Duﬃe, J. Pan, and K. Singleton. Transform analysis and asset pricing for aﬃne jump diﬀusions.
+Econometrica, 68(6):1343–1376, 2000.
+B. Eraker. Do stock prices and volatility jump? Reconciling evidence from spot and option prices.
+Journal of Finance, 59(3):1367–1404, 2004.
+B. Eraker and Y. Wu. Explaining the negative returns to volatility claims: An equilibrium approach.
+Journal of Financial Economics, 125(1):72–98, 2017.
+23
+
+
+B. Eraker, M. Johannes, and N. Polson. The impact of jumps in equity index volatility and returns.
+Journal of Finance, 58(3):1269–1300, 2003.
+I. Gradshteyn and I. Ryzhik. Tables of Integrals, Series, and Products. Academic Press, Amsterdam:
+New York, 1994.
+J. Hull and A. White. The pricing of options on assets with stochastic volatilities. Journal of
+Finance, 42:281–300, 1987.
+C. Jones. A nonlinear factor analysis of S&P 500 index option returns. Journal of Finance, 61:
+2325–2363, 2006.
+S. Kou. A jump-diﬀusion model for option pricing. Management Science, 48:1086–1101, 2002.
+S. Kou and H. Wang. Option pricing under a double exponential jump diﬀusion model. Management
+Science, 50(9):1178–1192, 2004.
+R. Merton. Option pricing when underlying stock returns are discontinuous. Journal of Financial
+Economics, 3(1):125–144, 1976.
+D. Muravyev and N. Pearson. Options trading costs are lower than you think. Review of Financial
+Studies, 33(11):4973–5014, 2020.
+W. Newey and K. West. A simple, positive semi-deﬁnite, heteroskedasticity and autocorrelation
+consistent covariance matrix. Econometrica, 55(3):703–708, 1987.
+J. Pan. The jump-risk premia implicit in options: Evidence from an integrated time-series study.
+Journal of Financial Economics, 63(1):3–50, 2002.
+P. Protter. Stochastic Integration and Diﬀerential Equations. Springer, Berlin, 2013.
+W. Runggaldier. Jump-diﬀusion models. In S. Rachev, editor, Handbook of Heavy Tailed Distribu-
+tions in Finance, volume 1, pages 169–209. Elsevier, Amsterdam, 2003.
+V. Todorov and G. Tauchen. Volatility jumps. Journal of Business & Economic Statistics, 29(3):
+356–371, 2011.
+24
+
+
+Appendix
+A
+Appendix A: Proof of Theorem 1 ((general) semimartingales)
+Suppose (F TF
+ℓ
+), and thus (Gℓ), for ℓ≥t, are semimartingales. This theoretical environment allows
+for the possibility of jumps in the futures price, as well as for stochastic volatility eﬀects (including
+accommodating jumps in volatility).
+Henceforth, the term LTO
+t [k] is local time (as deﬁned in (11)).
+By construction, Gt = 1. Since the stochastic processes (F TF
+ℓ
+) and (Gℓ) are Q martingales,
+EQ
+t (
+Z TO
+t+
+1{Gℓ−<k}dGℓ) = 0
+and
+EQ
+t (
+Z TO
+t+
+1{Gℓ−>k}dGℓ) = 0.
+(A1)
+I. OTM call option risk premium. We employ Tanaka’s formula in (9).
+Using the deﬁnition of the expected return of a call option, the fact that (F TF
+ℓ
+) is a martingale
+under Q, and considering OTM calls, that is k > 1, so that max(Gt −k, 0) = 0, we obtain
+1 + µTO
+t,call[k] =
+EP
+t (
+R TO
+t+
+1{Gℓ−>k}dGℓ) + EP
+t (LTO
+t [k]) + EP
+t (aTO
+t [k]) + EP
+t (bTO
+t [k])
+e−r(TO−t){EQ
+t (LTO
+t [k]) + EQ
+t (aTO
+t [k]) + EQ
+t (bTO
+t [k])}
+.
+(A2)
+From the deﬁnition of Du,TO
+t
+[k] = LTO
+t [k] + aTO
+t [k] + bTO
+t [k] in (14), we note that
+EQ
+t (Du,TO
+t
+[k]) = EQ
+t (LTO
+t [k] + aTO
+t [k] + bTO
+t [k]) > 0,
+for k > 1.
+(A3)
+This follows, since
+EQ
+t (LTO
+t [k]) > 0
+(LTO
+t [k] is a nonnegative random variable).
+(A4)
+EQ
+t (aTO
+t [k]) > 0 and EQ
+t (bTO
+t [k]) > 0
+(aTO
+t [k] and bTO
+t [k] are each convex in Gℓ).
+(A5)
+Subtracting er(TO−t) from both sides of (A2), we obtain the following:
+1 + µTO
+t,call[k] −er(TO−t) =
+er(TO−t)
+EQ
+t (Du,TO
+t
+[k])
+{EP
+t (
+Z TO
+t+
+1{Gℓ−>k}dGℓ)
+|
+{z
+}
+upside risk premium
++ EP
+t (Du,TO
+t
+[k]) −EQ
+t (Du,TO
+t
+[k])
+|
+{z
+}
+risk premium for dark matter
+}.
+25
+
+
+If the upside risk premium EP
+t (
+R TO
+t+
+1{Gℓ−>k}dGℓ) were positive, the expected excess return of
+an OTM call on the equity futures can be negative only if
+EP
+t (Du,TO
+t
+[k]) −EQ
+t (Du,TO
+t
+[k]) is negative for k > 1.
+(A6)
+The following case is instructive:
+• Suppose (F TF
+ℓ
+) is a continuous semimartingale. Then aTO
+t [k] = bTO
+t [k] = 0 and the source of
+the risk premium for dark matter is the risk premium for local time (for k > 1).
+We have veriﬁed the statement of Theorem 1 with respect to OTM calls. □
+II. OTM put option risk premium. With the deﬁnition, for k < 1, in (14) that Dd,TO
+t
+[k] =
+LTO
+t [k] + cTO
+t [k] + dTO
+t [k], and Tanaka’s formula in (10), we obtain the following:
+1 + µTO
+t,put[k] −er(TO−t)
+|
+{z
+}
+expected excess return of puts
+=
+er(TO−t)
+EQ
+t (Dd,TO
+t
+[k])
+{ −EP
+t (
+Z TO
+t+
+1{Gℓ−<k}dGℓ)
+|
+{z
+}
+downside risk premium
++ EP
+t (Dd,TO
+t
+[k]) −EQ
+t (Dd,TO
+t
+[k])
+|
+{z
+}
+risk premium for dark matter
+}.
+If the downside risk premium EP
+t (
+R TO
+t+
+1{Gℓ−<k}dGℓ) were positive, the put risk premium is negative
+when the risk premium for dark matter is negative. □
+III. Straddle risk premium. Since at k = 1, aTO
+t [1] = dTO
+t [1], and bTO
+t [1] = cTO
+t [1], it holds that
+aTO
+t [1] + bTO
+t [1] + cTO
+t [1] + dTO
+t [1] = 2 (aTO
+t
+[1] + bTO
+t [1]) ≡2 ATO
+t [1],
+(A7)
+where
+ATO
+t [1] ≡P
+t<ℓ≤TO {1{Gℓ−<1} max(Gℓ−1, 0) +
+1{Gℓ−>1} max(1 −Gℓ, 0)}
+|
+{z
+}
+jumps crossing the strike from below and above, k=1
+.
+(A8)
+Suppose further that, for k = 1, the futures risk premium to the upside is approximately equal
+to the futures risk premium to the downside. This is akin to an assumption that return movements
+(anchored to F TF
+t
+) to the downside or upside are equally probable and unforecastable.
+Speciﬁcally,
+upside risk premium for k=1
+z
+}|
+{
+EP
+t (
+Z TO
+t+
+1{Gℓ−>1}dGℓ)
+−
+downside risk premium for k=1
+z
+}|
+{
+EP
+t (
+Z TO
+t+
+1{Gℓ−<1}dGℓ)
+≈0.
+(A9)
+26
+
+
+Then we have
+straddle risk premium
+z
+}|
+{
+1 + µTO
+t,straddle −er(TO−t)
+= er(TO−t)(
+≈0
+z
+}|
+{
+EP
+t (
+Z TO
+t+
+1{Gℓ−>1}dGℓ−
+Z TO
+t+
+1{Gℓ−<1}dGℓ+ 2 LTO
+t [1] + 2 ATO
+t [1])
+EQ
+t (2 LTO
+t [1] + 2 ATO
+t [1])
+−1)
+=
+er(TO−t)
+EQ
+t (LTO
+t [1] + ATO
+t [1])
+{EP
+t (LTO
+t [1]) −EQ
+t (LTO
+t [1])
+|
+{z
+}
+local time risk premium
+(k=1)
++ EP
+t (ATO
+t [1]) −EQ
+t (ATO
+t [1])
+|
+{z
+}
+risk premium for jumps crossing the
+strike from below and above k=1
+}.
+(A10)
+The continuous semimartingale analog of (A10) is obtained by setting ATO
+t [1] = 0 (because, in this
+case, there are no jumps). □
+Internet Appendix (Section III.8) further shows that when there are no unspanned risks in the
+pricing kernel, the straddle risk premium is zero.
+We have the proof of Theorem 1. ■
+27
+
+
+Table 1:
+Risk premiums for weekly options on the S&P 500 index
+The sample period is 01/13/2011 to 12/20/2018, with 415 weekly option expiration cycles (8 days to maturity (on
+average)). The weekly options data on S&P 500 index is from the CBOE. We construct the excess return of OTM
+puts, OTM calls, and straddles (ATM and crash-neutral) over weekly expiration cycles. These calculations are done
+at the ask option price. The returns of a crash-neutral straddle combines a long straddle position and a short 3%
+OTM put position. The following is the regression speciﬁcation (analogously for puts and straddles):
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood} +
+ǫTO.
+|{z}
+error term
+We use proxies for the variable s, known at the beginning of the expiration cycle. The variable construction for this
+weekly exercise is described in the text. For example, WEI is the weekly economic index.
+We indicate statistical signiﬁcance at 1%, 5%, and 10% by the superscripts ***, **, and *, respectively, where the
+p-values rely on the Newey and West (1987) HAC estimator (with the lag selected automatically). The reported put
+(respectively, call) delta is −N(−d1) (respectively, N(d1)), where d1 =
+1
+σ√
+TO−t{−log k + r(TO −t) + 1
+2σ2(TO −t)}.
+SD is the standard deviation, and
+1{qt,TO >0} is the proportion (in %) of option positions that generate positive
+returns. We tabulate the average open interest and trading volume, all observed on the ﬁrst day of the weekly option
+expiration cycle. The average number of strikes across puts and calls is 112.
+OTM puts on equity
+OTM calls on equity
+Straddle
+log(k) × 100
+log(k) × 100
+on equity
+Moneyness (%)
+-3
+-2
+-1
+1
+2
+3
+ATM
+Crash-
+Delta (%)
+-6
+-12
+-26
+27
+12
+6
+Neutral
+Open Interest (×1, 000)
+10.2
+9.3
+7.4
+9.1
+7.9
+6.9
+Volume (×1, 000)
+2.5
+2.5
+2.6
+3.1
+2.4
+1.8
+Change in WEI
+L
+sbad
+-44
+-36
+-30
+60
+11
+-53***
+-2
+0
+M
+snormal
+-81***
+-69***
+-53***
+-16
+-46***
+-64***
+-23***
+-1***
+H
+sgood
+-58***
+-32
+-16
+-8
+-38**
+-59***
+-5
+0
+Quadratic Variation
+H
+sbad
+-42
+-27
+-19
+3
+-2
+-22
+-7
+0
+M
+snormal
+-50**
+-24
+-9
+32
+7
+-56***
+2
+0
+L
+sgood
+-91***
+-86***
+-71***
+0
+-77***
+-98***
+-25***
+-2***
+Risk Reversal
+H
+sbad
+-70***
+-51***
+-35**
+24
+-53***
+-92***
+-10
+0
+M
+snormal
+-94***
+-75***
+-56***
+18
+2
+-36
+-14**
+0
+L
+sgood
+-19
+-10
+-8
+-6
+-22
+-49***
+-7
+-1
+Change in Volatility
+H
+sbad
+-41
+-38*
+-37**
+2
+-7
+-55***
+-15**
+-1
+M
+snormal
+-71***
+-51***
+-30*
+49
+-6
+-43*
+-5
+0
+L
+sgood
+-71***
+-48***
+-32**
+-15
+-59***
+-78***
+-10*
+0
+Recent Market
+L
+sbad
+-45
+-39*
+-28*
+9
+-21
+-53***
+-13*
+-1
+M
+snormal
+-56***
+-38*
+-24
+6
+-33
+-59***
+-5
+0
+H
+sgood
+-82***
+-60***
+-47***
+21
+-18
+-65***
+-12*
+-1
+Unconditional
+Average
+-61
+-46
+-33
+12
+-24
+-59
+-10
+-1
+Estimates
+SD
+240
+216
+181
+273
+255
+210
+78
+7
+1{qt,TO >0}
+6%
+10%
+17%
+26%
+12%
+5%
+40%
+43%
+28
+
+
+Table 2: Disparities in option risk premiums with weekly options
+The sample period is 01/13/2011 to 12/20/2018, with 415 weekly option expiration cycles (8 days to maturity (on
+average)). We construct the excess return of OTM puts and OTM calls over weekly expiration cycles (as in Table 1).
+These calculations are done at the ask option price. Then we compute
+qTO
+t,call[k]
+
+log(k)=3%
+−
+qTO
+t,call[k]
+
+log(k)=1%
+(3% OTM call minus 1% OTM call)
+and
+qTO
+t,call[k]
+
+log(k)=3%
+−
+qTO
+t,put[k]
+
+log(k)=−3%.
+(3% OTM call minus 3% OTM put)
+Reported are the option risk premium diﬀerentials, partitioned according to Ft ∈sbad, Ft ∈snormal, and Ft ∈sgood.
+We employ proxies for s known at the beginning of the expiration cycle (as outlined in Table 1). Reported are the
+two-sided p-values for these option risk premium diﬀerentials, relying on the Newey and West (1987) HAC estimator
+(with the lag selected automatically). We jointly bootstrap — via an i.i.d, stationary, or circular block bootstrap
+procedures — the returns of the options with replacement and report the 95% lower and upper conﬁdence intervals.
+Bootstrap conﬁdence intervals — shown as ⌊.⌋— that bracket zero imply that the disparity in the option risk
+premiums is indistinguishable from zero. We perform 10,000 bootstraps.
+Bootstrap procedure
+Estimate
+NW[p]
+IID
+Stationary
+Circular
+⌊Lower Upper⌋
+⌊Lower Upper⌋
+⌊Lower Upper⌋
+Panel A: Risk premium diﬀerentials
+(3% OTM call minus 1% OTM call)
+Change in WEI
+L
+sbad
+-113
+0.01
+⌊-181 -51⌋
+⌊-206
+-47⌋
+⌊-207
+-47⌋
+M
+snormal
+-48
+0.00
+⌊-78 -16⌋
+⌊-73 -22⌋
+⌊-73 -22⌋
+H
+sgood
+-51
+0.00
+⌊-85 -16⌋
+⌊-68 -34⌋
+⌊-67 -35⌋
+Quadratic Variation
+H
+sbad
+-26
+0.09
+⌊-55
+1⌋
+⌊-50
+-1⌋
+⌊-51
+0⌋
+M
+snormal
+-88
+0.00
+⌊-138
+-38⌋
+⌊-135 -45⌋
+⌊-137
+-45⌋
+L
+sgood
+-98
+0.00
+⌊-164
+-49⌋
+⌊-154
+-55⌋
+⌊-154 -55⌋
+Risk Reversal
+H
+sbad
+-116
+0.00
+⌊-179
+-65⌋
+⌊-170
+-71⌋
+⌊-172
+-71⌋
+M
+snormal
+-54
+0.02
+⌊-97
+-14⌋
+⌊-74
+-33⌋
+⌊-74
+-33⌋
+L
+sgood
+-43
+0.03
+⌊-81
+-8⌋
+⌊-76
+-14⌋
+⌊-75
+-14⌋
+Change in Volatility
+H
+sbad
+-56
+0.00
+⌊-88
+-27⌋
+⌊-83
+-32⌋
+⌊-83
+-32⌋
+M
+snormal
+-92
+0.04
+⌊-171
+-30⌋
+⌊-178
+-25⌋
+⌊-179
+-24⌋
+L
+sgood
+-64
+0.00
+⌊-90
+-37⌋
+⌊-84
+-43⌋
+⌊-84
+-44⌋
+Recent Market
+L
+sbad
+-62
+0.03
+⌊-119
+-20⌋
+⌊-116
+-22⌋
+⌊-115
+-23⌋
+M
+snormal
+-65
+0.00
+⌊-110
+-23⌋
+⌊-103
+-27⌋
+⌊-103
+-27⌋
+H
+sgood
+-85
+0.00
+⌊-130
+-45⌋
+⌊-123
+-50⌋
+⌊-125
+-48⌋
+Panel B: Risk premium diﬀerentials
+(3% OTM call minus 3% OTM put)
+Change in WEI
+L
+sbad
+-9
+0.80
+⌊-85
+54⌋
+⌊-70
+46⌋
+⌊-70
+46⌋
+M
+snormal
+17
+0.36
+⌊-18
+54⌋
+⌊-12
+48⌋
+⌊-12
+48⌋
+H
+sgood
+-1
+0.97
+⌊-53
+53⌋
+⌊-26
+23⌋
+⌊-25
+22⌋
+Quadratic Variation
+H
+sbad
+20
+0.58
+⌊-52
+85⌋
+⌊-31
+68⌋
+⌊-31
+68⌋
+M
+snormal
+-6
+0.85
+⌊-63
+58⌋
+⌊-48
+36⌋
+⌊-49
+35⌋
+L
+sgood
+-7
+0.31
+⌊-24
+4⌋
+⌊-20
+2⌋
+⌊-20
+2⌋
+Risk Reversal
+H
+sbad
+-22
+0.20
+⌊-56
+9⌋
+⌊-52
+4⌋
+⌊-52
+4⌋
+M
+snormal
+58
+0.02
+⌊15
+106⌋
+⌊21
+99⌋
+⌊22
+100⌋
+L
+sgood
+-30
+0.40
+⌊-110
+36⌋
+⌊-98
+27⌋
+⌊-97
+29⌋
+Change in Volatility
+H
+sbad
+-14
+0.66
+⌊-87
+44⌋
+⌊-71
+37⌋
+⌊-69
+34⌋
+M
+snormal
+28
+0.33
+⌊-28
+86⌋
+⌊1
+55⌋
+⌊3
+54⌋
+L
+sgood
+-8
+0.66
+⌊-43
+27⌋
+⌊-36
+21⌋
+⌊-36
+21⌋
+Recent Market
+L
+sbad
+-8
+0.78
+⌊-75
+46⌋
+⌊-65
+40⌋
+⌊-61
+37⌋
+M
+snormal
+-3
+0.92
+⌊-58
+54⌋
+⌊-28
+23⌋
+⌊-28
+23⌋
+H
+sgood
+18
+0.38
+⌊-16
+57⌋
+⌊-12
+53⌋
+⌊-12
+53⌋
+
+
+Table 3: Risk premiums for 28-day options on the S&P 500 index
+The sample period is 01/22/1990 to 12/24/2018, with 348 option expiration cycles (28 days to maturity (on average)).
+The 28-day options data on S&P 500 index is from the CBOE. We construct the excess return of OTM puts, OTM
+calls, and straddles (ATM and crash-neutral) over expiration cycles. These calculations are done at the ask option
+price. The returns of a crash-neutral straddle combines a long straddle position and a short 5% OTM put position.
+The following is the regression speciﬁcation (analogously for puts and straddles):
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood} + ǫTO.
+We use the following proxies for the variable s, known at the beginning of the expiration cycle.
+- Dividend Yield t: A high dividend yield (from Robert Shiller’s website) aligns with bad states.
+- Quadratic Variationt. Sum of daily squared (log) returns over the prior expiration cycle.
+- Risk Reversalt (log(
+IVput
+t
+[k]
+IVcall
+t
+[k])). The 28-day implied volatility for puts (calls) uses log(k) equal to −3% (3%).
+- Change in Volatilityt (log(
+IVatm
+t
+IVatm
+t−1 )). The 28-day implied volatility (IVt) is the average across ATM puts and calls.
+- Recent Markett: Log relative of the S&P 500 index over the prior expiration cycle.
+We indicate statistical signiﬁcance at 1%, 5%, and 10% by the superscripts ***, **, and *, respectively, where the
+p-values rely on the Newey and West (1987) HAC estimator (with the lag selected automatically). The reported put
+(respectively, call) delta is −N(−d1) (respectively, N(d1)), where d1 =
+1
+σ√
+TO−t{−log k+r(TO−t)+ 1
+2σ2(TO−t)}. SD
+is the standard deviation, and
+1{qt,TO >0} is the proportion (in %) of option positions that generate positive returns.
+We tabulate the average open interest and trading volume, all observed on the ﬁrst day of the option expiration cycle.
+OTM puts on equity
+OTM calls on equity
+Straddle
+log(k) × 100
+log(k) × 100
+on equity
+Moneyness (%)
+-5
+-3
+-1
+1
+3
+5
+ATM
+Crash-
+Delta (%)
+-9
+-18
+-35
+41
+22
+11
+Neutral
+Open interest (×1, 000)
+19.3
+18.2
+17.0
+16.1
+15.9
+14.2
+Volume (×1, 000)
+2.6
+2.5
+2.9
+2.3
+2.4
+1.9
+Dividend Yield
+H
+sbad
+-83***
+-75***
+-64***
+7
+-4
+-21
+-26***
+-4***
+M
+snormal
+-61***
+-42***
+-34**
+27
+12
+-19
+-7
+0
+L
+sgood
+-57***
+-37**
+-28*
+-21**
+-38***
+-53***
+-21***
+-4***
+Quadratic Variation
+H
+sbad
+-55***
+-49***
+-45***
+7
+13
+29
+-19***
+-3*
+M
+snormal
+-60***
+-47***
+-41***
+9
+-7
+-22
+-15***
+-2**
+L
+sgood
+-87***
+-58***
+-40***
+-3
+-37*
+-100***
+-21***
+-3**
+Risk Reversal
+H
+sbad
+-71***
+-50***
+-39***
+20
+-4
+-37
+-14**
+-1
+M
+snormal
+-83***
+-67***
+-59***
+15
+7
+-16
+-19***
+-2
+L
+sgood
+-45**
+-35*
+-26
+-25***
+-42***
+-56***
+-21***
+-4***
+Change in Volatility
+H
+sbad
+-52***
+-33**
+-25*
+12
+10
+-6
+-8
+-1
+M
+snormal
+-83***
+-62***
+-53***
+2
+-18
+-29
+-25***
+-3***
+L
+sgood
+-65***
+-57***
+-46***
+-4
+-33*
+-81***
+-22***
+-3***
+Recent Market
+L
+sbad
+-58***
+-48***
+-43***
+14
+7
+8
+-17**
+-2
+M
+snormal
+-75***
+-48***
+-38***
+17
+11
+-18
+-13**
+-2*
+H
+sgood
+-68***
+-58***
+-44***
+-18
+-48***
+-82***
+-25***
+-4***
+Unconditional
+Average
+-67
+-51
+-42
+4
+-10
+-31
+-19
+-3
+Estimates
+SD
+151
+159
+146
+151
+253
+360
+72
+14
+1{qt,TO >0}
+6%
+11%
+16%
+38%
+19%
+8%
+30%
+38%
+30
+
+
+Table 4: Risk premiums for 28-day options on the S&P 500 futures
+The sample period is 01/18/1988 to 05/23/2016, with 341 option expiration cycles (28 days to maturity (on average)).
+These one-month futures options were discontinued and only the three-month options were traded after that. We
+construct the excess return of OTM puts, OTM calls, and straddles (ATM and crash-neutral) over option expiration
+cycles. The option settlement price is provided by the CME. The returns of a crash-neutral straddle combines a long
+straddle position and a short 5% OTM put position. The following is the regression speciﬁcation (analogously for
+puts and straddles):
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood} + ǫTO.
+The proxies for the variable s, which are known at the beginning of the option expiration cycle, are as described
+in the note to Table 3. We indicate statistical signiﬁcance at 1%, 5%, and 10% by the superscripts ***, **, and
+*, respectively, where the p-values rely on the Newey and West (1987) HAC estimator (with the lag selected auto-
+matically). The reported put (respectively, call) delta is −e−r(TO−t)N(−d1) (respectively, e−r(TO−t)N(d1)), where
+d1 =
+1
+σ√
+TO−t{−log k+ 1
+2σ2(TO −t)}. SD is the standard deviation, and
+1{qt,TO >0} is the proportion (in %) of option
+positions that generate positive returns. We tabulate the average open interest and trading volume, all observed on
+the ﬁrst day of the option expiration cycle.
+OTM puts on futures
+OTM calls on futures
+Straddle
+log(k) × 100
+log(k) × 100
+on futures
+Moneyness (%)
+-5
+-3
+-1
+1
+3
+5
+ATM
+Crash-
+Delta (%)
+-9
+-18
+-35
+41
+22
+11
+Neutral
+Open Interest
+1708
+1544
+1254
+1560
+1974
+1792
+Volume
+260
+218
+204
+142
+291
+255
+Dividend Yield
+H
+sbad
+-77***
+-70***
+-60***
+5
+-15
+-39
+-30***
+-4***
+M
+snormal
+-57***
+-41***
+-31**
+23
+17
+31
+-4
+1
+L
+sgood
+-51***
+-33*
+-25*
+-19**
+-35***
+-46***
+-18***
+-2**
+Quadratic Variation
+H
+sbad
+-57***
+-53***
+-45***
+12
+19
+25
+-16**
+-1
+M
+snormal
+-44**
+-33*
+-32**
+12
+1
+10
+-10
+-1
+L
+sgood
+-84***
+-58***
+-40***
+-15
+-52***
+-90***
+-25***
+-3***
+Risk Reversal
+H
+sbad
+-52***
+-31*
+-22
+8
+-4
+-7
+-7
+0
+M
+snormal
+-88***
+-73***
+-60***
+15
+3
+7
+-21***
+-1
+L
+sgood
+-42*
+-38*
+-34*
+-18
+-35***
+-63***
+-24***
+-4***
+Change in Volatility
+H
+sbad
+-60***
+-43***
+-34**
+6
+15
+46
+-15**
+-1
+M
+snormal
+-67***
+-46***
+-39***
+-1
+-11
+-29
+-20***
+-2
+L
+sgood
+-58***
+-56***
+-44***
+4
+-36**
+-73***
+-17***
+-2
+Recent Market
+L
+sbad
+-55***
+-42**
+-38***
+22
+18
+19
+-11
+0
+M
+snormal
+-71***
+-51***
+-40***
+3
+-1
+2
+-19***
+-2
+H
+sgood
+-59***
+-52***
+-39***
+-15
+-49***
+-76***
+-22***
+-3**
+Unconditional
+Average
+-62
+-48
+-39
+3
+-11
+-18
+-17
+-2
+Estimates
+SD
+167
+166
+148
+145
+241
+441
+74
+14
+1{qt,TO >0}
+6%
+12%
+17%
+37%
+20%
+7%
+32%
+42%
+31
+
+
+Table 5: Risk premiums for 88-day options on the S&P 500 futures
+The sample period is 03/21/1988 to 03/18/2019, with 125 option expiration cycles (88 days to maturity (on average)).
+We construct the excess return of OTM puts, OTM calls, and straddles (ATM and crash-neutral) over option
+expiration cycles.
+The option settlement price is provided by the CME. The returns of a crash-neutral straddle
+combines a long straddle position and a short 12% OTM put position. The following is the regression speciﬁcation
+(analogously for puts and straddles):
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood} + ǫTO.
+The proxies for the variable s, which are known at the beginning of the option expiration cycle, are as described
+in the note to Table 3. We indicate statistical signiﬁcance at 1%, 5%, and 10% by the superscripts ***, **, and
+*, respectively, where the p-values rely on the Newey and West (1987) HAC estimator (with the lag selected auto-
+matically). The reported put (respectively, call) delta is −e−r(TO−t)N(−d1) (respectively, e−r(TO−t)N(d1)), where
+d1 =
+1
+σ√
+TO−t{−log k+ 1
+2σ2(TO −t)}. SD is the standard deviation, and
+1{qt,TO >0} is the proportion (in %) of option
+positions that generate positive returns. We tabulate the average open interest and trading volume, all observed on
+the ﬁrst day of the option expiration cycle.
+OTM puts on futures
+OTM calls on futures
+Straddle
+log(k) × 100
+log(k) × 100
+on futures
+Moneyness (%)
+-12
+-8
+-3
+3
+8
+12
+ATM
+Crash-
+Delta (%)
+-5
+-11
+-30
+32
+13
+6
+Neutral
+Open Interest
+969
+1047
+959
+839
+577
+653
+Volume
+43
+76
+78
+50
+44
+26
+Dividend Yield
+H
+sbad
+-73***
+-70***
+-70***
+20
+-48*
+-76***
+-22*
+-5
+M
+snormal
+-95***
+-90***
+-76***
+43
+-26
+-34
+-14*
+-1
+L
+sgood
+-38
+-24
+-21
+-41***
+-78***
+-88***
+-23*
+-7**
+Quadratic Variation
+H
+sbad
+-49**
+-41
+-39
+-1
+1
+-13
+-17*
+-3
+M
+snormal
+-83***
+-73***
+-61***
+19
+-58**
+-90***
+-21**
+-4
+L
+sgood
+-74***
+-71**
+-68***
+4
+-94***
+-94***
+-21
+-6
+Risk Reversal
+H
+sbad
+-75***
+-72**
+-70***
+18
+-96***
+-101***
+-20*
+-5
+M
+snormal
+-85***
+-75***
+-61***
+-1
+-39
+-83***
+-21*
+-4
+L
+sgood
+-45*
+-37
+-37
+6
+-14
+-11
+-17
+-4
+Change in Volatility
+H
+sbad
+-66***
+-58***
+-52**
+19
+-31
+-53
+-15
+-2
+M
+snormal
+-65**
+-56*
+-48*
+2
+-65***
+-82***
+-17
+-4
+L
+sgood
+-75***
+-71***
+-68***
+2
+-55**
+-62**
+-27***
+-6**
+Recent Market
+L
+sbad
+-66***
+-54**
+-40*
+11
+-29
+-51
+-10
+0
+M
+snormal
+-66***
+-59**
+-55**
+-3
+-57**
+-71***
+-25**
+-6
+H
+sgood
+-74***
+-71**
+-73***
+15
+-64***
+-76***
+-23**
+-7*
+Unconditional
+Average
+-69
+-62
+-56
+7
+-51
+-66
+-20
+-5
+Estimates
+SD
+143
+158
+139
+172
+153
+171
+68
+23
+1{qt,TO >0}
+6%
+6%
+11%
+31%
+11%
+5%
+34%
+38%
+32
+
+
+Dark Matter in (Volatility and) Equity Option Risk Premiums
+Internet Appendix: Not Intended for Publication
+Abstract
+Section I outlines how the risk premium on volatility uncertainty relates to the risk premiums
+on local time and jumps crossing the strike.
+Section II develops the analysis that links jump model assumptions under P and Q to the risk
+premium for jumps crossing the strike over small TO−t. Our focus here is on the setting of a general
+semimartingale that admits jumps. Our analysis incorporates the models of Merton (1976), Kou
+(2002), and Duﬃe, Pan, and Singleton (2000).
+Section III provides the expressions for the local time risk premiums when there are unspanned
+risks, dichotomized in the form of diﬀusive volatility risks and jump volatility risks.
+
+
+I
+Risk premium for volatility uncertainty and its link to risk pre-
+miums on (i) local time and (ii) jumps crossing the strike
+Consider the time TO payoﬀ{log GTO}2 = {log
+F TF
+TO
+F
+TF
+t
+}2. This payoﬀrepresents volatility uncertainty.
+Deﬁne the function
+f[K] ≡
+2
+K2 (1 −log K
+F TF
+t
+).
+(I1)
+Since {log
+F
+TF
+TO
+F
+TF
+t
+}2 ∈C2, it may be expressed as
+
+log
+F TF
+TO
+F TF
+t
+	2
+=
+F
+TF
+tZ
+0
+f[K] max(K −F TF
+TO , 0) dK +
+∞
+Z
+F TF
+t
+f[K] max(F TF
+TO −K, 0) dK
+(I2)
+=
+1
+Z
+0
+ω[k] max(k −
+F TF
+TO
+F TF
+t
+, 0) dk +
+∞
+Z
+1
+ω[k] max(
+F TF
+TO
+F TF
+t
+−k, 0) dk,
+(I3)
+where
+ω[k]
+≡
+2
+k2 (1 −log k),
+with
+k =
+K
+F TF
+t
+,
+and
+dk = dK
+F TF
+t
+.
+(I4)
+We can now substitute Tanaka’s formula for semimartingales into the expression for max(k−GTO, 0)
+and max(GTO −k, 0) in the right-hand side of (I3). Therefore, we obtain the following:
+
+log
+F TF
+TO
+F TF
+t
+	2
+=
+1
+Z
+0
+ω[k] max(k −GTO, 0)dk +
+∞
+Z
+1
+ω[k] max(GTO −k, 0)dk
+=
+1
+Z
+0
+ω[k]{−
+Z TO
+t
+1{Gℓ−<k} dGℓ+ LTO
+t [k] + cTO
+t [k] + dTO
+t [k]}dk
++
+∞
+Z
+1
+ω[k]{
+Z TO
+t
+1{Gℓ−>k} dGℓ+ LTO
+t [k] + aTO
+t [k] + bTO
+t [k]}dk
+(I5)
+=
+Z TO
+t
+ ∞
+Z
+1
+ω[k]
+1{Gℓ−>k} dk −
+1
+Z
+0
+ω[k]
+1{Gℓ−<k} dk
+
+dGℓ
++
+∞
+Z
+0
+ω[k] LTO
+t [k] dk
++
+1
+Z
+0
+ω[k] (cTO
+t
+[k] + dTO
+t [k]) dk +
+∞
+Z
+1
+ω[k] (aTO
+t [k] + bTO
+t [k]) dk.
+(I6)
+1
+
+
+Using P and Q measure expectations, we consequently obtain the following:
+EP
+t (
+
+log
+F TF
+TO
+F TF
+t
+	2)
+=
+−EP
+t (
+Z TO
+t
+
+−
+∞
+Z
+1
+ω[k]
+1{Gℓ−>k} dk +
+1
+Z
+0
+ω[k]
+1{Gℓ−<k} dk
+	
+dGℓ)
++
+∞
+Z
+0
+ω[k] EP
+t (LTO
+t [k]) dk
++
+1
+Z
+0
+ω[k] EP
+t (cTO
+t [k] + dTO
+t [k]) dk +
+∞
+Z
+1
+ω[k] EP
+t (aTO
+t [k] + bTO
+t [k]) dk.
+(I7)
+EQ
+t (
+
+log
+F TF
+TO
+F TF
+t
+	2)
+=
+∞
+Z
+0
+ω[k] EQ
+t (LTO
+t [k]) dk
++
+1
+Z
+0
+ω[k] EQ
+t (cTO
+t [k] + dTO
+t [k]) dk +
+∞
+Z
+0
+ω[k] EQ
+t (aTO
+t [k] + bTO
+t [k]) dk.
+(I8)
+This is because EQ
+t (
+R TO
+t
+ ∞
+R
+1
+ω[k]
+1{Gℓ−>k}dk
+	
+dGℓ) = 0 and EQ
+t ({
+1R
+0
+ω[k]
+1{Gℓ−<k} dk
+	
+dGℓ) = 0.
+The expression for the risk premium for volatility uncertainty is as follows:
+EP
+t (
+
+log
+F TF
+TO
+F TF
+t
+	2) −EQ
+t (
+
+log
+F TF
+TO
+F TF
+t
+	2)
+|
+{z
+}
+risk premium for volatility uncertainty
+=
+−eP
+t +
+∞
+Z
+0
+ω[k] {EP
+t (LTO
+t [k]) −EQ
+t (LTO
+t [k])}
+|
+{z
+}
+risk premium for local time
+dk
++
+1
+Z
+0
+ω[k] {EP
+t (cTO
+t
+[k] + dTO
+t [k]) −EQ
+t (cTO
+t
+[k] + dTO
+t [k])}
+|
+{z
+}
+risk premium for jumps crossing the strike (k<1)
+dk
++
+∞
+Z
+1
+ω[k] {EP
+t (aTO
+t [k] + bTO
+t [k]) −EQ
+t (aTO
+t [k] + bTO
+t [k])}
+|
+{z
+}
+risk premium for jumps crossing the strike (k>1)
+dk,
+where
+eP
+t
+= EP
+t (
+Z TO
+t
+
+−
+∞
+Z
+1
+ω[k]
+1{Gℓ−>k} dk +
+1
+Z
+0
+ω[k]
+1{Gℓ−<k} dk
+	
+dGℓ).
+(I9)
+The term inside the dGℓintegral inside the expectation in (I9) is the gain/loss from a dynamic
+trading strategy, which, at time ℓ, takes a position in the equity futures proportional to the quantity
+ −
+∞
+R
+1
+ω[k]
+1{Gℓ−>k} dk +
+1R
+0
+ω[k]
+1{Gℓ−<k} dk
+
+. In essence, eP
+t is the expected total gain/loss, over t
+to TO, from this futures trading strategy.
+Finally, ω[k] > 0 for 0 < k < exp(1) = 2.71828, and ω[k] is declining for high enough k. ■
+2
+
+
+II
+Option models and risk premiums for jumps crossing the strike
+In this section, we draw on the link between the variations in option risk premiums and modeling
+ingredients. Speciﬁcally, we investigate parametric restrictions under which the risk premium for
+jumps crossing the strike can be negative for k > 1 (i.e., pertaining to OTM calls). Analogous steps
+apply for k < 1 (for puts).
+We consider the option model based on the price dynamics in (23)–(29). This model has price
+and volatility jump risks, and spanned and unspanned (diﬀusive and jump) risks in the volatility
+dynamics. The risk premium adjustments that link P to Q are explicit through Girsanov’s change
+of measure theorem for jump-diﬀusions (e.g., Runggaldier (2003) and Cont and Tankov (2004)).
+Let λP
+jump (λQ
+jump) be the constant intensity rate of the Poisson process and νP[xs] (νQ[xs]) be
+the density of price jumps under P (Q). The risk premium for jumps crossing the strike
+rpTO
+t [k] is
+rpTO
+t [k]
+≡
+EP
+t (aTO
+t [k] + bTO
+t [k]) −EQ
+t (aTO
+t [k] + bTO
+t [k])
+=
+EP
+t (
+X
+t<ℓ≤TO
+1{Gℓ−≤k} max(Gℓ−k, 0)) −EQ
+t (
+X
+t<ℓ≤TO
+1{Gℓ−≤k} max(Gℓ−k, 0))
++
+EP
+t (
+X
+t<ℓ≤TO
+1{Gℓ−>k} max(k −Gℓ, 0)) −EQ
+t (
+X
+t<ℓ≤TO
+1{Gℓ−>k} max(k −Gℓ, 0)). (I10)
+Given our focus on the returns of weekly options, we emphasize analytical tractability and economic
+insight by developing our analysis in the limit of small ∆T, where ∆T ≡TO −t.
+For small ∆T, the probability, under P (respectively, Q) of one jump over the time period t to
+t + ∆T approximates to λP
+jump ∆T (respectively, λQ
+jump ∆T). The probability of two or more jumps
+is negligible for small ∆T. Therefore, in the limit of small ∆T,
+Gℓ−tends to Gt = 1 (since Gt = 1 (by construction)). So Gℓtends to
+Gt
+|{z}
+=1
+e
+xs = e
+xs.
+(I11)
+Simplifying (I10), the risk premium for jumps crossing the strike approximates to
+rpt+∆T
+t
+[k]
+=
+λP
+jump∆T
+Z ∞
+−∞
+1{1≤k}(e
+xs −k)+νP[dxs] −λQ
+jump∆T
+Z ∞
+−∞
+1{1≤k}(e
+xs −k)+νQ[dxs]
++
+λP
+jump∆T
+Z ∞
+−∞
+1{1>k}(k −e
+xs)+ νP[dxs] −λQ
+jump∆T
+Z ∞
+−∞
+1{1>k}(k −e
+xs)+νQ[dxs],
+3
+
+
+where the error in the approximation is O[{∆T}2] and, for brevity, x+ ≡max(x, 0). Equivalently,
+since we focus on k > 1 (pertaining to OTM calls), the task is to compute the following expression:
+1
+∆T
+rpt+∆T
+t
+[k]
+=
+λP
+jump
+Z ∞
+log(k)
+(e
+xs −k) νP[xs] dxs −λQ
+jump
+Z ∞
+log(k)
+(e
+xs −k) νQ[xs] dxs.
+(I12)
+Case 1 (Normally distributed jumps (Merton (1976))). For this exercise, we posit
+νP[xs]
+| {z }
+density of price jump under P
+=
+1
+q
+2π(σP
+x)2 exp(−(xs −{µP
+x −1
+2(σP
+x)2})2
+2 (σP
+x)2
+)
+and
+(I13)
+νQ[xs]
+| {z }
+density of price jump under Q
+=
+1
+q
+2π(σQ
+x )
+2 exp(−(xs −{µQ
+x −1
+2(σQ
+x )2})2
+2 (σQ
+x )
+2
+).
+(I14)
+Then EP(e
+xs) = exp(µP
+x) and EQ(e
+xs) = exp(µQ
+x). It follows from (I12) that
+1
+∆T
+rpt+∆T
+t
+[k] = λP
+jump{eµP
+xN(dP
+1[k]) −k N(dP
+2[k])} −λQ
+jump{eµQ
+xN(dQ
+1 [k]) −k N(dQ
+2 [k])},
+(I15)
+where N(.) denotes the standard normal cumulative distribution function, and
+dP
+1[k]
+=
+−log(k) + µP
+x + 1
+2(σP
+x)2
+σP
+x
+,
+and
+dP
+2[k] = dP
+1[k] −σP
+x,
+(I16)
+dQ
+1 [k]
+=
+−log(k) + µQ
+x + 1
+2(σQ
+x )2
+σQ
+x
+,
+and
+dQ
+2 [k] = dQ
+1 [k] −σQ
+x .
+(I17)
+The ensuing restrictions yield negative risk premiums for jumps crossing the strike and, thus, is an
+intermediate step to supporting negative risk premiums for OTM calls:
+λQ
+jump > λP
+jump,
+µQ
+x < µP
+x,
+and
+σQ
+x > σP
+x.
+■
+(I18)
+Case 2 (Double exponentially distributed jumps (Kou (2002))). Under the assumption
+that the jump distribution under P and Q is of the same parametric form, we have
+νP[xs] =
+
+
+
+
+
+
+
+pP
++ ηP
++ e−ηP
++
+xs
+for
+xs > 0,
+pP
+−ηP
+−eηP
+−
+xs
+for
+xs < 0,
+where
+pP
+−≡1 −pP
++,
+(I19)
+4
+
+
+and analogously under Q (replacing each superscript P by a superscript Q in equation (I19)).
+We assume that 0 < pP
++ < 1, ηP
++ > 1, ηP
+−> 0, 0 < pQ
++ < 1, ηQ
++ > 1, and ηQ
+−> 0. The mean jump
+sizes are, respectively,
+1
+ηP
++ ,
+1
+ηP
+−,
+1
+ηQ
++ , and
+1
+ηQ
+−(Kou (2002, page 1087)).
+Direct evaluation implies the following expression:
+1
+∆T
+rpt+∆T
+t
+[k]
+=
+λP
+jump pP
++ e−log(k){ηP
++−1}
+ηP
++ −1
+−λQ
+jump pQ
++ e−log(k){ηQ
++−1}
+ηQ
++ −1
+.
+(I20)
+The following restrictions support negative risk premiums for jumps crossing the strike:
+λQ
+jump > λP
+jump,
+1
+ηP
++
+< 1
+ηQ
++
+,
+and
+pP
++ = pQ
++.
+■
+(I21)
+Case 3 (Normally distributed jumps in equity prices conditional on exponential jumps
+in variance (Duﬃe, Pan, and Singleton (2000))). This model admits jumps in return vari-
+ance, and the distribution of price jumps is conditioned on (one-sided) variance jumps.
+The consequence is an altered functional form of νP[xs] (and νQ[xs]) and is amenable to evalu-
+ating
+R ∞
+log(k)(e
+xs −k)νP[xs] dxs and
+R ∞
+log(k)(e
+xs −k)νQ[xs] dxs. The model speciﬁes the following:
+Jumps
+xv in vt are exponentially and independently distributed with mean µP
+v,
+(I22)
+xs |
+xv ∼N
+ βP
+0 + βP
+s,v
+xv, (σP
+s,v)2
+.
+(I23)
+Equation (I23) allows for simultaneous and correlated jumps in equity price and variance.
+Completing the square in the density function of the conditional normal distribution, we
+obtain the following density function for price jumps (the form of integral in (I24) resembles
+Gradshteyn and Ryzhik (1994, page 384)):
+νP[xs]
+=
+Z ∞
+0
+1
+q
+2π(σPs,v)2 exp(−(xs −{βP
+0 + βP
+s,v
+xv})2
+2 (σPs,v)2
+)
+1
+µPv
+e
+−1
+µPv
+xv dxv
+(I24)
+=
+N(
+−σP
+s,v
+µPv βPs,v + (xs−βP
+0)
+σPs,v
+)
+µPvβPs,v
+exp
+ −(xs −βP
+0 )
+µPv βPs,v
++ 1
+2( σP
+s,v
+µPv βPs,v
+)2
+,
+(I25)
+and analogously under Q (replacing each superscript P by a superscript Q in (I23)–(I25)).
+5
+
+
+The tractability of the jump densities enables the determination of the risk premium for jumps
+crossing the strike in (I12) (via numerical integration). Setting σP
+s,v = σQ
+s,v, the following parameter
+restrictions facilitate the outcome of negative risk premiums for jumps crossing the strike:
+βP
+0 < 0,
+βP
+s,v < 0,
+βQ
+0 < βP
+0 ,
+βQ
+s,v < βP
+s,v,
+and
+µQ
+v > µP
+v.
+(I26)
+In other words, the option model imposes inequality restrictions to match the empirical patterns.
+These parametric restrictions have not, to our knowledge, been tested, and may be diﬃcult to
+validate.
+Similar to the emphasis in Chen, Dou, and Kogan (2021) and Cheng, Dou, and Liao
+(2022), these restrictions highlight the dark matter property of option models. ■
+III
+Option models and local time risk premiums for moneyness k
+We outline restrictions that generate negative local time risk premiums, in the context of the model
+in (23)–(29). By the deﬁnition of covariance, and using EQ
+t (
+Mt
+MTOer(TO−t) ) = 1, we have
+covQ
+t (
+Mt
+MTOer(TO−t) , LTO
+t
+[k])
+=
+EQ
+t (
+Mt
+MTOer(TO−t) LTO
+t
+[k]) −
+= 1
+z
+}|
+{
+EQ
+t (
+Mt
+MTOer(TO−t) ) EQ
+t (LTO
+t
+[k])
+=
+EQ
+t (
+Mt
+MTOer(TO−t) LTO
+t
+[k]) −EQ
+t (LTO
+t
+[k])
+(I27)
+=
+EP
+t (LTO
+t
+[k]) −EQ
+t (LTO
+t
+[k]).
+|
+{z
+}
+local time risk premium
+(I28)
+To evaluate covQ
+t (
+Mt
+MTO er(TO−t) , LTO
+t [k]), we consider the dynamics of
+Mt
+MTO er(TO−t) under Q as well as
+those of local time LTO
+t [k].
+III.1
+Expression for
+Mt
+MTO er(TO−t) dynamics under Q
+Using equation (23), we have the following representation:1
+Mt
+MTOer(TO−t)
+=
+spanned diﬀusive component
+z
+}|
+{
+e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s } ×
+unspanned diﬀusive component
+z
+}|
+{
+e
+R TO
+t
+{−1
+2(θ[s,vs])2ds−θ[s,vs]duQ
+s }
+×
+e{P
+t<ℓ≤TO (−xm) −R TO
+t
+λQ
+jump EQ(e−xm−1) ds}.
+|
+{z
+}
+unspanned jump component
+(I29)
+1In light of Girsanov’s theorem, zQ
+t and uQ
+t are independent standard Brownian motions under the probability
+measure Q, linked to zP
+t and uP
+t , by dzP
+t −dzQ
+t = η[t, vt] dt and duP
+t −duQ
+t = θ[t, vt] dt.
+6
+
+
+For compactness of equation presentation, deﬁne as follows:
+R
+span diﬀusive
+TO
+≡
+e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s },
+(I30)
+R
+unspan diﬀusive
+TO
+≡
+e
+R TO
+t
+{−1
+2 (θ[s,vs])2ds−θ[s,vs]duQ
+s },
+and
+(I31)
+R
+unspan jump
+TO
+≡
+e{P
+t<ℓ≤TO (−xm) −
+R TO
+t
+λQ
+jump EQ(e−xm−1) ds}.
+(I32)
+Then, we can write the reciprocal of the Radon-Nikodym derivative as follows:
+Mt
+MTOer(TO−t)
+= R
+span diﬀusive
+TO
+× R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+.
+(I33)
+Thus,
+Mt
+MTOer(TO−t) is multiplicative in three positive (orthogonal) martingales under Q.
+III.2
+Characterizing the sign of the local time risk premiums
+For the results that follow, we deﬁne the following.
+Let Is be the sub-ﬁltration of Fs generated by Rspan diﬀusive
+s
+, that is, by η[s, vs] and η[s, vs]dzQ
+s .
+(I34)
+Exploiting the law of total covariance, the risk premium for local time, with moneyness k, is
+covQ
+t (
+from (I29)
+z
+}|
+{
+Mt
+MTOer(TO−t) , LTO
+t
+[k])
+=
+EQ
+t (covQ
+t (
+Mt
+MTOer(TO−t) , LTO
+t
+[k]
+ ITO))
++ covQ
+t (EQ
+t (
+Mt
+MTOer(TO−t)
+ITO), EQ
+t (LTO
+t
+[k]
+ ITO))
+=
+EQ
+t (covQ
+t (Rspan diﬀusive
+TO
+× Runspan diﬀusive
+TO
+× Runspan jump
+TO
+, LTO
+t
+[k]
+ ITO))
++ covQ
+t (EQ
+t ( Mt
+MTO
+e−r(TO−t) ITO), EQ
+t (LTO
+t
+[k]
+ ITO))
+=
+EQ
+t (Rspan diﬀusive
+TO
+× covQ
+t (Runspan diﬀusive
+TO
+× Runspan jump
+TO
+, LTO
+t
+[k]
+ ITO))
++ covQ
+t (EQ
+t ( Mt
+MTO
+e−r(TO−t) ITO), EQ
+t (LTO
+t
+[k]
+ ITO)).
+(I35)
+To reproduce the empirical ﬁnding of negative risk premiums of OTM calls, one may require
+negative local time risk premiums, which in view of equation (I35) leads us to assess when the two
+terms appearing in (I35) can be negative.
+7
+
+
+In particular, examining (I35), we are interested in when the term involving unspanned risks,
+speciﬁcally,
+covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [k]
+ ITO)
+is negative.
+(I36)
+To keep the analysis contained, our approach is twofold, as follows:
+1. Assess the economic implications of the sign of covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [k]
+ ITO)
+in Section III.4 (see (I41)–(I42) and in Section III.5 (see (I43)–(I44)).
+2. Then, assess the economic implications of the sign of covQ
+t (EQ
+t ( Mt
+MTO e−r(TO−t) ITO), EQ
+t (LTO
+t [k]
+ITO))
+in Section III.6.
+We turn to these tasks in turn.
+III.3
+Evolution of diﬀusive component of the futures return under Q
+First, we note that the evolution of vℓunder Q is
+vℓ
+=
+vt eκQ
+vol(t−ℓ) +
+Z ℓ
+t
+φQ
+voleκQ
+vol(s−ℓ)ds + σvol ρvol
+spanned diﬀusive volatility risk
+z
+}|
+{
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs dzQ
+s
++
+σvol
+p
+1 −ρ2
+vol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs duQ
+s
+|
+{z
+}
+unspanned diﬀusive volatility risk
++
+Z ℓ
+t
+eκQ
+vol(s−ℓ)
+xv dNQ
+s
+|
+{z
+}
+unspanned volatility jump risk
+for ℓ≥t.
+(I37)
+To obtain an expression for LTO
+t [k], we note that the path-by-path continuous part of the
+quadratic variation [Gc, Gc]s =
+R s
+t {√vℓGℓ}2 dℓ=
+R s
+t vℓG2
+ℓdℓ. We deduce the form of LTO
+t [k] as
+LTO
+t [k]
+=
+1
+2
+Z TO
+t
+δ{Gℓ−k}d[Gc, Gc]ℓ= 1
+2
+Z TO
+t
+δ{Gℓ−k} vℓG2
+ℓdℓ
+=
+1
+2
+Z TO
+t
+δ{Gℓ−k}
+
+irrelevant for conditional covariance in (I36)
+z
+}|
+{
+vt eκQ
+vol(t−ℓ) +
+Z ℓ
+t
+φQ
+voleκQ
+vol(s−ℓ)ds + σvol ρvol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs dzQ
+s
++
+σvol
+p
+1 −ρ2
+vol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs duQ
+s
+|
+{z
+}
+covaries (relevant in (I36))
++
+Z ℓ
+t
+eκQ
+vol(s−ℓ)
+xv dNQ
+s
+|
+{z
+}
+covaries (relevant in (I36))
+	
+G2
+ℓdℓ.
+(I38)
+8
+
+
+Using (I38), we now substitute for LTO
+t [k] into (I36). Recognizing that some terms are irrelevant
+in the computation of covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [k]
+ ITO), we determine as follows:
+covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [k]
+ ITO)
+= covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+,
+(1
+2
+Z TO
+t
+δ{Gℓ−k}σvol
+p
+1 −ρ2
+vol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs duQ
+s G2
+ℓdℓ+
+1
+2
+Z TO
+t
+δ{Gℓ−k}
+Z ℓ
+t
+eκQ
+vol(s−ℓ)
+xv dNQ
+s G2
+ℓdℓ
+ ITO)
+= covQ
+t (R
+unspan diﬀusive
+TO
+, 1
+2
+Z TO
+t
+δ{Gℓ−k}σvol
+p
+1 −ρ2
+vol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vsduQ
+s G2
+ℓdℓ
+ITO)
++ covQ
+t (R
+unspan jump
+TO
+, 1
+2
+Z TO
+t
+δ{Gℓ−k}
+Z ℓ
+t
+eκQ
+vol(s−ℓ)
+xv dNQ
+s G2
+ℓdℓ
+ITO),
+(I39)
+where we have exploited independence between duQ
+s and dNQ
+s .
+Thus, the conditional covariance in (I39) consists of two parts: (i) an unspanned diﬀusion-related
+term and (ii) an unspanned jump-related term.
+Next, we elaborate the economic rationale under which these derived terms can be signed.
+III.4
+Negative local time risk premium for unspanned diﬀusive volatility risk
+The sign of the ﬁrst term in (I39) (after substituting from (I29)) is the sign of
+covQ
+t (e
+R TO
+t
+{−1
+2 (θ[s,vs])2ds−θ[s,vs]duQ
+s}, 1
+2
+Z TO
+t
+δ{Gℓ−k}σvol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs duQ
+s G2
+ℓdℓ
+ITO),
+(I40)
+which is the same (in light of Stein’s lemma) as the sign of
+covQ
+t (
+Z TO
+t
+−θ[s, vs]duQ
+s , 1
+2
+Z TO
+t
+δ{Gℓ−k}σvol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs duQ
+s G2
+ℓdℓ
+ITO)
+= covQ
+t (
+Z TO
+t
+−{−θLT
+√vs duQ
+s }, 1
+2
+Z TO
+t
+δ{Gℓ−k}σvol
+Z ℓ
+t
+eκQ
+vol(s−ℓ)√vs duQ
+s G2
+ℓdℓ
+ITO)
+= covQ
+t (
+Z TO
+t
+θLT
+√vs duQ
+s ,
+Z TO
+t
+√vs {
+Z TO
+s
+σvol
+2 eκQ
+vol(s−ℓ) δ{Gℓ−k} G2
+ℓdℓ} duQ
+s
+ITO)
+= EQ
+t (
+Z TO
+t
+θLT
+√vs
+√vs {
+Z TO
+s
+σvol
+2 eκQ
+vol(s−ℓ) δ{Gℓ−k} G2
+ℓdℓ} ds
+ITO)
+= θLT EQ
+t (
+Z TO
+t
+vs {
+Z TO
+s
+σvol
+2 eκQ
+vol(s−ℓ) δ{Gℓ−k} G2
+ℓdℓ} ds
+ITO)
+|
+{z
+}
+≥0
+.
+(I41)
+9
+
+
+Inspection of (I41) shows that
+the diﬀusion-related term in (I39) is negative if θLT < 0.
+(I42)
+This is the restriction required for negative local time risk premiums for unspanned diﬀusive volatil-
+ity risks. ■
+III.5
+Negative local time risk premiums due to unspanned volatility jump risks
+With the term
+R TO
+t
+λQ
+jump EQ(e−xm −1) ds not relevant for the conditional covariance, the second
+term in (I39) is
+covQ
+t (e{P
+t<ℓ≤TO (−xm)}, 1
+2
+Z TO
+t
+δ{Gℓ−k}
+Z ℓ
+t
+eκQ
+vol(s−ℓ)
+xv dNQ
+s G2
+ℓdℓ
+ITO)
+= covQ
+t (e{P
+t<ℓ≤TO(−xm)}, 1
+2
+Z TO
+t
+{
+Z TO
+s
+δ{Gℓ−k}eκQ
+vol(s−ℓ)
+xv G2
+ℓdℓ} dNQ
+s
+ITO)
+= covQ
+t (e{P
+t<ℓ≤TO (−xm)}, 1
+2
+X
+t<ℓ≤TO
+{
+Z TO
+s
+δ{Gℓ−k}eκQ
+vol(s−ℓ)
+xv G2
+ℓdℓ}
+ITO).
+(I43)
+Among the determinants of the sign of equation (I43) and, thus, of (I39) is the sign of covQ(e−xm,
+xv).
+In particular, for a negative contribution to the local time risk premium, one is led to postulate the
+following restriction:
+covQ(e−xm,
+xv) < 0.
+(I44)
+Equation (I44) holds when model parameters under Q are such that large jumps in volatility
+associate with large up jumps in the pricing kernel. ■
+III.6
+Local time risk premiums due to spanned risks
+In light of the fact that
+EQ
+t (R
+unspan diﬀusive
+TO
+ ITO) = 1
+and
+EQ
+t (R
+unspan jump
+TO
+ ITO) = 1,
+(I45)
+we consider the ﬁnal term covQ
+t (EQ
+t ( Mt
+MTO e−r(TO−t) ITO), EQ
+t (LTO
+t [k]
+ITO)) in equation (I35).
+Direct evaluation of the covariance is unrevealing. Therefore, we cast this ﬁnal term in terms
+of economic variables, speciﬁcally, expectations of option payoﬀs.
+10
+
+
+To see our rationale, we work through the covariance as follows:
+covQ
+t (EQ
+t ( Mt
+MTO
+e−r(TO−t) ITO), EQ
+t (LTO
+t [k]
+ITO))
+= covQ
+t (EQ
+t (e
+R TO
+t
+{−1
+2(η[s,vs])2ds−η[s,vs]dzQ
+s } ITO), EQ
+t (LTO
+t [k]
+ ITO))
+(I46)
+= EQ
+t (EQ
+t (e
+R TO
+t
+{−1
+2(η[s,vs])2ds−η[s,vs]dzQ
+s } ITO) EQ
+t (LTO
+t [k]
+ITO))
+−
+= EQ
+t (e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s }) = 1
+z
+}|
+{
+EQ
+t (EQ
+t (e
+R TO
+t
+{−1
+2(η[s,vs])2ds−η[s,vs]dzQ
+s } ITO))
+= EQ
+t (L
+TO
+t
+[k])
+z
+}|
+{
+EQ
+t (EQ
+t (LTO
+t [k]
+ITO))
+= EQ
+t ( EQ
+t (e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s } ITO)
+|
+{z
+}
+= e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s }
+EQ
+t (LTO
+t [k]
+ITO)) −EQ
+t (LTO
+t [k])
+= EQ
+t (EQ
+t (e
+R TO
+t
+{−1
+2(η[s,vs])2ds−η[s,vs]dzQ
+s } LTO
+t [k]
+ITO)) −EQ
+t (LTO
+t [k])
+= EQ
+t (e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s } LTO
+t [k]) −EQ
+t (LTO
+t [k])
+(now use (I30))
+= EQ
+t (R
+span diﬀusive
+TO
+LTO
+t [k]) −EQ
+t (LTO
+t [k])
+(I47)
+= covQ
+t (e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs]dzQ
+s }, LTO
+t [k]).
+(I48)
+We now use Tanaka’s formula in equation (I47) to substitute out LTO
+t [k] and re-express our quantity
+of interest in terms of option payoﬀs. From the deﬁnition of expected call returns in equation (8),
+we note that the expected excess return of holding a call option over t to TO is
+1 + µTO
+t,call[k] −er(TO−t)
+|
+{z
+}
+expected excess return of calls
+= er(TO−t) EP
+t (max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0))
+EQ
+t (max(GTO −k, 0))
+.
+(I49)
+Thus, the call option risk premium inherits the sign of (using Tanaka’s formula)
+EP
+t (max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0))
+=
+EP
+t (
+Z TO
+t+
+1{Gℓ−>k}dGℓ)
++
+EP
+t (LTO
+t [k]) −EQ
+t (LTO
+t [k])
++
+EP
+t (aTO
+t [k] + bTO
+t [k]) −EQ
+t (aTO
+t [k] + bTO
+t [k]).
+|
+{z
+}
+(risk premium for jumps crossing the strike (already signed in Section II))
+11
+
+
+To further reduce the problem to what we have already derived based on conditioning on ITO, note
+the following simpliﬁcation steps:
+EP
+t (max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0))
+= EP
+t (
+Z TO
+t+
+1{Gℓ−>k}dGℓ)
++
+from (I47)
+z
+}|
+{
+EQ
+t (R
+span diﬀusive
+TO
+LTO
+t [k]) −EQ
+t (LTO
+t [k])
++
+from (I35)
+z
+}|
+{
+EQ
+t (R
+span diﬀusive
+TO
+× covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [k]
+ ITO))
++ EP
+t (aTO
+t [k] + bTO
+t [k]) −EQ
+t (aTO
+t [k] + bTO
+t [k]).
+(I50)
+Rearranging for clarity and to see the term that is left to be signed, we then have
+EP
+t (max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0))
+=
+(already signed in Section II)
+z
+}|
+{
+EP
+t (aTO
+t [k]) + bTO
+t [k]) −EQ
+t (aTO
+t [k] + bTO
+t [k])
++
+(already signed by equations (I35) and (I39))
+z
+}|
+{
+EQ
+t (R
+span diﬀusive
+TO
+× covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [k]
+ ITO))
++ EP
+t (
+Z TO
+t+
+1{Gℓ−>k}dGℓ) −
+= EQ
+t (Rspan diﬀusive
+TO
+R TO
+t+
+1{Gℓ−>k}dGℓ)
+z
+}|
+{
+EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−>k}dGℓ)
++
+EQ
+t (R
+span diﬀusive
+TO
+max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0)).
+|
+{z
+}
+= EQ
+t (Rspan diﬀusive
+TO
+R TO
+t+
+1{Gℓ−>k}dGℓ) + EQ
+t (Rspan diﬀusive
+TO
+LTO
+t
+[k]) −EQ
+t (LTO
+t
+[k])
+(I51)
+The last two terms in (I51) are adding and subtracting the same quantity. This a consequence of
+using Tanaka’s formula to reverse engineer the local time LTO
+t [k] in terms of the call payoﬀ. Further
+recognize that EQ
+t (R
+span diﬀusive
+TO
+R TO
+t+
+1{Gℓ−>k}dGℓ) and EP
+t (
+1
+Runspan diﬀusive
+TO
+Runspan jump
+TO
+R TO
+t+
+1{Gℓ−>k}dGℓ)
+are identical (by Girsanov’s Theorem and the deﬁnitions in equations (I29) and (I30)).
+The following feature is evident from equation (I51):
+• In the special case that there are no unspanned risks in the pricing kernel, we would have (i)
+R
+unspan diﬀusive
+TO
+≡1 and (ii) R
+unspan jump
+TO
+≡1 (state-by-state). Hence, the call option risk premium
+12
+
+
+would inherit the same sign as that of the ﬁnal line, speciﬁcally of EQ
+t (R
+span diﬀusive
+TO
+max(GTO −
+k, 0)) −EQ
+t (max(GTO −k, 0)), since the ﬁrst three lines of equation (I51) would vanish.
+We will now show that the sign of the ﬁnal line of equation (I51) is positive regardless of whether
+or not there are unspanned risks in the pricing kernel.
+Result. The following result is true:
+EQ
+t (R
+span diﬀusive
+TO
+max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0)) > 0.
+(I52)
+Proof. The proof of this result is tedious and presented next in Section III.7. ■
+III.7
+Proof that equation (I52) holds
+By conditioning on the jump component of the equity futures and its variance, and exploiting
+independence from the diﬀusive components, one can see that, for the purpose of determining the
+sign of EQ
+t (R
+span diﬀusive
+TO
+max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0)), one can reduce the problem to
+computing this quantity when there are no jumps.
+In other words, with no loss of generality, we are justiﬁed in working with the following Q
+dynamics:
+dGt
+Gt
+=
+√vt dzQ
+t
+and
+(I53)
+dvt
+=
+(φQ
+vol −κQ
+vol vt) dt + σvol
+√vt ρvol dzQ
+t
++ σvol
+√vt
+p
+1 −ρ2
+vol duQ
+t .
+(I54)
+Step 1. For the purpose of the proof, we recast the Brownian motions by introducing independent
+Brownian motions w(Q,1)
+t
+and w(Q,2)
+t
+, under Q, as follows:
+w(Q,1)
+t
+=
+p
+1 −ρ2
+vol zQ
+t −ρvol uQ
+t
+and
+w(Q,2)
+t
+= ρvol zQ
+t +
+p
+1 −ρ2
+vol uQ
+t .
+(I55)
+Hence, we have
+zQ
+t
+=
+p
+1 −ρ2
+vol w(Q,1)
+t
++ ρvol w(Q,2)
+t
+.
+(I56)
+13
+
+
+Step 2. The variance process (vs) is driven only by (w(Q,2)
+s
+). Next, we proceed as follows:
+GTO
+=
+= 1
+z}|{
+Gt
+e
+R TO
+t
+{−1
+2vs ds+√vs dzQ
+s }
+=
+e
+R TO
+t
+{−1
+2vs ds+√vs [√
+1−ρ2
+vol dw(Q,1)
+s
++ ρvol dw(Q,2)
+s
+]}
+(I57)
+=
+G⊥
+TO e
+R TO
+t
+{−1
+2(√vs)2 (1−ρ2
+vol) ds+(√vs)√
+1−ρ2
+vol dw(Q,1)
+s
+}.
+(I58)
+Additionally,
+R
+span diﬀusive
+TO
+=
+e
+R TO
+t
+{−1
+2(η[s,vs])2 ds−η[s,vs] dzQ
+s }
+=
+R⊥
+TO e
+R TO
+t
+{−1
+2 (η[s,vs])2(1−ρ2
+vol) ds+η[s,vs]√
+1−ρ2
+vol dw(Q,1)
+s
+}.
+(I59)
+Finally,
+R
+span diﬀusive
+TO
+GTO
+=
+e
+R TO
+t
+{−1
+2 (η[s,vs])2ds−η[s,vs](√
+1−ρ2
+voldw(Q,1)
+s
++ ρvoldw(Q,2)
+s
+)}
+×
+= 1
+z}|{
+Gt
+e
+R TO
+t
+{−1
+2vsds+√vs(√
+1−ρ2
+voldw(Q,1)
+s
++ ρvoldw(Q,2)
+s
+)}
+=
+R⊥
+TO G⊥
+TO V•
+TO e
+R TO
+t
+{−1
+2(√vs−η[s,vs])2(1−ρ2
+vol) ds+(√vs−η[s,vs])√
+1−ρ2
+vol dw(Q,1)
+s
+}.
+We have deﬁned, for compactness of presentation, the following quantities:
+R⊥
+TO
+≡
+e
+R TO
+t
+{−1
+2(−η[s,vs])2 ρ2
+vol ds+(−η[s,vs]) ρvol dw(Q,2)
+s
+},
+(I60)
+G⊥
+TO
+≡
+e
+R TO
+t
+{−1
+2(√vs)2ρ2
+volds+(√vs) ρvol dw(Q,2)
+s
+},
+and
+(I61)
+VTO
+≡
+V•
+TO V⊥
+TO,
+where
+(I62)
+V•
+TO
+≡
+e
+R TO
+t
+{(1−ρ2
+vol)√vs(−η[s,vs]) ds}
+and
+V⊥
+TO
+≡e
+R TO
+t
+{ρ2
+vol
+√vs(−η[s,vs]) ds}.
+(I63)
+Step 3. With these substitutions, we have decomposed GTO, R
+span diﬀusive
+TO
+, and R
+span diﬀusive
+TO
+GTO into
+the product of terms whose increments are (instantaneously) perfectly correlated with (w(Q,1)
+s
+) and
+terms (i.e., G⊥
+TO and R⊥
+TO), whose increments are independent of (w(Q,1)
+s
+), as well as a term V•
+TO
+which is informative about the sign of the equity premium. Furthermore,
+the variance process (vs) is independent of the Brownian motion (w(Q,1)
+s
+).
+(I64)
+14
+
+
+Hence, the distribution of (i) log(
+Rspan diﬀusive
+TO
+GTO
+R⊥
+TO G⊥
+TO V•
+TO
+), (ii) log(
+GTO
+G⊥
+TO
+), and (iii) log(
+Rspan diﬀusive
+TO
+R⊥
+TO
+),
+conditional on the path of variance {vs, t ≤s ≤TO} and on Ft, is jointly normal with
+log(
+R
+span diﬀusive
+TO
+GTO
+R⊥
+TO G⊥
+TO V•
+TO
+)
+{vs, t ≤s ≤TO}, Ft
+∼
+N(−1
+2
+d2
+t,TO,
+d2
+t,TO),
+log(GTO
+G⊥
+TO
+)
+{vs, t ≤s ≤TO}, Ft
+∼
+N(−1
+2
+v2
+t,TO,
+v2
+t,TO),
+and
+log(
+R
+span diﬀusive
+TO
+R⊥
+TO
+)
+{vs, t ≤s ≤TO}, Ft
+∼
+N(−1
+2
+e2
+t,TO,
+e2
+t,TO),
+(I65)
+where
+d2
+t,TO
+≡
+Z TO
+t
+(√vs −η[s, vs])2(1 −ρ2
+vol)ds,
+(I66)
+v2
+t,TO
+≡
+Z TO
+t
+vs(1 −ρ2
+vol)ds,
+and
+(I67)
+e2
+t,TO
+≡
+Z TO
+t
+(η[s, vs])2(1 −ρ2
+vol) ds.
+(I68)
+Step 4. Using a technique that is a variant of Hull and White (1987), we condition on the path of
+variance {vs, t ≤s ≤TO} and on Ft, to derive as follows:
+EQ
+t (Rspan diﬀusive
+TO
+max(GTO −k, 0))
+= EQ
+t (R⊥
+TO {G⊥
+TO V•
+TON
+ log(
+G⊥
+TO V•
+TO
+k
+) + 1
+2
+v2
+t,TO
+vt,TO
+
+−kN
+ log(
+G⊥
+TO V•
+TO
+k
+) −1
+2
+v2
+t,TO
+vt,TO
+
+} ),
+(I69)
+where N(.) is the standard normal cumulative distribution function. Similarly,
+EQ
+t (max(GTO −k, 0))
+=
+EQ
+t (G⊥
+TON
+ log(
+G⊥
+TO
+k ) + 1
+2
+v2
+t,TO
+vt,TO
+
+−kN
+ log(
+G⊥
+TO
+k ) −1
+2
+v2
+t,TO
+vt,TO
+
+|
+{z
+}
+≡callBS
+t
+[G⊥
+TO,k]
+).
+(I70)
+Step 5. We ask the following question:
+When is EQ
+t (R
+span diﬀusive
+TO
+max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0)) > 0?
+(I71)
+A few observations are in order. First, the equity premium is positive when αvol > 0 and λvol > 0.
+This implies that η[s, vs] = −
+1
+√vs (αvol + λvol vs) < 0.
+15
+
+
+Hence, by equation (I63) and η[s, vs] < 0, it holds that
+VTO > 1
+and
+V•
+TO > 1.
+(I72)
+Since call option prices are monotonically increasing in the price of the underlying and since
+G⊥
+TOV•
+TO > G⊥
+TO, we have
+callBS
+t [G⊥
+TOV•
+TO, k] > callBS
+t [G⊥
+TO, k].
+(I73)
+We note that the covariance between R⊥
+TO and G⊥
+TO under Q is positive (by (I60)–(I61) and since
+(−η[s, vs])√vs > 0). Furthermore, call options have a nonnegative delta. The upshot is that R⊥
+TO
+and callBS
+t [G⊥
+TO, k] have a positive covariance under Q. With EQ
+t (R⊥
+TO) = 1, it holds that
+EQ
+t (R⊥
+TO {callBS
+t [G⊥
+TO, k]}) −EQ
+t (callBS
+t [G⊥
+TO, k]) = covQ
+t (R⊥
+TO, callBS
+t [G⊥
+TO, k]) > 0.
+(I74)
+Therefore, combining (I73) and (I74), we have EQ
+t (R⊥
+TO {callBS
+t [G⊥
+TOV•
+TO, k]}) > EQ
+t (callBS
+t [G⊥
+TO, k]).
+The consequence is that
+EQ
+t (R
+span diﬀusive
+TO
+max(GTO −k, 0)) −EQ
+t (max(GTO −k, 0))
+> 0.
+(I75)
+We have the proof. ■
+III.8
+No unspanned risks in the pricing kernel imply zero straddle risk premium
+The statement to prove is the following: When there are no unspanned risks in the pricing kernel,
+the straddle risk premium (corresponding to k = 1) is zero.
+For the proof, we ﬁrst state the following companion result corresponding to equation (I75) for
+OTM puts (steps are similar and omitted):
+Result. The following result is true:
+EQ
+t (R
+span diﬀusive
+TO
+max(k −GTO, 0)) −EQ
+t (max(k −GTO, 0)) < 0.
+(I76)
+Move next to our object of interest, speciﬁcally the straddle risk premium.
+16
+
+
+Recall from Appendix A (part III) that
+ATO
+t [1] ≡
+X
+t<ℓ≤TO
+{1{Gℓ−<1} max(Gℓ−1, 0) +
+1{Gℓ−>1} max(1 −Gℓ, 0)}
+|
+{z
+}
+jumps crossing the strike from below and above, k=1
+.
+Using equations (I51) and (I70) (as well as the analogous (but, for brevity, not presented) equations
+for put options) the sign of the risk premium on ATM straddles is the same as the sign of
+2
+(already signed by equations (I35) and (I39))
+z
+}|
+{
+EQ
+t (R
+span diﬀusive
+TO
+× covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [1]
+ITO))
++ 2{EP
+t (ATO
+t [1]) −EQ
+t (ATO
+t [1])}
++ EP
+t (
+Z TO
+t+
+1{Gℓ−>1}dGℓ)
+−
+= EQ
+t (Rspan diﬀusive
+TO
+R TO
+t+
+1{Gℓ−>1}dGℓ)
+z
+}|
+{
+EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−>1}dGℓ)
++
+EQ
+t (R
+span diﬀusive
+TO
+max(GTO −1, 0))
+|
+{z
+}
+= EQ
+t (R⊥
+TO {callBS
+t
+[G⊥
+TO V•
+TO , 1]})
+−
+EQ
+t (max(GTO −1, 0))
+|
+{z
+}
+= EQ
+t (callBS
+t
+[G⊥
+TO , 1])
+−EP
+t (
+Z TO
+t+
+1{Gℓ−<1}dGℓ)
++
+=EQ
+t (Rspan diﬀusive
+TO
+R TO
+t+
+1{Gℓ−<1}dGℓ)
+z
+}|
+{
+EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−<1}dGℓ)
++ EQ
+t (R
+span diﬀusive
+TO
+max(1 −GTO, 0))
+|
+{z
+}
+= EQ
+t (R⊥
+TO {putBS
+t
+[G⊥
+TO V•
+TO , 1]})
+−EQ
+t (max(1 −GTO, 0)).
+|
+{z
+}
+= EQ
+t (putBS
+t
+[G⊥
+TO , 1])
+(I77)
+Simplifying equation (I77), the sign of the risk premium on straddles is the same as the sign of
+2 EQ
+t (R
+span diﬀusive
+TO
+× covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [1]
+ ITO))
++ 2{EP
+t (ATO
+t [1]) −EQ
+t (ATO
+t [1])}
++ EP
+t (
+Z TO
+t+
+1{Gℓ−>1}dGℓ) −EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−>1}dGℓ)
+−EP
+t (
+Z TO
+t+
+1{Gℓ−<1}dGℓ) + EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−<1}dGℓ)
++ EQ
+t (R⊥
+TO {straddleBS
+t [G⊥
+TOV•
+TO, 1]}) −EQ
+t (straddleBS
+t [G⊥
+TO, 1]),
+17
+
+
+where
+straddleBS
+t [G⊥
+TOV•
+TO, 1]
+≡
+callBS
+t [G⊥
+TOV•
+TO, 1] + putBS
+t [G⊥
+TOV•
+TO, 1]
+and
+(I78)
+straddleBS
+t [G⊥
+TO, 1]
+≡
+callBS
+t [G⊥
+TO, 1] + putBS
+t [G⊥
+TO, 1].
+(I79)
+Now, we assume that
+straddleBS
+t [G⊥
+TOV•
+TO, 1] ≈straddleBS
+t [G⊥
+TO, 1],
+and that
+(I80)
+EQ
+t (R⊥
+TO {straddleBS
+t [G⊥
+TO, 1]})
+≈EQ
+t (straddleBS
+t [G⊥
+TO, 1]).
+(I81)
+The ﬁrst condition in (I80) is consistent with straddles being approximately delta-neutral. Next,
+R⊥
+TO is a term which comes from the spanned component of the pricing kernel and so the correlation
+between this quantity and the (delta-neutral) straddle is (approximately) zero, leading to (I81).
+It follows that the sign of the risk premium on straddles is that of
+2 EQ
+t (R
+span diﬀusive
+TO
+× covQ
+t (R
+unspan diﬀusive
+TO
+× R
+unspan jump
+TO
+, LTO
+t [1]
+ ITO))
++ 2{EP
+t (ATO
+t [1]) −EQ
+t (ATO
+t [1])}
++ EP
+t (
+Z TO
+t+
+1{Gℓ−>1}dGℓ) −EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−>1}dGℓ)
+−EP
+t (
+Z TO
+t+
+1{Gℓ−<1}dGℓ) + EP
+t (
+1
+R
+unspan diﬀusive
+TO
+R
+unspan jump
+TO
+Z TO
+t+
+1{Gℓ−<1}dGℓ).
+(I82)
+In particular, if there were no unspanned risks in the pricing kernel; that is, if R
+unspan diﬀusive
+TO
+≡1
+and R
+unspan jump
+TO
+≡1, equation (I82) would evaluate to zero. Our rationale is:
+• The covariance term would then be identically zero.
+• Additionally, EP
+t (ATO
+t [1]) −EQ
+t (ATO
+t [1]) = 0 (if there were no jumps).
+• Finally, the third and fourth lines would cancel.
+Thus, to support our empirical ﬁndings of a negative risk premium on straddles, there must be
+unspanned risks in the pricing kernel. ■
+18
+
+
+Table IA-1:
+Risk premiums for holding weekly options over 2-day and 3-day windows
+The sample period is 01/13/2011 to 12/20/2018, with 415 weekly option expiration cycles. The weekly options data
+on S&P 500 index is from the CBOE. We construct the excess return of OTM puts, OTM calls, and straddles (ATM
+and crash-neutral). These calculations are done at the ask option price. The returns of a crash-neutral straddle
+combines a long straddle position and a short 3% OTM put position.
+−Panel A computes option returns from Wednesday to Friday (2-day to maturity (on average)).
+−Panel B computes option returns from Tuesday to Friday (3-day to maturity (on average)).
+We indicate statistical signiﬁcance at 1%, 5%, and 10% by the superscripts ***, **, and *, respectively, where the
+p-values rely on the Newey and West (1987) HAC estimator (with the lag selected automatically). The reported put
+(respectively, call) delta is −N(−d1) (respectively, N(d1)), where d1 =
+1
+σ√
+TO−t{−log k + r(TO −t) + 1
+2σ2(TO −t)}.
+SD is the standard deviation, and
+1{qt,TO >0} is the proportion (in %) of option positions that generate positive
+returns.
+Panel A: 2-day holding period returns
+OTM puts on equity
+OTM calls on equity
+Straddle
+log(k) × 100
+log(k) × 100
+on equity
+Moneyness (%)
+-3
+-2
+-1
+1
+2
+3
+ATM
+Crash-Neutral
+Delta (%)
+-2
+-5
+-17
+17
+5
+2
+Neutral
+Unconditional
+Average
+-82
+-44
+-31
+-17
+-43
+-79
+-12
+-1
+Estimates
+SD
+170
+367
+296
+281
+402
+310
+94
+5
+1{qt,TO >0}
+2%
+5%
+10%
+13%
+4%
+1%
+35%
+36%
+Panel B: 3-day holding period returns
+OTM puts on equity
+OTM calls on equity
+Straddle
+log(k) × 100
+log(k) × 100
+on equity
+Moneyness (%)
+-3
+-2
+-1
+1
+2
+3
+ATM
+Crash-Neutral
+Delta (%)
+-1
+-3
+-13
+13
+3
+1
+Neutral
+Unconditional
+Average
+-72
+-47
+-27
+18
+-28
+-57
+-6
+-0
+Estimates
+SD
+205
+252
+227
+546
+471
+443
+87
+6
+1{qt,TO >0}
+3%
+7%
+15%
+19%
+7%
+3%
+40%
+42%
+19
+
+
+Table IA-2:
+Risk premiums for weekly OTM calls on the S&P 500 index, deeper than
+3% OTM
+This table complements Table 1 by presenting results on call option excess returns deeper than 3% OTM. These
+calculations are done at the ask option price. The sample period is 01/13/2011 to 12/20/2018, with 415 weekly
+option expiration cycles (8 days to maturity (on average)). The weekly options data on the S&P 500 index is from
+the CBOE. The following is the regression speciﬁcation (analogously for puts and straddles):
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood} +
+ǫTO.
+|{z}
+error term
+We use proxies for the variable s, known at the beginning of the expiration cycle. The variable construction for this
+weekly exercise is described in the text. For example, WEI is the weekly economic index.
+We indicate statistical signiﬁcance at 1%, 5%, and 10% by the superscripts ***, **, and *, respectively, where the
+p-values rely on the Newey and West (1987) HAC estimator (with the lag selected automatically). The reported put
+(respectively, call) delta is −N(−d1) (respectively, N(d1)), where d1 =
+1
+σ√
+TO−t{−log k + r(TO −t) + 1
+2σ2(TO −t)}.
+SD is the standard deviation, and
+1{qt,TO >0} is the proportion (in %) of option positions that generate positive
+returns. We tabulate the average open interest and trading volume, all observed on the ﬁrst day of the weekly option
+expiration cycle.
+OTM calls on equity
+log(k) × 100
+Moneyness (%)
+4
+5
+6
+Delta (%)
+3
+2
+1
+Open Interest (×1, 000)
+5.6
+5.3
+3.9
+Volume (×1, 000)
+0.9
+0.9
+0.6
+Change in WEI
+L
+sbad
+-73***
+-92***
+-100***
+M
+snormal
+-91***
+-96***
+-97***
+H
+sgood
+-90***
+-99***
+-100***
+Quadratic Variation
+H
+sbad
+65***
+-87***
+-97***
+M
+snormal
+-88***
+-100***
+-100***
+L
+sgood
+-100***
+-100***
+-100***
+Risk Reversal
+H
+sbad
+-88***
+-94***
+-100***
+M
+snormal
+-88***
+-100***
+-100***
+L
+sgood
+-78***
+-93***
+-97***
+Change in Volatility
+H
+sbad
+-79***
+-91***
+-100***
+M
+snormal
+-88***
+-96***
+-97***
+L
+sgood
+-87***
+-100***
+-100***
+Recent Market
+L
+sbad
+-76***
+-88***
+-97***
+M
+snormal
+-81***
+-100***
+-100***
+H
+sgood
+-96***
+-98***
+-100***
+Unconditional
+Average
+-85
+-96
+-99
+Estimates
+SD
+131
+52
+21
+1{qt,TO >0}
+2%
+1%
+0%
+20
+
+
+Table IA-3: Option risk premiums based on the midpoint of bid and ask prices
+All option return calculations are done at the midpoint of bid and ask option prices. The sample period of this
+exercise for S&P 500 index options is as follows:
+−Weekly options: 01/13/2011 to 12/20/2018, with 415 weekly expiration cycles (8 days to maturity (on average)).
+−28-day options: 01/22/1990 to 12/24/2018, with 348 expiration cycles (28 days to maturity (on average)).
+We construct the excess return of OTM puts, OTM calls, and straddles (ATM and crash-neutral) over expiration
+cycles. Presented are the results from the following regression speciﬁcation (analogously for puts and straddles):
+qTO
+t,call[k] = µ{Ft∈sbad}
+1{Ft∈sbad} + µ{Ft∈snormal}
+1{Ft∈snormal} + µ{Ft∈sgood}
+1{Ft∈sgood} + ǫTO.
+We use proxies for the variable s, known at the beginning of the option expiration cycle. The variable construction
+for the weekly and monthly exercise is described in the text. We indicate statistical signiﬁcance at 1%, 5%, and
+10% by the superscripts ***, **, and *, respectively, where the p-values rely on the Newey and West (1987) HAC
+estimator (with the lag selected automatically). SD is the standard deviation, and
+1{qt,TO >0} is the proportion (in
+%) of option positions that generate positive returns.
+Panel A: Weekly options
+OTM puts on equity
+OTM calls on equity
+Straddle
+log(k) × 100
+log(k) × 100
+on equity
+Moneyness (%)
+-3
+-2
+-1
+1
+2
+3
+ATM
+Crash-Neutral
+Risk Reversal
+H
+sbad
+-68***
+-49***
+-32**
+32
+-46**
+-92***
+-7
+0
+M snormal
+-93***
+-73***
+-53***
+25
+13
+-22
+-10*
+0
+L
+sgood
+-14
+-5
+-4
+-1
+-13
+-43**
+-3
+0
+Change in Volatility
+H
+sbad
+-39
+-35
+-35**
+7
+-1
+-50***
+-12*
+-1
+M snormal
+-69***
+-48***
+-27
+60
+10
+-36
+-1
+0
+L
+sgood
+-68***
+-44***
+-28*
+-9
+-54***
+-71***
+-6
+0
+Unconditional
+Average
+-59
+-43
+-30
+19
+-15
+-52
+-7
+-0
+Estimates
+SD
+250
+226
+189
+294
+292
+250
+80
+7
+1{qt,TO >0}
+7%
+10%
+17%
+27%
+12%
+5%
+42%
+45%
+Panel B: 28-day options
+OTM puts on equity
+OTM calls on equity
+Straddle
+log(k) × 100
+log(k) × 100
+on equity
+Moneyness (%)
+-5
+-3
+-1
+1
+3
+5
+ATM
+Crash-Neutral
+Risk Reversal
+H
+sbad
+-69***
+-47***
+-37***
+25
+5
+-25
+-11
+0
+M snormal
+-83***
+-66***
+-58***
+19
+14
+-8
+-16***
+-1
+L
+sgood
+-42**
+-32
+-23
+-23**
+-40***
+-54***
+-19**
+-3**
+Change in Volatility
+H
+sbad
+-49***
+-29*
+-23
+16
+17
+5
+-5
+1
+M snormal
+-81***
+-59***
+-51***
+6
+-11
+-19
+-22***
+-3*
+L
+sgood
+-63***
+-55***
+-43***
+-1
+-30
+-80***
+-19***
+-2**
+Unconditional
+Average
+-65
+-49
+-40
+8
+-4
+-22
+-16
+-2
+Estimates
+SD
+161
+167
+152
+157
+273
+420
+74
+14
+1{qt,TO >0}
+6%
+11%
+16%
+38%
+20%
+8%
+32%
+41%
+21

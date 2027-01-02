@@ -1,0 +1,3516 @@
+Bayesian Reconciliation of Return Predictability
+Source: https://arxiv.org/abs/2212.02239
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Bayesian Reconciliation of Return
+Predictability*
+BORYS KOVAL† , SYLVIA FRÜHWIRTH-SCHNATTER‡ , LEOPOLD SÖGNER§
+December 6, 2022
+Abstract
+This article considers a stable vector autoregressive (VAR) model and investigates return
+predictability in a Bayesian context. The VAR system comprises asset returns and
+the dividend-price ratio as proposed in Cochrane (2008), and allows pinning down
+the question of return predictability to the value of one particular model parameter.
+We develop a new shrinkage type prior for this parameter and compare our Bayesian
+approach to ordinary least squares estimation and to the reduced-bias estimator proposed
+in Amihud and Hurvich (2004). A simulation study shows that the Bayesian approach
+dominates the reduced-bias estimator in terms of observed size (false positive) and
+power (false negative). We apply our methodology to annual CRSP value-weighted
+returns running, respectively, from 1926 to 2004 and from 1953 to 2021. For the ﬁrst
+sample, the Bayesian approach supports the hypothesis of no return predictability, while
+for the second data set weak evidence for predictability is observed.
+JEL Codes: C11, C58, G12
+Keywords: VAR, Return predictability, Bayesian Control Function approach, Shrinkage
+Priors
+*We thank Pasquale Della Corte, Luis Gruber, Sylvia Kaufmann, Gregor Kastner, John Cochrane, Darjus
+Hosszejni, participants at the VGSF Conference 2019, the CFE 2021 conference, and ESOBE conference 2022
+for helpful comments.
+†Vienna Graduate School of Finance, WU Vienna University of Economics and Business, 1020 Vienna,
+Austria. E-mail: borys.koval@wu.ac.at. Borys Koval is grateful for ﬁnancial support from the FWF (Austrian
+Science Fund) grant number DOC23-G16 VGSF.
+‡Department of Finance, Accounting and Statistics, WU Vienna University of Economics and Business, 1020
+Vienna, Austria. E-mail:sfruehwi@wu.ac.at
+§Department of Economics and Finance, Institute for Advanced Studies, 1080 Vienna, Austria.
+Leopold Sögner has a further afﬁliation with the Vienna Graduate School of Finance (VGSF). E-
+mail:soegner@ihs.ac.at
+arXiv:2212.02239v1  [stat.AP]  5 Dec 2022
+
+
+I
+Introduction
+The question whether stock market returns are predictable has been extensively studied in
+the empirical ﬁnancial literature. Famously Fama (1970) postulated that ﬁnancial markets
+are informationally efﬁcient, meaning that all available information is already reﬂected
+in stock market prices. This implies that in any predictive regression for stock market
+returns, we expect an insigniﬁcant and close to zero regression coefﬁcient for any regressor.
+Nevertheless, empirical literature (see, e.g., Fama and French, 1988; Campbell, 1987)
+indicates that some ﬁnancial variables (e.g., the dividend-price ratio) predict stock market
+returns, contradicting the efﬁcient market hypothesis. Asset return predictability has been
+discussed in various strands of ﬁnancial literature (for an overview see e.g. Campbell, 2017,
+Chapter 5) as well as in the machine learning and statistical literature (for an overview see
+e.g. Nagel, 2021). A prominent example is Welch and Goyal (2008), where the authors
+demonstrate that past average stock returns are superior in predicting the current return
+compared to explanatory variables constructed by the authors (for an overview see e.g.
+Golez and Koudijs, 2018).
+The main focus of this article is on parameter estimation and testing in linear models and
+their relation to asset return predictability. In particular, our work is related to the seminal
+paper by Stambaugh (1999), who pointed out that some of the proposed regressors (e.g., the
+dividend-price ratio) are persistent, which leads – when applying least squares estimation
+– to incorrect inference and biased estimates. Several ways were already proposed to
+address this problem. For example, Stambaugh (1999) employed a Bayesian approach and
+found mixed evidence for the predictability. The results depend on the time frame and a
+combination of a likelihood and a prior.
+Cochrane (2008) applies the Campbell and Shiller (1988) log-linearization for stock
+market returns, and obtains a joint VAR for the log asset returns, the log dividend-price ratio
+and log dividend growth. By estimating the model parameters by ordinary least squares,
+Cochrane (2008) concludes that we cannot reject the null hypothesis of no predictability at
+the 5% level. However, by constructing the joint null hypothesis for returns and dividend
+growth, the absence of dividend growth predictability (by the dividend-price ratio) implies
+that the dividend-price ratio predicts future stock market returns. In this article, we follow
+Cochrane (2008) and consider a bivariate autoregressive (VAR) system comprising asset
+returns and the lagged dividend-price ratio. This simple model allows pinning down the
+question of return predictability to the value of one particular parameter for the VAR,
+denoted β in the following.
+As already pointed out in Kendall (1954), since the predication variable is predetermined
+the ordinary least squares estimator of the autoregressive parameter of an AR(1) model,
+2
+
+
+denoted φ in this article, is biased. In addition, as shown in Stambaugh (1999) or Phillips
+(2015)[and literature cited therein], due to this bias in the estimate of this autoregressive
+parameter, the estimate of the parameter β in a regression of returns on the lagged dividend-
+price ratio becomes biased.
+To cope with these problems and to reduce both biases, this article develops a Bayesian
+estimation approach that is strongly inﬂuenced by the many pioneering contributions of
+Herman van Dijk in the area of Bayesian econometrics. As shown by Herman van Dijk and
+coauthors (see, e.g., de Pooter et al., 2008; Ba¸stürk et al., 2017), Bayesian inference for
+systems of equations can be very challenging and requires a careful choice of an appropriate
+representation of suitable prior distributions and of efﬁcient techniques to sample from the
+corresponding posterior distribution. In the present article, we use the Bayesian control
+function approach (see, e.g., Lopes and Polson, 2014), as a representation of the bivariate
+predictive system of Cochrane (2008) and develop a new prior distribution and a new
+posterior sampling technique to perform Bayesian inference.
+In a time series context, the prior on the autoregressive coefﬁcient φ can be particularly
+inﬂuential, as shown in the seminal work by Herman van Dijk (Schotman and van Dijk,
+1991; Schotman and van Dijk, 1991). In the present paper, a prior based on Berger and
+Yang (1994) is applied to improve the parameter estimates for the autoregressive parameter
+φ. To reduce the bias for the estimator of β we propose a shrinkage prior for β based on
+a prior on the (population) coefﬁcient of determination R2. As observed in Cadonna et al.
+(2020); Giannone et al. (2021); Zhang et al. (2020) imposing a Beta prior on R2 results in a
+shrinkage prior for the parameter β known as triple gamma prior or normal-gamma-gamma
+prior. In addition, we calculate the Bayes factor to test the null hypothesis β = 0 against the
+alternative β ̸= 0. To improve the performance of the Bayesian test, measured in terms of
+the estimated false negative (observed power) and estimated false positive rates (observed
+size), we additionally impose a hyperprior on the ﬁrst parameter of the Beta distribution on
+R2.
+Together with coauthors, Herman van Dijk made outstanding contributions regarding
+computational techniques for systems of equations and developed various Monte Carlo
+techniques for efﬁcient sampling from the posterior distribution, (see, e.g., Kloek and van
+Dijk, 1978; Hoogerheide et al., 2007; Zellner et al., 2014). In the present paper, we derive a
+new Markov Chain Monte Carlo (MCMC) sampler to sample efﬁciently from the posterior
+distribution of the bivariate predictive system of Cochrane (2008) under our speciﬁc prior
+choices.
+In a simulation study, we compare the performance of our Bayesian approach to the
+ordinary least squares estimator (OLS) and the reduced-bias estimator (RBE) proposed in
+Amihud and Hurvich (2004). In terms of root mean square error (RMSE) and mean absolute
+3
+
+
+error (MAE), the Bayesian approach proposed in this article leads to superior performance
+relative to ordinary least squares estimation, and in most settings also compared to the
+reduced-bias approach. Regarding testing, due to the bias observed with OLS estimation,
+we get strong oversizing but high power with OLS. Oversizing is slightly reduced with the
+reduced-bias estimator, but the observed power is quite low. For our Bayesian approach,
+the prior parameters are chosen such that the false positive rate becomes quite close to the
+(frequentistic) theoretical size. With this setting, we get a false negative rate which is only
+slightly larger than with OLS and clearly outperforms the reduced-bias estimator.
+In our empirical part, we analyse two data sets with annual CRSP value-weighted returns
+and corresponding dividend-price ratios. The ﬁrst data set contains annual data from
+January 1926 until December 2004. We use this period to have comparable data with
+Cochrane (2008). The second data set contains the post-war data from January 1953 until
+December 2021. We use this period to analyse also more recent data. OLS suggests that for
+both data sets we have predictability on a level larger than 6.2%, while the RBE suggests
+that we have no predictability at usual signiﬁcance levels (p-values larger than 19%). The
+Bayesian tests suggest that we have no predictability for the ﬁrst sample, however, we have
+weak evidence for predictability in the second sample.
+This paper is organized as follows: Section II presents the model. Section III discusses
+Bayesian estimation and provides details on prior choices and posterior inference using
+Markov Chain Monte Carlo (MCMC) methods. Section IV provides the simulation results,
+while Section V applies the Bayesian sampler to empirical ﬁnancial data. Finally, Section VI
+concludes.
+4
+
+
+II
+Model and Asset Predictability
+Let Dt and Pt abbreviate the dividend payment and the asset price in period t, yt :=
+(Pt + Dt)/Pt−1 denote the asset return from period t −1 to t and xt := log Dt −log Pt the
+log dividend-price ratio. This article follows Cochrane (2008) and considers the following
+restricted vector autoregressive (VAR) system:1
+ 
+xt
+yt
+!
+=
+ 
+αx
+αy
+!
++
+ 
+φ
+0
+β
+0
+!  
+xt−1
+yt−1
+!
++
+ 
+ϵx
+t
+ϵy
+t
+!
+.
+(1)
+This restricted VAR model contains a ﬁrst-order auto-regressive process (including an inter-
+cept term) for the log dividend-price ratio, and a regression of asset returns on the lagged log
+dividend-price ratio. We call the ﬁrst and the second equation of model (1), dividend-price
+ratio equation and return equation, respectively. A non-zero regression parameter β implies
+return predictability. We assume that |φ| < 1, resulting in a stable system; see Appendix E.I
+for a motivation for this choice. The errors (ϵx
+t , ϵy
+t )′ are serially independent and identically
+distributed as bivariate normal random variables with mean zero and full rank covariance
+matrix Σ:
+ 
+ϵx
+t
+ϵy
+t
+!
+∼N (02, Σ) ,
+Σ :=
+ 
+σ2
+x
+σxy
+σxy
+σ2
+y
+!
+.
+(2)
+By this assumption, the instantaneous correlation between the innovations of the dividend-
+price ratio and the asset returns is allowed. Additionally assuming that ∆log Dt := log Dt −
+log Dt−1 = αd + βdxt−1 + ϵd
+t , using the Campbell and Shiller (1988) linearization, Cochrane
+(2008) has shown that β ≈1 + βd −ρφ, where 0 < ρ < 1 is the average dividend-price ratio
+about which one linearizes. Since |ρφ| < 1, βd = 0 implies β ̸= 0 and vice versa. Hence, if
+dividends are not predictable, then returns have to be predictable (and vice versa).
+1In this article, we apply the following notation: B (., .) BP (., .), G (., .) IG (., .) IWp(., .) N (., .), F.,.
+denote the Beta, the Beta-prime, the Gamma, the inverse Gamma, the inverse Wishart, the Normal and the
+F-distribution, respectively. For matrices and vectors, we use bold-face notation. If not otherwise stated,
+the vectors considered are column vectors, 0p, 1p denote the p-dimensional vector of zeros and one, Ip is
+the p-dimensional identify matrix and 1{·} abbreviates an indicator function. Finally, log(z) denotes the
+logarithmus naturalis, that is the logarithm with basis e.
+5
+
+
+III
+Bayesian Analysis
+Before we develop Bayesian tools for parameter estimation, let us remark on ordinary least
+squares estimation applied to the system (1). Let bφOLS and bβOLS denote the OLS estimators
+of, respectively, φ and β obtained from the observed data {(xt)t=0,...,T, (yt)t=1,...,T}. In his
+seminal paper, Stambaugh (1999) shows that OLS estimation produces the following bias:
+E
+
+bβOLS −β
+
+= σxy
+σ2
+x
+E
+
+bφOLS −φ
+
+.
+(3)
+The serial correlation of the dividend-price ratio is high in empirical data sets (e.g., Cochrane,
+2008, obtains bφOLS equal to 0.941). As already demonstrated by Kendall (1954),
+E
+
+bφOLS −φ
+
+≈−1 + 3φ
+T
+< 0,
+where T is the number of observations. Combined with σxy < 0 (e.g., Cochrane (2008)
+obtained bσxy = −0.7) upward biased estimates of β can be expected when applying OLS.
+There are several ideas to address this problem (for an overview see e.g. Campbell, 2017,
+p. 144-148). Amihud and Hurvich (2004) developed a reduced-bias estimator2 that is used
+to reduce the bias of the OLS estimate bφOLS and is deﬁned by:
+bφRBE = bφOLS + 1 + 3bφOLS
+T
++ 31 + 3bφOLS
+T 2
+.
+(4)
+Then, by using the parameter estimates for the dividend-price ratio equation of model (1),
+the residuals bϵt
+x,RBE, t = 1, . . . , T, are obtained. Finally, the residuals bϵt
+x,RBE are used
+as an additional regressor in the return equation in system (1). Amihud and Hurvich
+(2004)[Lemma 1, Theorem 4, and Section B] provide infeasible estimators of φ and β which
+are unbiased and show that the corresponding feasible estimators are reduced-bias.
+In this article, the Bayesian control function approach (see, e.g., Lopes and Polson,
+2014), is applied to system (1) and adjusted to a time series context to account for the
+biases discussed above. By the properties of the normal distribution (see, e.g., Ruud, 2000,
+Lemma 10.4) we get
+ϵy
+t |ϵx
+t ∼N
+σxy
+σ2
+x
+ϵx
+t , σ2
+y −σ2
+xy
+σ2
+x
+
+.
+2The authors propose two reduced-bias estimators for the autoregressive coefﬁcient φ denoted, respectively,
+by bφRBE and bφRBE,1, where bφRBE is provided in (4) and bφRBE,1 does not include the last term in (4).
+6
+
+
+This allows to describe (xt, yt)′ by means of the following representation:
+ 
+xt
+yt
+!
+=
+ 
+αx
+αy
+!
++
+ 
+φ
+0
+0
+β
+0
+ψ
+! 
+
+
+xt−1
+yt−1
+ϵx
+t
+
+
++
+ 
+ϵx
+t
+˜ϵy
+t
+!
+,
+ 
+ϵx
+t
+˜ϵy
+t
+!
+∼N
+ 
+02,
+ 
+σ2
+x
+0
+0
+˜σ2
+y
+!!
+,
+(5)
+with a one-to-one mapping to system (1) given by σxy = ψσ2
+x and σ2
+y = ˜σ2
+y + σ2
+xψ2. In
+representation (5), the innovations ϵx
+t from the dividend-price ratio equation are used as
+an additional regressor in the return equation with regression coefﬁcient ψ, making the
+innovations ˜ϵy
+t being independent of ϵx
+t . While both representations would yield identical
+estimators in a maximum likelihood framework, changing parameterization in Bayesian
+inference allows choosing different priors.
+For the observed data we apply the following notation: x := (xt)t=1,...,T, y := (yt)t=1,...,T
+and DT := {x0, x, y}. We assume that the initial dividend-price ratio x0 is observed, however,
+we do not condition on x0 in our analysis. Following Poirier (1978) and Stambaugh (1999),
+we work with the unconditional likelihood and assume that x0 is a realization from the
+stationary distribution of the AR(1) process deﬁned in the dividend-price ratio equation.
+Hence, p(x0|αx, φ, σ2
+x) is a normal density with mean αx/(1 −φ) and variance σ2
+x/(1 −φ2).
+With θ := {αx, αy, φ, β, σ2
+x, ψ, ˜σ2
+y} collecting all model parameters in (5), we combine the
+conditional likelihood p(y, x|x0, θ) with the initial distribution p(x0|αx, φ, σ2
+x), to deﬁne the
+exact likelihood p (x, y, x0|θ) = p (x, y|x0, θ) p (x0|αx, φ, σ2
+x):
+p (x, y, x0|θ) = p
+ y|x, αy, β, ˜σ2
+y, ψ
+
+p (x|x0, αx, φ, σ2
+x) p (x0|αx, φ, σ2
+x)
+(6)
+=
+TY
+t=1
+1
+p2π˜σ2
+y
+exp
+
+−1
+2˜σ2
+y
+(yt −αy −βxt−1 −ψϵx
+t )2
+
+×
+TY
+t=1
+1
+p
+2πσ2
+x
+exp
+
+−1
+2σ2
+x
+(xt −αx −φxt−1)2
+
+×
+s
+1 −φ2
+2πσ2
+x
+exp
+ 
+−1 −φ2
+2σ2
+x
+
+x0 −
+αx
+1 −φ
+2!
+.
+This exact likelihood is combined with a prior p(θ) to deﬁne the posterior distribution
+p(θ|DT). Our speciﬁc prior choice is discussed in Section A, while sampling from the
+posterior distribution p(θ|DT) is discussed in Section B.
+7
+
+
+A
+Priors
+The prior distribution p(θ) of θ = {αx, αy, φ, β, σ2
+x, ψ, ˜σ2
+y} is assumed to take the form
+p(θ) := p(αx|φ)p(αy)p(φ)p(β|φ, σ2
+x, ψ, ˜σ2
+y)p(σ2
+x)p(ψ)p(˜σ2
+y) .
+(7)
+Regarding the parameters σ2
+x , ψ and ˜σ2
+y deﬁning the covariance matrix Σ, we apply the
+Cholesky-based prior proposed by Lopes and Polson (2014) by choosing independent inverse
+gamma prior distributions for σ2
+x and ˜σ2
+y and a normal prior for ψ:
+σ2
+x ∼IG(νx
+0, Sx
+0) , ˜σ2
+y ∼IG(˜νy
+0, ˜Sy
+0) , ψ ∼N(µψ
+0 , Σψ
+0 ) .
+(8)
+As shown by Lopes and Polson (2014), the Cholesky-based prior implies a much more
+ﬂexible prior on Σ than the commonly applied inverse Wishart prior Σ ∼IW2(ν0, S0),
+see e.g. Rossi et al. (2006). The inverse Wishart prior exhibits less ﬂexible behaviour
+because of a single tightness parameter ν0 and implies an implicit prior on ψ that might
+have unintended effects on the posterior distribution of the parameters of interest.
+We deviate from the prior choices in Lopes and Polson (2014) regarding (most of) the
+other model parameters for two reasons. First, we are dealing with an AR(1) process in
+the ﬁrst stage equation and this impacts our choice of priors on φ and αx. There is a vast
+literature on priors for autoregressive processes (see, e.g., Schotman and van Dijk, 1991;
+Kastner and Frühwirth-Schnatter, 2014; Choi, 2015; Krone et al., 2017) and the main
+conclusion is that the prior choice matters a lot. As discussed in Section II, we assume
+that {xt}t∈Z is a stationary process which requires φ ∈(−1, 1). Following the arguments
+in Stambaugh (1999), we demand that φ ∈[0, 1) and apply the reference prior of Berger
+and Yang (1994), truncated to the support [0, 1), as Stambaugh (1999) do. This yields the
+following prior distribution for φ:
+p(φ) =
+2
+π
+p
+1 −φ21{φ∈[0,1)} .
+(9)
+Assuming that the stationary mean αx/(1 −φ) ∼N
+ µαx
+0 , Σαx
+0
+
+of (xt)t∈Z apriori is indepen-
+dent of φ, we obtain the following prior for αx conditional on φ:
+αx|φ ∼N
+ µαx
+0 (1 −φ), Σαx
+0 (1 −φ)2
+.
+(10)
+8
+
+
+Regarding the regression coefﬁcient β and the intercept αy the return equation, the standard
+choice is an independence prior, i.e.:
+β ∼N(µβ
+0, Σβ
+0) ,
+and
+αy ∼N(µαy
+0 , Σαy
+0 ) .
+(11)
+Following earlier work by Poirier (1996), Wachter and Warusawitharana (2009) and Wachter
+and Warusawitharana (2015), we construct an implicit prior for β based on choosing a
+proper prior on the coefﬁcient of determination R2 in the return equation. Similarly to
+Giannone et al. (2021) and Zhang et al. (2020), we impose a Beta-prior on the population
+R2, that is:
+R2 ∼B
+ aR
+0 , bR
+0
+
+.
+(12)
+Such a design allows incorporating prior knowledge that the predictability of returns is,
+in general weak, and allows to elicit informed prior choices based on an investigator’s
+perception of how large R2 is going to be.
+By using the relationship between the Beta distribution and the Beta prime distribution,
+we obtain a shrinkage prior for the parameter β known as triple gamma prior or normal-
+gamma-gamma prior (see, e.g., Johnson et al., 1995; Cadonna et al., 2020). Appendix A.I
+shows that in this case the prior on β has the following hierarchical representation:
+β|φ, σ2
+x, ˜σ2
+y, φ, Σβ ∼N
+
+µβ
+0, Σβ
+ ˜σ2
+y
+σ2
+x
++ ψ2
+
+(1 −φ2)
+
+, Σβ :=
+R2
+1 −R2 ∼BP
+ aR
+0 , bR
+0
+
+. (13)
+Note that the prior variance
+Σβ
+0(φ, ψ, σ2
+x, ˜σ2
+y) := Σβ
+ ˜σ2
+y
+σ2
+x
++ ψ2
+
+(1 −φ2)
+(14)
+depends on several model parameters in a complex manner which needs to be addressed
+during estimation. Prior (13) extends the prior obtained in Wachter and Warusawitha-
+rana (2015) by replacing a ﬁxed Σβ by a random hyperparameter following a Beta prime
+distribution, Σβ ∼BP
+ aR
+0 , bR
+0
+
+.
+The hyperparameters aR
+0 and bR
+0 have to be chosen with care. Note that aR
+0 = bR
+0 = 1
+leads to a uniform prior for R2 and to a Lasso-type marginal prior for β. For aR
+0 = bR
+0 = 1/2,
+the prior reduces to a horseshoe prior for β (see also Cadonna et al., 2020).
+Our simulation study performs Bayesian testing of the null hypothesis H0 : β = 0 against
+the two-sided alternative H1 : β ̸= 0 (more details are provided in Section IV) and in this
+context we observe that the choice of aR
+0 is quite inﬂuential. When working with bR
+0 = 0.5
+and aR
+0 = 1/
+
+T bR
+0 /2 log T
+
+as proposed in Zhang et al. (2020), the null hypothesis is easily
+9
+
+
+rejected, even if it is true. For the rather small sample size T = 100 we are interested in,
+aR
+0 = 0.07 and the prior for β has a very pronounced spike at zero, causing the Savage-
+density estimator of the Bayes factor (see Equation (24)) to reject a true null hypothesis too
+often. We claim that Zhang et al. (2020) is designed for machine learning applications with
+a high number of parameters, while in our case the number of parameters is very small and
+shrinking toward zero is too strong. When working with bR
+0 = 1 and aR
+0 = 0.1, we observe
+oversizing, while the Bayesian test rejects a wrong null quite often compared to RBE, if
+the alternative is true. For the larger value aR
+0 = 0.5, we reject a true null hypothesis in
+approximately 5% of our simulation runs, while the performance of the test deteriorates, if
+the alternative is true. Therefore, to learn a suitable value of the parameter aR
+0 from the data,
+we introduce a hyperprior on aR
+0 . In particular, we apply a Bernoulli distribution, where
+aR
+0 = ¯aR
+0 = 0.5 with probability paR
+0 ∈(0, 1) and aR
+0 = aR
+0 = 0.1 with probability 1 −paR
+0 and
+bR
+0 is ﬁxed.
+B
+MCMC estimation
+Assume that realizations of DT := {x0, x, y} from model (1) are available. Due to the
+speciﬁc design of the prior p(θ) introduced in Section A, the MCMC algorithm applied in this
+paper to sample from the posterior p(θ|DT) required substantial modiﬁcations of the Gibbs
+sampler developed in Lopes and Polson (2014). First of all, the prior scale Σβ
+0(φ, ψ, σ2
+x, ˜σ2
+y) of
+our main parameter of interest, β, as deﬁned in (14), depends on the regression coefﬁcients
+ψ and φ as well as the variances σ2
+x and ˜σ2
+y. As a consequence, most conditional posterior
+distributions no longer belong to well-known distribution families. Furthermore, we are
+working with the unconditional likelihood (6). Nevertheless, in the spirit of Kastner and
+Frühwirth-Schnatter (2014), straightforward Metropolis-Hastings (MH) algorithms can be
+applied, where the conditional likelihood serves as a proposal density and the acceptance
+rate only involves prior ratios. Details are provided in Algorithm 1.
+Algorithm 1 (MCMC estimation). Choose starting values for φ, σ2
+x, ψ, ˜σ2
+y, Σβ and aR
+0 . Iterate
+M0 + M1 times through the following steps:
+(1) Sample from p(αy, β|φ, ψ, σ2
+x, ˜σ2
+y, DT);
+(2) sample from p(αx, φ|αy, β, ψ, σ2
+x, ˜σ2
+y, DT);
+(3) sample from p(ψ|αx, φ, αy, β, σ2
+x, ˜σ2
+y, DT);
+(4) sample from p(σ2
+x|αx, φ, ψ, β, ˜σ2
+y, DT);
+(5) sample from p(˜σ2
+y|αy, φ, ψ, β, σ2
+x, DT);
+10
+
+
+(6) sample from p(Σβ|φ, ψ, β, σ2
+x, ˜σ2
+y, aR
+0 );
+(7) sample from p(aR
+0 |Σβ).
+Discard the ﬁrst M0 draws as burn-in. Perform thinning by keeping one in C draws and
+discarding all others. This results in M = ⌊M1/C⌋MCMC draws.
+To sample the regression parameters (αy, β) and (αx, φ) in Step 1 and 2 of Algorithm 1,
+we move to representation (1). Given the current MCMC draws of φ, σ2
+x, ˜σ2
+y and ψ, we adjust
+the scale Σβ
+0(φ, σ2
+x, ˜σ2
+y, ψ) in the prior distribution αy, β|φ, ψ, σ2
+x, ˜σ2
+y ∼N (µ0, Σ0), where
+µ0 =
+ 
+µαy
+0
+µβ
+0
+!
+,
+Σ0 =
+ 
+Σαy
+0
+0
+0
+Σβ
+0(φ, σ2
+x, ˜σ2
+y, ψ)
+!
+,
+and deﬁne the variances σ2
+y = ˜σ2
+y + σ2
+xψ2 and σxy = ψσ2
+x in system (1). The posterior
+αy, β|φ, ψ, σ2
+x, ˜σ2
+y, DT ∼N (µT, ΣT) is then a bivariate Gaussian distribution with
+ΣT = (X⊤X/σ2
+y + Σ−1
+0 )−1 ,
+µT = ΣT(X⊤y/σ2
+y + Σ−1
+0 µ0) ,
+(15)
+where X is a T × 2 matrix with the t-th row given by xt = (1, xt−1). The errors ϵy
+t obtained
+from the return equation of model (1) for all t = 1, . . . , T under the current draws of αy and
+β are then used to sample αx and φ. Using
+ϵx
+t |ϵy
+t ∼N
+σxy
+σ2
+y
+ϵy
+t , σ2
+x −σ2
+xy
+σ2
+y
+
+,
+we obtain the following representation for the dividend-price ratio equation of model (1):
+xt −˜ut = αx + φxt−1 + ˜ϵx
+t ,
+˜ϵx
+t ∼N(0, ˜σ2
+x),
+(16)
+yt = αy + βxt−1 + ϵy
+t ,
+(17)
+where ˜ut and ˜σ2
+x can be expressed in terms of the parameters ψ, σ2
+x and ˜σ2
+y:
+˜ut = σxy
+σ2
+y
+ϵy
+t =
+σ2
+xψ
+˜σ2
+y + σ2
+xψ2ϵy
+t ,
+˜σ2
+x = σ2
+x −σ2
+xy
+σ2
+y
+=
+σ2
+x˜σ2
+y
+˜σ2
+y + σ2
+xψ2.
+(18)
+The posterior of αx and φ is derived from the ‘bias corrected’ dividend-price ratio equa-
+tion (16), where we condition on the current errors ϵy
+t of the return equation (17). Ap-
+pendix B.I discusses further details on sampling from the conditional posterior p(αx, φ|αy, β, ψ, σ2
+x, ˜σ2
+y, DT).
+The remaining parameters are sampled in representation (5). Since we did not change
+the parameters deﬁning Σ, the errors ϵx
+t and ϵy
+t obtained from model (1) for all t =
+11
+
+
+1, . . . , T under the current draws of (αx, φ, αy, β) deﬁne sufﬁcient statistics to sample ψ
+from the return equation of representation (5). The posterior p(ψ|αx, φ, αy, β, σ2
+x, ˜σ2
+y, DT) ∝
+p(y|ψ, αy, β, x)p(ψ)p(β|ψ) is non-Gaussian, since the prior β|ψ ∼N
+
+0, Σβ
+0(ψ, ·)
+
+depends
+on ψ in a non-conjugate manner. However, a Gaussian density is obtained from combining
+the likelihood p(y|ψ, αy, β, x) with the Gaussian prior p(ψ):
+q(ψ|·) ∼N
+
+µψ
+T, Σψ
+T
+
+,
+(19)
+Σψ
+T =
+ 
+(Σψ
+0 )−1 + 1
+˜σ2
+y
+T
+X
+t=1
+(ϵx
+t )2
+!−1
+,
+µψ
+T = Σψ
+T
+ 
+(Σψ
+0 )−1µψ
+0 + 1
+˜σ2
+y
+T
+X
+t=1
+ϵx
+t ϵy
+t
+!
+.
+Taking this Gaussian density as proposal density for a new value ψnew, the term A in the
+acceptance rate min{1, A} is simply the prior ratio:
+A =
+p
+
+β|Σβ
+0(ψnew, ·)
+
+p
+
+β|Σβ
+0(ψ, ·)
+ .
+The complex dependence of Σβ
+0 on both innovation variances σ2
+x and ˜σ2
+y is addressed similarly.
+The prior β|σ2
+x, · ∼N
+
+0, Σβ
+0(σ2
+x, ·)
+
+is combined with the inverse gamma posterior
+q(σ2
+x|·) ∼IG
+ 
+νx
+0 + T
+2 , Sx
+0 + 1
+2
+T
+X
+t=1
+(ϵx
+t )2
+!
+,
+(20)
+that is obtained from combining the likelihood p (x, x0|αx, φ, σ2
+x) with the inverse gamma
+prior of σ2
+x. An MH-step with the inverse gamma distribution (20) serving as a proposal
+density for (σ2
+x)new is performed, where the acceptance rate min{1, A} simply depends on the
+prior ratio:
+A =
+p
+
+β
+Σβ
+0 ((σ2
+x)new, ·)
+
+p
+
+β
+Σβ
+0 (σ2
+x, ·)
+
+.
+Similarly, the posterior of ˜σ2
+y is no longer inverse gamma. The prior β|˜σ2
+y, · ∼N
+
+0, Σβ
+0(˜σ2
+y, ·)
+
+is combined with the inverse gamma posterior
+q(˜σ2
+y|·) ∼IG
+ 
+˜νy
+0 + T
+2 , ˜Sy
+0 + 1
+2
+T
+X
+t=1
+(˜ϵy
+t )2
+!
+,
+(21)
+12
+
+
+that is obtained from combining the likelihood p
+ y|αy, ψ, ˜σ2
+y, σ2
+x, x
+
+with the inverse gamma
+prior of ˜σ2
+y. Again, a MH-step with the inverse gamma distribution (21) serving as a proposal
+density for (˜σ2
+y)new yields an acceptance rate min{1, A} depending only on the prior ratio:
+A =
+p
+
+β|Σβ
+0
+ (˜σ2
+y)new, ·
+
+p
+
+β|Σβ
+0
+ ˜σ2
+y, ·
+
+.
+Finally, in Steps 6 and 7, we update the hyperparameters Σβ and aR
+0 deﬁning the prior on β.
+Using an alternative representation of the beta prime distribution3 we obtain the following
+hierarchical representation of the prior for β given in Equation (13):
+β|Σβ, · ∼N
+
+0, Σβ
+ ˜σ2
+y
+σ2
+x
++ ψ2
+
+(1 −φ2)
+
+, Σβ|Zβ ∼IG
+ bR
+0 , Zβ
+
+, Zβ|aR
+0 ∼G
+ aR
+0 , 1
+
+.
+Given Σβ, we ﬁrst impute Zβ from Zβ|Σβ, aR
+0 ∼G
+
+aR
+0 + bR
+0 , 1 +
+1
+Σβ
+
+. Then, we sample from
+Σβ conditional on Zβ and all remaining parameters:
+Σβ|φ, ψ, β, σ2
+x, ˜σ2
+y, aR
+0 ∼IG
+
+bR
+0 + 1
+2, Zβ + Sβ
+
+,
+Sβ =
+β2
+2(1 −φ2)
+ ˜σ2
+y
+σ2
+x
++ ψ2
+−1
+,
+(22)
+for details see Appendix B.II. Finally, since aR
+0 depends on Σβ in a complex manner we apply
+the MH to sample from the posterior distribution p(aR
+0 |Σβ), where A in the acceptance rate
+min{1, A} simpliﬁes to
+A = p
+ Σβ|(aR
+0 )new
+p (Σβ|aR
+0 )
+.
+Details are provided in Appendix B.III.
+3X ∼BP (a, b)
+⇔
+X|Z ∼IG (b, Z) ,
+Z ∼G (a, 1)
+13
+
+
+IV
+Performance in Simulated Data
+This section investigates the ﬁnite sample performance of ordinary least square estima-
+tion, reduced-bias estimation [described in equation (4) and proposed by Amihud and
+Hurvich (2004)], and the Bayesian approach introduced in this paper. We analyse two
+data-generating processes (DGP 0 and DGP 1), where the model parameters are chosen
+similarly to the estimates obtained for the empirical data sets considered in Section V. That
+is, we generate T = 100 observations by using model (1) with parameter values αx = −0.15,
+αy = 0.6, φ = 0.95 and σ2
+x = 0.02, σ2
+y = 0.04, σxy = −0.02. The main difference between
+DGP 0 and DGP 1 lies in the value of the predictive regression coefﬁcient β. DGP 0 sets β = 0
+which corresponds to the situation of no predictability. DGP 1 ﬁxes β = 0.1 that resembles
+weak return predictability. In Appendix D we also analyze the performance of the estimator
+for β ∈{0, 0.025, 0.05, 0.075, 0.1, 0.2}.
+Let ξ denote a speciﬁc coordinate of the parameter vector θ and let bξ· denote a point
+estimator of ξ. The OLS estimator of ξ is abbreviated by bξOLS, with SE
+
+bξOLS
+denoting
+the corresponding standard error. For reduced-bias estimation, bξRBE denotes the point
+estimate and SE
+
+bξRBE
+the standard error obtained in Amihud and Hurvich (2004). For
+the Bayesian approach (BAY), we abbreviate the Bayesian point estimator (in this paper
+given by the posterior mean of the MCMC samples after burn-in and thinning) by bξBAY .
+For the Bayesian approach, we choose the following hyperparameters for the priors
+deﬁned in Section A. We specify the prior means for the regression coefﬁcients αy and ψ to
+be µαy
+0 = µψ
+0 = 0 and the prior variances to be Σαy
+0 = Σψ
+0 = 10. We further specify the prior
+mean µαx
+0
+= 1/(T + 1) PT
+t=0 xt and variance Σαx
+0
+= 0.2 for αx that are based on the observed
+data. Next, we specify the prior shapes for the variances σ2
+x and ˜σ2
+y to be ˜νy
+0 = 2.5, νx
+0 = 4
+and prior scales to be ˜Sy
+0 = 0.03 and Sx
+0 = 0.06. Finally, to deﬁne the prior on β, we assume
+µβ
+0 = 0. For the parameter aR
+0 we apply a Bernoulli distribution, where aR
+0 = ¯aR
+0 = 0.5 with
+probability paR
+0 = 0.5 and aR
+0 = aR
+0 = 0.1 with probability 1 −paR
+0 = 0.5, while bR
+0 = 1.
+To obtain draws θ(m), m = 1, . . . , M from the corresponding posterior distribution, we
+use the MCMC sampler described in Algorithm 1 in Section B. The number of original MCMC
+draws equals M0 + M1 = 100 000, discarding the ﬁrst M0 = 10 000 draws as burn-in steps.
+We perform thinning by taking one in forty-ﬁve MCMC draws (C = 45) and discarding all
+others – resulting in M = 2 000 MCMC draws that we use for further inference.
+For each data generating process, we simulate i = 1, . . . , n = 1 000 data sets DT,i and
+keep only those, where the MCMC sampler exhibits a satisfactory convergence. We identify
+proper convergence by computing the Effective Sample Size (ESS) and analysing the trace
+plots for the thinned sample, see Appendix B.IV for more details. The MCMC sampler
+14
+
+
+exhibited in general satisfactory convergence properties and we kept nd = 993 data sets
+under DGP 0 and nd = 956 data sets under DGP 1.
+These nd data sets are used for further evaluation of all three estimation methods and the
+corresponding point estimates are denoted by bξ·
+i, i = 1, . . . , nd. For the Bayesian approach,
+bξBAY
+i
+is given as the mean of (thinned) posterior draws for a speciﬁc data set i. To evaluate
+the quality of the estimator bξ·, we calculate [estimates of] the bias (denoted B), the standard
+deviation of the point estimator (σ), the root mean square error (RMSE) and the mean
+absolute error (MAE), where ξ is the true value of the parameter:
+B(bξ, ξ) := 1
+nd
+nd
+X
+i=1
+
+bξi −ξ
+
+,
+σ(bξ) :=
+v
+u
+u
+t 1
+nd
+nd
+X
+i=1
+ 
+bξi −1
+nd
+nd
+X
+i=1
+bξi
+!2
+,
+RMSE(bξ, ξ) :=
+v
+u
+u
+t 1
+nd
+nd
+X
+i=1
+
+bξi −ξ
+2
+,
+MAE
+
+bξ, ξ
+
+:= 1
+nd
+nd
+X
+i=1
+bξi −ξ
+ .
+(23)
+Tables 1 and 2 present summary statistics for the bφ· and bβ·, for data generated by DGP 0
+and DGP 1, respectively. For the parameter φ, the RBE estimator achieves the smallest bias,
+followed by our Bayesian estimator (BAY) and the OLS estimator. The Bayesian estimator
+has the smallest standard deviation, MAE and RMSE.
+Table 1: Measures of the estimation quality for bφ (multiplied by 100): Bias B(bφ, φ), Sample
+standard deviation of the point estimates σ(bφ), MAE, RMSE. Three estimation methods:
+OLS, RBE and BAY. DGP 0 sets β = 0, whereas DGP 1 ﬁxes β = 0.1.
+Method
+B(bφ, φ)
+σ(bφ)
+MAE(bφ, φ)
+RMSE(bφ, φ)
+DGP 0
+OLS
+-4.37
+5.01
+4.88
+6.65
+RBE
+-0.50
+5.16
+3.91
+5.19
+BAY
+-1.10
+3.41
+2.39
+3.58
+DGP 1
+OLS
+-4.44
+5.05
+4.93
+6.73
+RBE
+-0.57
+5.21
+3.93
+5.24
+BAY
+-0.80
+3.74
+2.59
+3.83
+For the parameter β, OLS estimation results in a substantial bias as can be expected
+by the results obtained in Stambaugh (1999). Due to a negative bias of the OLS estimate
+of the parameter φ and a negative estimate of σxy, we observe an upward bias with bβOLS.
+The biases for bβRBE and bβBAY are much smaller, where B(bβBAY , β) > B(bβRBE, β) for DGP
+0, while B(bβBAY , β) < B(bβRBE, β) for DGP 1. Regarding MAE, the Bayesian estimator
+15
+
+
+Table 2: Measures of the estimation quality for bβ (multiplied by 100): Bias, Sample standard
+deviation of the point estimates σ(bβ), MAE, RMSE, estimated False Positive (d
+FP) and
+estimated False Negative rates (d
+FN). Three estimation methods: OLS, RBE and BAY. DGP 0
+sets β = 0, whereas DGP 1 ﬁxes β = 0.1.
+Method
+B(bβ, β)
+σ(bβ)
+MAE(bβ, β)
+RMSE(bβ, β)
+-
+DGP 0
+d
+FP
+OLS
+4.33
+6.56
+5.77
+7.86
+8.14
+RBE
+0.47
+6.69
+5.10
+6.71
+7.21
+BAY: aR
+0 random
+1.94
+3.93
+2.55
+4.38
+6.14
+BAY: aR
+0 = 0.1 ﬁxed
+1.32
+2.69
+1.62
+2.99
+7.36
+BAY: aR
+0 = 0.5 ﬁxed
+3.32
+5.09
+4.17
+6.07
+4.52
+DGP 1
+d
+FN
+OLS
+4.46
+6.67
+5.89
+8.02
+28.3
+RBE
+0.60
+6.80
+5.20
+6.83
+63.27
+BAY: aR
+0 random
+0.27
+6.83
+5.16
+6.84
+36.19
+BAY: aR
+0 = 0.1 ﬁxed
+-2.11
+6.67
+5.78
+6.99
+34.91
+BAY: aR
+0 = 0.5 ﬁxed
+1.58
+6.2
+4.82
+6.39
+52.98
+outperforms the RBE and the OLS estimator. For DGP 0 the RMSE is smaller with BAY
+compared to the other estimators, while for DGP 1 RMSE with the RBE is slightly smaller
+than with BAY. The largest RSME is observed with OLS estimation.
+This result is also illustrated in Figure 1, where the sampling distributions of bβOLS, bβRBE
+and bβBAY are provided. As expected, the sampling distributions of bβ. under DGP 0 (left
+panel in Figure 1) is centered around zero for all estimation techniques. The Bayesian point
+estimator is the most efﬁcient, with a sampling distribution that is more concentrated at
+values near zero. That supports the evidence from Table 2 that the Bayesian estimate has the
+lowest RMSE and MAE. For DGP 1 (right panel in Figure 1), RBE and the Bayesian estimate
+have similar performance and both outperform the OLS in terms of RMSE and MAE.
+Next, we discuss the performance of the various approaches when testing the null
+hypothesis H0 : β = 0 against the two-sided alternative H1 : β ̸= 0 for the nd data sets
+under the two simulation settings DGP 0 and DGP 1. For OLS and RBE estimation we
+perform t-tests with a signiﬁcance level of 5%. In a Bayesian setting, we opt for the null
+hypothesis, if the Bayesian factor (BF01) of H0 versus H1 is larger than 1. The Bayes factor
+16
+
+
+0
+5
+10
+15
+20
+−0.1
+0.0
+0.1
+0.2
+β
+Density
+DGP 0
+0
+2
+4
+6
+0.0
+0.1
+0.2
+0.3
+β
+Density
+DGP 1
+Variable
+BAY
+OLS
+RBE
+Figure 1: Sampling distributions of the point estimator bβ for the Bayesian estimator (red)
+and for the frequentist estimators OLS (green) and RBE (blue). The left panel is the result
+for DGP 0 and the right panel is the result for DGP 1.
+can be expressed as the ratio of the posterior over the prior ordinate at zero obtained under
+H1, i.e.:
+BF01 := p(β = 0|H1, DT)
+p(β = 0|H1)
+,
+(24)
+where the fraction on the right-hand side in (24) is called the Savage-Dickey Density Ratio
+(see Dickey and Lientz, 1970, and Wagenmakers et al. (2010) for a detailed derivation.). The
+estimated Bayes factor (d
+BF 01) is determined for each data set through an approximation of
+the Savage-Dickey Density Ratio based on the MCMC draws of β. Details are provided in
+Appendix C.I.
+To evaluate this Bayesian procedure, we consider the false positive rate (that is, the
+probability a statistical test rejects a true null hypothesis; abbreviated by FP) and the false
+negative rate (FN, that is, the probability a test rejects a true alternative hypothesis). In this
+article, the estimated False Positive Rate (d
+FP; observed size with the OLS and RBE estimator)
+is the relative frequency of rejecting the true null hypothesis β = 0, while the estimated False
+Negative Rate (d
+FN; one minus the observed power with OLS and RBE estimation) is the
+relative frequency of rejecting a true alternative-hypothesis β ̸= 0.
+Under a theoretical signiﬁcance level of 5%, we observe in Table 2 quite substantial
+oversizing for the frequentist tests when the null hypothesis is true. For the Bayesian
+procedure, the priors are chosen such that d
+FP becomes close to the theoretical signiﬁcance
+level of 5%. In the case of β ̸= 0, we consider d
+FN (one minus the observed power). In this
+17
+
+
+case, our Bayesian procedure has a much smaller d
+FN rate compared to RBE. That is, the
+observed power of RBE is poor and the Bayesian estimate dominates the RBE in terms of
+d
+FP as well as d
+FN. Due to a substantial bias and small standard errors, the null hypothesis
+is rejected more often with OLS estimation, which – on the other hand – results in high
+observed power (d
+FN in Bayesian terminology).
+Table 2 [and in more details Appendix D] presents the estimated false positive (d
+FP)
+and false negative (d
+FN) rates based on the estimated Bayes factors d
+BF 01,i, i = 1, . . . , nd,
+with aR
+0 being ﬁxed at 0.1 or 0.5 or being random, with a uniform distribution over these
+two values. Here we observe an interesting trade-off between estimation and testing errors.
+Under DGP 0, choosing the smaller value of aR
+0 yields smaller MAE and RMSE, but at the
+same time a higher d
+FP rate. Under DGP 1, choosing the larger value of aR
+0 yields smaller
+MAE and RMSE, but a higher d
+FN rate. The hyperprior on aR
+0 improves this situation by
+ﬁnding a comprise between these two extremes. Figure 2 provides an intuitive reason why
+this improvement takes place. Figure 2 depicts the sampling distribution of the posterior
+mean baR
+0 , both for DGP 0 (red) and for DGP 1 (blue). While aR
+0 takes only two values 0.1 or
+0.5, the posterior mean of aR
+0 is a continuous variable that lies between 0.1 and 0.5. For each
+data set DT,i, the posterior mean of aR
+0 is provided by baR
+0,i :=
+1
+M
+PM
+m=1 aR,(m)
+0,i
+, m = 1, . . . , M,
+where aR,(m)
+0,i
+are MCMC draws of aR
+0 for the corresponding data set DT,i. Under DGP 0 we
+learn that we have no predictability and hence baR
+0 (and the corresponding coefﬁcient of
+determination) is smaller, imposing on average larger shrinkage ex-ante, compared to the
+DGP 1, where the posterior mass of baR
+0 is larger.
+To further explore the intuition behind the testing procedure using the Bayes Factor
+Figure 3 presents the 5/50/95% quantiles of estimated marginal posterior distributions
+bp (β|DT,i), i = 1, . . . , nd, by applying the kernel density estimator implemented in R, using
+default bandwidth choice. We observe that for DGP 0 we have a very spiky distribution for
+the median of bp (β|DT,i), with the spike of the shrinkage prior at 0 being ampliﬁed by the
+data observed. For DGP 1 the median of bp (β|DT,i) also has a peak at β equal to zero. We
+claim that this effect is mainly caused by our shrinkage prior. With a true value of β = 0.1
+and T = 100, the data is sufﬁciently informative to have a further, but smaller peak at 0.1.
+Appendix D.I demonstrates that for values of β equal to 0.2 (or larger) and a number of
+observations T ≥1 000 the likelihood overcomes the effect of the prior.
+In Table 2 we observe that for our Bayesian test the null hypothesis β = 0 was falsely
+rejected in approximately 6% of the simulation runs for DGP 0, while with DGP 1 we
+observe a false rejection rate of approximately 36%. Recall that the Bayes factor BF01 is
+obtained by the Savage-Dickey Density Ratio (24). In the left panel of Figure 3 the median
+18
+
+
+0
+5
+10
+15
+20
+25
+0.1
+0.2
+0.3
+0.4
+0.5
+a0
+R
+Density
+Variable
+DGP 0
+DGP 1
+Figure 2: Sampling distribution of the posterior mean baR
+0 based on posterior means baR
+0,i,
+i = 1, . . . , nd obtained from the thinned draws (aR
+0 )(m)
+i
+, m = 1, . . . , 2 000 for the Bayesian
+estimator for DGP 0 (red) and for DGP 1 (blue). White dots represent the prior values for
+aR
+0 with aR
+0 = 0.1, ¯aR
+0 = 0.5 and two ﬁlled dots represent the average of the posterior means
+baR
+0,i for DGP 0 (red) and for DGP 1 (blue).
+of the posteriors bp(β = 0|DT,i), i = 1, . . . , nd, is far above the prior p(β = 0) resulting in
+no rejection of the true null hypothesis with DGP 0 in approximately 6% of the simulation
+runs. In the right panel of Figure 3 we observe the results for DGP 1, where the median
+of the posteriors bp(β = 0|DT,i), i = 1, . . . , nd, is below p(β = 0). The fraction of samples
+where d
+BF 01 > 1 approximately corresponds to the false negative rate presented in Table 2.
+The calculation of d
+BF 01 in Table 2, as explained in Appendix C.I, slightly differs from the
+eyeballing density comparison in Figure 3.
+19
+
+
+0
+5
+10
+15
+−0.10
+−0.05
+0.00
+0.05
+0.10
+β
+Density
+DGP 0
+0
+5
+10
+15
+−0.1
+0.0
+0.1
+0.2
+0.3
+β
+Density
+DGP 1
+Variable
+5% quantile
+50% quantile
+95% quantile
+Prior
+Figure 3: 5/50/95% quantiles (dashed lines) of the estimated marginal posterior distribu-
+tions bp (β|DT,i) by the kernel density estimator implemented in R, using default bandwidth
+choice using the thinned draws β(m)
+i
+, m = 1, . . . , 2 000 for i = 1, . . . , nd. The solid red line
+shows the prior density. The left panel is the result for DGP 0 and the right panel is the
+result for DGP 1.
+V
+Application to the Financial Data
+Our empirical analysis is based on two datasets. The ﬁrst dataset (Sample 1) is based on
+Cochrane (2008)4 and comprises 78 annual observations of CRSP value-weighted returns
+from January 1926 until December 2004. Our second dataset (Sample 2) is a post-war
+sample from January 1953 until December 2021 containing 68 observations5. We construct
+the dividend-price ratio XDP
+t
+following the standard procedure in the literature (see, e.g.,
+Cochrane, 2011), where we denote the dividend-price ratio as
+XDP
+t
+:= Dt
+Pt
+= Rt
+R−
+t
+−1,
+(25)
+4We thank John Cochrane to provide data at the website https://www.johnhcochrane.com/the-dog-that-
+didnt-bark.
+5We thank Amit Goyal to provide data at the website http://www.hec.unil.ch/agoyal/.
+20
+
+
+where R−
+t is the CRSP value-weighted returns excluding the dividends and Rt is the CRSP
+value-weighted returns including the dividends deﬁned as
+Rt := Pt + Dt
+Pt−1
+,
+R−
+t :=
+Pt
+Pt−1
+,
+where Pt is the price at the end of the year t and Dt is the sum of dividends during the year
+t. The log dividend-price ratio constructed from Equation (25) and CRSP value-weighted
+log return deﬁned as
+xt = log
+ XDP
+t
+
+= log Dt −log Pt ,
+yt = log(Rt).
+For these empirical data sets, we apply model (1) and estimate the model parameters by
+means of ordinary least squares, the reduced-bias estimator of Amihud and Hurvich (2004),
+and the Bayesian approach described in Section III. The parameters of the prior remain the
+same as in Section IV. Our main focus is on the parameter β, which relates to the question
+whether asset returns can be predicted by means of the lagged log dividend-price ratio.
+When applying the Bayesian sampler, we generate M0 + M1 = 1 000 000 MCMC draws,
+burn-in equals M0 = 100 000 draws and thinning equals C = 30, that results in 30 001
+posterior draws. Some trace plots and convergence analysis are provided in Appendix E.III.
+Table 3 presents parameter estimates bβ· and results obtained from frequentist and
+Bayesian testing. For both samples, we observe that the OLS estimates are approximately
+twice as large as the estimates obtained with RBE and BAY. As already observed in Section IV,
+we claim that this effect is mainly caused by the upward bias observed with OLS estimation.
+The point estimates with BAY and RBE are quite similar in both samples. By considering
+the tests on the null hypothesis that β = 0 against the two-sided alternative β ̸= 0 for OLS
+estimation the p-values remain ≤6.2%, while for the RBE the p-values are ≥19%. In our
+simulation study, we observed strong oversizing for OLS estimation and a low empirical
+power with RBE. By contrast, while the estimated false positive rates (d
+FP) remained close
+to 5% with our Bayesian estimation, the estimated false negative rates (d
+FN) were much
+smaller than with RBE. Hence, one rationale to apply our Bayesian procedure is that BAY
+dominates RBE in terms of observed size and power. By using the Bayes factor we observe
+no predictability for Sample 1 and weak evidence for predictability with Sample 2.
+21
+
+
+Table 3: Results for β: Parameter estimate bβ·, the standard error SE(bβ·) (the standard
+deviation of β(m) after burn-in and thinning), Bayes Factor estimate d
+BF 01 for the Bayesian
+estimation, p-values for the frequentist estimation.
+Method
+bβ
+SE(bβ)
+d
+BF 01/p −value
+Sample 1
+BAY: aR
+0 random
+0.052
+0.055
+2.180
+RBE
+0.061
+0.055
+0.272
+OLS
+0.102
+0.054
+0.062
+Sample 2
+BAY: aR
+0 random
+0.067
+0.055
+0.907
+RBE
+0.065
+0.050
+0.197
+OLS
+0.113
+0.049
+0.023
+VI
+Conclusion
+Return predictability is a frequently and also controversially debated question in the asset
+pricing literature (see, e.g., Campbell, 2017; Golez and Koudijs, 2018). This article applies
+the restricted VAR model introduced in Cochrane (2008), in which the log dividend-price
+ratio, xt, follows a ﬁrst-order autoregressive process, that is xt = αx + φxt−1 + εx
+t , and asset
+returns, yt, are generated by means of yt = αy + βxt−1 + εy
+t . As pointed out already by
+Kendall (1954), the ordinary least squares estimator of φ is biased. This effect and the
+correlation of the noise terms result in biased ordinary least squares estimates of β (see
+Stambaugh, 1999).
+In this article, a Bayesian approach is developed to reduce these biases. First, to improve
+the estimation of φ, we impose a prior based on Berger and Yang (1994). Second, to obtain
+a prior for the regression coefﬁcient β we apply a Beta-prior, with parameters denoted aR
+0
+and bR
+0 , on the coefﬁcient of determination R2 in the return equation. In addition to recent
+literature (see Cadonna et al., 2020; Giannone et al., 2021; Zhang et al., 2020), we impose
+a binary prior distribution on aR
+0 . We demonstrate that this improves the performance of
+Bayesian testing. In particular, in a simulation study, we get more posterior mass on values
+aR
+0 with good false negative and false positive rates in the case of predictability and no
+predictability, respectively.
+We compare our Bayesian procedure to ordinary least squares estimation and the
+reduced-bias estimator proposed in Amihud and Hurvich (2004). The ordinary least squares
+estimator of β is upward biased resulting in strong oversizing combined with high observed
+power. By choosing the parameters of our priors such that the false positive rate is close
+22
+
+
+to the theoretical size of the frequentist test, the false negative rate obtained with our
+Bayesian approach is only slightly smaller than with ordinary least squares estimation. The
+Bayesian approach dominates the reduced-bias estimator in terms of both, observed size
+(false positive) and power (false positive).
+Finally, we apply our approach to annual CRSP value-weighted returns used in Cochrane
+(2008), namely from January 1926 until December 2004 and returns from 1953 to 2021.
+For the ﬁrst sample, the Bayesian test supports the hypothesis of no return predictability,
+while for the second dataset marginal evidence for predictability is observed.
+References
+Amihud, Yakov, and Clifford M. Hurvich, 2004, Predictive regressions: A reduced-bias
+estimation method, Journal of Financial and Quantitative Analysis 39, 813–841. 1, 3, 6,
+14, 21, 22
+Andrews, D. W. K., 1991, Heteroskedasticity and autocorrelation consistent covariance
+matrix estimation, Econometrica 59, 817–854. 43
+Ba¸stürk, Nalan, Lennart Hoogerheide, and Herman K. van Dijk, 2017, Bayesian analysis
+of boundary and near-boundary evidence in econometric models with reduced rank,
+Bayesian Analysis 12, 879–917. 3
+Berger, James O., and Ruo Yong Yang, 1994, Noninformative priors and Bayesian testing for
+the AR(1) model, Econometric Theory 10, 461–482. 3, 8, 22
+Cadonna, Annalisa, Sylvia Frühwirth-Schnatter, and Peter Knaus, 2020, Triple the gamma–a
+unifying shrinkage prior for variance and variable selection in sparse state space and
+TVP models, Econometrics 8, 20. 3, 9, 22, 28
+Campbell, John Y., 1987, Stock returns and the term structure, Journal of Financial Economics
+18, 373–399. 2
+Campbell, John Y, 2017, Financial Decisions and Markets: A Course in Asset Pricing (Princeton
+University Press). 2, 6, 22
+23
+
+
+Campbell, John Y., and Robert J. Shiller, 1988, The Dividend-Price Ratio and Expectations of
+Future Dividends and Discount Factors, The Review of Financial Studies 1, 195–228. 2, 5
+Choi, In, 2015, Almost all about unit roots: Foundations, developments, and applications
+(Cambridge University Press). 8
+Cochrane, John H., 2008, The dog that did not bark: A defense of return predictability, The
+Review of Financial Studies 21, 1533–1575. 1, 2, 3, 4, 5, 6, 20, 22, 23, 45
+, 2011, Presidential Address: Discount Rates, Journal of Finance 66, 1047–1108. 20
+de Pooter, Michiel, Francesco Ravazzolo, Rene Segers, and Herman K. van Dijk, 2008,
+Bayesian near-boundary analysis in basic macroeconomic time-series models, in Bayesian
+Econometrics vol. 23 of Advances in Econometrics pp. 331–402. Emerald Group Publishing
+Ltd. 3
+Dickey, D. A., and W. A. Fuller, 1979, Distribution of the estimators for autoregressive time
+series with a unit root, Journal of the American Statistical Association 74, 427–431. 43
+Dickey, James M, and B P Lientz, 1970, The Weighted Likelihood Ratio, Sharp Hypotheses
+about Chances, the Order of a Markov Chain, The Annals of Mathematical Statistics 41,
+214–226. 17
+Fama, Eugene F., 1970, Efﬁcient Capital Markets: A Review of Theory and Empirical Work,
+The Journal of Finance 25, 383. 2
+, and Kenneth R. French, 1988, Dividend yields and expected stock returns, Journal
+of Financial Economics 22, 3–25. 2
+Gelman, Andrew, John B. Carlin, Hal S. Stern, and Donald B. Rubin, 1995, Bayesian Data
+Analysis (Chapman and Hall/CRC). 35
+Giannone, Domenico, Michele Lenza, and Giorgio E Primiceri, 2021, Economic Predictions
+With Big Data: The Illusion of Sparsity, Econometrica 89, 2409–2437. 3, 9, 22, 28
+24
+
+
+Golez, Benjamin, and Peter Koudijs, 2018, Four centuries of return predictability, Journal of
+Financial Economics 127, 248–263. 2, 22, 44
+Grifﬁn, Jim, and Phil Brown, 2017, Hierarchical shrinkage priors for regression models,
+Bayesian Analysis 12, 135–159. 28
+Hoogerheide, L., J. F. Kaashoek, and H. K. van Dijk, 2007, On the shape of posterior densities
+and credible sets in instrumental variable regression models with reduced rank: An
+application of ﬂexible sampling methods using neural networks, Journal of Econometrics
+139, 154–180. 3
+Johnson, Norman L, Samuel Kotz, and Narayanaswamy Balakrishnan, 1995, Continuous
+univariate distributions, volume 2 . vol. 289 (John Wiley & Sons, Ltd). 9, 28
+Kastner, Gregor, and Sylvia Frühwirth-Schnatter, 2014, Ancillarity-sufﬁciency interweaving
+strategy (ASIS) for boosting MCMC estimation of stochastic volatility models, Computa-
+tional Statistics and Data Analysis 76, 408–423. 8, 10, 31
+Kendall, M. G., 1954, Note on bias in the estimation of autocorrelation, Biometrika 41,
+403–404. 2, 6, 22
+Kloek, T., and H. K. van Dijk, 1978, Bayesian estimates of equation system parameters: An
+application of integration by Monte Carlo, Econometrica 46, 1–19. 3
+Krone, Tanja, Casper J. Albers, and Marieke E. Timmerman, 2017, A comparative simulation
+study of AR(1) estimators in short time series, Quality and Quantity 51, 1–21. 8
+Kwiatkowski, D., P. C. B. Phillips, P. Schmidt, and Y. Shin, 1992, Testing the null hypothesis
+of stationarity against the alternative of a unit root, Journal of Econometrics 54, 159–178.
+43
+Lopes, Hedibert F., and Nicholas G. Polson, 2014, Bayesian Instrumental Variables: Priors
+and Likelihoods, Econometric Reviews 33, 100–121. 3, 6, 8, 10
+25
+
+
+Nagel, Stefan, 2021, Machine learning in asset pricing (Princeton University Press). 2
+Newey, Whitney K, and Kenneth D West, 1994, Automatic lag selection in covariance matrix
+estimation, The Review of Economic Studies 61, 631–653. 44
+Phillips, Peter CB, 2015, Halbert white jr. memorial jfec lecture: Pitfalls and possibilities in
+predictive regression, Journal of Financial Econometrics 13, 521–555. 3
+Poirier, D, 1996, Prior beliefs about ﬁt, Bayesian Statistics 5, 731–738. 9
+Poirier, Dale J., 1978, The effect of the ﬁrst observation in regression models with ﬁrst-order
+autoregressive disturbances, Journal of the Royal Statistical Society: Series C (Applied
+Statistics) 27, 67–68. 7
+Rossi, Peter E., Greg M. Allenby, and Robert McCulloch, 2006, Bayesian Statistics and
+Marketing (John Wiley & Sons, Ltd). 8
+Ruud, Paul A., 2000, An Introduction to Classical Econometric Theory (Oxford University
+Press: New York). 6
+Schotman, Peter, and Herman K. van Dijk, 1991, A Bayesian analysis of the unit root in real
+exchange rates, Journal of Econometrics 49, 195–238. 3
+Schotman, Peter C., and Herman K. van Dijk, 1991, On Bayesian routes to unit roots, Journal
+of Applied Econometrics 6, 387–401. 3, 8
+Stambaugh, Robert F., 1999, Predictive regressions, Journal of Financial Economics 54,
+375–421. 2, 3, 6, 7, 8, 15, 22
+Wachter, Jessica A., and Missaka Warusawitharana, 2009, Predictable returns and asset
+allocation: Should a skeptical investor time the market?, Journal of Econometrics 148,
+162–178. 9
+, 2015, What is the chance that the equity premium varies over time? Evidence from
+regressions on the dividend-price ratio, Journal of Econometrics 186, 74–93. 9, 29
+26
+
+
+Wagenmakers, Eric-Jan, Tom Lodewyckx, Himanshu Kuriyal, and Raoul Grasman, 2010,
+Bayesian hypothesis testing for psychologists: A tutorial on the savage–dickey method,
+Cognitive psychology 60, 158–189. 17
+Welch, Ivo, and Amit Goyal, 2008, A comprehensive look at the empirical performance of
+equity premium prediction, The Review of Financial Studies 21, 1455–1508. 2
+Zellner, Arnold, Tomohiro Ando, Nalan Ba¸sturk, Lennart Hoogerheide, and Herman K. van
+Dijk, 2014, Bayesian analysis of instrumental variable models: Acceptance-rejection
+within direct Monte Carlo, Econometric Reviews 33, 3–35. 3
+Zhang, Yan Dora, Brian P Naughton, Howard D Bondell, and Brian J Reich, 2020, Bayesian
+Regression Using a Prior on the Model Fit: The R2-D2 Shrinkage Prior, Journal of the
+American Statistical Association 117, 862–874. 3, 9, 10, 22, 28
+Appendices
+27
+
+
+A
+Priors
+A.I
+Explicit Prior on R2
+We specify a direct prior on R2 similar to Giannone et al. (2021) and Zhang et al. (2020).
+Giannone et al. (2021) impose priors on standardized covariates, i.e. E (xjt) = 0 and
+V (xjt) = 1 and obtain the following priors for the regression coefﬁcients β⋆
+j in the standard-
+ized model:
+β⋆
+j |σ2
+y ∼N
+ 0, σ2
+yΣβ
+
+,
+where Σβ is ﬁxed. For standardized covariates, Giannone et al. (2021) deﬁne R2 uncondi-
+tional on β:
+R2 =
+N · Σβ
+N · Σβ + N ,
+where N is the dimension of the regression parameter. For N = 1, this reduces to
+R2 =
+Σβ
+Σβ + 1 ∼B
+ aR
+0 , bR
+0
+
+,
+aR
+0 > 0, bR
+0 > 0,
+(26)
+where we impose a Beta prior on R2. The Beta distribution is the natural candidate for the
+prior on R2 since the support of the Beta distribution is [0, 1] and the Beta distribution is
+ﬂexible enough to model different prior beliefs regarding R2. Using Σβ = R2/(1 −R2) and
+the relationship between the Beta distribution and the Beta prime distribution (see, e.g.,
+Johnson et al., 1995), we obtain the following hierarchical prior:
+β⋆|σ2
+y, Σβ ∼N
+ 0, σ2
+yΣβ
+
+,
+Σβ ∼BP
+ aR
+0 , bR
+0
+
+.
+Using Cadonna et al. (2020, Lemma 1), it can be shown that this prior is equivalent to a
+triple gamma prior, also known as a normal-gamma-gamma prior (Grifﬁn and Brown, 2017),
+where we deﬁne ΣR = bR
+0
+aR
+0 Σβ:
+β⋆|σ2
+y, ΣR ∼N
+
+0, σ2
+y
+aR
+0
+bR
+0
+ΣR
+
+,
+ΣR ∼F2aR
+0 ,2bR
+0 .
+28
+
+
+To apply this prior to our predictive system in Equation (1), we ﬁrst transform it such that
+E[xt] = 0 and V[xt] = 1 is standardized:
+yt = (αy)⋆+ β⋆(xt−1 −αx/(1 −φ))
+p
+σ2
+xx
++ ϵy
+t ,
+ϵy
+t ∼N
+ 0, σ2
+y
+
+,
+where σ2
+xx := σ2
+x/(1 −φ2) is equal to the unconditional variance of the covariate xt, where
+(xt)t∈Z following the AR(1)-process in Equation (1). Matching priors yields the following
+prior for β = β⋆/
+p
+σ2
+xx:
+β|φ, σ2
+x, σ2
+y, Σβ ∼N
+
+0, Σβ
+σ2
+y(1 −φ2)
+σ2
+x
+
+,
+Σβ ∼BP
+ aR
+0 , bR
+0
+
+.
+(27)
+This leads to an immediate extension of the prior of Wachter and Warusawitharana (2015)
+by allowing Σβ (in Wachter and Warusawitharana (2015) notation this is σ2
+η) to be a random
+variable following the beta-prime distribution Σβ ∼BP
+ aR
+0 , bR
+0
+
+instead of assuming a
+ﬁxed value.6 Since we operate in model (5), we express σ2
+y/σ2
+x in terms of the parameters
+(ψ, ˜σ2
+y, σ2
+x) and deﬁne the prior variance for β as:
+Σβ
+0(ψ, ˜σ2
+y, σ2
+x, φ) = Σβ
+σ2
+y(1 −φ2)
+σ2
+x
+= Σβ(1 −φ2)
+ ˜σ2
+y
+σ2
+x
++ ψ2
+−1
+.
+(28)
+The parameters aR
+0 and bR
+0 determine the prior shape of the prior distribution on R2 and the
+induced prior on β discussed in Section A. Figure 4 presents the density plots for different
+values of aR
+0 and bR
+0 .
+6Another important difference is that we do not condition on β in the prior for R2.
+29
+
+
+0
+5
+10
+15
+0.00
+0.05
+0.10
+0.15
+0.20
+R2
+Density
+Variable
+a0
+R = 1
+a0
+R = 0.5
+a0
+R = 0.1
+a0
+R random
+Priors for R2
+Figure 4: Priors on R2. The prior on R2 is deﬁned in Equation (26) with different values
+for aR
+0 and bR
+0 being ﬁxed to one. The ﬁrst prior (red) is a ﬂat prior with aR
+0 = 1 and bR
+0 = 1.
+The second prior (green) has aR
+0 = 0.5 and bR
+0 = 1. The third prior (cyan) has aR
+0 = 0.1 and
+bR
+0 = 1. The fourth prior (purple) has a hyperprior on aR
+0 with aR
+0 = ¯aR
+0 = 0.5 with probability
+paR
+0 = 0.5 and aR
+0 = aR
+0 = 0.1 with probability 1 −paR
+0 = 0.5 discussed in Section A.
+B
+MCMC Details
+30
+
+
+B.I
+Details for Sampling (αx, φ)
+In this section, we discuss the sampling procedure for θ1|x, ˜u, ˜σ2
+x, where θ1 := (αx, φ) and
+˜σ2
+x is deﬁned in (18). For a comprehensive review please refer to Kastner and Frühwirth-
+Schnatter (2014). We consider the centered parameterization, namely Equation (1). To
+sample θ1, we apply an independence Metropolis-Hastings algorithm. To increase the MH
+acceptance rate, we employ an auxiliary regression model with the conjugate prior
+paux(θ1|˜σ2
+x) ∼N2(b0, ˜σ2
+xB0)
+as auxiliary prior for θ1 with
+B0 = diag(B11
+0 , B22
+0 ), with B11
+0 = 1012, B22
+0 = 108,
+b0 = (0, 0).
+This auxiliary prior allows us to derive the auxiliary conditional posterior distribution
+θ1|x, ˜u, ˜σ2
+x, given by:
+θ1|x, ˜u, ˜σ2
+x ∼N2(bT, ˜σ2
+xBT),
+(29)
+with BT = (X
+′X + B−1
+0 )−1 and bT = BT[X
+′(x −˜u) + B−1
+0 b0], where X is a T × 2 matrix
+with the t-th row given by (1, xt−1) 7. Using the auxiliary posterior (29) as proposal in an
+independence MH algorithm, a new value θnew
+1
+is proposed and accepted with probability
+min(1, A), where
+A = p(x0|θnew
+1 , σ2
+x)
+p(x0|θ1, σ2
+x) ×
+p
+
+β|Σβ
+0(φnew, ·)
+
+p
+
+β|Σβ
+0(φ, ·)
+
+× p(θnew
+1 )
+p(θ1) × paux(θ1)
+paux(θnew
+1 ).
+(30)
+The ﬁrst term in Equation (30) is the ratio of densities for the initial observation x0
+discussed in Equation (5), the second term is the ratio of priors for β since the prior
+β|φ ∼N
+
+0, Σβ
+0(φ, ·)
+
+depends on φ and serves as an additional likelihood term which has
+to be added to the acceptance rate, the third term is the ratio of priors that depends on
+the choice of the prior discussed in Section A and the fourth term in Equation (30) is the
+7Please note that x := (xt)t=1,...,T
+31
+
+
+correction term that corresponds to the auxiliary priors employed to derive the auxiliary
+distribution θ1|x, ˜u, ˜σ2
+x in (29). The expression for log(A) becomes
+log(A) = 1
+2 log
+1 −(φnew)2
+1 −φ2
+
++
+1
+2σ2
+x
+
+(x0 −µ)2(1 −φ2) −(x0 −µ
+new)2(1 −(φ
+new)2)
+
++ log( 1 −φ
+1 −φnew) +
+1
+2Σαx
+0
+
+(µ −µαx
+0 )2 −(µ
+new −µαx
+0 )2
++ 1
+2 log
+
+1 −φ2
+1 −(φnew)2
+
++
+1
+2˜σ2
+x
+[θ
+new
+1
+′B−1
+0 θ
+new
+1
+−θ1
+′B−1
+0 θ1],
+(31)
+where we deﬁne µ := αx/(1 −φ) and µnew := (αx)new/(1 −φnew) and log(A) stands for the
+natural logarithm of A.
+32
+
+
+B.II
+Sampling Details for Σβ
+Given Σβ, we ﬁrst sample from the posterior distribution of Zβ|Σβ. Combing the prior
+distribution for Zβ with the prior distribution for Σβ conditional on Zβ,
+p(Zβ) ∼G(aR, 1) ∝ZaR−1
+β
+exp(−Zβ),
+p(Σβ|Zβ) ∼IG(bR, Zβ) ∝
+ 1
+Σβ
+bR+1
+× exp
+
+−Zβ
+Σβ
+
+× ZbR
+β ,
+the posterior distribution of Zβ|Σβ is given by
+p(Zβ|Σβ) ∝p(Σβ|Zβ)p(Zβ) ∝Z
+bR
+0
+β exp
+
+−Zβ
+Σβ
+
+Z
+aR
+0 −1
+β
+exp(−Zβ)
+∝p(Zβ|Σβ) ∝Z
+bR
+0 +aR
+0 −1
+β
+exp
+
+−Zβ
+
+1 + 1
+Σβ
+
+∼G
+
+aR
+0 + bR
+0 , 1 + 1
+Σβ
+
+.
+Next, we sample from the posterior distribution of Σβ, combining the prior distribution for
+β with the prior distribution of Σβ conditional on Zβ:
+p(β|Σβ, φ, σ2
+x, ˜σ2
+y, ψ) ∼N
+ 
+0, Σβ(1 −φ2)
+ ˜σ2
+y
+σ2
+x
++ ψ2
+−1!
+,
+p(Σβ|Zβ) ∼IG(bR, Zβ) ∝
+ 1
+Σβ
+bR+1
+× exp
+
+−Zβ
+Σβ
+
+.
+Hence, the posterior for Σβ is given
+p(Σβ|·) ∝p(β|Σβ, φ, σ2
+x, ˜σ2
+y, ψ) × p(Σβ|Zβ)
+∝
+ 1
+Σβ
+bR
+0 + 1
+2 +1
+× exp
+ 
+−1
+Σβ
+"
+β2
+2(1 −φ2)
+ ˜σ2
+y
+σ2
+x
++ ψ2
+−1
++ Zβ
+#!
+,
+which results in
+p(Σβ|·) ∼IG
+
+bR
+0 + 1
+2, Zβ + Sβ
+
+and
+Sβ =
+β2
+2(1 −φ2)
+ ˜σ2
+y
+σ2
+x
++ ψ2
+−1
+.
+33
+
+
+B.III
+Sampling of aR
+0
+In this section, we discuss the sampling procedure for p(aR
+0 |Σβ), where we apply a MH step
+with acceptance rate min{1, A}, where
+A = p
+ (aR
+0 )new|Σβ
+
+p (aR
+0 |Σβ)
+× q
+ aR
+0 |(aR
+0 )new
+q ((aR
+0 )new|aR
+0 ) ,
+where the ﬁrst term is the posterior ratio and the last term is the ratio of the proposal
+densities. We choose a symmetric proposal density q
+ aR
+0 |(aR
+0 )new
+= q
+ (aR
+0 )new|aR
+0
+
+, where
+the proposal ratio cancels. For the ﬁrst term we can write
+p
+ (aR
+0 )new|Σβ
+
+p (aR
+0 |Σβ)
+= p
+ Σβ|(aR
+0 )new
+p
+ (aR
+0 )new
+p (Σβ|aR
+0 ) p (aR
+0 )
+,
+where p
+ Σβ|aR
+0
+
+is the density of a Beta prime distribution:
+p
+ Σβ|aR
+0
+
+=
+1
+B(aR
+0 , bR
+0 )(Σβ)aR
+0 −1 (1 + Σβ)−(aR
+0 +bR
+0 ) .
+This follows from the fact that only the prior of Σβ depends on aR
+0 , while the remaining
+parameters are independent of aR
+0 , given Σβ. Given a binary prior distribution for aR
+0 with
+two values with equal probability, we obtain the expression
+log(A) =
+ (aR
+0 )
+new −aR
+0
+
+[log(Σβ) −log(1 + Σβ)]
+(32)
++ log Γ
+ aR
+0
+
+−log Γ
+ aR
+0 + bR
+0
+
++ log Γ
+ (aR
+0 )
+new + bR
+0
+
+−log Γ
+ (aR
+0 )
+new
+,
+and Γ (z) denotes the Euler’s Gamma function.
+34
+
+
+B.IV
+Convergence Diagnostics
+To ensure satisfactory performance of the sampler we perform a convergence analysis for
+the M thinned posterior draws ξ(m)
+i
+, m = 1, . . . , M, for each data set DT,i, i = 1, . . . , n, on a
+separate basis. By following Gelman et al. (1995)[Chapter 11.5] the Effective sample size
+(ESS) is obtained by means of
+M eff
+i
+:=
+M
+1 + 2 P∞
+ℓ=1 ρi,ℓ
+,
+where is ρi,ℓis the autocorrelation of ξ(m)
+i
+at lag ℓ. To estimate the “long run correlation
+term“ in the denominator we use the coda package8 in R, which relies on estimating the
+spectral density at frequency zero. This results in the estimates c
+M eff
+i
+, i = 1, . . . , n. We
+exclude those n −nd data sets DT,i where c
+M eff
+i
+is less than a third of the actual sample
+size after burn-in and thinning, denoted by M in the main text. In addition, we analyze
+visually the trace plots for ξ(m)
+i
+to conﬁrm that mixing is satisfactory and we have reached
+the stationary distribution of the Markov chain considered.
+8See the package website: https://cran.r-project.org/web/packages/coda/coda.pdf
+35
+
+
+C
+Bayesian Testing
+C.I
+Computation of Bayes Factors via the Savage-Dickey Density Ratio
+Since the prior density p(β) deﬁned in Section A has no closed form we use the hierarchical
+representation,
+p(β|ψ) ∼N (0, g(ψ)) , where ψ ∼p(ψ),
+and g(ψ) is a non-linear function of the model parameters ψ. The prior p(β) can then be
+approximated by
+p(β) =
+Z
+p(β|ψ)p(ψ)dψ = lim
+M→∞
+1
+M
+M
+X
+m=1
+pN
+ β; 0, g(ψ(m))
+
+,
+where pN(β; 0, S) is the pdf of a Gaussian distribution with mean 0 and variance S and
+ψ(m) ∼p(ψ) are independent draws from p(ψ). To approximate the prior ordinate p(β = 0),
+we evaluate the densities at pN
+ 0; 0, g(ψ(m))
+
+and obtain
+p(β = 0) = lim
+M→∞
+1
+M
+√
+2π
+M
+X
+m=1
+1
+p
+g(ψ(m))
+.
+(33)
+The posterior density of p(β|DT) has the following representation
+p(β|DT) =
+Z
+p(β, ψ|DT)dψ =
+Z
+pN(β|ψ, DT)p(ψ|DT)dψ,
+where ψ are all parameters that appear in the conditioning argument in Step 1 of the MCMC
+sampler described in Algorithm 1:
+β|ψ, DT ∼N (β; bT(ψ), BT(ψ)) ,
+where bT is the second element of µT and BT is the second diagonal element of ΣT deﬁned
+in Equation (15). Therefore p(β|DT) can be approximated by
+p(β|DT) = lim
+M→∞
+1
+M
+M
+X
+m=1
+pN
+
+β; b(m)
+T
+, B(m)
+T
+
+,
+36
+
+
+where b(m)
+T
+and B(m)
+T
+are the conditional posterior moments, when sampling β(m) at the m-th
+iteration of the sampler. To approximate the posterior ordinate p(β = 0|DT), we evaluate
+the densities at pN(0; b(m)
+T
+, B(m)
+T
+) and obtain
+p(β = 0|DT) = lim
+M→∞
+1
+M
+√
+2π
+M
+X
+m=1
+1
+q
+B(m)
+T
+exp
+"
+−(b(m)
+T
+)2
+2B(m)
+T
+#
+(34)
+By combining (33) and (34), we could estimate BF01 in (24) by the ﬁnite sample estimators
+of prior and the posterior ordinate at 0:
+d
+BF 01 =
+1
+M
+PM
+m=1
+1
+q
+B(m)
+T
+exp
+"
+−
+
+b(m)
+T
+2
+2B(m)
+T
+#
+1
+M
+PM
+m=1
+1
+q
+g(ψ(m))
+.
+However, given that the distribution might be right-skewed we use the median estimator
+instead of the mean [the posterior median minimizes the error under the L1 loss function].
+This results in the following estimator of BF01:
+d
+BF 01 =
+Q0.5,M
+ 
+1
+q
+B(m)
+T
+exp
+"
+−
+
+b(m)
+T
+2
+2B(m)
+T
+#!
+Q0.5,M
+
+1
+q
+g(ψ(m))
+
+,
+(35)
+where Q0.5,M(ξ(m)) denotes the median of the M draws of ξ(m).
+C.II
+An Example on Bayes Factors
+We illustrate the idea of the d
+FP and d
+FN measures that are based on the Bayes factor in
+Figure 5. The blue line is the hypothetical distribution of the Bayes Factor under DGP 1
+and the red line is the hypothetical distribution of the BF under DGP 0. Given the value
+BF01 and the threshold C we have a decision rule whether we have predictability or not.
+If BF01 < (≥) K = 1 we decide that we have (no) predictability because the posterior
+distribution is smaller (larger) than the prior distribution in Equation (24). The ﬁlled
+blue and red areas indicate the d
+FN and d
+FP rates respectively. For example, the integral
+of the red area shows the probability of observing BF01 < K and deciding that we have
+predictability given that we have DGP 0 (False Positive rate). Alternatively, the integral
+of the blue area shows the probability of observing BF01 > K and deciding that we have
+no predictability given that we have DGP 1 (False Negative rate). These two measures
+37
+
+
+0.0
+0.2
+0.4
+0.6
+0.8
+0.0
+0.5
+1.0
+1.5
+2.0
+Bayes Factor
+Density
+Variable
+DGP 0
+DGP 1
+Figure 5: Hypothetical distribution of the Bayes Factors under DGP 0 (red line) and DGP 1
+(blue line). The vertical line indicates the testing threshold K = 1. The red area represents
+the size of the test and the blue area represents the power of the test.
+are especially important since our ultimate goal is to test whether the dividend-price ratio
+predicts future returns (or not). This means that for real data we might not be interested in
+the value of the coefﬁcient in the predictive regression per se, but rather if it is statistically
+signiﬁcant or not.
+C.III
+Simulation Results on Bayes Factors
+We analyze the result for d
+FP and d
+FN in more details in Figure 6 that shows the sampling
+distribution of the Bayes Factor for DGP 0 and DGP 1 similar to the example in Figure (5).
+The vertical line (equals 1) indicates the threshold K above which we conclude that there is
+no predictability. In Figure 6 we analyze the sampling distribution of the t-values for DGP
+0 and DGP 1 for OLS and RBE. The vertical lines (equal to −1.96 and 1.96) indicate the
+standard thresholds when we reject/non-reject the null hypothesis of no predictability at the
+5% signiﬁcance level. The ﬁlled blue area indicates the d
+FN rate that shows the situation
+when we conclude that there is no predictability whereas we do have one. The red ﬁlled area
+represents the d
+FP, meaning that we conclude that there is predictability, whereas we do not
+have one. For the OLS we have violations for the right tail of the sampling distribution under
+DGP 0, meaning that we detect predictability for β = 0. For RBE we decrease the bias by
+shifting the sampling distribution of β close to zero. This decreases most of the t-values, but
+t-values smaller than −1.96 contribute to the d
+FP rate. Under Bayesian testing, we observe
+38
+
+
+0.0
+0.2
+0.4
+0.6
+0
+5
+10
+15
+Bayes Factor
+Density
+Bayes Factor
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0
+2
+4
+t−value
+Density
+t−values: OLS
+0.0
+0.1
+0.2
+0.3
+0.4
+−2
+0
+2
+t−value
+Density
+t−values: RBE
+Variable
+DGP 0
+DGP 1
+Figure 6: Sampling distribution of the Bayes Factor for the parameter β for the Bayesian
+estimator (upper panel) and sampling distribution for the t-values for the frequentist
+estimators OLS (lower left panel) and RBE (lower right panel). The left panel is the result
+for DGP 0 and the right panel is the result for DGP 1.
+that the sampling distribution of the Bayes Factor for DGP 0 is rather ﬂat, whereas for DGP 1
+it concentrates at values close to zero.
+39
+
+
+D
+Robustness Checks regarding β and aR
+0
+We analyze additional cases where β ∈{0, 0.025, 0.05, 0.075, 0.1, 0.2} and denote the cor-
+responding simulation settings as DGPi for i ∈{0, . . . , 5} respectively. Additionally, we
+analyze the case when the prior parameter aR
+0 is ﬁxed and equals either 0.1 or 0.5 and bR
+0
+equals 1. We compare the performance of these two methods with the results presented
+in Table 2. We investigate how the performance of the methods changes if we change
+the level of predictability. We expect that for smaller values of β it would be harder to
+reject the null and for larger values of β easier to reject the null. The results presented in
+Table 4 conﬁrm these expectations. The estimated false negative rates (observed power) are
+monotonically increasing in β. The observed power is high for OLS. For larger values of β
+the difference between the Bayesian estimator and OLS decreases and for β = 0.2 we have
+even better-observed power for the Bayesian estimator compared to OLS. In terms of MAE
+and RMSE, the results are stable for OLS and RBE, while deteriorating for the Bayesian
+estimator. This follows from the choice of a prior that puts a lot of mass on small values of
+β, affecting the posterior.
+40
+
+
+Table 4: Measures of the estimation quality for bβ (multiplied by 100): Bias, Standard
+deviation, MAE, RMSE, estimated False Positive (d
+FP) and estimated False Negative
+rates (d
+FN).
+Three estimation methods: OLS, RBE and BAY. We have 6 DGPs where
+β ∈{0, 0.025, 0.05, 0.075, 0.1, 0.2} and bR
+0 = 1.
+Method
+B(bβ, β)
+σ(bβ)
+MAE(bβ, β)
+RMSE(bβ, β)
+-
+β = 0
+d
+FP
+OLS
+4.33
+6.56
+5.77
+7.86
+8.14
+RBE
+0.47
+6.69
+5.1
+6.71
+7.21
+BAY: aR
+0 random
+1.94
+3.93
+2.55
+4.38
+6.14
+BAY: aR
+0 = 0.1
+1.32
+2.69
+1.62
+2.99
+7.36
+BAY: aR
+0 = 0.5
+3.32
+5.09
+4.17
+6.07
+4.52
+β = 0.025
+d
+FN
+OLS
+4.09
+6.39
+5.5
+7.58
+86.1
+RBE
+0.23
+6.52
+4.94
+6.52
+94.4
+BAY: aR
+0 random
+0.8
+4.51
+2.83
+4.58
+88.79
+BAY: aR
+0 = 0.1
+-0.25
+3.66
+2.39
+3.67
+86.75
+BAY: aR
+0 = 0.5
+2.52
+5.28
+4.08
+5.85
+91.88
+β = 0.05
+d
+FN
+OLS
+4.49
+6.68
+5.9
+8.05
+70.17
+RBE
+0.61
+6.81
+5.2
+6.84
+88.76
+BAY: aR
+0 random
+0.2
+5.41
+3.89
+5.41
+77.03
+BAY: aR
+0 = 0.1
+-1.26
+4.9
+3.82
+5.06
+73.4
+BAY: aR
+0 = 0.5
+1.8
+5.9
+4.26
+6.17
+85.69
+β = 0.075
+d
+FN
+OLS
+4.64
+6.38
+5.92
+7.88
+48.4
+RBE
+0.75
+6.5
+4.91
+6.54
+80
+BAY: aR
+0 random
+0.09
+5.96
+4.5
+5.95
+58.51
+BAY: aR
+0 = 0.1
+-2.38
+5.06
+4.83
+5.59
+57.75
+BAY: aR
+0 = 0.5
+1.95
+6.26
+4.73
+6.56
+70.36
+β = 0.1
+d
+FN
+OLS
+4.46
+6.67
+5.89
+8.02
+28.3
+RBE
+0.6
+6.8
+5.2
+6.83
+63.27
+BAY: aR
+0 random
+0.27
+6.83
+5.16
+6.84
+36.19
+BAY: aR
+0 = 0.1
+-2.11
+6.67
+5.78
+6.99
+34.91
+BAY: aR
+0 = 0.5
+1.58
+6.2
+4.82
+6.39
+52.98
+β = 0.2
+d
+FN
+OLS
+4.34
+6.6
+5.82
+7.9
+0.39
+RBE
+0.47
+6.73
+5.18
+6.74
+3.27
+BAY: aR
+0 random
+1.86
+6.65
+5.14
+6.91
+0.3
+BAY: aR
+0 = 0.1
+1.22
+6.6
+5.07
+6.71
+0.53
+BAY: aR
+0 = 0.5
+2.72
+6.45
+5.2
+7
+1.3
+41
+
+
+Table 5: Measures of the estimation quality for bβ (multiplied by 100): Bias, Standard
+deviation, MAE, RMSE, estimated False Positive (d
+FP) and estimated False Negative
+rates (d
+FN).
+Three estimation methods: OLS, RBE and BAY. We have 6 DGPs where
+β ∈{0, 0.025, 0.05, 0.075, 0.1, 0.2} and bR
+0 = 0.5.
+Method
+B(bβ, β)
+σ(bβ)
+MAE(bβ, β)
+RMSE(bβ, β)
+-
+β = 0
+d
+FP
+OLS
+4.33
+6.56
+5.77
+7.86
+8.14
+RBE
+0.47
+6.69
+5.1
+6.71
+7.21
+BAY: aR
+0 random
+2.03
+4.29
+2.65
+4.74
+4.3
+BAY: aR
+0 = 0.1
+1.59
+3.46
+1.91
+3.81
+7.5
+BAY: aR
+0 = 0.5
+3.1
+4.87
+4.04
+5.77
+1.91
+β = 0.025
+d
+FN
+OLS
+4.09
+6.39
+5.5
+7.58
+86.1
+RBE
+0.23
+6.52
+4.94
+6.52
+94.4
+BAY: aR
+0 random
+1.09
+4.82
+3.08
+4.94
+91.48
+BAY: aR
+0 = 0.1
+0.1
+4.13
+2.52
+4.13
+87.7
+BAY: aR
+0 = 0.5
+2.68
+5.48
+4.09
+6.1
+94.78
+β = 0.05
+d
+FN
+OLS
+4.49
+6.68
+5.9
+8.05
+70.17
+RBE
+0.61
+6.81
+5.2
+6.84
+88.76
+BAY: aR
+0 random
+0.46
+5.68
+4.12
+5.69
+80.72
+BAY: aR
+0 = 0.1
+-0.85
+5.06
+3.82
+5.12
+73.42
+BAY: aR
+0 = 0.5
+1.91
+5.75
+4.35
+6.05
+91.13
+β = 0.075
+d
+FN
+OLS
+4.64
+6.38
+5.92
+7.88
+48.4
+RBE
+0.75
+6.5
+4.91
+6.54
+80
+BAY: aR
+0 random
+0.42
+6.26
+4.74
+6.27
+66.43
+BAY: aR
+0 = 0.1
+-1.6
+5.72
+4.87
+5.94
+57.49
+BAY: aR
+0 = 0.5
+2.04
+6.59
+4.89
+6.89
+79.25
+β = 0.1
+d
+FN
+OLS
+4.46
+6.67
+5.89
+8.02
+28.3
+RBE
+0.6
+6.8
+5.2
+6.83
+63.27
+BAY: aR
+0 random
+1.04
+7.06
+5.46
+7.13
+43.22
+BAY: aR
+0 = 0.1
+-0.91
+6.79
+5.64
+6.85
+31.99
+BAY: aR
+0 = 0.5
+1.95
+6.14
+4.65
+6.44
+63.76
+β = 0.2
+d
+FN
+OLS
+4.34
+6.6
+5.82
+7.9
+0.39
+RBE
+0.47
+6.73
+5.18
+6.74
+3.27
+BAY: aR
+0 random
+2.17
+6.7
+5.28
+7.03
+1.7
+BAY: aR
+0 = 0.1
+1.67
+6.6
+5.18
+6.81
+0.4
+BAY: aR
+0 = 0.5
+2.83
+6.25
+5.03
+6.86
+2.8
+42
+
+
+D.I
+Different Values for β and T
+In Figure 7 we present the estimated marginal posterior distributions bp (β|DT,i) by the kernel
+density estimator using the thinned draws β(m)
+i
+, m = 1, . . . , 2 000 for i = 1, . . . , nd for three
+DGP, where we increase the sample size T and/or the value of β. The results indicate that
+the effect of the prior decreases as more observations or a larger level of predictability is
+observed.
+E
+Financial Data
+E.I
+Testing Stationarity
+This section brieﬂy investigates whether the data DT is stationary. For simulated data,
+we considered a solution of the linear stochastic difference equation (1) on Z, where
+|φ| < 1 results in a stationary stochastic process (xt, yt)′
+t∈Z. [Since the noise terms ϵt are
+iid. normally distributed we can establish weak and strong stationarity.] For our empirical
+data sets considered in Section V we investigate this question by visual inspection of the
+autocorrelation function (ACF) and the partial autocorrelation function (PACF), and running
+augmented Dickey-Fuller (ADF) tests (Dickey and Fuller, 1979) as well as the KPSS test
+(Kwiatkowski et al., 1992). Here the EVIEWS 13 package was used.
+Returns yt: For the empirical returns used in this article, all autocorrelations as well
+as partial autocorrelations for lag orders ≤30 are insigniﬁcant; see Figure 8. For the
+augmented Dickey-Full test we reject the null hypothesis of a unit root at a 1% signiﬁcance
+level, while for the KPSS test the null hypothesis that the time-series is integrated of order
+zero is not rejected at a signiﬁcance level of 10%. These results are robust in the number
+of lags used for the augmented Dickey-Fuller test and in the bandwidth used to obtain an
+estimate of the long-run variance in the case of the KPSS test.
+Log dividend-price ratio xt: The autocorrelations and the partial autocorrelations have
+the typical form expected for a ﬁrst-order autoregressive process. That is, a decay of auto-
+correlations to zero, the ﬁrst-order autocorrelation is around 0.9 in Figure 9. The partial
+autocorrelations become insigniﬁcant for lag orders ≥2. Hence, the ACF and PACF support
+the assumption of a stationary ﬁrst-order autoregressive process for both price-dividend time
+series. The results become more complicated when we look at the output from augmented
+Dickey-Fuller and KPSS tests. For the augmented Dickey-Fuller test we do not reject the null
+hypothesis of a unit root at usual signiﬁcance levels. For the KPSS the results are mixed. For
+example, when using the bandwidth selection proposed in Andrews (1991) and the Bartlett
+43
+
+
+0
+10
+20
+30
+−0.1
+0.0
+0.1
+0.2
+0.3
+β
+Density
+β = 0.1 and T = 1000
+0
+5
+10
+15
+20
+−0.1
+0.0
+0.1
+0.2
+0.3
+β
+Density
+β = 0.15 and T = 500
+0.0
+2.5
+5.0
+7.5
+10.0
+−0.1
+0.0
+0.1
+0.2
+0.3
+β
+Density
+β = 0.2 and T = 100
+Variable
+5% quantile
+50% quantile
+95% quantile
+Prior
+Figure 7: 5/50/95% quantiles (dashed lines) of the estimated marginal posterior distribu-
+tions bp (β|DT,i) by the kernel density estimator implemented in R, using default bandwidth
+choice using the thinned draws β(m)
+i
+, m = 1, . . . , 2 000 for i = 1, . . . , nd. The top panel is the
+result for β = 0.1 and T = 1 000. The middle panel is the result for β = 0.15 and T = 5 000.
+The bottom panel is the result for β = 0.2 and T = 100.
+kernel we do not reject the null hypothesis that the data is integrated of order zero at a 5%
+signiﬁcance level, while with the Newey and West (1994) selection rule and the Bartlett
+kernel the null-hypothesis is rejected when applying a signiﬁcance level of 5%.
+We claim that these mixed results are at least partially caused by the relatively short
+time-series dimension. Golez and Koudijs (2018) analyze annual US data from 1629 until
+2015. The autoregressive coefﬁcient for the entire period equals 0.78. However, it becomes
+more persistent in recent times. For the sample from 1945 until 2015, for instance, the
+44
+
+
+−0.2
+−0.1
+0.0
+0.1
+0.2
+0
+5
+10
+15
+20
+25
+30
+Lag
+ACF
+Sample 1
+−0.2
+−0.1
+0.0
+0.1
+0.2
+0
+5
+10
+15
+20
+25
+30
+Lag
+PACF
+Sample 1
+−0.2
+−0.1
+0.0
+0.1
+0.2
+0
+5
+10
+15
+20
+25
+30
+Lag
+ACF
+Sample 2
+−0.2
+−0.1
+0.0
+0.1
+0.2
+0
+5
+10
+15
+20
+25
+30
+Lag
+PACF
+Sample 2
+Figure 8: ACF and PACF plots for log returns yt. The upper panel is the result for Sample 1
+and the lower panel is the result for Sample 2. The left panel is the ACF plot and the right
+panel is the PACF plot. The dotted lines show 95% conﬁdence bands.
+estimate of the autoregressive coefﬁcient is approximately equal to 0.9. For this larger data
+set, the authors rejected the null hypothesis of a unit root for the dividend-price ratio at a
+1% conﬁdence level using an augmented Dickey-Fuller test. By using this result and the
+structure of the ACF and PACF we follow the literature (see, e.g., Cochrane, 2008) and
+consider the log Log dividend-price ratio xt ratio to be stationary.
+45
+
+
+0.0
+0.3
+0.6
+0.9
+0
+5
+10
+15
+20
+25
+30
+Lag
+ACF
+Sample 1
+0.0
+0.3
+0.6
+0.9
+0
+5
+10
+15
+20
+25
+30
+Lag
+PACF
+Sample 1
+0.0
+0.3
+0.6
+0.9
+0
+5
+10
+15
+20
+25
+30
+Lag
+ACF
+Sample 2
+0.0
+0.3
+0.6
+0.9
+0
+5
+10
+15
+20
+25
+30
+Lag
+PACF
+Sample 2
+Figure 9: ACF and PACF plots for log dividend-price ratio xt. The upper panel is the result
+for Sample 1 and the lower panel is the result for Sample 2 The left panel is the ACF plot
+and the right panel is the PACF plot. The dotted lines show 95% conﬁdence bands.
+E.II
+Additional Results: Estimates of the Marginal Posteriors of β
+Figure 10 presents the prior and estimated marginal posterior densities bp (β|DT, Sample 1)
+for the empirical Sample 1 (left panel) and bp (β|DT, Sample 2) for Sample 2 (right panel),
+respectively. The posterior for Sample 1 has a larger spike at zero than the prior distribution
+that is in a line with the estimated Bayes Factor being larger than one in Table 3. On
+the other hand, for Sample 2 the posterior distribution is slightly smaller than the prior
+at zero indicating that there is weak evidence of predictability. In addition, the posterior
+distributions can be compared to the results in Figure 3 for the simulated data, where
+visually the posterior for Sample 1 is more representative for DGP 0, while the posterior
+distribution for Sample 2 is closer to the median of the estimated posterior.
+46
+
+
+0
+5
+10
+−0.2
+−0.1
+0.0
+0.1
+0.2
+β
+Density
+Sample 1
+0
+5
+10
+−0.2
+−0.1
+0.0
+0.1
+0.2
+β
+Density
+Sample 2
+Variable
+OLS
+RBE
+Prior
+Posterior
+Figure 10: Prior and posterior densities for β and point estimates for BAY, OLS and RBE.
+The solid line is the prior distribution and the dashed line with the ﬁled area stands for
+the posterior distribution. The empty triangle is the prior mean that equals zero and the
+ﬁlled triangle is the estimated mean of the posterior distribution bβBAY , the empty square
+is the OLS estimator bβOLS and the empty circle is the RBE estimator bβRBE. The left panel
+describes the result for Sample 1, whereas the right panel describes the result for Sample 2.
+E.III
+Trace Plots and Effective Sample Sizes for the Empirical Data
+In this section, we present the convergence analysis for two samples of the ﬁnancial data
+discussed in Section V. We present the trace plots for β, φ, ψ in Figure 11 and estimate the
+effective sample size M eff
+i
+in Table 6 (where for the parameters β, ψ and φ the corresponding
+estimates c
+M eff
+i
+, i ∈{Sample 1,
+Sample 2}, are abbreviated by ESS (β), ESS (φ), and
+ESS (ψ)). The details about the convergence analysis are in Section B.IV. Visually we
+conclude that our MCMC sampler exhibits good mixing properties for all parameters which
+is supported by the ESS results.
+47
+
+
+−0.1
+0.0
+0.1
+0.2
+0.3
+0
+10000
+20000
+30000
+Draws
+β
+−0.1
+0.0
+0.1
+0.2
+0.3
+0
+10000
+20000
+30000
+Draws
+β
+0.80
+0.85
+0.90
+0.95
+1.00
+0
+10000
+20000
+30000
+Draws
+φ
+0.85
+0.90
+0.95
+1.00
+0
+10000
+20000
+30000
+Draws
+φ
+−1.25
+−1.00
+−0.75
+−0.50
+0
+10000
+20000
+30000
+Draws
+ψ
+−1.25
+−1.00
+−0.75
+−0.50
+0
+10000
+20000
+30000
+Draws
+ψ
+Figure 11: Traceplots for the parameters β, φ, ψ. The left panel is for Sample 1 and the right
+panel is for Sample 2
+Table 6: Effective Sample Size for the parameters: β, φ, ψ for the different samples
+Sample
+ESS β
+ESS φ
+ESS ψ
+Length
+Sample 1
+11 868
+13 329
+30 001
+30 001
+Sample 2
+8 552
+5 927
+28 745
+30 001
+48

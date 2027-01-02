@@ -1,0 +1,1040 @@
+Maximal Extractable Value (MEV) Protection on a DAG
+Source: https://arxiv.org/abs/2208.00940
+Note: extracted from the PDF; two-column layouts may scramble reading order. See the paper page for the faithful view.
+
+Maximal Extractable Value (MEV) Protection on a DAG
+Dahlia Malkhi and Pawel Szalachowski
+Chainlink Labs
+ABSTRACT
+Many cryptocurrency platforms are vulnerable to Maximal Ex-
+tractable Value (MEV) attacks [12], where a malicious consensus
+leader can inject transactions or change the order of user transac-
+tions to maximize its profit.
+A promising line of research in MEV mitigation is to enhance
+the Byzantine fault tolerance (BFT) consensus core of blockchains
+by new functionalities, like hiding transaction contents, such that
+malicious parties cannot analyze and exploit them until they are
+ordered. An orthogonal line of research demonstrates excellent
+performance for BFT protocols designed around Directed Acyclic
+Graphs (DAG). They provide high throughput by keeping high net-
+work utilization, decoupling transactions’ dissemination from their
+metadata ordering, and encoding consensus logic efficiently over a
+DAG representing a causal ordering of disseminated messages.
+This paper explains how to combine these two advances. It in-
+troduces a DAG-based protocol called Fino, that integrates MEV-
+resistance features into DAG-based BFT without delaying the steady
+spreading of transactions by the DAG transport and with zero mes-
+sage overhead. The scheme operates without complex secret share
+verifiability or recoverability, and avoids costly threshold encryp-
+tion.
+1
+INTRODUCTION
+1.1
+MEV
+Over the last few years, we have seen exploding interest in cryp-
+tocurrency platforms and applications built upon them, like decen-
+tralized finance protocols offering censorship-resistant and open
+access to financial instruments; or non-fungible tokens. Many of
+these systems are vulnerable to MEV attacks, where a malicious
+consensus leader can inject transactions or change the order of
+user transactions to maximize its profit. Thus it is not surprising
+that at the same time we have witnessed rising phenomena of MEV
+professionalization, where an entire ecosystem of MEV exploita-
+tion, comprising of MEV opportunity "searchers" and collaborating
+miners, has arisen.
+Daian et al. [12] introduced a measure of the “profit that can
+be made through including, excluding, or re-ordering transactions
+within blocks”. The original work called the measure miner ex-
+tractable value, which was later extended by maximal extractable
+value (MEV) [33] and blockchain extractable value (BEV) [36], to
+include other forms of attacks, not necessarily performed by miners.
+At the time of this writing, an “MEV-explore” tool [1] estimates the
+amount of MEV extracted on Ethereum since the 1st of Jan 2020 to
+be close to $700M. However, it is safe to assume that the total MEV
+extracted is much higher, since MEV-explore limits its estimates
+to only one blockchain, a few protocols, and a limited number of
+detectable MEV techniques. Although it is difficult to argue that
+all MEV is "bad" (e.g., market arbitrage can remove market inef-
+ficiencies), it usually introduces some negative externalities like:
+network congestion: especially on low-cost chains, MEV actors often
+try to increase their chances of exploiting an MEV opportunity by
+sending a lot of redundant transactions, spamming the underlying
+peer-to-peer network; chain congestion: many such transactions fi-
+nally make it to the chain, making the chain more congested; higher
+blockchain costs: while competing for profitable MEV opportunities,
+MEV actors bid higher gas prices to prioritize their transactions,
+which results in overall higher blockchain costs for regular users;
+consensus stability: some on-chain transactions can create such a
+lucrative MEV opportunity that it may be tempting for miner(s) to
+create an alternative chain fork with such a transaction extracted
+by them, which introduces consensus instability risks.
+1.2
+Blind Order-Fairness on a DAG
+A promising way of thwarting some forms of MEV on blockchains
+is to extend their BFT (Byzantine fault tolerance) consensus core
+by new properties like Blind Order-Fairness, where no consensus
+"validator" can learn the content of transactions until they are
+committed to a total ordering. This notion of “commit-reveal” is the
+key mechanism we focus on in this paper.
+An orthogonal line of research concentrates on scaling the BFT
+consensus of blockchains via a DAG communication substrate. A
+DAG transport can spread yet-unconfirmed transactions in paral-
+lel, every message having utility and carrying transactions that
+eventually become committed to a total ordering. The DAG pro-
+vides Reliability, Non-equivocation, and Causal-ordering delivery
+guarantees, enabling a simple and "zero-overhead" consensus or-
+dering on top of it. That is, validators can interpret their DAG
+locally without exchanging more messages and determine a total
+ordering of accumulated transactions. Several recent DAG-based
+BFT systems, including Blockmania [13], Aleph [19], Narwhal [14],
+DAG-Rider [23], and Bullshark [20], demonstrate excellent perfor-
+mance.
+This paper combines these two advances in a solution called
+Fino, that integrates smoothly two ingredients: A framework for
+commit-reveal consensus protocols, and a simple DAG-based BFT
+consensus that leverages the Reliability, Non-Equivocation, and
+Causality properties of the DAG transport to integrate the commit-
+reveal framework smoothly and efficiently into consensus.
+A commit-reveal framework. The core of the commit-reveal
+framework of Fino is a standard k-of-n secret sharing approach
+consisting of two functionalities, Disperse() and Retrieve(). Users
+first send transactions to validators encrypted, so that the consensus
+protocol commits to an ordering of transactions blindly. Disperse()
+entrusts shares of the secret decryption key for each transaction
+to validators. After an ordering is committed, Retrieve() opens
+encrypted transactions by collecting shares from 𝐹+ 1 validators.
+Implementing Disperse()/Retrieve() efficiently enough to meet
+DAG-based consensus throughput is the core challenge Fino ad-
+dresses. Two straw man approaches are (i) threshold cryptography,
+but it would incur an order of milliseconds per transaction, (ii)
+1
+arXiv:2208.00940v4  [cs.CR]  23 Dec 2022
+
+
+Dahlia Malkhi and Pawel Szalachowski
+Chainlink Labs
+using polynomial secret-sharing and verifying shares during dis-
+persal, also requiring costly cryptography as well as implementing
+a share-recovery protocol.
+The third approach, and the one we recommend using, shares
+transaction encryption keys using Shamir’s secret-sharing scheme [38],
+but without secret share verifiability or recoverability (slow and
+complex), and without threshold encryption (slow). Instead, to guar-
+antee a unique, deterministic outcome of encrypted transactions,
+Fino borrows a key insight from DispersedLedger [40] called AVID-
+M, protecting against share manipulation attacks by verifying that
+the sharing was correct post reconstruction. If the dispersal was
+incorrect and fails post-reconstruction verification, the transaction
+is rejected.
+Notably, this approach works in microseconds latency and is
+orders of magnitude faster than threshold encryption.
+Section 3 describes a fourth approach, a hybrid combining AVID-
+M with threshold cryptography. Hybrid tackles adversarial condi-
+tions where Disperse() partially fails, at the cost of a slower post-
+reconstruction verification.
+We repeat that all four approaches above are compatible with the
+Fino framework, though the fastest and simplest one is AVID-M.
+DAG-based integration. Fino integrates Disperse()/Retrieve()
+into a DAG-based consensus without delaying the steady spread-
+ing of transactions by the DAG transport and with zero message
+overhead. Validators interpret their local DAGs to arrive at commit
+decisions on blind ordering. After an ordering has committed for a
+batch of transactions, validators invoke Retrieve() and present de-
+cryption shares piggybacked on DAG broadcasts. Finally, validators
+interpret their local DAGs to arrive at unanimous, deterministic
+outcome of transaction opening.
+During periods of synchrony, Fino has a happy path for transac-
+tion commit of two DAG latencies, plus a single DAG latency for
+determining an opening outcome.
+2
+BACKGROUND AND PRELIMINARIES
+2.1
+System Model
+The Byzantine fault tolerance (BFT) Consensus core of blockchains
+implements state machine replication (SMR), where non-faulty
+parties–also known as validators–agree on an order of transactions
+and execute them consistently. The goal of our work is to extend
+BFT consensus and build into it protection against MEV attacks
+which rely on transaction content analysis.
+We assume that the system should be resilient to Byzantine
+faults, i.e., faulty validators can implement any adversarial behavior
+(like crashing, equivocating, or colluding). We assume a partially
+synchronous network [18], where asynchronous periods last up
+to unknown global stabilization time (GST), while in synchronous
+periods there is a known bound Δ on delays for message delivery.
+This model requires a BFT threshold 𝑁≥3𝐹+ 1, where 𝑁and 𝐹is
+the number of all and Byzantine faulty validators, respectively.
+2.2
+MEV and Blind Order-Fairness
+In this paper, we focus on consensus-level MEV mitigation tech-
+niques. There are fundamentally two types of MEV-resistant Order-
+Fairness properties:
+Blind Order-Fairness. A principal line of defense against MEV
+stems from committing to transaction ordering without seeing
+transaction contents. This notion of MEV resistance, referred to
+here as Blind Order-Fairness, is used in a recent SoK on Preventing
+Transaction Reordering by Heimbach and Wattenhofer [21], and
+is defined as: "when it is not possible for any party to include or
+exclude transactions after seeing their contents. Further, it should not
+be possible for any party to insert their own transaction before any
+transaction whose contents it already been observed."
+Time-Based Order-Fairness. Another measure for MEV pro-
+tection is brought by sending transactions to all BFT parties simul-
+taneously and using the relative arrival order at a majority of the
+parties to determine the final ordering. In particular, this notion
+of order fairness ensures that "if sufficiently many parties receive a
+transaction tx before another tx’, then in the final commit order tx’ is
+not sequenced before tx."
+This defines the transactions order and prevents adversaries that
+can analyze network traffic and transaction contents from reorder-
+ing, censoring, and front-/back-running transactions received by
+Consensus parties. Moreover, Time-Based Order-Fairness protects
+against a potential collusion between users and BFT leaders/parties
+because parties explicitly input relative ordering into the protocol.
+Time-Based Order-Fairness is used in various flavors in several
+recent works, including Pompe [43], Aequitas [26], Themis [25],
+"Wendy Grows Up" [28], and "Quick Order Fairness" [11]. We briefly
+discuss some of those protocols in Section 8.
+Another notion of fairness found in the literature, that does not
+provide Order-Fairness, revolves around participation fairness:
+Participation Fairness. A different notion of fairness aims to
+ensure censorship-resistance or stronger notions of participation eq-
+uity. Participation Fairness guarantees that the committed sequence
+of transactions includes a certain portion of honest contribution
+(aka "Chain Quality"). Several BFT protocols address Participation
+Fairness, including Prime [2], Fairledger [29], HoneyBadger [31].
+As mentioned in Section 4, some DAG-based BFT protocols like
+Aleph [19], DAG-Rider [23], Tusk [14], and Bullshark [20] use a
+layered DAG paradigm. In this approach, Participation Fairness
+comes essentially for free because every DAG layer must include
+messages from 2F+1 participants. It is worth noting that Partici-
+pation Fairness does not prevent a corrupt party from injecting
+transactions after it has already observed other transactions, nor
+a corrupt leader from reordering transactions after reading them,
+violating both Blind and Time-Based Order-Fairness.
+2.3
+Threshold Methods
+Beside standard cryptographic primitives, like a symmetric encryp-
+tion scheme or a cryptographic hash function 𝐻(), we employ
+primitives specifically designed for hiding and opening transac-
+tions.
+Secret Sharing For positive integers 𝑘,𝑛, where 𝑘≤𝑛, a (k,n)-
+threshold scheme is a technique where a secret is distributed among
+𝑛parties , such that it can be reconstructed by any 𝑘parties, while
+any group of 𝑘−1 parties cannot learn the secret. The secret 𝑆is
+selected by a trusted third party, called dealer, who splits it into 𝑛
+individual shares by calling: 𝑠1, ...,𝑠𝑛←SS.Split(S). After at least
+2
+
+
+Maximal Extractable Value (MEV) Protection on a DAG
+𝑘parties exchange shares, they can combine them and recover the
+secret by calling 𝑆←SS.Combine(𝑠′
+1, ...,𝑠′
+𝑘).
+Shamir’s Secret Sharing (SSS) [38] is one of the first and most
+widely used (k,n)-threshold schemes. In SSS, Split(𝑆) chooses a
+polynomial 𝑓of degree 𝑘−1 that hides 𝑆at the origin point, and
+generates 𝑛points on the polynomial. Then, any 𝑘points allow to
+interpolate the polynomial and compute its value at 𝑓(0).
+Threshold Encryption. A (k,n)-threshold encryption is a scheme
+where messages encrypted under a single public encryption key 𝑝𝑘
+can be decrypted by a private decryption key, shared among 𝑛par-
+ties – each with its secret key 𝑠𝑘𝑖, where any group of 𝑘parties can
+decrypt a message. The message 𝑚is encrypted with an encryption
+algorithm: 𝑐←TE.Enc(𝑝𝑘,𝑚). We consider schemes where each
+party, upon receiving a ciphertext 𝑐, computes its own decryption
+share by invoking: 𝑑𝑠𝑖←TE.ShareGen(𝑠𝑘𝑖,𝑐); and any set of 𝑘
+unique decryption shares is enough to recover the plaintext, which
+we denote 𝑚←TE.Dec(𝑐,𝑑𝑠′
+1, ...,𝑑𝑠′
+𝑘).
+Moreover, some threshold encryption schemes, like shown by
+Shoup and Gennaro [39], allow parties to verify that a given decryp-
+tion share corresponds to the ciphertext, which we denote by the
+TE.Verify(𝑐,𝑑𝑠𝑖) function. Note that, without such a verification,
+it is trivial for a malicious party, providing an incorrect share, to
+cause decryption failures.
+3
+THE COMMIT-REVEAL FRAMEWORK
+The core of blind fairness-ordering is a standard k-of-n secret shar-
+ing approach. For each transaction tx, a user (“Alice”) picks a secret
+symmetric key tx-key, and sends tx encrypted with it to validators.
+Secret sharing allows Alice to share tx-key with validators such
+that 𝐹+ 1 shares are required to reconstruct tx-key, and no set
+of 𝐹bad validators can open it before it is committed (blindly) to
+the total order. Honest validators wait to commit to a blind order
+of transactions first, and only later open them. At the same time,
+before committing a transaction to the total ordering, validators
+ensure that they can open it.
+More formally, a sharing protocol has two abstract functional-
+ities, Disperse(tx) and Retrieve(tx). Disperse() allows a dealer to
+disseminate shares of the secret tx-key to validators, with the
+following guarantees:
+Hiding: A set of F bad validators cannot reconstruct tx-key.
+Binding: After Disperse(tx-key) completes successfully at an
+honest validator, any set of honest 𝐹+ 1 validators doing
+Retrieve(tx-key) can reconstruct tx-key generating a unique
+outcome.
+Validity: If the dealer is honest, then the outcome from Retrieve(tx-
+key) by any 𝐹+ 1 honest validators is tx-key.
+It is worth noting that Disperse()/Retrieve() does not require
+certain properties which some use-cases in the literature may need,
+but not the framework here:
+• When Disperse() completes, it does not guarantee that Re-
+trieve() can reconstruct an output value that a dealer commits
+to.
+• It doesn’t require that individual shares can be recovered.
+• It doesn’t require being able to use tx-key to derive other
+values while keeping tx-key itself secret.
+We proceed to present four approaches for implementing Dis-
+perse()/Retrieve(). All of them are compatible with the DAG-based
+consensus protocol in the next section, though the fastest and sim-
+plest one, which we recommend using, is AVID-M.
+Approach-1: Threshold Cryptography
+It is straight-forward to implement Disperse/Retrieve using thresh-
+old encryption, such that the public encryption TE.Enc() is known
+to users and the private decryption TE.Dec() is shared (at setup
+time) among validators. To Disperse(tx-key), the user attaches
+TE.Enc(tx-key), the transaction key encrypted with the global
+threshold key. Once a tx is committed to the total-ordering, Retrieve(tx-
+key) is implemented by each validator generating its decryption
+share via TE.ShareGen(). Validators can try applying TE.Dec()
+over 𝐹+ 1 valid decryption shares to decrypt tx.
+Binding stems from two properties. First, a threshold of honest
+validators can always succeed in generating 𝐹+ 1 valid decryption
+shares. Second, as indicated in Section 2, some threshold cryptog-
+raphy schemes allow verifying that a validator is contributing a
+correct decryption share, hence by retrieving 𝐹+ 1 valid threshold
+shares, a unique outcome is guaranteed.
+Unfortunately, this method is computationally somewhat heavy:
+Disperse() takes about 300𝜇𝑠to encrypt using TDH2 on standard
+hardware, and Retrieve() takes about 3500𝜇𝑠for in a 6-out-of-16
+scheme (see Section 7).
+Approach-2: VSS
+Another way for users to Disperse(tx-key) is Shamir’s secret sharing
+(SSS) scheme. To Disperse(tx-key), a user employs SS.Split(tx-key)
+to send individual shares of tx-key to each validator. A set of 𝐹+ 1
+share holders reveal their shares during Retrieve() and combine
+shares via SS.Combine() to reconstruct tx-key.
+Combining shares is three orders of magnitude faster than thresh-
+old crypto and takes a few microseconds in today’s computing
+environment (see Section 7). However, after Disperse() completes
+with 𝑁−𝐹validators, “vanilla” SS.Split()/SS.Combine() does
+not guarantee Binding: first, not every set of 𝐹+ 1 honest valida-
+tors may hold shares from the Disperse() phase. Second, retrieving
+shares from different sets of 𝐹+ 1 validators may result in different
+outcome from SS.Combine().
+VSS schemes support Binding through a share-verification func-
+tionality VSS.Verification(share, commit value). Verification
+allows validators to check that shares are consistent with some
+committed value 𝑆′, such that any set of 𝐹+ 1 shares applied to
+SS.Combine() results in output 𝑆′. When a validator receives a
+share, it should verify the share before acknowledging it. Disperse()
+completes when there are 𝑁−𝐹acknowledgements of verifiable
+shares, certifying that valid shares are held by 𝐹+ 1 honest valida-
+tors and guaranteeing a unique reconstruction by any subset of
+𝐹+ 1. It is possible to add a share-recovery functionality to allow a
+validator to obtain its individual share prior to Retrieve().
+However, despite the vast progress in VSS schemes (see Sec-
+tion 8.1), share recovery requires linear communication. Addition-
+ally, implementing VSS requires non-trivial cryptography.
+3
+
+
+Dahlia Malkhi and Pawel Szalachowski
+Chainlink Labs
+AVID-M
+VSS provides stronger guarantees than necessary to satisfy the
+Binding requirement of commit-reveal. Specifically, Disperse() only
+needs to guarantee a unique outcome from Retrieve(), not success.
+Borrowing a technique called AVID-M, which was introduced in
+DispersedLedger [40] for reliable information dispersal, validators
+can completely avoid verifying shares during Disperse(). Instead,
+they verify during Retrieve() that the (entire) sharing would have a
+unique outcome, which is very cheap to do. This works as follows.
+To Disperse(tx), a user employs SS.Split(tx-key) to send indi-
+vidual shares to validators. This operation requires a deterministic
+way of splitting secret shares which, in particular, can be based
+on validator identifiers (e.g., 𝑠𝑖= 𝑃(𝑖𝑑𝑖), where 𝑃is the polyno-
+mial hiding tx-key). Additionally, the user combines all shares in
+a Merkle-tree, certifies the root, and sends with each share a proof
+of membership, i.e., a Merkle tree path to the root.
+When a validator receives a share, it should verify the Merkle
+tree proof against the certified root before acknowledging the share.
+Disperse() completes when there are 𝑁−𝐹acknowledgements,
+guaranteeing that untampered shares are held by 𝐹+ 1 honest
+validators.
+During Retrieve(), 𝐹+1 validators reveal individual shares, attach-
+ing the Merkle tree path to prove shares have not been tampered
+with. Note that 𝐹+ 1 shares can be validated by checking only
+one signature on the root. Validators use SS.Combine() to try to
+reconstruct tx-key.
+Then they post-verify that every subset of 𝐹+ 1 (untampered)
+shares sent to validators would have the same outcome. To do
+this, a validator does not need to wait for missing shares nor try
+combinations of 𝐹+ 1 shares. Moreover, it does not need to com-
+municate with others. A validator simply generates missing shares
+and re-encodes the Merkle tree. Then, it compares the re-generated
+Merkle tree with the root certified by the sender. If the comparison
+fails, the dealer was faulty and the validator rejects tx. The unique
+reconstruction is guaranteed because the post-verification outcome
+– succeed or fail – becomes fixed upon Disperse completion. Each
+validator arrives at the same outcome no matter which subset of
+𝐹+ 1 (untampered) shares are input.
+AVID-M takes roughly 50𝜇𝑠to SS.split() and generate Merkle
+tree commitments, and roughly 50𝜇𝑠for Retrieve(), including post-
+verification, in a 6-out-of-16 scheme.
+Hybrid
+Even after Disperse() has completed, both VSS and AVID-M may
+need to interact with a specific set of 𝐹+ 1 honest validators during
+Retrieve(). This implies that the latency of Retrieve() is impacted
+by this specific set of 𝐹+ 1 share holders, and not the speed of the
+fastest 𝐹+ 1 honest validators. Employing threshold cryptography
+removes this dependency but incurs a costly computation.
+A Hybrid approach combines the benefits of threshold cryp-
+tography with AVID-M. In Hybrid, Retrieve() works with (fast)
+secret-sharing during steady-state, and falls back to threshold cryp-
+tography, avoiding waiting for specific 𝐹+ 1 validators, during a
+period of network instability.
+Disperse(tx-key) is implemented in two parts. First, a user applies
+AVID-M to send validators individual shares and proofs. Second,
+as a fallback, it sends validators TE.Enc(tx-key). Once tx is com-
+mitted to the total ordering, Retrieve(tx-key) has a fast track and a
+slow track. In the fast track, every validator that holds an AVID-M
+share reveals it. A validator that doesn’t hold an AVID-M share
+for tx-key reveals a threshold key decryption share. In the slow
+track, validators may give up on waiting for AVID-M shares and re-
+veal threshold key decryption shares, even if they already revealed
+AVID-M shares.
+Post-verification after 𝐹+ 1 valid shares of either kind are re-
+vealed checks that both the AVID-M and threshold encryption
+were shared correctly and would have the same outcome. More
+specifically, a validator both re-encrypts tx-key and re-encodes
+the AVID-M Merkle tree after reconstruction. It compares both
+outcomes with the sender’s. If the comparison fails, the dealer
+was faulty and the validator rejects tx. Binding holds because the
+post-verification outcome – succeed or fail – becomes fixed upon
+Disperse() completion. Each validator arrives at the same outcome
+no matter which scheme and what subset of 𝐹+ 1 (untampered)
+shares are retrieved, thus ensuring Binding.
+4
+DAG TRANSPORT
+In a DAG-based BFT protocol, validators store messages delivered
+via reliable and causally ordered broadcast in a local graph. A mes-
+sage inserted into the local DAG has the following guarantees: Reli-
+ability: there are copies of the message stored on sufficiently many
+participants, such that eventually, all honest validators can down-
+load it. Non-equivocation: messages by each validator are numbered.
+If a validator delivers some message as the k’th from a particular
+sender, then the message is authenticated by its sender and other
+validators deliver the same message as the sender k’th message.
+Causal Ordering: the message carries explicit references to mes-
+sages which the sender has previously delivered (including its own).
+Predecessors are delivered locally before the message.
+Note that the DAGs at different validators may be slightly differ-
+ent at any moment in time. This is inevitable in a distributed system
+due to message scheduling. However, a DAG-based Consensus pro-
+tocol allows each participant to interpret its local DAG, reaching
+an autonomous conclusion that forms total ordering. Reliability,
+Non-equivocation and Causal Ordering make the design of such
+protocols extremely simple as we shall see below.
+DAG API. A DAG transport exposes two basic API’s, broadcast()
+and deliver().
+Broadcast. broadcast() is an asynchronous API for a validator to
+present payload for the DAG transport to be transmitted to
+all other validators. The main use of DAG messages in a DAG-
+based Consensus protocol is to pack meta-information on
+transactions into a block and present the block for broadcast.
+The DAG transport adds references to previously delivered
+messages, and broadcasts a message carrying the block and
+the causal references to all validators.
+Deliver. When another validator receives the message carrying
+the block, it checks whether it needs to retrieve a copy of
+any of the transactions in the block and in causally pre-
+ceding messages. Once it obtains a proof-of-availability of
+all transactions in the block and its causal past, it can ac-
+knowledge it. A validator’s upcall deliver(m) is triggered
+4
+
+
+Maximal Extractable Value (MEV) Protection on a DAG
+when sufficiently many acknowledgments for it are gath-
+ered, guaranteeing that the message itself, the transactions
+it refers to, and its entire causal past maintain Reliability,
+Non-equivocation and Causal Ordering.
+It is worth noting that in the protocol discussed in this pa-
+per, the Consensus protocol injects meta-information (e.g.,
+complaints), DAG broadcast never stalls or waits for input
+from it.
+Implementing a DAG. There are various ways to implement
+reliable, non-equivocating and causally-ordered broadcast among
+𝑁= 3𝐹+ 1𝑣𝑎𝑙𝑖𝑑𝑎𝑡𝑜𝑟𝑠, at most 𝐹of which are presumed Byzantine
+faulty and the rest are honest.
+Lifetime of a message. A validator packs transaction information
+and meta-information into a message, adds references to
+previously delivered messages (including the sender’s own
+preceding messages), and broadcasts the message to all val-
+idators.
+Echoing. The key mechanism for reliability and non-equivocation
+is for validators to echo a digest of the first message they
+receive from a sender with a particular index. When 2𝐹+ 1
+echoes are collected, the message can be delivered. There are
+two ways to echo, one is all-to-all broadcast over authenti-
+cated point-to-point channels a la Bracha Broadcast [9]; the
+other is converge-cast with cryptographic signatures a la
+Rampart [37] and Cachin et al. [10]. In either case, echoing
+can be streamlined so the amortized per-message communi-
+cation is linear, which is anyway the minimum necessary to
+spread the message.
+Layering. Transports are often constructed in a layer-by-layer regime.
+In this regime, each sender is allowed one message per layer,
+and a message may refer only to messages in the layer pre-
+ceding it. Layering is done so as to regulate transmissions
+and saturate network capacity, and has been demonstrated
+to be highly effective by various projects [13, 14, 19]. We
+reiterate that Fino does not require a layered structure.
+5
+FINO
+Fino incorporates MEV protection into a BFT protocol for the par-
+tial synchrony model, riding on a DAG transport. BFT validators
+periodically pack pending encrypted transactions into a batch and
+use the DAG transport to broadcast them. The key insight for oper-
+ating commit-reveal on a DAG is that each view must wait until
+Retrieve() completes on transactions tx of the previous view.
+5.1
+The Protocol
+Views. The protocol operates in a view-by-view manner. Each view
+is numbered, as in view(r), and has a designated leader known to
+everyone.
+View change. A validator enters view(r+1) when two conditions
+are met, viewA and viewB: viewA is satisfied when the local DAG
+of a validator contains 𝐹+ 1 valid votes on proposal(r) or 2𝐹+ 1
+valid complaint(r) on view(r). viewB is satisfied when every
+committed transaction tx in the local DAG has 𝐹+ 1 valid shares
+revealed, hence Retrieve(tx) can be completed. Note that viewB
+prevents BFT validators that do not reveal (correct) shares from
+enabling the protocol to make progress without opening committed
+transactions.
+Proposing. When a leader enters a new view(r), it broadcasts
+proposal(r).1 Implicitly, proposal(r) suggests to commit to the
+global ordering of transactions all the messages in the causal his-
+tory of the proposal. A leader’s proposal(r) is valid if it is well-
+formatted and is justified in entering view(r).
+Voting. When a validator sees a valid leader proposal, it broad-
+casts vote(r). A validator’s vote(r) is valid if it follows a valid
+proposal(r).
+Committing. Whenever a leader’s proposal(r) has 𝐹+1 valid
+votes in the local DAG, the proposal and its causal history become
+committed. The commit order induced by a commit decision is
+described below.
+Share revealing. When a validator observes that a transaction
+tx becomes committed, it starts Retrieve(tx) and calls broadcast()
+to present its share of the decryption key tx-key.
+Complaining. If a validator gives up waiting for a commit to
+happen in view(r), it broadcasts complaint(r). Note, a vote(r)
+by a validator that causally follows a complaint(r) by the validator,
+if exists, is not interpreted as a valid vote.
+Ordering Commits. When a validator observes that a leader’s
+proposal(r) becomes committed, it orders newly committed trans-
+actions as follows:
+(1) Let r’ be the highest view r’ < r for which proposal(r’)
+is in the causal history of proposal(r). proposal(r’) is
+recursively ordered.
+(2) The remaining causal predecessors of proposal(r) which
+have not yet been ordered are appended to the committed
+sequence (within this batch, ordering can be done using any
+deterministic rule to linearize the partial ordering into a total
+ordering.)
+Opening Transactions. When a validator observes that a leader’s
+proposal(r) becomes committed, it decrypts every committed
+transaction tx in its causal past that hasn’t been decrypted already.
+That is, let c be the highest view c < r for which proposal(r)
+causally follows 𝐹+ 1 valid votes. Transactions in the causal past
+of proposal(c) are opened as follows:
+(1) Let r’ be the highest view r’ < c for which proposal(r’)
+is in the causal history of proposal(c). proposal(r’) is
+recursively opened.
+(2) The remaining (committed) transactions tx in proposal(c)’s
+causal past are opened using Retrieve(tx) to either produce
+a key tx-key that decrypts tx or to reject tx.
+Fig. 1 illustrates a couple of Fino scenarios.
+Happy-path scenario. In the first view (view(r)), proposal(r)
+becomes committed. The commit sets an ordering for transactions
+in the causal past of proposal(r), enabling retrieval of shares for
+transactions from proposal(r).
+Scenario with a slow leader. A slightly more complex sce-
+nario occurs when a view expires because validators do not ob-
+serve a leader’s proposal becoming committed and they broad-
+cast complaints. Fig. 1 depicts this happening in view(r+1). Enter-
+ing view(r+2) is enabled by 2𝐹+ 1 complaints about view(r+1).
+1Recall, broadcast() merely presents payload to be transmitted as scheduled by the
+DAG transport, e.g., piggybacked on messages carrying other transaction info.
+5
+
+
+Dahlia Malkhi and Pawel Szalachowski
+Chainlink Labs
+Figure 1: A commit of proposal(r) is followed by share retrieval. A commit of proposal(r+2) causes an indirect commit of
+proposal(r+1), followed by share revealing of both.
+When proposal(r+1) itself becomes committed, it indirectly com-
+mits proposal(r+1) as well. Thereafter, validators reveal shares
+for all pending committed transactions, namely, those in both
+proposal(r+1) and proposal(r+2).
+6
+ANALYSIS
+Fino is minimally integrated with a DAG transport. BFT commit-
+reveal logic is embedded into the DAG structure simply by broad-
+casting (more precisely, injecting payloads into broadcasts) in the
+form of protocol proposals/votes/complaints and revealing shares.
+Importantly, at no time is DAG broadcast slowed down by the
+Fino protocol. The reliability and causality properties of the DAG
+transport make arguing about safety and liveness relatively easy.
+6.1
+Safety
+Lemma 6.1. Assume a proposal(r) ever becomes committed. De-
+note by 𝑟′ the minimal view, where 𝑟′ > 𝑟, such that proposal(r’)
+ever becomes committed. Then for every 𝑟≤𝑞< 𝑟′, proposal(q+1)
+causally follows proposal(r).
+Proof. (Sketch) Since proposal(r) becomes committed, by def-
+inition 𝐹+ 1 parties sent votes for it. There are two possibilities for
+a leader’s proposal(q+1) to be valid. The first is proposal(q+1)
+may reference 𝐹+ 1 valid vote(q) messages. This case occurs only
+for 𝑞== 𝑟by the lemma assumption that 𝑟′ ≥𝑞+ 1 is the minimal
+view that ever becomes committed. The second possibility can oc-
+cur for all 𝑟≤𝑞< 𝑟′, namely, proposal(q+1) references 2𝐹+ 1
+valid complaint(q) messages.
+In the first case, valid vote(r) causally follows proposal(r),
+and a fortiori proposal(r+1) causally follows proposal(r).
+In the second case, one of 2𝐹+ 1 complaint(q) messages is
+sent by a party who sent a valid vote(r). By definition, vote(r)
+must precede complaint(q), otherwise it is not considered a (valid)
+vote. Hence, proposal(q+1) causally follows complaint(q) which
+follows proposal(r).
+□
+Lemma 6.2. If ever a proposal(r) becomes committed, then every
+valid proposal(q), where q > r, causally follows proposal(r).
+Proof. (Sketch) The proof follows by a simple induction on
+Lemma 6.1.
+□
+Lemma 6.3. If an honest party commits proposal(r), and another
+honest party commits proposal(r’), where𝑟′ > 𝑟, then the sequence
+of transactions committed by proposal(r) is a prefix of the sequence
+committed by proposal(r’).
+Proof. (Sketch) When proposal(r’) becomes committed, the
+commit ordering rule is recursively applied to valid proposals in
+its causal past. By Lemma 6.2, the (committed) proposal(r) is a
+causal predecessor of every valid proposal(s), for 𝑟< 𝑠≤𝑟′, and
+eventually the recursion gets to it.
+□
+Lemma 6.4. If ever a proposal(r) becomes committed, then every
+committed transaction proposed by a valid proposal(r’), where r’
+< r, can be uniquely decrypted.
+Proof. (Sketch) When proposal(r) becomes committed, then
+by Lemma 6.3, all the transactions from previously committed
+proposals are part of the committed transaction history. More-
+over, committing proposal(r) implies the view change (from r-1)
+which occurs only if the condition viewB (see Section 5) is met,
+i.e., every committed transaction tx in the local DAG can complete
+Retrieve(tx), hence can be uniquely decrypted (or rejected).
+□
+6.2
+Liveness
+Liveness is guaranteed after GST, i.e., after communication has
+become synchronous with a known Δ upper bound on transmission
+delays.
+After GST, views are semi-synchronized through the DAG. In
+particular, suppose that after GST, every broadcast by an honest
+party arrives at all honest parties within 𝐷𝐷. Once a view(r) with
+an honest leader is entered by the first honest party, within 𝐷𝐷all
+the messages seen by one party are delivered by both the leader and
+all other honest parties. Hence, within 𝐷𝐷, all honest parties enter
+view(r) as well. Within two additional DAG latencies, 2 · 𝐷𝐷, the
+view(r) proposal and votes from all honest parties are spread to
+everyone.
+6
+
+
+Maximal Extractable Value (MEV) Protection on a DAG
+Assuming view timers are set to be at least 3 · 𝐷𝐷, once view(r)
+is entered, a future view will not interrupt a commit. In order to
+start a future view, its leader must collect either 𝐹+ 1 vote(r)
+messages, hence commit proposal(r); or 2𝐹+ 1 complaint(r)
+expiration messages, which is impossible as argued above.
+6.3
+Communication complexity
+Protocols for the partial synchrony model have unbounded worst
+case by nature, hence, we concentrate on the costs incurred during
+steady state when a leader is honest and communication with it is
+synchronous:
+DAG message cost. In order for DAG messages to be delivered
+reliably, it must implement reliable broadcast. This incurs either a
+quadratic number of messages carried over authenticated channels,
+or a quadratic number of signature verifications, per broadcast.
+In either case, the quadratic cost may be amortized by pipelining,
+driving it in practice to (almost) linear per message.
+Commit message cost. Fino sends 𝐹+ 1 broadcast messages,
+a proposal and votes, per decision. A decision commits the causal
+history of the proposal, consisting of (at least) a linear number of
+messages. Moreover, each message may carry multiple transactions
+in its payload. As a result, in practice the commit cost is amortized
+over many transactions.
+6.4
+Latency
+Commit latency. The commit latency in terms of DAG messages
+is 2, one proposal followed by votes.
+Opening latency. During periods of stability, there are no com-
+plaints about honest leaders by any honest party. If tx is proposed
+by an honest leader in view(r), it will receive 𝐹+ 1 votes and
+become committed within two DAG latencies. Within one more
+DAG latency, every honest party will post a message containing
+a share for tx. Thereafter, whenever 𝐹+ 1 are available, everyone
+will be able to complete Retrieve(tx) with a unique outcome.
+6.5
+Faulty User
+One drawback of the proposed protocol is that it assumes a well-
+connected and honest user (dealer), able to entrust 𝐹+ 1 honest
+validators with their shares. If the dealer is malicious or unable
+to broadcast shares it can lead to the situation where the trans-
+port layer buffers a transaction indefinitely without being able
+to deliver() it. The Hybrid approach we presented in Section 3
+solves this issue by using threshold encryption as a fallback mech-
+anisms (i.e., whenever enough shares cannot be received, parties
+would proceed with threshold decryption). However, the hybrid
+construction suffers the slowness of threshold encryption to verify
+a unique outcome even in faultless executions.
+7
+EVALUATION (PRELIM)
+We implemented the proposed variants of the Fino Disperse and Re-
+trieve functionalities and investigated the computational overhead
+that these schemes introduce. For secret sharing we implemented
+SSS [38], while for threshold encryption we implemented the TDH2
+scheme [39]. We selected the schemes with the most efficient cryp-
+tographic primitives we had access to, i.e., the secret sharing scheme
+uses the Ed25519 curve [7], while TDH2 uses ristretto255 [15] as
+Table 1: Comparison of the implementations’ performance.
+Scheme
+Disperse
+ShareGen
+ShareVerify
+Reconstruct
+TDH2-based
+311.6𝜇𝑠
+434.8𝜇𝑠
+492.5𝜇𝑠
+763.9𝜇𝑠
+SSS-AVID-M
+52.7𝜇𝑠
+N/A
+2.7𝜇𝑠
+52.5𝜇𝑠
+Hybrid opt.
+360.3𝜇𝑠
+N/A
+2.7𝜇𝑠
+361.5𝜇𝑠
+Hybrid pess.
+360.3𝜇𝑠
+434.8𝜇𝑠
+492.5𝜇𝑠
+828.9𝜇𝑠
+the underlying prime-order group. Performance for both schemes
+is presented in a setting where 6 shares out of 16 are required to
+recover the plaintext.
+The results presented in Table 1 are obtained on an Apple M1 Pro.
+Disperse refers to the overhead on the client-side while ShareGen
+is the operation of deriving a decryption share from the TDH2
+ciphertext (it is absent in SSS and the optimistic path of the hy-
+brid scheme). In TDH2, ShareVerify verifies if a decryption share
+matches the ciphertext, while in SSS-based Fino it only checks
+whether a share belongs to the tree aggregated by the signed Merkle
+root attached by the client. Reconstruct recovers the plaintext
+from the ciphertext and the number of shares and verifies the out-
+come integrity (i.e., AVID-M and threshold re-encryption verifica-
+tion, where applicable).
+As demonstrated by these micro-measurements, the SSS-AVID-
+M scheme is the most efficient: in our blind ordering scenario using
+threshold encryption, each party processing a TDH2 ciphertext
+would call ShareGen once to derive its decryption share, ShareVerify
+k-1 times to verify the threshold number of received shares, and
+Reconstruct once to obtain the plaintext. Assuming k=6, the total
+computational overhead for a single transaction to be recovered
+would take around 3.7ms CPU time. With secret-sharing based Fino,
+the party would also call ShareVerify k-1 times and Reconstruct
+once, which requires only 66𝜇𝑠CPU time. The hybrid approach
+introduces an interesting trade-off between its properties and per-
+formance. In the optimistic path, it requires around 378𝜇𝑠CPU time
+per transaction, while its fallback introduces negligible overhead
+to the plain threshold-encryption scheme.
+We emphasize that these are micro-benchmarks of the blind-
+ing/unblinding of transactions; in the future, we plan to complete
+a performance evaluation of the entire DAG-based blind-ordering
+protocol.
+8
+RELATED WORK AND DISCUSSION
+Despite the MEV problem being relatively new, there already exist
+consensus-related systems aiming at solving it. For instance, Flash
+Freezing Flash Boys (F3B) [42] is a commit-and-reveal architecture,
+where clients send TDH2-encrypted ciphertexts to be ordered by
+Consensus, and afterward to be decrypted via shares released by
+a dedicated secret-management committee. Other closely related
+techniques and schemes helpful in mitigating MEV are discussed
+below.
+8.1
+Verifiable Secret Sharing (VSS)
+Although we ultimately end up forgoing verifiability/recoverability
+of shares, VSS is used in many settings like ours. The overall com-
+munication complexity incurred in VSS on the dealer sharing a
+secret and on a party recovering a share has dramatically improved
+7
+
+
+Dahlia Malkhi and Pawel Szalachowski
+Chainlink Labs
+in recent years. VSS can be implemented inside the asynchronous
+echo broadcast protocol in 𝑂(𝑛3) communication complexity us-
+ing Pederson’s original two-dimensional polynomial scheme Non-
+Interactive Polynomial Commitments [34]. Kate et al. [22] introduce
+a VSS scheme with 𝑂(𝑛2) communication complexity, utilized for
+asynchronous VSS by Backes et al. [4]. Basu et al. [5] propose a
+scheme with linear 𝑂(𝑛) communication complexity.
+A related notion is robust secret sharing (RSS) introduced by
+Krawczyk [27] and later revised by Bellare and Rogaway [6]. RSS
+allows recoverability in case of incorrect (not just missing) shares,
+however, these schemes assume an honest dealer. Duan et al. [17]
+propose ARSS extending RSS to the asynchronous setting.
+8.2
+Time-Based Order-Fairness
+Blind Order-Fairness is achieved by deterministically ordering en-
+crypted transactions and then, after the order is final, decrypting
+them. The deterministic order can be enhanced by sophisticated
+ordering logic present in other protocols. In particular, Fino can be
+extended to provide Time-Based Fairness additionally ensuring that
+the received transactions are not only unreadable by parties, but
+also their relative order cannot be influenced by malicious parties
+(the transaction order would be defined by the time of its ciphertext
+arrival).
+For instance, Pomp¯e [43] proposes a property called Ordering
+Linearizability: “if all correct parties timestamp transactions tx, tx’
+such that tx’ has a lower timestamp than tx by everyone, then tx’ is or-
+dered before tx.” It implements the property based on an observation
+that if parties exchange transactions associated with their receiving
+timestamps, then for each transaction its median timestamp, com-
+puted out of 2F+1 timestamps collected, is between the minimum
+and maximum timestamps of honest parties. Fino can be easily
+extended by the Linearizability property offered by Pomp¯e and
+the final protocol is similar to the Fino with Blind Order-Fairness
+(see above) with only one modification. Namely, every time a new
+batch of transactions becomes committed, parties independently
+sort transactions by their aggregate (median) timestamps.
+More generally, Fino can easily incorporate other Time-based
+Fairness ordering logic. Note that in Fino, the ordering of transac-
+tions is determined on encrypted transactions, but time ordering
+information should be open. The share revealing, share collection,
+and unique decryption following a committed ordering are the same
+as presented previously. The final protocol offers much stronger
+properties since it not only hides payloads of unordered transactions
+from parties, but also prevents parties from reordering received
+transactions.
+One form of Time-based Order-Fairness introduced in Aequitas [26]
+is Batch-Order Fairness: “if sufficiently many (at least ½ of the) parties
+receive a transaction tx before another transaction tx’, then no honest
+party can deliver tx in a block after tx’, ” and a protocol achieving
+it. Other forms of Time-Based Order-Fairness which may be used
+in Fino include “Wendy Grows Up” [28], which introduced Timed
+Relative Fairness, “if there is a time t such that all honest parties saw
+(according to their local clock) tx before t and tx’ after t , then tx must
+be scheduled before tx’, ” and “Quick Order Fairness” [11], which
+defined Differential-Order Fairness, “when the number of correct par-
+ties that broadcast tx before tx’ exceeds the number that broadcast tx’
+before tx by more than 2𝐹+𝜅, for some 𝜅≥0, then the protocol must
+not deliver tx’ before tx (but they may be delivered together).”
+Themis [25] is a protocol realizing Batch-Order Fairness, where
+parties do not rely on timestamps (as in Pomp¯e) but only on their
+relative transaction orders reported. Themis can also be integrated
+with Fino, however, to make it compatible this design requires some
+modifications to Fin’s underlying DAG protocol. More concretely,
+Themis assumes that the fraction of bad parties cannot be one
+quarter, i.e., F out of 4F+1. A leader makes a proposal based on
+3F+1 out of 4F+1 transaction orderings (each reported by a distinct
+party). Therefore, we would need to modify the DAG transport so
+that parties reference 3F+1 preceding messages (rather than 2F+1).
+8.3
+DAG-based BFT
+There are many known BFT solutions for partial synchrony, and
+more specifically, several recent solutions that ride on a DAG [14, 20,
+24]. When constructing Fino, we wanted to build MEV protection
+into a simple DAG-based BFT solution, described below. Notwith-
+standing, we remark that Fino’s MEV protection can possibly be
+incorporated into other DAG-riding BFT solutions.
+We borrowed a subprotocol from Bullshark [20] that deals with
+partial synchrony, modifying it so that DAG transmissions would
+never stall waiting for BFT protocol steps or timers. Fino is differ-
+ent from the borrowed Bullshark component in that BFT protocol
+steps (e.g., view changes, proposals, votes, and complaints) are in-
+jected into the DAG at any time, independent of DAG layers. It
+uses broadcast() (defined in Section 2) to present these steps as
+payloads to the DAG transport, completely asynchronously, while
+normal DAG transmissions continue. A hallmark of the DAG-riding
+approach, which Fino preserves while adding Blind Order-Fairness,
+is zero message overhead.
+Narwhal [14] is a recent DAG transport that has a layer-by-layer
+structure, each layer having at most one message per sender and re-
+ferring to 2F+1 messages in the preceding layer. A similarly layered
+DAG construction appears earlier in Aleph [19], but it does not
+underscore the separation of transaction dissemination from DAG
+messages. Narwhal-HS is a BFT Consensus protocol within [14]
+based on HotStuff [41] for the partial synchrony model, in which
+Narwhal is used as a "mempool". In order to drive Consensus deci-
+sions, Narwhal-HS adds messages outside Narwhal, using the DAG
+only for spreading transactions.
+DAG-Rider [23] and Tusk [14] build randomized BFT Consensus
+for the asynchronous model riding on Narwhal, These protocols
+are zero message overhead over the DAG, not exchanging any
+messages outside the Narwhal protocol. Both are structured with
+purpose-built DAG layers grouped into "waves" of 4 (2) layers each.
+Narwal waits for the Consensus protocol to inject input value every
+wave, though in practice, this does not delay the DAG materially.
+Bullshark [20] builds BFT Consensus riding on Narwhal for the
+partial synchrony model. It is designed with 8-layer waves driving
+commit, each layer purpose-built to serve a different step in the
+protocol. Bullshark is a "zero message overhead" protocol over the
+DAG, however, due to a rigid wave-by-wave structure, the DAG is
+modified to wait for Bullshark timers/steps to insert transactions
+into the DAG. In particular, if leader(s) of a wave are faulty or slow,
+some DAG layers wait to fill until consensus timers expire.
+8
+
+
+Maximal Extractable Value (MEV) Protection on a DAG
+More generally, since the eighties, causally ordered reliable broad-
+cast has been utilized in forming distributed Consensus protocols,
+e.g., [3, 8, 16, 30, 32, 35].
+The notion of the secure, causal, reliable broadcast was intro-
+duced by Reiter and Birman [37], and later refined by Cachin [10]
+and Duan et al. [17]. This primitive was utilized in a variety of
+BFT replicated systems, but not necessarily in the form of zero
+message overhead protocols riding on a DAG. Several of these pre
+blockchain-era BFT protocols are DAG based, notably Total [32] and
+ToTo [16], both of which are BFT solutions for the asynchronous
+model.
+9
+CONCLUSIONS
+In this paper, we show how DAG-based BFT protocols can be en-
+hanced to mitigate MEV – arguably one of the main threats to
+the success of cryptocurrencies. We investigate the design space
+of achieving Blind Order-Fairness, and we propose an approach
+that focuses on practicality. We present preliminary correctness
+and performance results which indicate that our scheme is secure
+and efficient. In the future, we plan to extend our analysis and
+experiments, and investigate other cryptographic tools which can
+improve our scheme.
+ACKNOWLEDGMENT
+We are grateful to Soumya Basu, Christian Cachin, Ari Juels, Mahimna
+Kelkar, Lefteris Kokoris-Kogias, Oded Naor, Mike Reiter and Nibesh
+Shrestha for many comments that helped improve this writeup.
+REFERENCES
+[1] 2022. MeV-Explore v1. https://explore.flashbots.net/. (2022). Accessed: 2022-07-
+18.
+[2] Yair Amir, Brian Coan, Jonathan Kirsch, and John Lane. 2010. Prime: Byzantine
+replication under attack. IEEE TDSC (2010).
+[3] Yair Amir, Danny Dolev, Shlomo Kramer, and Dalia Malki. 1991. Transis: A
+communication sub-system for high availability. Hebrew University of Jerusalem.
+Leibniz Center for Research in Computer ....
+[4] Michael Backes, Amit Datta, and Aniket Kate. 2013. Asynchronous computational
+VSS with reduced communication complexity. In CT-RSA. Springer.
+[5] Soumya Basu, Alin Tomescu, Ittai Abraham, Dahlia Malkhi, Michael K Reiter,
+and Emin Gün Sirer. 2019. Efficient verifiable secret sharing with share recovery
+in BFT protocols. In ACM CCS.
+[6] Mihir Bellare and Phillip Rogaway. 2007. Robust computational secret sharing
+and a unified account of classical secret-sharing goals. In ACM CCS.
+[7] Daniel J Bernstein, Niels Duif, Tanja Lange, Peter Schwabe, and Bo-Yin Yang.
+2012. High-speed high-security signatures. Journal of cryptographic engineering
+(2012).
+[8] Ken Birman and Thomas Joseph. 1987. Exploiting virtual synchrony in distributed
+systems. In ACM SOSP.
+[9] Gabriel Bracha. 1987. Asynchronous Byzantine agreement protocols. Information
+and Computation (1987).
+[10] Christian Cachin, Klaus Kursawe, Frank Petzold, and Victor Shoup. 2001. Secure
+and efficient asynchronous broadcast protocols. In CRYPTO. Springer.
+[11] Christian Cachin, Jovana Mićić, and Nathalie Steinhauer. 2021. Quick Order
+Fairness. arXiv preprint arXiv:2112.06615 (2021).
+[12] Philip Daian, Steven Goldfeder, Tyler Kell, Yunqi Li, Xueyuan Zhao, Iddo Bentov,
+Lorenz Breidenbach, and Ari Juels. 2020. Flash boys 2.0: Frontrunning in decen-
+tralized exchanges, miner extractable value, and consensus instability. In IEEE SP.
+IEEE.
+[13] George Danezis and David Hrycyszyn. 2018. Blockmania: from block dags to
+consensus. arXiv preprint arXiv:1809.01620 (2018).
+[14] George Danezis, Lefteris Kokoris-Kogias, Alberto Sonnino, and Alexander Spiegel-
+man. 2022. Narwhal and Tusk: a DAG-based mempool and efficient BFT consen-
+sus. In EuroSys.
+[15] Henry de Valence, Jack Grigg, George Tankersley, Filippo Valsorda, and Isis
+Lovecruft. 2020. The ristretto255 Group. IETF CFRG Internet Draft. (2020).
+[16] Danny Dolev, Shlomo Kramer, and Dalia Malki. 1993. Early delivery totally
+ordered multicast in asynchronous environments. In FTCS. IEEE.
+[17] Sisi Duan, Michael K Reiter, and Haibin Zhang. 2017. Secure causal atomic
+broadcast, revisited. In IEEE/IFIP DSN. IEEE.
+[18] Cynthia Dwork, Nancy Lynch, and Larry Stockmeyer. 1988. Consensus in the
+presence of partial synchrony. J. ACM (1988).
+[19] Adam Gągol and Michał Świętek. 2018. Aleph: A leaderless, asynchronous,
+byzantine fault tolerant consensus protocol. arXiv preprint arXiv:1810.05256
+(2018).
+[20] Neil Giridharan, Lefteris Kokoris-Kogias, Alberto Sonnino, and Alexander Spiegel-
+man. 2022.
+Bullshark: Dag bft protocols made practical.
+arXiv preprint
+arXiv:2201.05677 (2022).
+[21] Lioba Heimbach and Roger Wattenhofer. 2022. SoK: Preventing Transaction Re-
+ordering Manipulations in Decentralized Finance. arXiv preprint arXiv:2203.11520
+(2022).
+[22] Aniket Kate, Gregory M Zaverucha, and Ian Goldberg. 2010. Constant-size
+commitments to polynomials and their applications. In ASIACRYPT. Springer.
+[23] Idit Keidar, Eleftherios Kokoris-Kogias, Oded Naor, and Alexander Spiegelman.
+2021. All you need is dag. In ACM PODC.
+[24] Idit Keidar, Oded Naor, and Ehud Shapiro. 2022. Cordial Miners: A Family of
+Simple, Efficient and Self-Contained Consensus Protocols for Every Eventuality.
+arXiv preprint arXiv:2205.09174 (2022).
+[25] Mahimna Kelkar, Soubhik Deb, Sishan Long, Ari Juels, and Sreeram Kannan. 2021.
+Themis: Fast, strong order-fairness in byzantine consensus. Cryptology ePrint
+Archive (2021).
+[26] Mahimna Kelkar, Fan Zhang, Steven Goldfeder, and Ari Juels. 2020. Order-fairness
+for byzantine consensus. In CRYPTO. Springer.
+[27] Hugo Krawczyk. 1993. Secret sharing made short. In CRYPTO. Springer.
+[28] Klaus Kursawe. 2021. Wendy grows up: More order fairness. In Financial Crypto.
+Springer.
+[29] Kfir Lev-Ari, Alexander Spiegelman, Idit Keidar, and Dahlia Malkhi. 2019.
+Fairledger: A fair blockchain protocol for financial institutions. arXiv preprint
+arXiv:1906.03819 (2019).
+[30] Peter M Melliar-Smith, Louise E. Moser, and Vivek Agrawala. 1990. Broadcast
+protocols for distributed systems. IEEE TPDS (1990).
+[31] Andrew Miller, Yu Xia, Kyle Croman, Elaine Shi, and Dawn Song. 2016. The
+honey badger of BFT protocols. In ACM CCS.
+[32] Louise E Moser and Peter M Melliar-Smith. 1999. Byzantine-resistant total
+ordering algorithms. Information and Computation (1999).
+[33] Alexandre Obadia, Alejo Salles, Lakshman Sankar, Tarun Chitra, Vaibhav Chellani,
+and Philip Daian. 2021. Unity is Strength: A Formalization of Cross-Domain
+Maximal Extractable Value. arXiv preprint arXiv:2112.01472 (2021).
+[34] Torben Pryds Pedersen. 1991. Non-interactive and information-theoretic secure
+verifiable secret sharing. In CRYPTO. Springer.
+[35] Larry L Peterson, Nick C Buchholz, and Richard D Schlichting. 1989. Preserving
+and using context information in interprocess communication. ACM TOCS
+(1989).
+[36] Kaihua Qin, Liyi Zhou, and Arthur Gervais. 2021. Quantifying blockchain ex-
+tractable value: How dark is the forest? arXiv preprint arXiv:2101.05511 (2021).
+[37] Michael K Reiter and Kenneth P Birman. 1994. How to securely replicate services.
+ACM TOPLAS (1994).
+[38] Adi Shamir. 1979. How to share a secret. Commun. ACM (1979).
+[39] Victor Shoup and Rosario Gennaro. 1998. Securing threshold cryptosystems
+against chosen ciphertext attack. In EUROCRYPT. Springer.
+[40] Lei Yang, Seo Jin Park, Mohammad Alizadeh, Sreeram Kannan, and David Tse.
+2022. DispersedLedger: High-Throughput Byzantine Consensus on Variable
+Bandwidth Networks. In USENIX NSDI.
+[41] Maofan Yin, Dahlia Malkhi, Michael K Reiter, Guy Golan Gueta, and Ittai Abra-
+ham. 2019. Hotstuff: Bft consensus with linearity and responsiveness. In ACM
+PODC.
+[42] Haoqian Zhang, Louis-Henri Merino, Vero Estrada-Galinanes, and Bryan Ford.
+2022. Flash Freezing Flash Boys: Countering Blockchain Front-Running. In
+DINPS.
+[43] Yunhao Zhang, Srinath Setty, Qi Chen, Lidong Zhou, and Lorenzo Alvisi. 2020.
+Byzantine ordered consensus without Byzantine oligarchy. In USENIX OSDI.
+9

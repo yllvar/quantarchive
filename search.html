@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search - The Quant Archive</title>
+<link rel="stylesheet" href="assets/style.css">
+<meta name="description" content="Search the archive by title, author, abstract - or inside the full text of every paper.">
+<link rel="canonical" href="https://yllvar.github.io/quantarchive/search.html">
+<meta property="og:url" content="https://yllvar.github.io/quantarchive/search.html">
+<meta property="og:title" content="Search - The Quant Archive">
+<meta property="og:description" content="Search the archive by title, author, abstract - or inside the full text of every paper.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="page">
+<div class="colorbar" role="separator" aria-hidden="true"></div><h1>Search the Archive</h1>
+<form class="search" id="search-form" action="search.html" method="get"><input type="text" name="q" size="32" id="q"><select name="subject" id="subject"><option value="">All subjects</option><option value="execution">Optimal Execution &amp; Trading Costs</option><option value="volatility">Volatility &amp; GARCH</option><option value="forecasting">Forecasting &amp; Machine Learning</option><option value="microstructure">Market Microstructure &amp; Liquidity</option><option value="crypto">Crypto, DEX &amp; MEV</option><option value="risk">Risk, Sizing &amp; Portfolio Construction</option><option value="backtesting">Backtest Validity &amp; Strategy Evaluation</option><option value="dynamics">Market Dynamics &amp; Regimes</option><option value="infrastructure">Hardware &amp; Network Infrastructure</option></select><input type="submit" value="Search"></form>
+<p class="center small"><input type="radio" name="mode" value="meta" id="mode-meta" checked> <label for="mode-meta">Titles and abstracts</label> | <input type="radio" name="mode" value="text" id="mode-text"> <label for="mode-text">Inside papers (full text)</label></p>
+<p class="center small" id="search-status"></p>
+<div id="search-results"></div>
+<noscript><p class='center'>This archive is fully browsable without JavaScript. Use the <a href='index.html'>subject directory</a> to find papers.</p></noscript>
+<hr class="colorbar">
+<p class="footer small"><i>The Quant Archive is an international research archive. Papers remain the property of their authors; abstracts are reproduced courtesy of arXiv.org.</i><br>Best viewed at 800x600 with Netscape Navigator. 28.8k modem friendly.<br>&copy; 2026 The Quant Archive</p>
+<script src="assets/search.js"></script>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,1424 @@
+{
+  "site_url": "https://yllvar.github.io/quantarchive",
+  "papers": [
+    {
+      "id": "2001.04185",
+      "title": "Zooming In on Equity Factor Crowding",
+      "authors": [
+        "Valerio Volpati",
+        "Michael Benzaquen",
+        "Zoltan Eisler",
+        "Iacopo Mastromatteo",
+        "Bence Toth",
+        "Jean-Philippe Bouchaud"
+      ],
+      "abstract": "Crowding is most likely an important factor in the deterioration of strategy performance, the increase of trading costs and the development of systemic risk. We study the imprints of crowding on both anonymous market data and a large database of metaorders from institutional investors in the U.S. equity market. We propose direct metrics of crowding that capture the presence of investors contemporaneously trading the same stock in the same direction by looking at fluctuations of the imbalances of trades executed on the market. We identify significant signs of crowding in well known equity signals, such as Fama-French factors and especially Momentum. We show that the rebalancing of a Momentum portfolio can explain between 1-2\\% of order flow, and that this percentage has been significantly increasing in recent years.",
+      "arxiv_published": "2020-01-13",
+      "categories": [
+        "q-fin.TR",
+        "cond-mat.stat-mech"
+      ],
+      "posted_at": "2026-11-01T06:19:57.809895+00:00",
+      "posted_date": "2026-11-01",
+      "topic": "Factor Crowding Unwinding Return Predictability",
+      "post_urn": "urn:li:ugcPost:7522542933699518464",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7522542933699518464",
+      "abs_url": "https://arxiv.org/abs/2001.04185",
+      "pdf_url": "https://arxiv.org/pdf/2001.04185",
+      "cluster": "dynamics",
+      "cluster_name": "Market Dynamics & Regimes"
+    },
+    {
+      "id": "1711.08392",
+      "title": "An Efficient ADMM Algorithm for Structural Break Detection in Multivariate Time Series",
+      "authors": [
+        "Alex Tank",
+        "Emily B. Fox",
+        "Ali Shojaie"
+      ],
+      "abstract": "We present an efficient alternating direction method of multipliers (ADMM) algorithm for segmenting a multivariate non-stationary time series with structural breaks into stationary regions. We draw from recent work where the series is assumed to follow a vector autoregressive model within segments and a convex estimation procedure may be formulated using group fused lasso penalties. Our ADMM approach first splits the convex problem into a global quadratic program and a simple group lasso proximal update. We show that the global problem may be parallelized over rows of the time dependent transition matrices and furthermore that each subproblem may be rewritten in a form identical to the log-likelihood of a Gaussian state space model. Consequently, we develop a Kalman smoothing algorithm to solve the global update in time linear in the length of the series.",
+      "arxiv_published": "2017-11-22",
+      "categories": [
+        "stat.ML"
+      ],
+      "posted_at": "2026-11-03T01:08:15.987264+00:00",
+      "posted_date": "2026-11-03",
+      "topic": "Structural Break Detection Financial Time Series",
+      "post_urn": "",
+      "linkedin_url": "",
+      "abs_url": "https://arxiv.org/abs/1711.08392",
+      "pdf_url": "https://arxiv.org/pdf/1711.08392",
+      "cluster": "dynamics",
+      "cluster_name": "Market Dynamics & Regimes"
+    },
+    {
+      "id": "2608.17342",
+      "title": "MoFE: A Novel Mixture-of-Experts Framework with Fourier Neural Operators for Cryptocurrency Forecasting",
+      "authors": [
+        "Bowen Liu",
+        "Mingming Sun"
+      ],
+      "abstract": "Forecasting cryptocurrency prices remains a formidable challenge due to inherent non-stationarity, abrupt regime shifts, and multi-scale stochastic dependencies. Conventional deep learning models often struggle to capture complex underlying dynamics, frequently resulting in persistent phase-lagged predictions. To address these limitations, we propose MoFE, a novel deep learning framework that integrates Fourier Neural Operators (FNOs) within a Mixture-of-Experts (MoE) architecture. Rooted in the theoretical framework of stochastic differential equations, MoFE conceptualizes cryptocurrency volatility as a superposition of multi-frequency components, which includes user network based fundamental growth, mining costs and halving mechanism caused seasonal volatility, and market sentiment-induced chaos. Specifically, specialized adaptive FNO (AFNO) and Convolution dual-domain experts learn continuous function-to-function mappings to encapsulate global spectral trends, cyclical adjustments and microstructures, while a dynamic gating based MoE mechanism enables adaptive strategy switching across diverse market regimes. Extensive experiments on Bitcoin datasets spanning January 2020 to December 2025 demonstrate that MoFE achieves state-of-the-art (SOTA) performance in both T+1 and T+5 forecasting horizons. Notably, the model effectively mitigates the phase-lag effect, delivering superior Directional Accuracy (DA) and Information Coefficient (IC). In high-fidelity simulated trading environments, these predictive gains transfer into significant excess returns and robust risk-adjusted performance, characterized by a high Sharpe ratio.",
+      "arxiv_published": "2026-08-18",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "posted_at": "2026-11-04T01:12:48.928115+00:00",
+      "posted_date": "2026-11-04",
+      "topic": "Cryptocurrency Arbitrage Cross Exchange",
+      "post_urn": "",
+      "linkedin_url": "",
+      "abs_url": "https://arxiv.org/abs/2608.17342",
+      "pdf_url": "https://arxiv.org/pdf/2608.17342",
+      "cluster": "crypto",
+      "cluster_name": "Crypto, DEX & MEV"
+    },
+    {
+      "id": "2410.19241",
+      "title": "Enhancing Exchange Rate Forecasting with Explainable Deep Learning Models",
+      "authors": [
+        "Shuchen Meng",
+        "Andi Chen",
+        "Chihang Wang",
+        "Mengyao Zheng",
+        "Fangyu Wu",
+        "Xupeng Chen",
+        "Haowei Ni",
+        "Panfeng Li"
+      ],
+      "abstract": "Accurate exchange rate prediction is fundamental to financial stability and international trade, positioning it as a critical focus in economic and financial research. Traditional forecasting models often falter when addressing the inherent complexities and non-linearities of exchange rate data. This study explores the application of advanced deep learning models, including LSTM, CNN, and transformer-based architectures, to enhance the predictive accuracy of the RMB/USD exchange rate. Utilizing 40 features across 6 categories, the analysis identifies TSMixer as the most effective model for this task. A rigorous feature selection process emphasizes the inclusion of key economic indicators, such as China-U.S. trade volumes and exchange rates of other major currencies like the euro-RMB and yen-dollar pairs. The integration of grad-CAM visualization techniques further enhances model interpretability, allowing for clearer identification of the most influential features and bolstering the credibility of the predictions. These findings underscore the pivotal role of fundamental economic data in exchange rate forecasting and highlight the substantial potential of machine learning models to deliver more accurate and reliable predictions, thereby serving as a valuable tool for financial analysis and decision-making.",
+      "arxiv_published": "2024-10-25",
+      "categories": [
+        "cs.LG"
+      ],
+      "posted_at": "2026-11-05T01:08:07.292271+00:00",
+      "posted_date": "2026-11-05",
+      "topic": "Exchange Rate Forecasting Machine Learning",
+      "post_urn": "urn:li:ugcPost:7523914007137746944",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7523914007137746944",
+      "abs_url": "https://arxiv.org/abs/2410.19241",
+      "pdf_url": "https://arxiv.org/pdf/2410.19241",
+      "cluster": "forecasting",
+      "cluster_name": "Forecasting & Machine Learning"
+    },
+    {
+      "id": "2305.06961",
+      "title": "Copula-Based Trading of Cointegrated Cryptocurrency Pairs",
+      "authors": [
+        "Masood Tadi",
+        "Jiří Witzany"
+      ],
+      "abstract": "This research introduces a novel pairs trading strategy based on copulas for cointegrated pairs of cryptocurrencies. To identify the most suitable pairs, the study employs linear and non-linear cointegration tests along with a correlation coefficient measure and fits different copula families to generate trading signals formulated from a reference asset for analyzing the mispricing index. The strategy's performance is then evaluated by conducting back-testing for various triggers of opening positions, assessing its returns and risks. The findings indicate that the proposed method outperforms buy-and-hold trading strategies in terms of both profitability and risk-adjusted returns.",
+      "arxiv_published": "2023-05-11",
+      "categories": [
+        "q-fin.TR",
+        "q-fin.CP",
+        "q-fin.ST"
+      ],
+      "posted_at": "2026-11-06T01:08:47.537604+00:00",
+      "posted_date": "2026-11-06",
+      "topic": "Statistical Arbitrage Pairs Trading Cointegration",
+      "post_urn": "urn:li:ugcPost:7524276564180729856",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524276564180729856",
+      "abs_url": "https://arxiv.org/abs/2305.06961",
+      "pdf_url": "https://arxiv.org/pdf/2305.06961",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "2401.13179",
+      "title": "Realized Stochastic Volatility Models with Skew-t Distributions for Volatility and Tail Risk Forecasting",
+      "authors": [
+        "Makoto Takahashi",
+        "Yuta Yamauchi",
+        "Toshiaki Watanabe",
+        "Yasuhiro Omori"
+      ],
+      "abstract": "Volatility forecasts underlie tail risk measures: value-at-risk (VaR) and expected shortfall (ES). This paper compares realized stochastic volatility (RSV) models, which add a realized measure to the stochastic volatility (SV) model, with their SV counterparts under normal, Student's t, two skew-normal, and three skew-t return distributions, and against EGARCH and REGARCH benchmarks. Estimated by Markov chain Monte Carlo on the Dow Jones Industrial Average and the Nikkei 225, the models are compared by their one-day-ahead volatility, VaR, and ES forecasts (the predictive mean for volatility). Adding realized volatility improves volatility forecasts over the main sample for both indices under every proxy and return distribution; the gains are uniformly significant for the Nikkei 225 but, for the Dow Jones, only under the realized variance used in estimation. During the COVID-19 period the gains persist for the Nikkei 225 but vanish for the Dow Jones, where the REGARCH benchmark is best. For VaR and ES the gains are confined to the Nikkei 225 and to the 5% level for the Dow Jones, and few matched-pair differences are significant. Skewed innovations lower the 1% joint loss for the Dow Jones, but no specification dominates across indices, risk levels, and sample periods.",
+      "arxiv_published": "2024-01-24",
+      "categories": [
+        "econ.EM"
+      ],
+      "posted_at": "2026-11-07T01:11:26.613437+00:00",
+      "posted_date": "2026-11-07",
+      "topic": "HAR Realized Volatility Forecasting",
+      "post_urn": "urn:li:ugcPost:7524639619192119296",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7524639619192119296",
+      "abs_url": "https://arxiv.org/abs/2401.13179",
+      "pdf_url": "https://arxiv.org/pdf/2401.13179",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2312.12654",
+      "title": "FairFlow Protocol: Equitable Maximal Extractable Value (MEV) mitigation in Ethereum",
+      "authors": [
+        "Dipankar Sarkar"
+      ],
+      "abstract": "Ethereum has emerged as a leading platform for decentralized applications (dApps) due to its robust smart contract capabilities. One of the critical issues in the Ethereum ecosystem is Maximal Extractable Value (MEV), a concept that has gained significant attention in the blockchain community. However, MEV has remained a major challenge with significant implications for the platform's operation and integrity. This paper introduces the FairFlow protocol, a novel framework designed to mitigate the effects of MEV within Ethereum's existing infrastructure. The protocol aims to provide a more equitable environment, preventing exploitation by miners or validators, and protecting user data. The combined approach of auction-based block space allocation and randomized transaction ordering significantly reduces the potential for MEV exploitation.",
+      "arxiv_published": "2023-12-19",
+      "categories": [
+        "cs.CR"
+      ],
+      "posted_at": "2026-11-08T01:58:18.714365+00:00",
+      "posted_date": "2026-11-08",
+      "topic": "MEV Maximal Extractable Value Ordering",
+      "post_urn": "urn:li:ugcPost:7525013801528713216",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7525013801528713216",
+      "abs_url": "https://arxiv.org/abs/2312.12654",
+      "pdf_url": "https://arxiv.org/pdf/2312.12654",
+      "cluster": "crypto",
+      "cluster_name": "Crypto, DEX & MEV"
+    },
+    {
+      "id": "2304.04912",
+      "title": "Financial Time Series Forecasting using CNN and Transformer",
+      "authors": [
+        "Zhen Zeng",
+        "Rachneet Kaur",
+        "Suchetha Siddagangappa",
+        "Saba Rahimi",
+        "Tucker Balch",
+        "Manuela Veloso"
+      ],
+      "abstract": "Time series forecasting is important across various domains for decision-making. In particular, financial time series such as stock prices can be hard to predict as it is difficult to model short-term and long-term temporal dependencies between data points. Convolutional Neural Networks (CNN) are good at capturing local patterns for modeling short-term dependencies. However, CNNs cannot learn long-term dependencies due to the limited receptive field. Transformers on the other hand are capable of learning global context and long-term dependencies. In this paper, we propose to harness the power of CNNs and Transformers to model both short-term and long-term dependencies within a time series, and forecast if the price would go up, down or remain the same (flat) in the future. In our experiments, we demonstrated the success of the proposed method in comparison to commonly adopted statistical and deep learning methods on forecasting intraday stock price change of S&P 500 constituents.",
+      "arxiv_published": "2023-04-11",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "econ.EM",
+        "q-fin.CP"
+      ],
+      "posted_at": "2026-11-09T01:15:59.967746+00:00",
+      "posted_date": "2026-11-09",
+      "topic": "Transformer Models Financial Time Series Forecasting",
+      "post_urn": "urn:li:ugcPost:7525365541390221312",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7525365541390221312",
+      "abs_url": "https://arxiv.org/abs/2304.04912",
+      "pdf_url": "https://arxiv.org/pdf/2304.04912",
+      "cluster": "forecasting",
+      "cluster_name": "Forecasting & Machine Learning"
+    },
+    {
+      "id": "2412.02135",
+      "title": "Unsupervised Learning-based Calibration Scheme for Rough Volatility Models",
+      "authors": [
+        "Changqing Teng",
+        "Guanglian Li"
+      ],
+      "abstract": "Existing deep learning-based calibration scheme for rough volatility models predominantly rely on supervised learning frameworks, which incur significant computational costs due to the necessity of generating massive synthetic training datasets. In this work, we propose a novel unsupervised learning-based calibration scheme for rough volatility models that eliminates the data generation bottleneck. Our approach leverages the backward stochastic differential equation (BSDE) representation of the pricing function derived by Bayer et al. \\cite{bayer2022pricing}. By treating model parameters as trainable variables, we simultaneously approximate the BSDE solution and optimize the parameters within a unified neural network training process, with the terminal misfit as the loss. We theoretically establish that the mean squared error between the model-implied prices and market data is bounded by the loss function. Furthermore, we prove that the loss can be minimized to an arbitary degree, depending on the model's market fitting capacity and the universal approximation capability of neural networks. Numerical experiments for both simulated and historical S\\&P 500 data based on rough Bergomi (rBergomi) model demonstrate the efficiency and accuracy of the proposed scheme.",
+      "arxiv_published": "2024-12-03",
+      "categories": [
+        "q-fin.CP"
+      ],
+      "posted_at": "2026-11-10T01:08:11.038922+00:00",
+      "posted_date": "2026-11-10",
+      "topic": "Rough Volatility Model Calibration",
+      "post_urn": "urn:li:ugcPost:7525725962148270080",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7525725962148270080",
+      "abs_url": "https://arxiv.org/abs/2412.02135",
+      "pdf_url": "https://arxiv.org/pdf/2412.02135",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2303.16371",
+      "title": "Dark Matter in (Volatility and) Equity Option Risk Premiums",
+      "authors": [
+        "Gurdip Bakshi",
+        "John Crosby",
+        "Xiaohui Gao"
+      ],
+      "abstract": "Emphasizing the statistics of jumps crossing the strike and local time, we develop a decomposition of equity option risk premiums. Operationalizing this theoretical treatment, we equip the pricing kernel process with unspanned risks, embed (unspanned) jump risks, and allow equity return volatility to contain unspanned risks. Unspanned risks are consistent with negative risk premiums for jumps crossing the strike and local time and imply negative risk premiums for out-of-the-money call options and straddles. The empirical evidence from weekly and farther-dated index options is supportive of our theory of economically relevant unspanned risks and reveals ``dark matter\" in option risk premiums.",
+      "arxiv_published": "2023-03-29",
+      "categories": [
+        "q-fin.MF",
+        "q-fin.GN"
+      ],
+      "posted_at": "2026-11-11T01:44:48.180229+00:00",
+      "posted_date": "2026-11-11",
+      "topic": "Volatility Risk Premium Option Returns",
+      "post_urn": "urn:li:ugcPost:7526097565952528384",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7526097565952528384",
+      "abs_url": "https://arxiv.org/abs/2303.16371",
+      "pdf_url": "https://arxiv.org/pdf/2303.16371",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2306.05479",
+      "title": "Deep Attentive Survival Analysis in Limit Order Books: Estimating Fill Probabilities with Convolutional-Transformers",
+      "authors": [
+        "Alvaro Arroyo",
+        "Alvaro Cartea",
+        "Fernando Moreno-Pino",
+        "Stefan Zohren"
+      ],
+      "abstract": "One of the key decisions in execution strategies is the choice between a passive (liquidity providing) or an aggressive (liquidity taking) order to execute a trade in a limit order book (LOB). Essential to this choice is the fill probability of a passive limit order placed in the LOB. This paper proposes a deep learning method to estimate the filltimes of limit orders posted in different levels of the LOB. We develop a novel model for survival analysis that maps time-varying features of the LOB to the distribution of filltimes of limit orders. Our method is based on a convolutional-Transformer encoder and a monotonic neural network decoder. We use proper scoring rules to compare our method with other approaches in survival analysis, and perform an interpretability analysis to understand the informativeness of features used to compute fill probabilities. Our method significantly outperforms those typically used in survival analysis literature. Finally, we carry out a statistical analysis of the fill probability of orders placed in the order book (e.g., within the bid-ask spread) for assets with different queue dynamics and trading activity.",
+      "arxiv_published": "2023-06-08",
+      "categories": [
+        "q-fin.ST"
+      ],
+      "posted_at": "2026-11-12T01:22:20.908505+00:00",
+      "posted_date": "2026-11-12",
+      "topic": "Survival Analysis Time to Fill Orders",
+      "post_urn": "urn:li:ugcPost:7526454302962413568",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7526454302962413568",
+      "abs_url": "https://arxiv.org/abs/2306.05479",
+      "pdf_url": "https://arxiv.org/pdf/2306.05479",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2411.17533",
+      "title": "Simplifying Causal Mediation Analysis for Time-to-Event Outcomes using Pseudo-Values",
+      "authors": [
+        "Alex Ocampo",
+        "Enrico Giudice",
+        "Dieter A. Häring",
+        "Baldur Magnusson",
+        "Theis Lange",
+        "Zachary R. McCaw"
+      ],
+      "abstract": "Mediation analysis for survival outcomes is challenging. Most existing methods quantify the treatment effect using the hazard ratio (HR) and attempt to decompose the HR into the direct effect of treatment plus an indirect, or mediated, effect. However, the HR is not expressible as an expectation, which complicates this decomposition, both in terms of estimation and interpretation. Here, we present an alternative approach which leverages pseudo-values to simplify estimation and inference. Pseudo-values take censoring into account during their construction, and once derived, can be modeled in the same way as any continuous outcome. Thus, pseudo-values enable mediation analysis for a survival outcome to fit seamlessly into standard mediation software (e.g. CMAverse in R). Pseudo-values are easy to calculate via a leave-one-observation-out procedure (i.e. jackknifing) and the calculation can be accelerated when the influence function of the estimator is known. Mediation analysis for causal effects defined by survival probabilities, restricted mean survival time, and cumulative incidence functions - in the presence of competing risks - can all be performed within this framework. Extensive simulation studies demonstrate that the method is unbiased across 324 scenarios/estimands and controls the type-I error at the nominal level under the null of no mediation. We illustrate the approach using data from the PARADIGMS clinical trial for the treatment of pediatric multiple sclerosis using fingolimod. In particular, we evaluate whether an imaging biomarker lies on the causal path between treatment and time-to-relapse, which aids in justifying this biomarker as a surrogate outcome. Our approach greatly simplifies mediation analysis for survival data and provides a decomposition of the total effect that is both intuitive and interpretable.",
+      "arxiv_published": "2024-11-26",
+      "categories": [
+        "stat.ME"
+      ],
+      "posted_at": "2026-11-13T01:14:16.545015+00:00",
+      "posted_date": "2026-11-13",
+      "topic": "Survival Analysis Time to Fill Orders",
+      "post_urn": "urn:li:ugcPost:7526814659094663168",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7526814659094663168",
+      "abs_url": "https://arxiv.org/abs/2411.17533",
+      "pdf_url": "https://arxiv.org/pdf/2411.17533",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2405.18728",
+      "title": "A Tick-by-Tick Solution for Concentrated Liquidity Provisioning",
+      "authors": [
+        "Corinne Powers"
+      ],
+      "abstract": "Automated market makers with concentrated liquidity capabilities are programmable at the tick level. The maximization of earned fees, plus depreciated reserves, is a convex optimization problem whose vector solution gives the best provision of liquidity at each tick under a given set of parameter estimates for swap volume and price volatility. Surprisingly, early results show that concentrating liquidity around the current price is usually not the best strategy.",
+      "arxiv_published": "2024-05-29",
+      "categories": [
+        "q-fin.PM",
+        "q-fin.GN"
+      ],
+      "posted_at": "2026-11-14T01:21:20.016591+00:00",
+      "posted_date": "2026-11-14",
+      "topic": "Tick Level Liquidity Resilience Recovery",
+      "post_urn": "urn:li:ugcPost:7527178823231033345",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527178823231033345",
+      "abs_url": "https://arxiv.org/abs/2405.18728",
+      "pdf_url": "https://arxiv.org/pdf/2405.18728",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "2609.25965",
+      "title": "Modeling interest rate swap volatility with GARCH processes",
+      "authors": [
+        "Michał Balcerek",
+        "Michał Wronka"
+      ],
+      "abstract": "We examine the conditional volatility dynamics of the USD 1Yx10Y forward swap rate using GARCH(1,1), GJR-GARCH(1,1), and a two-regime Markov-switching GARCH (MSGARCH) model. The analysis uses daily data from 2007 to 2023 and incorporates market-implied measures (ATM swaption volatility and the SRVIX in- dex) together with a broad set of diagnostic tests. Standard GARCH and GJR- GARCH models show stable short-run parameters, but the intercept ω varies markedly across rolling windows, causing instability in the implied long-run vari- ance. This pattern, confirmed by the Nyblom test, motivates adopting a regime- switching specification. MSGARCH mitigates this issue by keeping regime-specific parameters stable and capturing time variation through filtered regime probabili- ties. It delivers the highest log-likelihood and lowest AIC, whereas BIC favours the more parsimonious GJR-GARCH. One-step-ahead backtesting indicates comparable short-horizon accuracy across models, but MSGARCH offers a clearer structural in- terpretation by isolating high- and low-volatility regimes aligned with major market events.",
+      "arxiv_published": "2026-09-22",
+      "categories": [
+        "q-fin.MF",
+        "q-fin.ST"
+      ],
+      "posted_at": "2026-11-15T01:47:21.098412+00:00",
+      "posted_date": "2026-11-15",
+      "topic": "GARCH Volatility Regime Persistence",
+      "post_urn": "urn:li:ugcPost:7527547758485082112",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527547758485082112",
+      "abs_url": "https://arxiv.org/abs/2609.25965",
+      "pdf_url": "https://arxiv.org/pdf/2609.25965",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2010.14684",
+      "title": "Substream-Centric Maximum Matchings on FPGA",
+      "authors": [
+        "Maciej Besta",
+        "Marc Fischer",
+        "Tal Ben-Nun",
+        "Dimitri Stanojevic",
+        "Johannes De Fine Licht",
+        "Torsten Hoefler"
+      ],
+      "abstract": "Developing high-performance and energy-efficient algorithms for maximum matchings is becoming increasingly important in social network analysis, computational sciences, scheduling, and others. In this work, we propose the first maximum matching algorithm designed for FPGAs; it is energy-efficient and has provable guarantees on accuracy, performance, and storage utilization. To achieve this, we forego popular graph processing paradigms, such as vertex-centric programming, that often entail large communication costs. Instead, we propose a substream-centric approach, in which the input stream of data is divided into substreams processed independently to enable more parallelism while lowering communication costs. We base our work on the theory of streaming graph algorithms and analyze 14 models and 28 algorithms. We use this analysis to provide theoretical underpinning that matches the physical constraints of FPGA platforms. Our algorithm delivers high performance (more than 4x speedup over tuned parallel CPU variants), low memory, high accuracy, and effective usage of FPGA resources. The substream-centric approach could easily be extended to other algorithms to offer low-power and high-performance graph processing on FPGAs.",
+      "arxiv_published": "2020-10-28",
+      "categories": [
+        "cs.DC",
+        "cs.AR",
+        "cs.DS"
+      ],
+      "posted_at": "2026-11-16T03:56:17.612581+00:00",
+      "posted_date": "2026-11-16",
+      "topic": "FPGA Order Book Accelerator",
+      "post_urn": "urn:li:ugcPost:7527942596485201920",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7527942596485201920",
+      "abs_url": "https://arxiv.org/abs/2010.14684",
+      "pdf_url": "https://arxiv.org/pdf/2010.14684",
+      "cluster": "infrastructure",
+      "cluster_name": "Hardware & Network Infrastructure"
+    },
+    {
+      "id": "2011.12839",
+      "title": "Low Latency CMOS Hardware Acceleration for Fully Connected Layers in Deep Neural Networks",
+      "authors": [
+        "Nick Iliev",
+        "Amit Ranjan Trivedi"
+      ],
+      "abstract": "We present a novel low latency CMOS hardware accelerator for fully connected (FC) layers in deep neural networks (DNNs). The FC accelerator, FC-ACCL, is based on 128 8x8 or 16x16 processing elements (PEs) for matrix-vector multiplication, and 128 multiply-accumulate (MAC) units integrated with 128 High Bandwidth Memory (HBM) units for storing the pretrained weights. Micro-architectural details for CMOS ASIC implementations are presented and simulated performance is compared to recent hardware accelerators for DNNs for AlexNet and VGG 16. When comparing simulated processing latency for a 4096-1000 FC8 layer, our FC-ACCL is able to achieve 48.4 GOPS (with a 100 MHz clock) which improves on a recent FC8 layer accelerator quoted at 28.8 GOPS with a 150 MHz clock. We have achieved this considerable improvement by fully utilizing the HBM units for storing and reading out column-specific FClayer weights in 1 cycle with a novel colum-row-column schedule, and implementing a maximally parallel datapath for processing these weights with the corresponding MAC and PE units. When up-scaled to 128 16x16 PEs, for 16x16 tiles of weights, the design can reduce latency for the large FC6 layer by 60 % in AlexNet and by 3 % in VGG16 when compared to an alternative EIE solution which uses compression.",
+      "arxiv_published": "2020-11-25",
+      "categories": [
+        "cs.AR",
+        "cs.NE",
+        "eess.SP"
+      ],
+      "posted_at": "2026-11-18T01:53:43.342512+00:00",
+      "posted_date": "2026-11-18",
+      "topic": "Hardware Accelerated Low Latency Trading",
+      "post_urn": "urn:li:ugcPost:7528636525375430656",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528636525375430656",
+      "abs_url": "https://arxiv.org/abs/2011.12839",
+      "pdf_url": "https://arxiv.org/pdf/2011.12839",
+      "cluster": "infrastructure",
+      "cluster_name": "Hardware & Network Infrastructure"
+    },
+    {
+      "id": "1710.06940",
+      "title": "Concept Drift Learning with Alternating Learners",
+      "authors": [
+        "Yunwen Xu",
+        "Rui Xu",
+        "Weizhong Yan",
+        "Paul Ardis"
+      ],
+      "abstract": "Data-driven predictive analytics are in use today across a number of industrial applications, but further integration is hindered by the requirement of similarity among model training and test data distributions. This paper addresses the need of learning from possibly nonstationary data streams, or under concept drift, a commonly seen phenomenon in practical applications. A simple dual-learner ensemble strategy, alternating learners framework, is proposed. A long-memory model learns stable concepts from a long relevant time window, while a short-memory model learns transient concepts from a small recent window. The difference in prediction performance of these two models is monitored and induces an alternating policy to select, update and reset the two models. The method features an online updating mechanism to maintain the ensemble accuracy, and a concept-dependent trigger to focus on relevant data. Through empirical studies the method demonstrates effective tracking and prediction when the steaming data carry abrupt and/or gradual changes.",
+      "arxiv_published": "2017-10-18",
+      "categories": [
+        "cs.LG",
+        "stat.ML"
+      ],
+      "posted_at": "2026-11-19T01:09:25.270484+00:00",
+      "posted_date": "2026-11-19",
+      "topic": "Concept Drift Adaptation Prediction Markets",
+      "post_urn": "urn:li:ugcPost:7528987764185333760",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7528987764185333760",
+      "abs_url": "https://arxiv.org/abs/1710.06940",
+      "pdf_url": "https://arxiv.org/pdf/1710.06940",
+      "cluster": "forecasting",
+      "cluster_name": "Forecasting & Machine Learning"
+    },
+    {
+      "id": "2511.07434",
+      "title": "RL-Exec: Impact-Aware Reinforcement Learning for Opportunistic Optimal Liquidation, Outperforms TWAP and a Book-Liquidity VWAP on BTC-USD Replays",
+      "authors": [
+        "Enzo Duflot",
+        "Stanislas Robineau"
+      ],
+      "abstract": "We study opportunistic optimal liquidation over fixed deadlines on BTC-USD limit-order books (LOB). We present RL-Exec, a PPO agent trained on historical replays augmented with endogenous transient impact (resilience), partial fills, maker/taker fees, and latency. The policy observes depth-20 LOB features plus microstructure indicators and acts under a sell-only inventory constraint to reach a residual target. Evaluation follows a strict time split (train: Jan-2020; test: Feb-2020) and a per-day protocol: for each test day we run ten independent start times and aggregate to a single daily score, avoiding pseudo-replication. We compare the agent to (i) TWAP and (ii) a VWAP-like baseline allocating using opposite-side order-book liquidity (top-20 levels), both executed on identical timestamps and costs. Statistical inference uses one-sided Wilcoxon signed-rank tests on daily RL-baseline differences with Benjamini-Hochberg FDR correction and bootstrap confidence intervals. On the Feb-2020 test set, RL-Exec significantly outperforms both baselines and the gap increases with the execution horizon (+2-3 bps at 30 min, +7-8 bps at 60 min, +23 bps at 120 min). Code: github.com/Giafferri/RL-Exec",
+      "arxiv_published": "2025-10-30",
+      "categories": [
+        "q-fin.ST",
+        "cs.LG",
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-11-20T02:02:10.132182+00:00",
+      "posted_date": "2026-11-20",
+      "topic": "TWAP VWAP Benchmark Deviation Costs",
+      "post_urn": "urn:li:ugcPost:7529363426230407168",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529363426230407168",
+      "abs_url": "https://arxiv.org/abs/2511.07434",
+      "pdf_url": "https://arxiv.org/pdf/2511.07434",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2002.03376",
+      "title": "Optimal liquidation trajectories for the Almgren-Chriss model with Levy processes",
+      "authors": [
+        "Arne Lokka",
+        "Junwei Xu"
+      ],
+      "abstract": "We consider an optimal liquidation problem with infinite horizon in the Almgren-Chriss framework, where the unaffected asset price follows a Levy process. The temporary price impact is described by a general function which satisfies some reasonable conditions. We consider an investor with constant absolute risk aversion, who wants to maximise the expected utility of the cash received from the sale of his assets, and show that this problem can be reduced to a deterministic optimisation problem which we are able to solve explicitly. In order to compare our results with exponential Levy models, which provides a very good statistical fit with observed asset price data for short time horizons, we derive the (linear) Levy process approximation of such models. In particular we derive expressions for the Levy process approximation of the exponential Variance-Gamma Levy process, and study properties of the corresponding optimal liquidation strategy. We then provide a comparison of the liquidation trajectories for reasonable parameters between the Levy process model and the classical Almgren-Chriss model. In particular, we obtain an explicit expression for the connection between the temporary impact function for the Levy model and the temporary impact function for the Brownian motion model (the classical Almgren-Chriss model), for which the optimal liquidation trajectories for the two models coincide.",
+      "arxiv_published": "2020-02-09",
+      "categories": [
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-11-21T01:08:31.013129+00:00",
+      "posted_date": "2026-11-21",
+      "topic": "Almgren-Chriss Execution Slippage and Risk Aversion",
+      "post_urn": "urn:li:ugcPost:7529712312795111425",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7529712312795111425",
+      "abs_url": "https://arxiv.org/abs/2002.03376",
+      "pdf_url": "https://arxiv.org/pdf/2002.03376",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2506.22611",
+      "title": "Deep Hedging to Manage Tail Risk",
+      "authors": [
+        "Yuming Ma"
+      ],
+      "abstract": "Extending Buehler et al.'s 2019 Deep Hedging paradigm, we innovatively employ deep neural networks to parameterize convex-risk minimization (CVaR/ES) for the portfolio tail-risk hedging problem. Through comprehensive numerical experiments on crisis-era bootstrap market simulators -- customizable with transaction costs, risk budgets, liquidity constraints, and market impact -- our end-to-end framework not only achieves significant one-day 99% CVaR reduction but also yields practical insights into friction-aware strategy adaptation, demonstrating robustness and operational viability in realistic markets.",
+      "arxiv_published": "2025-06-27",
+      "categories": [
+        "q-fin.PM",
+        "cs.LG",
+        "math.OC",
+        "q-fin.CP",
+        "q-fin.RM"
+      ],
+      "posted_at": "2026-11-22T01:08:49.386808+00:00",
+      "posted_date": "2026-11-22",
+      "topic": "Tail Risk Hedging Portfolio",
+      "post_urn": "urn:li:ugcPost:7530074777856716800",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530074777856716800",
+      "abs_url": "https://arxiv.org/abs/2506.22611",
+      "pdf_url": "https://arxiv.org/pdf/2506.22611",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "2405.04319",
+      "title": "GLIDS: A Global Latency Information Dissemination System",
+      "authors": [
+        "Cyrill Krähenbühl",
+        "Seyedali Tabaeiaghdaei",
+        "Simon Scherrer",
+        "Matthias Frei",
+        "Adrian Perrig"
+      ],
+      "abstract": "A recent advance in networking is the deployment of path-aware multipath network architectures, where network endpoints are given multiple network paths to send their data on. In this work, we tackle the challenge of selecting paths for latency-sensitive applications. Even today's path-aware networks, which are much smaller than the current Internet, already offer dozens and in several cases over a hundred paths to a given destination, making it impractical to measure all path latencies to find the lowest latency path. Furthermore, for short flows, performing latency measurements may not provide benefits as the flow may finish before completing the measurements. To overcome these issues, we argue that endpoints should be provided with a latency estimate before sending any packets, enabling latency-aware path choice for the first packet sent. As we cannot predict the end-to-end latency due to dynamically changing queuing delays, we measure and disseminate the propagation latency, enabling novel use cases and solving concrete problems in current network protocols. We present the Global Latency Information Dissemination System (GLIDS), which is a step toward global latency transparency through the dissemination of propagation latency information.",
+      "arxiv_published": "2024-05-07",
+      "categories": [
+        "cs.NI"
+      ],
+      "posted_at": "2026-11-23T01:17:56.937709+00:00",
+      "posted_date": "2026-11-23",
+      "topic": "Network Latency Co-location Advantage",
+      "post_urn": "urn:li:ugcPost:7530439462430912512",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530439462430912512",
+      "abs_url": "https://arxiv.org/abs/2405.04319",
+      "pdf_url": "https://arxiv.org/pdf/2405.04319",
+      "cluster": "infrastructure",
+      "cluster_name": "Hardware & Network Infrastructure"
+    },
+    {
+      "id": "2410.11674",
+      "title": "LLM-Mixer: Multiscale Mixing in LLMs for Time Series Forecasting",
+      "authors": [
+        "Md Kowsher",
+        "Md. Shohanur Islam Sobuj",
+        "Nusrat Jahan Prottasha",
+        "E. Alejandro Alanis",
+        "Ozlem Ozmen Garibay",
+        "Niloofar Yousefi"
+      ],
+      "abstract": "Time series forecasting remains a challenging task, particularly in the context of complex multiscale temporal patterns. This study presents LLM-Mixer, a framework that improves forecasting accuracy through the combination of multiscale time-series decomposition with pre-trained LLMs (Large Language Models). LLM-Mixer captures both short-term fluctuations and long-term trends by decomposing the data into multiple temporal resolutions and processing them with a frozen LLM, guided by a textual prompt specifically designed for time-series data. Extensive experiments conducted on multivariate and univariate datasets demonstrate that LLM-Mixer achieves competitive performance, outperforming recent state-of-the-art models across various forecasting horizons. This work highlights the potential of combining multiscale analysis and LLMs for effective and scalable time-series forecasting.",
+      "arxiv_published": "2024-10-15",
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "posted_at": "2026-11-24T01:08:25.267113+00:00",
+      "posted_date": "2026-11-24",
+      "topic": "Transformer Models Financial Time Series Forecasting",
+      "post_urn": "urn:li:ugcPost:7530799452035526657",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530799452035526657",
+      "abs_url": "https://arxiv.org/abs/2410.11674",
+      "pdf_url": "https://arxiv.org/pdf/2410.11674",
+      "cluster": "forecasting",
+      "cluster_name": "Forecasting & Machine Learning"
+    },
+    {
+      "id": "2105.08377",
+      "title": "Liquidity Stress Testing in Asset Management -- Part 2. Modeling the Asset Liquidity Risk",
+      "authors": [
+        "Thierry Roncalli",
+        "Amina Cherief",
+        "Fatma Karray-Meziou",
+        "Margaux Regnault"
+      ],
+      "abstract": "This article is part of a comprehensive research project on liquidity risk in asset management, which can be divided into three dimensions. The first dimension covers liability liquidity risk (or funding liquidity) modeling, the second dimension focuses on asset liquidity risk (or market liquidity) modeling, and the third dimension considers the asset-liability management of the liquidity gap risk (or asset-liability matching). The purpose of this research is to propose a methodological and practical framework in order to perform liquidity stress testing programs, which comply with regulatory guidelines (ESMA, 2019, 2020) and are useful for fund managers. The review of the academic literature and professional research studies shows that there is a lack of standardized and analytical models. The aim of this research project is then to fill the gap with the goal of developing mathematical and statistical approaches, and providing appropriate answers. In this second article focused on asset liquidity risk modeling, we propose a market impact model to estimate transaction costs. After presenting a toy model that helps to understand the main concepts of asset liquidity, we consider a two-regime model, which is based on the power-law property of price impact. Then, we define several asset liquidity measures such as liquidity cost, liquidation ratio and shortfall or time to liquidation in order to assess the different dimensions of asset liquidity. Finally, we apply this asset liquidity framework to stocks and bonds and discuss the issues of calibrating the transaction cost model.",
+      "arxiv_published": "2021-05-18",
+      "categories": [
+        "q-fin.RM",
+        "q-fin.PM",
+        "q-fin.TR",
+        "stat.AP"
+      ],
+      "posted_at": "2026-11-25T01:08:39.354433+00:00",
+      "posted_date": "2026-11-25",
+      "topic": "Funding Liquidity Asset Pricing",
+      "post_urn": "urn:li:ugcPost:7531161898835316736",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531161898835316736",
+      "abs_url": "https://arxiv.org/abs/2105.08377",
+      "pdf_url": "https://arxiv.org/pdf/2105.08377",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "2405.11444",
+      "title": "Adaptive Optimal Market Making Strategies with Inventory Liquidation Cos",
+      "authors": [
+        "Jonathan Chávez-Casillas",
+        "José E. Figueroa-López",
+        "Chuyi Yu",
+        "Yi Zhang"
+      ],
+      "abstract": "A novel high-frequency market-making approach in discrete time is proposed that admits closed-form solutions. By taking advantage of demand functions that are linear in the quoted bid and ask spreads with random coefficients, we model the variability of the partial filling of limit orders posted in a limit order book (LOB). As a result, we uncover new patterns as to how the demand's randomness affects the optimal placement strategy. We also allow the price process to follow general dynamics without any Brownian or martingale assumption as is commonly adopted in the literature. The most important feature of our optimal placement strategy is that it can react or adapt to the behavior of market orders online. Using LOB data, we train our model and reproduce the anticipated final profit and loss of the optimal strategy on a given testing date using the actual flow of orders in the LOB. Our adaptive optimal strategies outperform the non-adaptive strategy and those that quote limit orders at a fixed distance from the midprice.",
+      "arxiv_published": "2024-05-19",
+      "categories": [
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-11-26T01:08:13.857988+00:00",
+      "posted_date": "2026-11-26",
+      "topic": "Emerging Market Equity Liquidity",
+      "post_urn": "urn:li:ugcPost:7531524180081721344",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531524180081721344",
+      "abs_url": "https://arxiv.org/abs/2405.11444",
+      "pdf_url": "https://arxiv.org/pdf/2405.11444",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "2503.12648",
+      "title": "Realized Volatility Forecasting for New Issues and Spin-Offs using Multi-Source Transfer Learning",
+      "authors": [
+        "Andreas Teller",
+        "Uta Pigorsch",
+        "Christian Pigorsch"
+      ],
+      "abstract": "Forecasting the volatility of financial assets is essential for various financial applications. This paper addresses the challenging task of forecasting the volatility of financial assets with limited historical data, such as new issues or spin-offs, by proposing a multi-source transfer learning approach. Specifically, we exploit complementary source data of assets with a substantial historical data record by selecting source time series instances that are most similar to the limited target data of the new issue/spin-off. Based on these instances and the target data, we estimate linear and non-linear realized volatility models and compare their forecasting performance to forecasts of models trained exclusively on the target data, and models trained on the entire source and target data. The results show that our transfer learning approach outperforms the alternative models and that the integration of complementary data is also beneficial immediately after the initial trading day of the new issue/spin-off.",
+      "arxiv_published": "2025-03-16",
+      "categories": [
+        "cs.LG",
+        "q-fin.CP"
+      ],
+      "posted_at": "2026-11-27T01:08:15.402221+00:00",
+      "posted_date": "2026-11-27",
+      "topic": "HAR Realized Volatility Forecasting",
+      "post_urn": "urn:li:ugcPost:7531886573185847296",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531886573185847296",
+      "abs_url": "https://arxiv.org/abs/2503.12648",
+      "pdf_url": "https://arxiv.org/pdf/2503.12648",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "1710.01786",
+      "title": "Kelly Betting Can Be Too Conservative",
+      "authors": [
+        "Chung-Han Hsieh",
+        "B. Ross Barmish",
+        "John A. Gubner"
+      ],
+      "abstract": "Kelly betting is a prescription for optimal resource allocation among a set of gambles which are typically repeated in an independent and identically distributed manner. In this setting, there is a large body of literature which includes arguments that the theory often leads to bets which are \"too aggressive\" with respect to various risk metrics. To remedy this problem, many papers include prescriptions for scaling down the bet size. Such schemes are referred to as Fractional Kelly Betting. In this paper, we take the opposite tack. That is, we show that in many cases, the theoretical Kelly-based results may lead to bets which are \"too conservative\" rather than too aggressive. To make this argument, we consider a random vector X with its assumed probability distribution and draw m samples to obtain an empirically-derived counterpart Xhat. Subsequently, we derive and compare the resulting Kelly bets for both X and Xhat with consideration of sample size m as part of the analysis. This leads to identification of many cases which have the following salient feature: The resulting bet size using the true theoretical distribution for X is much smaller than that for Xhat. If instead the bet is based on empirical data, \"golden\" opportunities are identified which are essentially rejected when the purely theoretical model is used. To formalize these ideas, we provide a result which we call the Restricted Betting Theorem. An extreme case of the theorem is obtained when X has unbounded support. In this situation, using X, the Kelly theory can lead to no betting at all.",
+      "arxiv_published": "2017-10-04",
+      "categories": [
+        "q-fin.PM",
+        "math.OC",
+        "q-fin.RM"
+      ],
+      "posted_at": "2026-11-28T01:08:50.079598+00:00",
+      "posted_date": "2026-11-28",
+      "topic": "Fractional Kelly Criterion Bet Sizing",
+      "post_urn": "urn:li:ugcPost:7532249107285983232",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532249107285983232",
+      "abs_url": "https://arxiv.org/abs/1710.01786",
+      "pdf_url": "https://arxiv.org/pdf/1710.01786",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "1701.08972",
+      "title": "An Optimal Execution Problem in the Volume-Dependent Almgren-Chriss Model",
+      "authors": [
+        "Takashi Kato"
+      ],
+      "abstract": "In this study, we introduce an explicit trading-volume process into the Almgren-Chriss model, which is a standard model for optimal execution. We propose a penalization method for deriving a verification theorem for an adaptive optimization problem. We also discuss the optimality of the volume-weighted average-price strategy of a risk-neutral trader. Moreover, we derive a second-order asymptotic expansion of the optimal strategy and verify its accuracy numerically.",
+      "arxiv_published": "2017-01-31",
+      "categories": [
+        "q-fin.TR",
+        "q-fin.MF"
+      ],
+      "posted_at": "2026-11-29T01:08:20.644765+00:00",
+      "posted_date": "2026-11-29",
+      "topic": "Almgren-Chriss Execution Slippage and Risk Aversion",
+      "post_urn": "urn:li:ugcPost:7532611371746766848",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532611371746766848",
+      "abs_url": "https://arxiv.org/abs/1701.08972",
+      "pdf_url": "https://arxiv.org/pdf/1701.08972",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2405.19849",
+      "title": "Modelling and Forecasting Energy Market Volatility Using GARCH and Machine Learning Approach",
+      "authors": [
+        "Seulki Chung"
+      ],
+      "abstract": "This paper presents a comparative analysis of univariate and multivariate GARCH-family models and machine learning algorithms in modeling and forecasting the volatility of major energy commodities: crude oil, gasoline, heating oil, and natural gas. It uses a comprehensive dataset incorporating financial, macroeconomic, and environmental variables to assess predictive performance and discusses volatility persistence and transmission across these commodities. Aspects of volatility persistence and transmission, traditionally examined by GARCH-class models, are jointly explored using the SHAP (Shapley Additive exPlanations) method. The findings reveal that machine learning models demonstrate superior out-of-sample forecasting performance compared to traditional GARCH models. Machine learning models tend to underpredict, while GARCH models tend to overpredict energy market volatility, suggesting a hybrid use of both types of models. There is volatility transmission from crude oil to the gasoline and heating oil markets. The volatility transmission in the natural gas market is less prevalent.",
+      "arxiv_published": "2024-05-30",
+      "categories": [
+        "econ.EM"
+      ],
+      "posted_at": "2026-11-30T01:09:24.180580+00:00",
+      "posted_date": "2026-11-30",
+      "topic": "GARCH Volatility Regime Persistence",
+      "post_urn": "urn:li:ugcPost:7532974026353385472",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532974026353385472",
+      "abs_url": "https://arxiv.org/abs/2405.19849",
+      "pdf_url": "https://arxiv.org/pdf/2405.19849",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2410.19025",
+      "title": "Large Language Models for Financial Aid in Financial Time-series Forecasting",
+      "authors": [
+        "Md Khairul Islam",
+        "Ayush Karmacharya",
+        "Timothy Sue",
+        "Judy Fox"
+      ],
+      "abstract": "Considering the difficulty of financial time series forecasting in financial aid, much of the current research focuses on leveraging big data analytics in financial services. One modern approach is to utilize \"predictive analysis\", analogous to forecasting financial trends. However, many of these time series data in Financial Aid (FA) pose unique challenges due to limited historical datasets and high dimensional financial information, which hinder the development of effective predictive models that balance accuracy with efficient runtime and memory usage. Pre-trained foundation models are employed to address these challenging tasks. We use state-of-the-art time series models including pre-trained LLMs (GPT-2 as the backbone), transformers, and linear models to demonstrate their ability to outperform traditional approaches, even with minimal (\"few-shot\") or no fine-tuning (\"zero-shot\"). Our benchmark study, which includes financial aid with seven other time series tasks, shows the potential of using LLMs for scarce financial datasets.",
+      "arxiv_published": "2024-10-24",
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "posted_at": "2026-12-01T15:07:10.690324+00:00",
+      "posted_date": "2026-12-01",
+      "topic": "Transformer Models Financial Time Series Forecasting",
+      "post_urn": "urn:li:ugcPost:7533547247297515520",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533547247297515520",
+      "abs_url": "https://arxiv.org/abs/2410.19025",
+      "pdf_url": "https://arxiv.org/pdf/2410.19025",
+      "cluster": "forecasting",
+      "cluster_name": "Forecasting & Machine Learning"
+    },
+    {
+      "id": "2607.22491",
+      "title": "Susceptible Reservoir Architectures for Regime-Conditional Volatility Forecasting",
+      "authors": [
+        "Aliaksei Kaliutau"
+      ],
+      "abstract": "Volatility forecasting is dominated by persistence and measurement noise, leaving limited residual structure for nonlinear models to exploit. We introduce Susceptible Architectures (SUSA), a reservoir-design principle for volatility forecasting, and its two concrete implementations, based on complex-valued open-chain and periodic reservoirs and regime-conditioned experts to interpret reservoir features across calm, onset, recovery, and persistent-stress states. We also implement open-system $q$-qubit counterparts in Qiskit while retaining a common AR-Ridge anchor and a bounded residual correction trained under QLIKE. We evaluate models on 16 U.S. equity and exchange-traded-fund series using three disjoint chronological training, validation, and test folds, a 12-observation input window, and a five-observation forecast horizon. The proposed models perform competitively with GARCH, achieving statistically significant QLIKE improvements for specific assets (IWM, XLP). Also models' forecasts complement HARQ-style predictions: a stacked ensemble improves mean QLIKE by 0.0116 over its strongest constituent and wins in 75% of test scenarios.",
+      "arxiv_published": "2026-07-24",
+      "categories": [
+        "cs.LG"
+      ],
+      "posted_at": "2026-12-02T02:28:29.199257+00:00",
+      "posted_date": "2026-12-02",
+      "topic": "GARCH Volatility Regime Persistence",
+      "post_urn": "urn:li:ugcPost:7533718701997477889",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533718701997477889",
+      "abs_url": "https://arxiv.org/abs/2607.22491",
+      "pdf_url": "https://arxiv.org/pdf/2607.22491",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2212.02239",
+      "title": "Bayesian Reconciliation of Return Predictability",
+      "authors": [
+        "Borys Koval",
+        "Sylvia Frühwirth-Schnatter",
+        "Leopold Sögner"
+      ],
+      "abstract": "This article considers a stable vector autoregressive (VAR) model and investigates return predictability in a Bayesian context. The VAR system comprises asset returns and the dividend-price ratio as proposed in Cochrane (2008), and allows pinning down the question of return predictability to the value of one particular model parameter. We develop a new shrinkage type prior for this parameter and compare our Bayesian approach to ordinary least squares estimation and to the reduced-bias estimator proposed in Amihud and Hurvich (2004). A simulation study shows that the Bayesian approach dominates the reduced-bias estimator in terms of observed size (false positive) and power (false negative). We apply our methodology to annual CRSP value-weighted returns running, respectively, from 1926 to 2004 and from 1953 to 2021. For the first sample, the Bayesian approach supports the hypothesis of no return predictability, while for the second data set weak evidence for predictability is observed.",
+      "arxiv_published": "2022-12-05",
+      "categories": [
+        "stat.AP",
+        "q-fin.PR"
+      ],
+      "posted_at": "2026-12-03T01:08:25.357704+00:00",
+      "posted_date": "2026-12-03",
+      "topic": "Factor Crowding Unwinding Return Predictability",
+      "post_urn": "urn:li:ugcPost:7534060941659914241",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534060941659914241",
+      "abs_url": "https://arxiv.org/abs/2212.02239",
+      "pdf_url": "https://arxiv.org/pdf/2212.02239",
+      "cluster": "dynamics",
+      "cluster_name": "Market Dynamics & Regimes"
+    },
+    {
+      "id": "2506.08718",
+      "title": "Price Discovery in Cryptocurrency Markets",
+      "authors": [
+        "Juan Plazuelo Pascual",
+        "Carlos Tardon Rubio",
+        "Juan Toro Cebada",
+        "Angel Hernando Veciana"
+      ],
+      "abstract": "This document analyzes price discovery in cryptocurrency markets by comparing centralized and decentralized exchanges, as well as spot and futures markets. The study focuses first on Ethereum (ETH) and then applies a similar approach to Bitcoin (BTC). Chapter 1 outlines the theoretical framework, emphasizing the structural differences between centralized exchanges and decentralized finance mechanisms, especially Automated Market Makers (AMMs). It also explains how to construct an order book from a liquidity pool in a decentralized setting for comparison with centralized exchanges. Chapter 2 describes the methodological tools used: Hasbrouck's Information Share, Gonzalo and Granger's Permanent-Transitory decomposition, and the Hayashi-Yoshida estimator. These are applied to explore lead-lag dynamics, cointegration, and price discovery across market types. Chapter 3 presents the empirical analysis. For ETH, it compares price dynamics on Binance and Uniswap v2 over a one-year period, focusing on five key events in 2024. For BTC, it analyzes the relationship between spot and futures prices on the CME. The study estimates lead-lag effects and cointegration in both cases. Results show that centralized markets typically lead in ETH price discovery. In futures markets, while they tend to lead overall, high-volatility periods produce mixed outcomes. The findings have key implications for traders and institutions regarding liquidity, arbitrage, and market efficiency. Various metrics are used to benchmark the performance of modified AMMs and to understand the interaction between decentralized and centralized structures.",
+      "arxiv_published": "2025-06-10",
+      "categories": [
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-12-04T01:07:55.205510+00:00",
+      "posted_date": "2026-12-04",
+      "topic": "DEX Centralized Exchange Price Discovery",
+      "post_urn": "urn:li:ugcPost:7534423204501630976",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534423204501630976",
+      "abs_url": "https://arxiv.org/abs/2506.08718",
+      "pdf_url": "https://arxiv.org/pdf/2506.08718",
+      "cluster": "crypto",
+      "cluster_name": "Crypto, DEX & MEV"
+    },
+    {
+      "id": "1202.2447",
+      "title": "Ensemble properties of high frequency data and intraday trading rules",
+      "authors": [
+        "Fulvio Baldovin",
+        "Francesco Camana",
+        "Massimiliano Caporin",
+        "Michele Caraglio",
+        "Attilio L. Stella"
+      ],
+      "abstract": "Regarding the intraday sequence of high frequency returns of the S&P index as daily realizations of a given stochastic process, we first demonstrate that the scaling properties of the aggregated return distribution can be employed to define a martingale stochastic model which consistently replicates conditioned expectations of the S&P 500 high frequency data in the morning of each trading day. Then, a more general formulation of the above scaling properties allows to extend the model to the afternoon trading session. We finally outline an application in which conditioned forecasting is used to implement a trend-following trading strategy capable of exploiting linear correlations present in the S&P dataset and absent in the model. Trading signals are model-based and not derived from chartist criteria. In-sample and out-of-sample tests indicate that the model-based trading strategy performs better than a benchmark one established on an asymmetric GARCH process, and show the existence of small arbitrage opportunities. We remark that in the absence of linear correlations the trading profit would vanish and discuss why the trading strategy is potentially interesting to hedge volatility risk for S&P index-based products.",
+      "arxiv_published": "2012-02-11",
+      "categories": [
+        "q-fin.TR",
+        "cond-mat.stat-mech"
+      ],
+      "posted_at": "2026-12-05T01:21:30.349097+00:00",
+      "posted_date": "2026-12-05",
+      "topic": "Alpha Decay Forecast Horizon Trading Signals",
+      "post_urn": "urn:li:ugcPost:7534789011635286016",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534789011635286016",
+      "abs_url": "https://arxiv.org/abs/1202.2447",
+      "pdf_url": "https://arxiv.org/pdf/1202.2447",
+      "cluster": "backtesting",
+      "cluster_name": "Backtest Validity & Strategy Evaluation"
+    },
+    {
+      "id": "2304.11010",
+      "title": "Invariance properties of maximal extractable value",
+      "authors": [
+        "Alan Guo"
+      ],
+      "abstract": "We develop a formalism for reasoning about trading on decentralized exchanges on blockchains and a formulation of a particular form of maximal extractable value (MEV) that represents the total arbitrage opportunity extractable from on-chain liquidity. We use this formalism to prove that for blockchains with deterministic block times whose liquidity pools satisfy some natural properties that are satisfied by pools in practice, this form of MEV is invariant under changes to the ordering mechanism of the blockchain and distribution of block times. We do this by characterizing the MEV as the profit of a particularly simple arbitrage strategy when left uncontested. These results can inform design of blockchain protocols by ruling out designs aiming to increase trading opportunity by changing the ordering mechanism or shortening block times.",
+      "arxiv_published": "2023-04-21",
+      "categories": [
+        "q-fin.MF",
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-12-06T01:07:43.489014+00:00",
+      "posted_date": "2026-12-06",
+      "topic": "MEV Maximal Extractable Value Ordering",
+      "post_urn": "urn:li:ugcPost:7535147931595878400",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535147931595878400",
+      "abs_url": "https://arxiv.org/abs/2304.11010",
+      "pdf_url": "https://arxiv.org/pdf/2304.11010",
+      "cluster": "crypto",
+      "cluster_name": "Crypto, DEX & MEV"
+    },
+    {
+      "id": "2011.09607",
+      "title": "FinRL: A Deep Reinforcement Learning Library for Automated Stock Trading in Quantitative Finance",
+      "authors": [
+        "Xiao-Yang Liu",
+        "Hongyang Yang",
+        "Qian Chen",
+        "Runjia Zhang",
+        "Liuqing Yang",
+        "Bowen Xiao",
+        "Christina Dan Wang"
+      ],
+      "abstract": "As deep reinforcement learning (DRL) has been recognized as an effective approach in quantitative finance, getting hands-on experiences is attractive to beginners. However, to train a practical DRL trading agent that decides where to trade, at what price, and what quantity involves error-prone and arduous development and debugging. In this paper, we introduce a DRL library FinRL that facilitates beginners to expose themselves to quantitative finance and to develop their own stock trading strategies. Along with easily-reproducible tutorials, FinRL library allows users to streamline their own developments and to compare with existing schemes easily. Within FinRL, virtual environments are configured with stock market datasets, trading agents are trained with neural networks, and extensive backtesting is analyzed via trading performance. Moreover, it incorporates important trading constraints such as transaction cost, market liquidity and the investor's degree of risk-aversion. FinRL is featured with completeness, hands-on tutorial and reproducibility that favors beginners: (i) at multiple levels of time granularity, FinRL simulates trading environments across various stock markets, including NASDAQ-100, DJIA, S&P 500, HSI, SSE 50, and CSI 300; (ii) organized in a layered architecture with modular structure, FinRL provides fine-tuned state-of-the-art DRL algorithms (DQN, DDPG, PPO, SAC, A2C, TD3, etc.), commonly-used reward functions and standard evaluation baselines to alleviate the debugging workloads and promote the reproducibility, and (iii) being highly extendable, FinRL reserves a complete set of user-import interfaces. Furthermore, we incorporated three application demonstrations, namely single stock trading, multiple stock trading, and portfolio allocation. The FinRL library will be available on Github at link https://github.com/AI4Finance-LLC/FinRL-Library.",
+      "arxiv_published": "2020-11-19",
+      "categories": [
+        "q-fin.TR",
+        "cs.LG"
+      ],
+      "posted_at": "2026-12-07T01:11:46.952313+00:00",
+      "posted_date": "2026-12-07",
+      "topic": "Deep Reinforcement Learning Optimal Trading",
+      "post_urn": "urn:li:ugcPost:7535511340354916352",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535511340354916352",
+      "abs_url": "https://arxiv.org/abs/2011.09607",
+      "pdf_url": "https://arxiv.org/pdf/2011.09607",
+      "cluster": "forecasting",
+      "cluster_name": "Forecasting & Machine Learning"
+    },
+    {
+      "id": "2610.09246",
+      "title": "Conditional value-at-risk under reward-penalty mechanism with applications to robust portfolio management",
+      "authors": [
+        "Jun Cai",
+        "Tiantian Mao",
+        "Zhiqiao Song"
+      ],
+      "abstract": "In this paper, we present robust portfolio selection models by incorporating a reward and penalty mechanism into portfolio management. We assume that the joint distribution of the losses of the underlying risky assets in a portfolio is uncertain but lies within a multivariate distribution set. Our goal is to identify optimal portfolio allocations by minimizing the worst-case conditional value-at-risk (CVaR) of portfolio loss under the reward and penalty mechanism and distribution uncertainty. Our models can also be used to investigate the problem of how to balance portfolio losses with their associated downside risk in portfolio management. We first derive an explicit closed-form expression for the worst-case CVaR under the reward-penalty mechanism, which generalizes several existing models and results regarding the worst-case CVaR, such as those studied in Jagannathan (1977), Chen et al. (2011), and Cai et al. (2024). We then apply this expression to obtain optimal portfolio allocations that minimize the worst-case CVaR under both a classical mean-covariance-based multivariate distribution set and a generalized mean-covariance-based multivariate distribution set introduced in Kang et al. (2019). Additionally, we utilize real market data to illustrate the application of the proposed models and the corresponding optimal portfolio allocations in portfolio management. Our empirical experiments show that portfolios based on the proposed models have the potential to outperform those based on several existing related models. Furthermore, the results demonstrate that incorporating downside risk into portfolio loss helps better manage risk and can achieve higher investment returns than considering either downside risk or portfolio loss alone. Moreover, our experiments reveal the trade-off between improving expected portfolio return and controlling the worst-case portfolio CVaR.",
+      "arxiv_published": "2026-10-07",
+      "categories": [
+        "q-fin.PM",
+        "q-fin.RM"
+      ],
+      "posted_at": "2026-12-08T01:07:44.224091+00:00",
+      "posted_date": "2026-12-08",
+      "topic": "Conditional Value at Risk Trading Portfolio",
+      "post_urn": "urn:li:ugcPost:7535872710221148160",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7535872710221148160",
+      "abs_url": "https://arxiv.org/abs/2610.09246",
+      "pdf_url": "https://arxiv.org/pdf/2610.09246",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "1903.11530",
+      "title": "Market Dynamics: On Directional Information Derived From (Time, Execution Price, Shares Traded) Transaction Sequences",
+      "authors": [
+        "Vladislav Gennadievich Malyshkin"
+      ],
+      "abstract": "A new approach to obtaining market--directional information, based on a non-stationary solution to the dynamic equation \"future price tends to the value that maximizes the number of shares traded per unit time\" [1] is presented. In our previous work[2], we established that it is the share execution flow ($I=dV/dt$) and not the share trading volume ($V$) that is the driving force of the market, and that asset prices are much more sensitive to the execution flow $I$ (the dynamic impact) than to the traded volume $V$ (the regular impact). In this paper, an important advancement is achieved: we define the \"scalp-price\" ${\\cal P}$ as the sum of only those price moves that are relevant to market dynamics; the criterion of relevance is a high $I$. Thus, only \"follow the market\" (and not \"little bounce\") events are included in ${\\cal P}$. Changes in the scalp-price defined this way indicate a market trend change - not a bear market rally or a bull market sell-off; the approach can be further extended to non-local price change. The software calculating the scalp--price given market observations triples (time, execution price, shares traded) is available from the authors.",
+      "arxiv_published": "2019-03-27",
+      "categories": [
+        "q-fin.TR",
+        "q-fin.CP"
+      ],
+      "posted_at": "2026-12-09T01:53:26.212931+00:00",
+      "posted_date": "2026-12-09",
+      "topic": "Price Efficiency Thinly Traded Securities",
+      "post_urn": "urn:li:ugcPost:7536246598390157312",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536246598390157312",
+      "abs_url": "https://arxiv.org/abs/1903.11530",
+      "pdf_url": "https://arxiv.org/pdf/1903.11530",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "2502.13722",
+      "title": "Deep Learning for VWAP Execution in Crypto Markets: Beyond the Volume Curve",
+      "authors": [
+        "Remi Genet"
+      ],
+      "abstract": "Volume-Weighted Average Price (VWAP) is arguably the most prevalent benchmark for trade execution as it provides an unbiased standard for comparing performance across market participants. However, achieving VWAP is inherently challenging due to its dependence on two dynamic factors, volumes and prices. Traditional approaches typically focus on forecasting the market's volume curve, an assumption that may hold true under steady conditions but becomes suboptimal in more volatile environments or markets such as cryptocurrency where prediction error margins are higher. In this study, I propose a deep learning framework that directly optimizes the VWAP execution objective by bypassing the intermediate step of volume curve prediction. Leveraging automatic differentiation and custom loss functions, my method calibrates order allocation to minimize VWAP slippage, thereby fully addressing the complexities of the execution problem. My results demonstrate that this direct optimization approach consistently achieves lower VWAP slippage compared to conventional methods, even when utilizing a naive linear model presented in arXiv:2410.21448. They validate the observation that strategies optimized for VWAP performance tend to diverge from accurate volume curve predictions and thus underscore the advantage of directly modeling the execution objective. This research contributes a more efficient and robust framework for VWAP execution in volatile markets, illustrating the potential of deep learning in complex financial systems where direct objective optimization is crucial. Although my empirical analysis focuses on cryptocurrency markets, the underlying principles of the framework are readily applicable to other asset classes such as equities.",
+      "arxiv_published": "2025-02-19",
+      "categories": [
+        "q-fin.ST",
+        "cs.LG"
+      ],
+      "posted_at": "2026-12-10T01:08:16.497914+00:00",
+      "posted_date": "2026-12-10",
+      "topic": "TWAP VWAP Benchmark Deviation Costs",
+      "post_urn": "urn:li:ugcPost:7536597621168128001",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536597621168128001",
+      "abs_url": "https://arxiv.org/abs/2502.13722",
+      "pdf_url": "https://arxiv.org/pdf/2502.13722",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2409.16589",
+      "title": "The Impact of Designated Market Makers on Market Liquidity and Competition: A Simulation Approach",
+      "authors": [
+        "Cong Zhou"
+      ],
+      "abstract": "This paper conducts an empirical investigation into the effects of Designated Market Makers (DMMs) on key market quality indicators, such as liquidity, bid-ask spreads, and order fulfillment ratios. Through agent-based simulations, this study explores the impact of varying competition levels and incentive structures among DMMs on market dynamics. It aims to demonstrate that DMMs are crucial for enhancing market liquidity and stabilizing price spreads, thereby affirming their essential role in promoting market efficiency. Our findings confirm the impact of the number of Designated Market Makers (DMMs) and asset diversity on market liquidity. The result also suggests that an optimal level of competition among DMMs can maximize liquidity benefits while minimizing negative impacts on price discovery. Additionally, the research indicates that the benefits of increased number of DMMs diminish beyond a certain threshold, implying that excessive incentives may not further improve market quality metrics.",
+      "arxiv_published": "2024-09-25",
+      "categories": [
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-12-11T01:07:23.475317+00:00",
+      "posted_date": "2026-12-11",
+      "topic": "Market Maker Competition Fragmented Venues",
+      "post_urn": "urn:li:ugcPost:7536959786987315200",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536959786987315200",
+      "abs_url": "https://arxiv.org/abs/2409.16589",
+      "pdf_url": "https://arxiv.org/pdf/2409.16589",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "2209.05559",
+      "title": "Deep Reinforcement Learning for Cryptocurrency Trading: Practical Approach to Address Backtest Overfitting",
+      "authors": [
+        "Berend Jelmer Dirk Gort",
+        "Xiao-Yang Liu",
+        "Xinghang Sun",
+        "Jiechao Gao",
+        "Shuaiyu Chen",
+        "Christina Dan Wang"
+      ],
+      "abstract": "Designing profitable and reliable trading strategies is challenging in the highly volatile cryptocurrency market. Existing works applied deep reinforcement learning methods and optimistically reported increased profits in backtesting, which may suffer from the false positive issue due to overfitting. In this paper, we propose a practical approach to address backtest overfitting for cryptocurrency trading using deep reinforcement learning. First, we formulate the detection of backtest overfitting as a hypothesis test. Then, we train the DRL agents, estimate the probability of overfitting, and reject the overfitted agents, increasing the chance of good trading performance. Finally, on 10 cryptocurrencies over a testing period from 05/01/2022 to 06/27/2022 (during which the crypto market crashed two times), we show that the less overfitted deep reinforcement learning agents have a higher return than that of more overfitted agents, an equal weight strategy, and the S&P DBM Index (market benchmark), offering confidence in possible deployment to a real market.",
+      "arxiv_published": "2022-09-12",
+      "categories": [
+        "q-fin.ST",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "posted_at": "2026-12-12T01:07:35.031168+00:00",
+      "posted_date": "2026-12-12",
+      "topic": "Backtest Overfitting Deflated Sharpe Ratio",
+      "post_urn": "urn:li:ugcPost:7537322222940536833",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537322222940536833",
+      "abs_url": "https://arxiv.org/abs/2209.05559",
+      "pdf_url": "https://arxiv.org/pdf/2209.05559",
+      "cluster": "backtesting",
+      "cluster_name": "Backtest Validity & Strategy Evaluation"
+    },
+    {
+      "id": "2212.14670",
+      "title": "Hierarchical Deep Reinforcement Learning for VWAP Strategy Optimization",
+      "authors": [
+        "Xiaodong Li",
+        "Pangjing Wu",
+        "Chenxin Zou",
+        "Qing Li"
+      ],
+      "abstract": "Designing an intelligent volume-weighted average price (VWAP) strategy is a critical concern for brokers, since traditional rule-based strategies are relatively static that cannot achieve a lower transaction cost in a dynamic market. Many studies have tried to minimize the cost via reinforcement learning, but there are bottlenecks in improvement, especially for long-duration strategies such as the VWAP strategy. To address this issue, we propose a deep learning and hierarchical reinforcement learning jointed architecture termed Macro-Meta-Micro Trader (M3T) to capture market patterns and execute orders from different temporal scales. The Macro Trader first allocates a parent order into tranches based on volume profiles as the traditional VWAP strategy does, but a long short-term memory neural network is used to improve the forecasting accuracy. Then the Meta Trader selects a short-term subgoal appropriate to instant liquidity within each tranche to form a mini-tranche. The Micro Trader consequently extracts the instant market state and fulfils the subgoal with the lowest transaction cost. Our experiments over stocks listed on the Shanghai stock exchange demonstrate that our approach outperforms baselines in terms of VWAP slippage, with an average cost saving of 1.16 base points compared to the optimal baseline.",
+      "arxiv_published": "2022-12-11",
+      "categories": [
+        "q-fin.TR",
+        "cs.AI",
+        "cs.LG",
+        "q-fin.ST"
+      ],
+      "posted_at": "2026-12-13T01:07:57.087235+00:00",
+      "posted_date": "2026-12-13",
+      "topic": "TWAP VWAP Benchmark Deviation Costs",
+      "post_urn": "urn:li:ugcPost:7537684703429115904",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537684703429115904",
+      "abs_url": "https://arxiv.org/abs/2212.14670",
+      "pdf_url": "https://arxiv.org/pdf/2212.14670",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "2202.12139",
+      "title": "Testing Deep Learning Models: A First Comparative Study of Multiple Testing Techniques",
+      "authors": [
+        "Mohit Kumar Ahuja",
+        "Arnaud Gotlieb",
+        "Helge Spieker"
+      ],
+      "abstract": "Deep Learning (DL) has revolutionized the capabilities of vision-based systems (VBS) in critical applications such as autonomous driving, robotic surgery, critical infrastructure surveillance, air and maritime traffic control, etc. By analyzing images, voice, videos, or any type of complex signals, DL has considerably increased the situation awareness of these systems. At the same time, while relying more and more on trained DL models, the reliability and robustness of VBS have been challenged and it has become crucial to test thoroughly these models to assess their capabilities and potential errors. To discover faults in DL models, existing software testing methods have been adapted and refined accordingly. In this article, we provide an overview of these software testing methods, namely differential, metamorphic, mutation, and combinatorial testing, as well as adversarial perturbation testing and review some challenges in their deployment for boosting perception systems used in VBS. We also provide a first experimental comparative study on a classical benchmark used in VBS and discuss its results.",
+      "arxiv_published": "2022-02-24",
+      "categories": [
+        "cs.SE",
+        "cs.LG"
+      ],
+      "posted_at": "2026-12-14T01:18:01.850109+00:00",
+      "posted_date": "2026-12-14",
+      "topic": "Multiple Testing Bias Strategy Evaluation",
+      "post_urn": "urn:li:ugcPost:7538049627909038081",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538049627909038081",
+      "abs_url": "https://arxiv.org/abs/2202.12139",
+      "pdf_url": "https://arxiv.org/pdf/2202.12139",
+      "cluster": "backtesting",
+      "cluster_name": "Backtest Validity & Strategy Evaluation"
+    },
+    {
+      "id": "2201.10846",
+      "title": "Fat Tails and Optimal Liability Driven Portfolios",
+      "authors": [
+        "Jan Rosenzweig"
+      ],
+      "abstract": "We look at optimal liability-driven portfolios in a family of fat-tailed and extremal risk measures, especially in the context of pension fund and insurance fixed cashflow liability profiles, but also those arising in derivatives books such as delta one books or options books in the presence of stochastic volatilities. In the extremal limit, we recover a new tail risk measure, Extreme Deviation (XD), an extremal risk measure significantly more sensitive to extremal returns than CVaR. Resulting optimal portfolios optimize the return per unit of XD, with portfolio weights consisting of a liability hedging contribution, and a risk contribution seeking to generate positive risk-adjusted return. The resulting allocations are analyzed qualitatively and quantitatively in a number of different limits.",
+      "arxiv_published": "2022-01-26",
+      "categories": [
+        "q-fin.PM",
+        "q-fin.RM"
+      ],
+      "posted_at": "2026-12-15T01:08:34.669131+00:00",
+      "posted_date": "2026-12-15",
+      "topic": "Tail Risk Hedging Portfolio",
+      "post_urn": "urn:li:ugcPost:7538409637096738816",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538409637096738816",
+      "abs_url": "https://arxiv.org/abs/2201.10846",
+      "pdf_url": "https://arxiv.org/pdf/2201.10846",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "1512.01676",
+      "title": "Forecasting crude oil market volatility: can the Regime Switching GARCH model beat the single-regime GARCH models?",
+      "authors": [
+        "Yue-Jun Zhang",
+        "Ting Yao",
+        "Ling-Yun He"
+      ],
+      "abstract": "In order to obtain a reasonable and reliable forecast method for crude oil price volatility, this paper evaluates the forecast performance of single-regime GARCH models (including the standard linear GARCH model and the nonlinear GJR-GARCH and EGARCH models) and the two-regime Markov Regime Switching GARCH (MRS-GARCH) model for crude oil price volatility at different data frequencies and time horizons. The results indicate that, first, the two-regime MRS-GARCH model beats other three single-regime GARCH type models in in-sample data estimation under most evaluation criteria, although it appears inferior under a few of other evaluation criteria. Second, the two-regime MRS-GARCH model overall provides more accurate volatility forecast for daily data but this superiority dies way for weekly and monthly data. Third, among the three single-regime GARCH type models, the volatility forecast of the nonlinear GARCH models exhibit greater accuracy than the linear GARCH model for daily data at longer time horizons. Finally, the linear single-regime GARCH model overall performs better than other three nonlinear GARCH type models in Value-at-Risk (VaR) forecast.",
+      "arxiv_published": "2015-12-05",
+      "categories": [
+        "econ.GN",
+        "q-fin.ST"
+      ],
+      "posted_at": "2026-12-16T01:07:30.889312+00:00",
+      "posted_date": "2026-12-16",
+      "topic": "GARCH Volatility Regime Persistence",
+      "post_urn": "urn:li:ugcPost:7538771757126549504",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538771757126549504",
+      "abs_url": "https://arxiv.org/abs/1512.01676",
+      "pdf_url": "https://arxiv.org/pdf/1512.01676",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "1603.01341",
+      "title": "Hong Kong -- Shanghai Connect / Hong Kong -- Beijing Disconnect (?): Scaling the Great Wall of Chinese Securities Trading Costs",
+      "authors": [
+        "Ravi Kashyap"
+      ],
+      "abstract": "We utilize a fundamentally different model of trading costs to look at the effect of the opening of the Hong Kong Shanghai Connect that links the stock exchanges in the two cities, arguably the biggest event in international business and finance since Christopher Columbus set sail for India. We design a novel methodology that compensates for the lack of data on trading costs in China. We estimate trading costs across similar positions on the dual listed set of securities in Hong Kong and China, hoping to provide useful pieces of information to help scale 'The Great Wall of Chinese Securities Trading Costs'. We then compare actual and estimated trading costs on a sample of real orders across the Hong Kong securities in the dual listed pair to establish the accuracy of our measurements. The primary question we seek to address is 'Which market would be better to trade to gain exposure to the same (or similar) set of securities or sectors?' We find that trading costs on Shanghai, which might have been lower than Hong Kong, might have become higher leading up to the Connect. What remains to be seen is whether this increase in trading costs is a temporary equilibrium due to the frenzy to gain exposure to Chinese securities or whether this phenomenon will persist once the two markets start becoming more and more tightly coupled. It would be interesting to see if this pioneering policy will lead to securities exchanges across the globe linking up one another, creating a trade anything, anywhere and anytime marketplace. Looking beyond mere trading costs, such studies can be used to gather some evidence on what effect the mode of governance and other aspects of life in one country have on another country, once they start joining up their financial markets.",
+      "arxiv_published": "2016-03-04",
+      "categories": [
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-12-17T01:08:26.287612+00:00",
+      "posted_date": "2026-12-17",
+      "topic": "Implementation Shortfall Decomposition Trading Costs",
+      "post_urn": "urn:li:ugcPost:7539134377318924289",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539134377318924289",
+      "abs_url": "https://arxiv.org/abs/1603.01341",
+      "pdf_url": "https://arxiv.org/pdf/1603.01341",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "1601.06903",
+      "title": "Tiered-Latency DRAM (TL-DRAM)",
+      "authors": [
+        "Donghyuk Lee",
+        "Yoongu Kim",
+        "Vivek Seshadri",
+        "Jamie Liu",
+        "Lavanya Subramanian",
+        "Onur Mutlu"
+      ],
+      "abstract": "This paper summarizes the idea of Tiered-Latency DRAM, which was published in HPCA 2013. The key goal of TL-DRAM is to provide low DRAM latency at low cost, a critical problem in modern memory systems. To this end, TL-DRAM introduces heterogeneity into the design of a DRAM subarray by segmenting the bitlines, thereby creating a low-latency, low-energy, low-capacity portion in the subarray (called the near segment), which is close to the sense amplifiers, and a high-latency, high-energy, high-capacity portion, which is farther away from the sense amplifiers. Thus, DRAM becomes heterogeneous with a small portion having lower latency and a large portion having higher latency. Various techniques can be employed to take advantage of the low-latency near segment and this new heterogeneous DRAM substrate, including hardware-based caching and software based caching and memory allocation of frequently used data in the near segment. Evaluations with simple such techniques show significant performance and energy-efficiency benefits.",
+      "arxiv_published": "2016-01-26",
+      "categories": [
+        "cs.AR"
+      ],
+      "posted_at": "2026-12-18T01:17:04.459507+00:00",
+      "posted_date": "2026-12-18",
+      "topic": "Hardware Accelerated Low Latency Trading",
+      "post_urn": "urn:li:ugcPost:7539498938375057408",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539498938375057408",
+      "abs_url": "https://arxiv.org/abs/1601.06903",
+      "pdf_url": "https://arxiv.org/pdf/1601.06903",
+      "cluster": "infrastructure",
+      "cluster_name": "Hardware & Network Infrastructure"
+    },
+    {
+      "id": "2610.07985",
+      "title": "A Finite Bid--Ask Spread from Replenishment Displaced from the Quote",
+      "authors": [
+        "Christopher Angstmann",
+        "Derick Diana",
+        "Tim Gebbie"
+      ],
+      "abstract": "We give a unified analytic account of a finite bid--ask spread in a two-field reaction--diffusion order book. The model retains separate bid and ask densities in operational time, with diffusion, cancellation, reaction and external order creation. On the symmetric equal-coefficient branch, the imbalance field determines the reaction price, while the total standing density carries the spread geometry. A market-making source is introduced by withholding order placement over a finite interval around the reaction boundary, representing round-trip replenishment displaced from the quote. Under a separated, quasistationary and weak-overlap approximation, transport penetrates inward from the placement edges over the cancellation length, giving the quoted spread as the sub-threshold core of the placement-source-free interval. Market orders remove standing density at the observed quote, whereas replenishment is delivered outside it and must diffuse back across the penetration depth. We derive the resulting delayed and attenuated quote-level response in operational time. On that branch, finite spread and price impact arise from distinct response sectors, while their calendar-time appearance requires a separate observation clock.",
+      "arxiv_published": "2026-10-06",
+      "categories": [
+        "q-fin.TR",
+        "physics.soc-ph"
+      ],
+      "posted_at": "2026-12-19T01:09:10.615522+00:00",
+      "posted_date": "2026-12-19",
+      "topic": "Bid Ask Spread Determinants Less Liquid Markets",
+      "post_urn": "urn:li:ugcPost:7539859338891366400",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539859338891366400",
+      "abs_url": "https://arxiv.org/abs/2610.07985",
+      "pdf_url": "https://arxiv.org/pdf/2610.07985",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "1710.05204",
+      "title": "Sequential Design and Spatial Modeling for Portfolio Tail Risk Measurement",
+      "authors": [
+        "Michael Ludkovski",
+        "James Risk"
+      ],
+      "abstract": "We consider calculation of capital requirements when the underlying economic scenarios are determined by simulatable risk factors. In the respective nested simulation framework, the goal is to estimate portfolio tail risk, quantified via VaR or TVaR of a given collection of future economic scenarios representing factor levels at the risk horizon. Traditionally, evaluating portfolio losses of an outer scenario is done by computing a conditional expectation via inner-level Monte Carlo and is computationally expensive. We introduce several inter-related machine learning techniques to speed up this computation, in particular by properly accounting for the simulation noise. Our main workhorse is an advanced Gaussian Process (GP) regression approach which uses nonparametric spatial modeling to efficiently learn the relationship between the stochastic factors defining scenarios and corresponding portfolio value. Leveraging this emulator, we develop sequential algorithms that adaptively allocate inner simulation budgets to target the quantile region. The GP framework also yields better uncertainty quantification for the resulting VaR/TVaR estimators that reduces bias and variance compared to existing methods. We illustrate the proposed strategies with two case-studies in two and six dimensions.",
+      "arxiv_published": "2017-10-14",
+      "categories": [
+        "q-fin.RM"
+      ],
+      "posted_at": "2026-12-20T01:07:33.540485+00:00",
+      "posted_date": "2026-12-20",
+      "topic": "Tail Risk Hedging Portfolio",
+      "post_urn": "urn:li:ugcPost:7540221319947169792",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540221319947169792",
+      "abs_url": "https://arxiv.org/abs/1710.05204",
+      "pdf_url": "https://arxiv.org/pdf/1710.05204",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "2605.09431",
+      "title": "PumpSense: Real-Time Detection and Target Extraction of Crypto Pump-and-Dumps on Telegram",
+      "authors": [
+        "Ahmed Mahrous",
+        "Roberto Di Pietro"
+      ],
+      "abstract": "Cryptocurrency pump-and-dump schemes coordinated via Telegram threaten market integrity. However, existing research addressing this specific threat has not yet produced solutions that combine reliable results with fast response. This is in part due to the absence of publicly available, message-level labeled data, as well as design choices. In this paper, we address both issues. In particular, we introduce a corpus of over 280,000 Telegram posts from 39 pump-organizing groups, all manually reviewed to identify 2,246 pump announcements and their targeted cryptocurrency and exchange. Leveraging this dataset, we define two tasks: real-time pump-announcement detection and target cryptocurrency/exchange extraction. For detection, we compare two machine-learning models: a lightweight tree-based LightGBM classifier (F1=0.79, latency=9.4 s/sample) and a transformer-based BGE-M3 (F1=0.83, latency=50 ms/sample). With our proposed approach, we show that message analysis can achieve near-instant pump detection at the level of individual Telegram message windows. Unlike prior work that relies purely on market data and typically detects pumps tens of seconds after abnormal trading activity is observed, our method operates directly on the coordination messages themselves and can be evaluated in microseconds per window on commodity hardware. To our knowledge, we also establish the first benchmark for manipulated coin and exchange extraction. We demonstrate that traditional rule-based extraction methods, widely relied upon in prior literature, are ineffective due to ticker ambiguity. In contrast, LLMs achieve the highest accuracy with a score of 0.91.",
+      "arxiv_published": "2026-05-10",
+      "categories": [
+        "cs.CL"
+      ],
+      "posted_at": "2026-12-21T01:09:23.392621+00:00",
+      "posted_date": "2026-12-21",
+      "topic": "Cryptocurrency Arbitrage Cross Exchange",
+      "post_urn": "urn:li:ugcPost:7540584168381132801",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540584168381132801",
+      "abs_url": "https://arxiv.org/abs/2605.09431",
+      "pdf_url": "https://arxiv.org/pdf/2605.09431",
+      "cluster": "crypto",
+      "cluster_name": "Crypto, DEX & MEV"
+    },
+    {
+      "id": "2208.00940",
+      "title": "Maximal Extractable Value (MEV) Protection on a DAG",
+      "authors": [
+        "Dahlia Malkhi",
+        "Pawel Szalachowski"
+      ],
+      "abstract": "Many cryptocurrency platforms are vulnerable to Maximal Extractable Value (MEV) attacks, where a malicious consensus leader can inject transactions or change the order of user transactions to maximize its profit. A promising line of research in MEV mitigation is to enhance the Byzantine fault tolerance (BFT) consensus core of blockchains by new functionalities, like hiding transaction contents, such that malicious parties cannot analyze and exploit them until they are ordered. An orthogonal line of research demonstrates excellent performance for BFT protocols designed around Directed Acyclic Graphs (DAG). They provide high throughput by keeping high network utilization, decoupling transactions' dissemination from their metadata ordering, and encoding consensus logic efficiently over a DAG representing a causal ordering of disseminated messages. This paper explains how to combine these two advances. It introduces a DAG-based protocol called Fino, that integrates MEV-resistance features into DAG-based BFT without delaying the steady spreading of transactions by the DAG transport and with zero message overhead. The scheme operates without complex secret share verifiability or recoverability, and avoids costly threshold encryption.",
+      "arxiv_published": "2022-08-01",
+      "categories": [
+        "cs.CR",
+        "cs.DC"
+      ],
+      "posted_at": "2026-12-22T01:09:23.071286+00:00",
+      "posted_date": "2026-12-22",
+      "topic": "MEV Maximal Extractable Value Ordering",
+      "post_urn": "urn:li:ugcPost:7540946555105837057",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7540946555105837057",
+      "abs_url": "https://arxiv.org/abs/2208.00940",
+      "pdf_url": "https://arxiv.org/pdf/2208.00940",
+      "cluster": "crypto",
+      "cluster_name": "Crypto, DEX & MEV"
+    },
+    {
+      "id": "2206.14429",
+      "title": "Equilibria and Convergence in Fire Sale Games",
+      "authors": [
+        "Nils Bertschinger",
+        "Martin Hoefer",
+        "Simon Krogmann",
+        "Pascal Lenzner",
+        "Steffen Schuldenzucker",
+        "Lisa Wilhelmi"
+      ],
+      "abstract": "The complex interactions between algorithmic trading agents can have a severe influence on the functioning of our economy, as witnessed by recent banking crises and trading anomalies. A common phenomenon in these situations are fire sales, a contagious process of asset sales that trigger further sales. We study the existence and structure of equilibria in a game-theoretic model of fire sales. We prove that for a wide parameter range (e.g., convex price impact functions), equilibria exist and form a complete lattice. This is contrasted with a non-existence result for concave price impact functions. Moreover, we study the convergence of best-response dynamics towards equilibria when they exist. In general, best-response dynamics may cycle. However, in many settings they are guaranteed to converge to the socially optimal equilibrium when starting from a natural initial state. Moreover, we discuss a simplified variant of the dynamics that is less informationally demanding and converges to the same equilibria. We compare the dynamics in terms of convergence speed.",
+      "arxiv_published": "2022-06-29",
+      "categories": [
+        "cs.GT"
+      ],
+      "posted_at": "2026-12-23T01:09:15.472471+00:00",
+      "posted_date": "2026-12-23",
+      "topic": "Margin Call Cascade Fire Sale",
+      "post_urn": "urn:li:ugcPost:7541308910985560064",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541308910985560064",
+      "abs_url": "https://arxiv.org/abs/2206.14429",
+      "pdf_url": "https://arxiv.org/pdf/2206.14429",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "2606.20145",
+      "title": "Volatility Forecasts with Market Trends",
+      "authors": [
+        "Sara A. Safari",
+        "Christoph Schmidhuber"
+      ],
+      "abstract": "We show how volatility forecasts for financial markets can be refined by accounting for the current trends in these markets. Empirically, volatilities tend to increase day after day in times of strong up- or down-trends. This effect is particularly pronounced during down-trends. We find that it can accurately be modeled by including quadratic polynomials of the current trend strength as explanatory factors. Such factors can improve the predictive power of a wide range of volatility models, ranging from linear EWMA-based models over GARCH models and range-based models to stochastic volatility models. Our results are based on a robust statistical analysis of three decades of daily futures prices across equity-, bond-, FX- and commodity markets.",
+      "arxiv_published": "2026-06-18",
+      "categories": [
+        "q-fin.ST",
+        "cond-mat.stat-mech",
+        "physics.data-an",
+        "q-fin.MF",
+        "q-fin.RM"
+      ],
+      "posted_at": "2026-12-24T01:08:12.263696+00:00",
+      "posted_date": "2026-12-24",
+      "topic": "GARCH Volatility Regime Persistence",
+      "post_urn": "urn:li:ugcPost:7541671033771261952",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541671033771261952",
+      "abs_url": "https://arxiv.org/abs/2606.20145",
+      "pdf_url": "https://arxiv.org/pdf/2606.20145",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2011.00938",
+      "title": "Nowcasting Growth using Google Trends Data: A Bayesian Structural Time Series Model",
+      "authors": [
+        "David Kohns",
+        "Arnab Bhattacharjee"
+      ],
+      "abstract": "This paper investigates the benefits of internet search data in the form of Google Trends for nowcasting real U.S. GDP growth in real time through the lens of mixed frequency Bayesian Structural Time Series (BSTS) models. We augment and enhance both model and methodology to make these better amenable to nowcasting with large number of potential covariates. Specifically, we allow shrinking state variances towards zero to avoid overfitting, extend the SSVS (spike and slab variable selection) prior to the more flexible normal-inverse-gamma prior which stays agnostic about the underlying model size, as well as adapt the horseshoe prior to the BSTS. The application to nowcasting GDP growth as well as a simulation study demonstrate that the horseshoe prior BSTS improves markedly upon the SSVS and the original BSTS model with the largest gains in dense data-generating-processes. Our application also shows that a large dimensional set of search terms is able to improve nowcasts early in a specific quarter before other macroeconomic data become available. Search terms with high inclusion probability have good economic interpretation, reflecting leading signals of economic anxiety and wealth effects.",
+      "arxiv_published": "2020-11-02",
+      "categories": [
+        "econ.EM",
+        "stat.AP"
+      ],
+      "posted_at": "2026-12-25T01:07:54.903315+00:00",
+      "posted_date": "2026-12-25",
+      "topic": "Structural Break Detection Financial Time Series",
+      "post_urn": "urn:li:ugcPost:7542033348345511936",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542033348345511936",
+      "abs_url": "https://arxiv.org/abs/2011.00938",
+      "pdf_url": "https://arxiv.org/pdf/2011.00938",
+      "cluster": "dynamics",
+      "cluster_name": "Market Dynamics & Regimes"
+    },
+    {
+      "id": "2612.33561",
+      "title": "Robust Reward Scheduling under Endogenous Participation: Hyperbolic Sharing and an Application to Bitcoin",
+      "authors": [
+        "Hung-Nghiep Tran"
+      ],
+      "abstract": "A community may split recovered assets between finders and a common reserve. Larger rewards can accelerate recovery but reduce funding per claim. Early recoveries may attract participants or deplete future opportunities. Classical pricing models often derive optimal schedules from assumptions about demand. We approach the problem in reverse. Given a reward schedule, we derive a sharp threshold for how strongly past recoveries can increase future opportunities. Up to this threshold, a competing schedule must raise less for the reserve if it never trails in cumulative recovery, leads at some point and reaches the same final volume. When participation is proportional to the reward share, the hyperbolic sharing rule uniquely maximizes this threshold in continuous time among schedules that decline immediately from full payment to a fixed final share. Its reserve-to-claimant ratio increases linearly. A pooling algorithm maximizes nominal funding under robustness and recovery constraints. A convex program bounds potential gains beyond the threshold. In a four-year model, the hyperbolic rule achieves 97.93% of optimal funding at its original recovery volume. Pooling reveals when alternative schedules offer substantial gains. The framework provides a quantitative basis for evaluating alternative sharing rules for legacy claims during Bitcoin's proposed post-quantum migration.",
+      "arxiv_published": "2026-12-20",
+      "categories": [
+        "cs.GT"
+      ],
+      "posted_at": "2026-12-26T01:07:39.102487+00:00",
+      "posted_date": "2026-12-26",
+      "topic": "Order Slicing and Participation Rate Scheduling",
+      "post_urn": "urn:li:ugcPost:7542395669915906048",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542395669915906048",
+      "abs_url": "https://arxiv.org/abs/2612.33561",
+      "pdf_url": "https://arxiv.org/pdf/2612.33561",
+      "cluster": "execution",
+      "cluster_name": "Optimal Execution & Trading Costs"
+    },
+    {
+      "id": "1510.04370",
+      "title": "Extending the Black-Scholes Option Pricing Theory to Account for an Option Market Maker's Funding Costs",
+      "authors": [
+        "Wujiang Lou"
+      ],
+      "abstract": "An option market maker incurs funding costs when carrying and hedging inventory. To hedge a net long delta inventory, for example, she pays a fee to borrow stock from the securities lending market. Because of haircuts, she posts additional cash margin to the lender which needs to be financed at her unsecured debt rate. This paper incorporates funding asymmetry (borrowed cash and invested cash earning different interest rates) and realistic stock financing cost into the classic option pricing theory. It is shown that an option position can be dynamically replicated and self financed in the presence of these funding costs. Noting that the funding amounts and costs are different for long and short positions, we extend Black-Scholes partial differential equations (PDE) per position side. The PDE's nonlinear funding cost terms create a free funding boundary and would result in the bid price for a long position on an option lower than the ask price for a short position. An iterative Crank-Nicholson finite difference method is developed to compute European and American vanilla option prices. Numerical results show that reasonable funding cost parameters can easily produce same magnitude of bid/ask spread of less liquid, longer term options as observed in the market place. Portfolio level pricing examples show the netting effect of hedges, which could moderate impact of funding costs.",
+      "arxiv_published": "2015-10-15",
+      "categories": [
+        "q-fin.PR",
+        "q-fin.MF"
+      ],
+      "posted_at": "2026-12-27T01:22:10.709971+00:00",
+      "posted_date": "2026-12-27",
+      "topic": "Funding Liquidity Asset Pricing",
+      "post_urn": "urn:li:ugcPost:7542761597832904704",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542761597832904704",
+      "abs_url": "https://arxiv.org/abs/1510.04370",
+      "pdf_url": "https://arxiv.org/pdf/1510.04370",
+      "cluster": "risk",
+      "cluster_name": "Risk, Sizing & Portfolio Construction"
+    },
+    {
+      "id": "2603.09219",
+      "title": "AlgoXpert Alpha Research Framework. A Rigorous IS WFA OOS Protocol for Mitigating Overfitting in Quantitative Strategies",
+      "authors": [
+        "The Anh Pham",
+        "Bao Chan Nguyen",
+        "Nguyet Nguyen Thi"
+      ],
+      "abstract": "Transitioning a strategy from backtest to live trading is a common failure point for quantitative systems due to parameter overfitting, selection bias, and sensitivity to regime changes. This paper presents the AlgoXpert Alpha Research Framework, a standardized protocol that evaluates strategies across three stages: In Sample (IS), which focuses on stable parameter regions instead of single optima; Walk Forward Analysis (WFA) using rolling windows and purge gaps to reduce information leakage, supported by majority pass and catastrophic veto rules; and Out of Sample (OOS) testing under strict parameter lock with no further tuning. The framework applies a defense in depth structure that includes structural safeguards such as cliff veto, execution controls such as spread and leverage guards, and equity protection mechanisms such as circuit breakers and a kill switch. A case study on USDJPY M5 intraday data demonstrates how to detect overfitting through performance decay and drawdown behavior across chronological stages. A post validation comparison of four alpha variants (v1 to v4) shows rank reversal when the objective changes from maximizing Sharpe to minimizing maximum drawdown, highlighting the trade off between risk adjusted performance and tail risk control.",
+      "arxiv_published": "2026-03-10",
+      "categories": [
+        "q-fin.PM"
+      ],
+      "posted_at": "2026-12-28T01:09:22.976174+00:00",
+      "posted_date": "2026-12-28",
+      "topic": "Backtest Overfitting Deflated Sharpe Ratio",
+      "post_urn": "urn:li:ugcPost:7543120881187872768",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543120881187872768",
+      "abs_url": "https://arxiv.org/abs/2603.09219",
+      "pdf_url": "https://arxiv.org/pdf/2603.09219",
+      "cluster": "backtesting",
+      "cluster_name": "Backtest Validity & Strategy Evaluation"
+    },
+    {
+      "id": "1612.08486",
+      "title": "Understanding the Impacts of Dark Pools on Price Discovery",
+      "authors": [
+        "Linlin Ye"
+      ],
+      "abstract": "This paper investigates the impact of dark pools on price discovery (the efficiency of prices on stock exchanges to aggregate information). Assets are traded in either an exchange or a dark pool, with the dark pool offering better prices but lower execution rates. Informed traders receive noisy and heterogeneous signals about an asset's fundamental. We find that informed traders use dark pools to mitigate their information risk and there is a sorting effect: in equilibrium, traders with strong signals trade in exchanges, traders with moderate signals trade in dark pools, and traders with weak signals do not trade. As a result, dark pools have an amplification effect on price discovery. That is, when information precision is high (information risk is low), the majority of informed traders trade in the exchange hence adding a dark pool enhances price discovery, whereas when information precision is low (information risk is high), the majority of the informed traders trade in the dark pool hence adding a dark pool impairs price discovery. The paper reconciles the conflicting empirical evidence and produces novel empirical predictions. The paper also provides regulatory suggestions with dark pools on current equity markets and in emerging markets.",
+      "arxiv_published": "2016-12-27",
+      "categories": [
+        "q-fin.GN",
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-12-29T01:07:50.437521+00:00",
+      "posted_date": "2026-12-29",
+      "topic": "Price Efficiency Thinly Traded Securities",
+      "post_urn": "urn:li:ugcPost:7543482881101381633",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543482881101381633",
+      "abs_url": "https://arxiv.org/abs/1612.08486",
+      "pdf_url": "https://arxiv.org/pdf/1612.08486",
+      "cluster": "microstructure",
+      "cluster_name": "Market Microstructure & Liquidity"
+    },
+    {
+      "id": "2610.25671",
+      "title": "Arbitrage-Free Implied Volatility Surface Reconstruction via Additive Martingales",
+      "authors": [
+        "Haochen Luo",
+        "Sifan Lin",
+        "Xiaolong Luo",
+        "An Binh Minh",
+        "Yuan Zhang",
+        "Chen Liu"
+      ],
+      "abstract": "This work focuses on reconstructing a continuous implied volatility (IV) surface from a small number of option quotes, a fundamental task for option pricing and risk management. We propose Additive Martingale (AddMart), a few-shot IV surface reconstruction framework that satisfies static no-arbitrage conditions by construction. Rather than predicting IVs directly, AddMart maps sparse quotes to non-negative increment densities of an exponential additive martingale, from which valid risk-neutral marginals and IVs are recovered. By incorporating the no-arbitrage structure directly into its architecture, rather than enforcing it through regularization in the learning objective, AddMart produces IV surfaces that satisfy static no-arbitrage conditions throughout the domain. Extensive experiments on ten real-option datasets demonstrate that AddMart achieves competitive reconstruction accuracy with no material static arbitrage violations, while directly enabling the estimation of VaR, CVaR, and crash probabilities.",
+      "arxiv_published": "2026-10-19",
+      "categories": [
+        "q-fin.CP",
+        "cs.LG"
+      ],
+      "posted_at": "2026-12-30T01:11:45.350910+00:00",
+      "posted_date": "2026-12-30",
+      "topic": "Implied Volatility Surface Arbitrage",
+      "post_urn": "urn:li:ugcPost:7543846254368399360",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543846254368399360",
+      "abs_url": "https://arxiv.org/abs/2610.25671",
+      "pdf_url": "https://arxiv.org/pdf/2610.25671",
+      "cluster": "volatility",
+      "cluster_name": "Volatility & GARCH"
+    },
+    {
+      "id": "2112.02947",
+      "title": "The Price Impact of Generalized Order Flow Imbalance",
+      "authors": [
+        "Yuhan Su",
+        "Zeyu Sun",
+        "Jiarong Li",
+        "Xianghui Yuan"
+      ],
+      "abstract": "Order flow imbalance can explain short-term changes in stock price. This paper considers the change of non-minimum quotation units in real transactions, and proposes a generalized order flow imbalance construction method to improve Order Flow Imbalance (OFI) and Stationarized Order Flow Imbalance (log-OFI). Based on the high-frequency order book snapshot data, we conducted an empirical analysis of the CSI 500 constituent stocks. In order to facilitate the presentation, we selected 10 stocks for comparison. The two indicators after the improvement of the generalized order flow imbalance construction method both show a better ability to explain changes in stock prices. Especially Generalized Stationarized Order Flow Imbalance (log-GOFI), using a linear regression model, on the time scales of 30 seconds, 1 minute, and 5 minutes, the average R-squared out of sample compared with Order Flow Imbalance (OFI) 32.89%, 38.13% and 42.57%, respectively increased to 83.57%, 85.37% and 86.01%. In addition, we found that the interpretability of Generalized Stationarized Order Flow Imbalance (log-GOFI) showed stronger stability on all three time scales.",
+      "arxiv_published": "2021-12-06",
+      "categories": [
+        "q-fin.TR"
+      ],
+      "posted_at": "2026-12-31T01:07:35.641653+00:00",
+      "posted_date": "2026-12-31",
+      "topic": "Order Flow Imbalance Price Impact",
+      "post_urn": "urn:li:ugcPost:7544207595356745728",
+      "linkedin_url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544207595356745728",
+      "abs_url": "https://arxiv.org/abs/2112.02947",
+      "pdf_url": "https://arxiv.org/pdf/2112.02947",
+      "cluster": "dynamics",
+      "cluster_name": "Market Dynamics & Regimes"
+    }
+  ]
+}
